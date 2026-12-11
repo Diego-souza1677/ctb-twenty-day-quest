@@ -1,6 +1,122 @@
-import { createFileRoute, Link } from '@tanstack/react-router';
-import { Target, CheckCheck, TrendingUp, ArrowRight, BookOpen } from 'lucide-react';
-import { catalogOptions } from '@/lib/study.queries';
-import { PageHeading, useStats, useChapters, pageMeta, RouteError } from '@/components/study/shared';
-export const Route=createFileRoute('/desempenho')({loader:({context})=>context.queryClient.ensureQueryData(catalogOptions),head:()=>pageMeta('Desempenho','Acompanhe sua evolução nos capítulos e simulados de CTB.'),component:Performance,errorComponent:RouteError});
-function Performance(){const stats=useStats();const chapters=useChapters();return <><PageHeading eyebrow="CADA PASSO CONTA" title="Sua evolução, de perto." description="Acompanhe o que você já conquistou e encontre o seu próximo foco."/><div className="performance-grid"><div className="panel performance-stat"><CheckCheck size={22}/><strong>{stats.complete}<small>/20</small></strong><p>Capítulos concluídos</p></div><div className="panel performance-stat"><Target size={22}/><strong>{stats.answered}</strong><p>Questões respondidas</p></div><div className="panel performance-stat"><TrendingUp size={22}/><strong>{stats.answered?stats.accuracy:'—'}<small>%</small></strong><p>Taxa de acerto</p></div></div><div className="panel progress-panel"><div className="section-heading"><h2>Seu caminho até o CTB completo</h2><span className="status available">{stats.complete*5}% CONCLUÍDO</span></div><div className="journey-segments">{chapters.map(c=><Link to="/aula/$dia" params={{dia:String(c.day_number)}} key={c.id} aria-label={`Capítulo ${c.roman_numeral}`} className={c.status==='completed'?'done':c.status==='in_progress'?'active':''}><span>{String(c.day_number).padStart(2,'0')}</span><i/></Link>)}</div><div className="progress-legend"><span><i className="legend-done"/>Concluído</span><span><i className="legend-active"/>Em estudo</span><span><i/>A estudar</span></div></div>{stats.answered===0?<div className="empty-state panel"><Target size={35}/><h2>Seu primeiro resultado começa com uma questão.</h2><p>Prepare uma aula e pratique o simulado de 15 itens Certo ou Errado.<br/>Seu desempenho aparece aqui, a cada resposta.</p><Link to="/aula/$dia" params={{dia:'1'}} className="button primary">Começar pelo capítulo I <ArrowRight size={15}/></Link></div>:<div className="panel progress-panel"><h2>Seu resultado nos simulados</h2><div className="results-row"><span><strong>{stats.correct}</strong> acertos</span><span><strong>{stats.answered-stats.correct}</strong> erros</span><span><strong>{stats.accuracy}%</strong> de aproveitamento</span></div><p className="muted">Revise os comentários das questões para fortalecer os pontos que precisam de atenção.</p><Link to="/aulas" className="text-link">Revisar minhas aulas <BookOpen size={15}/></Link></div>}</>;}
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { Target, CheckCheck, TrendingUp, ArrowRight, BookOpen } from "lucide-react";
+import { catalogOptions } from "@/lib/study.queries";
+import {
+  PageHeading,
+  useStats,
+  useChapters,
+  pageMeta,
+  RouteError,
+} from "@/components/study/shared";
+export const Route = createFileRoute("/desempenho")({
+  loader: ({ context }) => context.queryClient.ensureQueryData(catalogOptions),
+  head: () => pageMeta("Desempenho", "Acompanhe sua evolução nos capítulos e simulados de CTB."),
+  component: Performance,
+  errorComponent: RouteError,
+});
+function Performance() {
+  const stats = useStats();
+  const chapters = useChapters();
+  return (
+    <>
+      <PageHeading
+        eyebrow="CADA PASSO CONTA"
+        title="Sua evolução, de perto."
+        description="Acompanhe o que você já conquistou e encontre o seu próximo foco."
+      />
+      <div className="performance-grid">
+        <div className="panel performance-stat">
+          <CheckCheck size={22} />
+          <strong>
+            {stats.complete}
+            <small>/20</small>
+          </strong>
+          <p>Capítulos concluídos</p>
+        </div>
+        <div className="panel performance-stat">
+          <Target size={22} />
+          <strong>{stats.answered}</strong>
+          <p>Questões respondidas</p>
+        </div>
+        <div className="panel performance-stat">
+          <TrendingUp size={22} />
+          <strong>
+            {stats.answered ? stats.accuracy : "—"}
+            <small>%</small>
+          </strong>
+          <p>Taxa de acerto</p>
+        </div>
+      </div>
+      <div className="panel progress-panel">
+        <div className="section-heading">
+          <h2>Seu caminho até o CTB completo</h2>
+          <span className="status available">{stats.complete * 5}% CONCLUÍDO</span>
+        </div>
+        <div className="journey-segments">
+          {chapters.map((c) => (
+            <Link
+              to="/aula/$dia"
+              params={{ dia: String(c.day_number) }}
+              key={c.id}
+              aria-label={`Capítulo ${c.roman_numeral}`}
+              className={
+                c.status === "completed" ? "done" : c.status === "in_progress" ? "active" : ""
+              }
+            >
+              <span>{String(c.day_number).padStart(2, "0")}</span>
+              <i />
+            </Link>
+          ))}
+        </div>
+        <div className="progress-legend">
+          <span>
+            <i className="legend-done" />
+            Concluído
+          </span>
+          <span>
+            <i className="legend-active" />
+            Em estudo
+          </span>
+          <span>
+            <i />A estudar
+          </span>
+        </div>
+      </div>
+      {stats.answered === 0 ? (
+        <div className="empty-state panel">
+          <Target size={35} />
+          <h2>Seu primeiro resultado começa com uma questão.</h2>
+          <p>
+            Prepare uma aula e pratique o simulado de 15 itens Certo ou Errado.
+            <br />
+            Seu desempenho aparece aqui, a cada resposta.
+          </p>
+          <Link to="/aula/$dia" params={{ dia: "1" }} className="button primary">
+            Começar pelo capítulo I <ArrowRight size={15} />
+          </Link>
+        </div>
+      ) : (
+        <div className="panel progress-panel">
+          <h2>Seu resultado nos simulados</h2>
+          <div className="results-row">
+            <span>
+              <strong>{stats.correct}</strong> acertos
+            </span>
+            <span>
+              <strong>{stats.answered - stats.correct}</strong> erros
+            </span>
+            <span>
+              <strong>{stats.accuracy}%</strong> de aproveitamento
+            </span>
+          </div>
+          <p className="muted">
+            Revise os comentários das questões para fortalecer os pontos que precisam de atenção.
+          </p>
+          <Link to="/aulas" className="text-link">
+            Revisar minhas aulas <BookOpen size={15} />
+          </Link>
+        </div>
+      )}
+    </>
+  );
+}

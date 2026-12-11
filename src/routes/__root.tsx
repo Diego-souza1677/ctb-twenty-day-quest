@@ -88,10 +88,12 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { name: "description", content: "Sua preparação completa para a PRF, artigo por artigo." },
       { name: "author", content: "PRF AulaGen" },
       { property: "og:title", content: "PRF AulaGen" },
-      { property: "og:description", content: "Sua preparação completa para a PRF, artigo por artigo." },
+      {
+        property: "og:description",
+        content: "Sua preparação completa para a PRF, artigo por artigo.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      
     ],
     links: [
       {
@@ -101,7 +103,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "icon", href: "/favicon.svg", type: "image/svg+xml" },
       { rel: "preconnect", href: "https://fonts.googleapis.com" },
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
-      { rel: "stylesheet", href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" },
+      {
+        rel: "stylesheet",
+        href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap",
+      },
     ],
   }),
   shellComponent: RootShell,
@@ -130,7 +135,12 @@ function RootComponent() {
   return (
     <QueryClientProvider client={queryClient}>
       {/* Required: nested routes render here. Removing <StudyProvider><StudyShell><Outlet /></StudyShell><Toaster theme="dark" position="bottom-right" richColors /></StudyProvider> breaks all child routes. */}
-      <StudyProvider><StudyShell><Outlet /></StudyShell><Toaster theme="dark" position="bottom-right" richColors /></StudyProvider>
+      <StudyProvider>
+        <StudyShell>
+          <Outlet />
+        </StudyShell>
+        <Toaster theme="dark" position="bottom-right" richColors />
+      </StudyProvider>
     </QueryClientProvider>
   );
 }
