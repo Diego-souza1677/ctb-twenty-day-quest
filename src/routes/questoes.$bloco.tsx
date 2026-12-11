@@ -1,0 +1,213 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { useServerFn } from "@tanstack/react-start";
+import { useState } from "react";
+import { ArrowLeft, ArrowRight } from "lucide-react";
+import { pageMeta, RouteError } from "@/components/study/shared";
+import { SignInGate } from "@/components/study/sign-in-gate";
+import { useStudy } from "@/components/study/study-provider";
+import { OfficialContent } from "@/components/study/official-practice";
+import { getBlock, answerBlockItem, finishBlock } from "@/lib/learning.functions";
+import { answerOfficialQuestion } from "@/lib/quest.functions";
+import { LEVEL_LABEL, type Level } from "@/lib/learning";
+export const Route = createFileRoute("/questoes/$bloco")({
+  head: () => pageMeta("Bloco de questões", "Resolva um bloco de questões oficiais CEBRASPE."),
+  component: BlockPage,
+  errorComponent: RouteError,
+});
+function BlockPage() {
+  return (
+    <SignInGate text="Entre para resolver este bloco.">
+      <Runner />
+    </SignInGate>
+  );
+}
+function Runner() {
+  const { bloco } = Route.useParams();
+  const { session } = useStudy();
+  const client = useQueryClient();
+  const [index, setIndex] = useState(0);
+  const [message, setMessage] = useState("");
+  const getFn = useServerFn(getBlock),
+    answerFn = useServerFn(answerBlockItem),
+    finishFn = useServerFn(finishBlock),
+    commentFn = useServerFn(answerOfficialQuestion);
+  const key = ["block", session?.user.id, bloco];
+  const query = useQuery({ queryKey: key, queryFn: () => getFn({ data: { id: bloco } }) });
+  const refresh = () => client.invalidateQueries({ queryKey: key });
+  const answer = useMutation({
+    mutationFn: answerFn,
+    onSuccess: (r) => (r.error ? setMessage(r.error) : refresh()),
+  });
+  const finish = useMutation({
+    mutationFn: finishFn,
+    onSuccess: (r) => {
+      setMessage(r.error ?? "");
+      void refresh();
+      void client.invalidateQueries({ queryKey: ["bank"] });
+      void client.invalidateQueries({ queryKey: ["diagnosis"] });
+    },
+  });
+  const comment = useMutation({
+    mutationFn: commentFn,
+    onSuccess: (r) => (r.error ? setMessage(r.error) : refresh()),
+  });
+  if (query.isPending) return <p className="muted">Carregando bloco…</p>;
+  if (!query.data)
+    return (
+      <div className="empty-state panel">
+        <h2>Bloco não encontrado.</h2>
+        <Link to="/questoes" className="button primary">
+          Voltar ao banco
+        </Link>
+      </div>
+    );
+  const { block, items } = query.data;
+  const finished = block.status === "finished";
+  const answered = items.filter((i) => i.answer !== null).length;
+  const head = (
+    <div className="page-heading">
+      <div>
+        <div className="eyebrow">
+          CAPÍTULO {block.day_number} · {LEVEL_LABEL[block.level as Level].toUpperCase()}
+        </div>
+        <h1>{finished ? "Resultado do bloco" : `Questão ${index + 1}/${items.length}`}</h1>
+        <p>
+          {finished
+            ? `${block.correct} acertos em ${block.total} questões (${Math.round((block.correct / Math.max(block.total, 1)) * 100)}%).`
+            : `${answered} de ${items.length} respondidas. O gabarito aparece ao finalizar.`}
+        </p>
+      </div>
+      <Link to="/questoes" className="button secondary">
+        Banco de questões
+      </Link>
+    </div>
+  );
+  if (finished)
+    return (
+      <>
+        {head}
+        {message && (
+          <p className="error-message" role="alert">
+            {message}
+          </p>
+        )}
+        {items.map((i) => {
+          const q = i.question;
+          if (!q) return null;
+          return (
+            <div className="panel question-card" key={i.position}>
+              <div className="question-meta">
+                <span>Questão {i.position}</span>
+              </div>
+              <OfficialContent question={q} />
+              <div
+                className={`answer-explanation ${i.is_correct ? "correct" : i.answer === null ? "" : "incorrect"}`}
+              >
+                <strong>
+                  {i.answer === null
+                    ? "Não respondida"
+                    : i.is_correct
+                      ? "Você acertou!"
+                      : "Vamos revisar este ponto."}{" "}
+                  · Sua resposta: {i.answer === null ? "—" : i.answer ? "Certo" : "Errado"} ·
+                  Gabarito oficial:{" "}
+                  {q.gabarito === "C" ? "Certo" : q.gabarito === "E" ? "Errado" : "—"}
+                </strong>
+                <h4>Base legal</h4>
+                <p>{q.legal_basis ?? "Fundamento ainda não preparado."}</p>
+                <h4>Comentário</h4>
+                {q.ai_explanation ? (
+                  q.ai_explanation.split("\n\n").map((line, n) => <p key={n}>{line}</p>)
+                ) : (
+                  <button
+                    className="button secondary"
+                    disabled={comment.isPending}
+                    onClick={() => comment.mutate({ data: { id: q.id } })}
+                  >
+                    {comment.isPending ? "Preparando comentário…" : "Gerar comentário fundamentado"}
+                  </button>
+                )}
+                <small>Comentário gerado por IA. Confira a lei vigente.</small>
+              </div>
+            </div>
+          );
+        })}
+      </>
+    );
+  const item = items[index];
+  const q = item?.question;
+  return (
+    <>
+      {head}
+      <div className="progress-track" aria-label={`Progresso ${index + 1} de ${items.length}`}>
+        <i style={{ width: `${((index + 1) / items.length) * 100}%` }} />
+      </div>
+      {message && (
+        <p className="error-message" role="alert">
+          {message}
+        </p>
+      )}
+      {item && q && (
+        <div className="panel question-card">
+          <OfficialContent question={q} />
+          <div className="question-choices">
+            {[true, false].map((v) => (
+              <button
+                key={String(v)}
+                className={`button secondary ${item.answer === v ? "chosen" : ""}`}
+                disabled={answer.isPending}
+                onClick={() =>
+                  answer.mutate({ data: { id: bloco, position: item.position, answer: v } })
+                }
+              >
+                {v ? "Certo" : "Errado"}
+              </button>
+            ))}
+          </div>
+        </div>
+      )}
+      <div className="block-nav">
+        <button
+          className="button secondary"
+          disabled={index === 0}
+          onClick={() => setIndex(index - 1)}
+        >
+          <ArrowLeft size={15} /> Anterior
+        </button>
+        <div className="block-dots">
+          {items.map((i, n) => (
+            <button
+              key={i.position}
+              aria-label={`Ir para a questão ${n + 1}`}
+              className={`${n === index ? "current" : ""} ${i.answer !== null ? "answered" : ""}`}
+              onClick={() => setIndex(n)}
+            >
+              {n + 1}
+            </button>
+          ))}
+        </div>
+        {index < items.length - 1 ? (
+          <button className="button secondary" onClick={() => setIndex(index + 1)}>
+            Próxima <ArrowRight size={15} />
+          </button>
+        ) : (
+          <button
+            className="button primary"
+            disabled={finish.isPending}
+            onClick={() => {
+              if (
+                answered < items.length &&
+                !confirm("Há questões sem resposta. Finalizar mesmo assim?")
+              )
+                return;
+              finish.mutate({ data: { id: bloco } });
+            }}
+          >
+            {finish.isPending ? "Conferindo gabaritos…" : "Finalizar bloco"}
+          </button>
+        )}
+      </div>
+    </>
+  );
+}

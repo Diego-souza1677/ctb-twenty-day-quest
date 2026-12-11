@@ -2,7 +2,7 @@ import sanitizeHtml from "sanitize-html";
 import { z } from "zod";
 import type { Database } from "@/integrations/supabase/types";
 import { CTB_URL, splitChapters } from "./study";
-import { validateLegislativeReview } from "./quest";
+import { validateLegislativeReview, officialItemSchema } from "./quest";
 import { safeImageUrl } from "./quest";
 export function safeOfficialHtml(html: string) {
   return sanitizeHtml(html, {
@@ -144,4 +144,47 @@ export async function officialCommentary(statement: string, key: string, source:
   throw new Error(
     "O gabarito oficial foi salvo, mas o comentário não ficou pronto. Tente novamente.",
   );
+}
+
+type OfficialItem = z.infer<typeof officialItemSchema>;
+/** Maps a recent CEBRASPE item to a per-student cache row. */
+export function officialRow(q: OfficialItem, year: string, userId: string, chapterId: string) {
+  const exam = q.provas.find((p) => p.ano === year && /CEBRASPE/i.test(p.banca));
+  return {
+    user_id: userId,
+    chapter_id: chapterId,
+    quest_api_id: q.id,
+    numero: q.numero,
+    enunciado_html: q.enunciado,
+    textos_associados: q.textos_associados,
+    alternativas: q.alternativas,
+    prova_orgao: exam?.orgao ?? "",
+    prova_cargo: exam?.cargo ?? "",
+    prova_ano: exam?.ano ?? "",
+    prova_banca: exam?.banca ?? "",
+    materia: q.classificacao.materia,
+    assunto: q.classificacao.assunto,
+    anexos: [...q.anexos, ...q.alternativas.flatMap((a) => a.imagens)],
+  };
+}
+/** Returns the cached official key, fetching and caching it once when missing. */
+export async function ensureOfficialKey(id: string, userId: string) {
+  const { supabaseAdmin: admin } = await import("@/integrations/supabase/client.server");
+  const { data: q } = await admin
+    .from("official_questions")
+    .select("id,quest_api_id,gabarito")
+    .eq("id", id)
+    .eq("user_id", userId)
+    .single();
+  if (!q) throw new Error("Questão não encontrada.");
+  if (q.gabarito === "C" || q.gabarito === "E") return q.gabarito;
+  const body = z
+    .object({ data: z.object({ gabarito: z.enum(["C", "E"]) }) })
+    .parse(await questRequest(`/questoes/${encodeURIComponent(q.quest_api_id)}/gabarito`));
+  await admin
+    .from("official_questions")
+    .update({ gabarito: body.data.gabarito })
+    .eq("id", q.id)
+    .eq("user_id", userId);
+  return body.data.gabarito;
 }

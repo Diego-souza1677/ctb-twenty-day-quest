@@ -4094,3 +4094,31 @@ svg {
     border-color: transparent;
   }
 }
+
+/* Question bank, diagnosis and reviews. */
+@media screen {
+  .bank-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 14px; margin-bottom: 20px; }
+  .bank-card h3 { font-size: 15px; margin: 6px 0 12px; min-height: 2.6em; }
+  .bank-levels { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+  .bank-levels .button { flex-direction: column; gap: 2px; padding: 8px 4px; font-size: 13px; }
+  .bank-levels small { font-size: 10px; color: var(--muted-foreground); }
+  .block-list { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+  .block-list li { display: flex; justify-content: space-between; gap: 10px; flex-wrap: wrap; border-bottom: 1px solid var(--border); padding: 8px 0; }
+  .block-nav { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
+  .block-dots { display: flex; flex-wrap: wrap; gap: 4px; justify-content: center; flex: 1; }
+  .block-dots button { width: 30px; height: 30px; border-radius: 8px; border: 1px solid var(--border); background: var(--card); font-size: 12px; cursor: pointer; }
+  .block-dots button.answered { background: var(--info-soft, var(--muted)); }
+  .block-dots button.current { outline: 2px solid var(--primary); }
+  .review-sections { display: grid; gap: 14px; }
+  .history-chart { display: flex; align-items: flex-end; gap: 6px; height: 160px; overflow-x: auto; }
+  .history-chart > div { display: flex; flex-direction: column; justify-content: flex-end; align-items: center; height: 100%; min-width: 26px; }
+  .history-chart i { display: block; width: 18px; background: var(--primary); border-radius: 4px 4px 0 0; }
+  .history-chart small { font-size: 10px; color: var(--muted-foreground); }
+  .diagnosis-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .diagnosis-table th, .diagnosis-table td { text-align: left; padding: 7px 8px; border-bottom: 1px solid var(--border); }
+  .trap-callout { border-left: 4px solid var(--warning, oklch(0.77 0.16 70)); }
+}
+@media screen {
+  .bank-card, .bank-panel, .review-sections > .panel { padding: 18px 20px; }
+  .block-list li a { font-weight: 600; color: var(--primary); }
+}

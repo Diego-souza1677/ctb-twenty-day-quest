@@ -45,3 +45,7 @@ use the editor.
 - Preserve official keys during legislative review; require four commentary paragraphs and source-grounded quotes for current/outdated findings, and show uncertainty rather than certify legal currency.
 - Consult consolidated chapter text before an uncached official review; keep student lessons intact and identify reviews as AI-assisted, not guaranteed current law.
 - Keep the light study design in semantic CSS tokens and screen-only layout rules; preserve the independent A4 print layout and all study service behavior.
+- Question bank levels come from Quest's real `dificuldade` (1–5) mapped in src/lib/learning.ts; never invent API parameters.
+- Bank blocks, block answers, review schedules and review answers are written only by verified server handlers (students have SELECT-only RLS) so scores cannot be edited from the browser.
+- Reviews are unique per student/chapter/stage; due times are absolute and "today" is computed in the student's time zone.
+- Diagnosis aggregates every saved attempt (lessons, official, bank, reviews) and never deletes earlier results.

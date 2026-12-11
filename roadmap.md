@@ -1,3 +1,11 @@
+# Banco de Questões, Diagnóstico e Revisões
+- [x] Questões: blocos de 20 por capítulo e nível (Quest dificuldade 1–5), só CEBRASPE 2026–2024, gabarito ao finalizar.
+- [x] Diagnóstico: totais, classificação, evolução, por capítulo e assunto, recomendações.
+- [x] Revisões: 24 h / 7 d / 15 d por capítulo, sem duplicidade, fuso do aluno.
+- [x] Testes de regras e checagem no navegador.
+
+Quest não tem questões 2026–2024 do CTB hoje, então os blocos ficam vazios. A resolução de um bloco e uma revisão completa ainda não foram exercitadas com dados reais.
+
 # Light-mode visual redesign
 - [x] Apply comfortable light tokens, editorial typography and pastel feedback across all study pages.
 - [x] Add the sidebar chapter plan and expandable question commentary without changing study services.

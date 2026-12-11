@@ -8,6 +8,7 @@ import {
   pageMeta,
   RouteError,
 } from "@/components/study/shared";
+import { Diagnosis } from "@/components/study/diagnosis";
 export const Route = createFileRoute("/desempenho")({
   loader: ({ context }) => context.queryClient.ensureQueryData(catalogOptions),
   head: () => pageMeta("Desempenho", "Acompanhe sua evolução nos capítulos e simulados de CTB."),
@@ -117,6 +118,7 @@ function Performance() {
           </Link>
         </div>
       )}
+      <Diagnosis />
     </>
   );
 }

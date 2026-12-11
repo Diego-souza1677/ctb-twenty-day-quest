@@ -392,7 +392,11 @@ function LessonPage() {
                 <button
                   className="button primary"
                   disabled={completing.isPending || chapter.status === "completed"}
-                  onClick={() => completing.mutate({ data: { day } })}
+                  onClick={() =>
+                    completing.mutate({
+                      data: { day, timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone },
+                    })
+                  }
                 >
                   <CheckCheck size={15} />
                   {chapter.status === "completed" ? "Capítulo concluído" : "Marcar como concluído"}

@@ -14,6 +14,8 @@ import {
   X,
   LifeBuoy,
   Shield,
+  ListChecks,
+  Repeat,
 } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { useSuspenseQuery, useQueryClient } from "@tanstack/react-query";
@@ -25,6 +27,8 @@ const navigation = [
   { to: "/", label: "Visão geral", icon: LayoutDashboard },
   { to: "/cronograma", label: "Cronograma", icon: CalendarDays },
   { to: "/aulas", label: "Minhas aulas", icon: BookOpen },
+  { to: "/questoes", label: "Questões", icon: ListChecks },
+  { to: "/revisoes", label: "Revisões", icon: Repeat },
   { to: "/materiais", label: "Materiais de apoio", icon: FolderOpen },
   { to: "/desempenho", label: "Desempenho", icon: ChartNoAxesCombined },
 ] as const;
@@ -80,7 +84,7 @@ export function StudyShell({ children }: { children: ReactNode }) {
               key={to}
               to={to}
               onClick={() => setMobile(false)}
-              className={`nav-link ${pathname === to || (to === "/aulas" && pathname.startsWith("/aula/")) ? "active" : ""}`}
+              className={`nav-link ${pathname === to || (to === "/aulas" && pathname.startsWith("/aula/")) || (to === "/questoes" && pathname.startsWith("/questoes/")) || (to === "/revisoes" && pathname.startsWith("/revisao/")) ? "active" : ""}`}
             >
               <Icon size={18} />
               <span>{label}</span>

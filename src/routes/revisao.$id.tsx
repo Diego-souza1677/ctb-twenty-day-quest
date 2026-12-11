@@ -1,0 +1,164 @@
+import { createFileRoute, Link } from "@tanstack/react-router";
+import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { useServerFn } from "@tanstack/react-start";
+import { useState } from "react";
+import ReactMarkdown from "react-markdown";
+import remarkGfm from "remark-gfm";
+import { pageMeta, RouteError } from "@/components/study/shared";
+import { SignInGate } from "@/components/study/sign-in-gate";
+import { useStudy } from "@/components/study/study-provider";
+import { getReview, answerReview, completeReview } from "@/lib/learning.functions";
+import { extractReviewPoints } from "@/lib/learning";
+import { normalizeLessonMarkdown } from "@/lib/study";
+export const Route = createFileRoute("/revisao/$id")({
+  head: () => pageMeta("Revisão", "Revisão espaçada do capítulo do CTB."),
+  component: () => (
+    <SignInGate text="Entre para fazer sua revisão.">
+      <ReviewPage />
+    </SignInGate>
+  ),
+  errorComponent: RouteError,
+});
+function ReviewPage() {
+  const { id } = Route.useParams();
+  const { session } = useStudy();
+  const client = useQueryClient();
+  const [message, setMessage] = useState("");
+  const getFn = useServerFn(getReview),
+    answerFn = useServerFn(answerReview),
+    doneFn = useServerFn(completeReview);
+  const key = ["review", session?.user.id, id];
+  const q = useQuery({ queryKey: key, queryFn: () => getFn({ data: { id } }) });
+  const after = (r: { error: string | null }) => {
+    setMessage(r.error ?? "");
+    void client.invalidateQueries({ queryKey: key });
+    void client.invalidateQueries({ queryKey: ["reviews"] });
+    void client.invalidateQueries({ queryKey: ["diagnosis"] });
+  };
+  const answer = useMutation({ mutationFn: answerFn, onSuccess: after });
+  const done = useMutation({ mutationFn: doneFn, onSuccess: after });
+  if (q.isPending) return <p className="muted">Carregando revisão…</p>;
+  if (!q.data)
+    return (
+      <div className="empty-state panel">
+        <h2>Revisão não encontrada.</h2>
+        <Link to="/revisoes" className="button primary">
+          Voltar às revisões
+        </Link>
+      </div>
+    );
+  const { review, chapter, lesson, questions, bucket } = q.data;
+  const points = extractReviewPoints(lesson);
+  const locked = bucket === "upcoming";
+  const completed = !!review.completed_at;
+  return (
+    <>
+      <div className="page-heading">
+        <div>
+          <div className="eyebrow">
+            {review.stage}ª REVISÃO · CAPÍTULO {chapter?.roman_numeral}
+          </div>
+          <h1>{chapter?.title}</h1>
+          <p>Artigos relacionados: {chapter?.article_range} · Lei nº 9.503/1997</p>
+        </div>
+        <Link to="/revisoes" className="button secondary">
+          Revisões
+        </Link>
+      </div>
+      {message && (
+        <p className="error-message" role="alert">
+          {message}
+        </p>
+      )}
+      {locked && (
+        <p className="source-notice">
+          Esta revisão será liberada em {new Date(review.due_at).toLocaleString("pt-BR")}.
+        </p>
+      )}
+      <div className="panel">
+        <h2>Pontos fundamentais</h2>
+        {points.rules.length ? (
+          <ul>
+            {points.rules.map((r, i) => (
+              <li key={i}>{r}</li>
+            ))}
+          </ul>
+        ) : (
+          <p className="muted">Consulte o conteúdo estudado abaixo.</p>
+        )}
+      </div>
+      <div className="panel trap-callout">
+        <h2>Pegadinhas CEBRASPE</h2>
+        {points.traps.length ? (
+          <ul>
+            {points.traps.map((r, i) => (
+              <li key={i}>{r}</li>
+            ))}
+          </ul>
+        ) : (
+          <p className="muted">Nenhuma pegadinha destacada nesta aula.</p>
+        )}
+      </div>
+      <details className="panel">
+        <summary>Conteúdo estudado</summary>
+        <div className="markdown">
+          <ReactMarkdown remarkPlugins={[remarkGfm]}>
+            {normalizeLessonMarkdown(lesson)}
+          </ReactMarkdown>
+        </div>
+      </details>
+      <h2>Questões Certo ou Errado</h2>
+      {questions.length === 0 && (
+        <p className="muted">Gere a aula deste capítulo para ter questões de revisão.</p>
+      )}
+      {questions.map((item, n) => (
+        <div className="panel question-card" key={item.id}>
+          <div className="question-meta">
+            <span>Item {n + 1}</span>
+            {item.previouslyWrong && <span className="status started">Recuperação de erro</span>}
+          </div>
+          <p className="question-statement">{item.statement}</p>
+          <div className="question-choices">
+            {[true, false].map((v) => (
+              <button
+                key={String(v)}
+                className={`button secondary ${item.answer === v ? "chosen" : ""}`}
+                disabled={locked || completed || item.answer !== null || answer.isPending}
+                onClick={() => answer.mutate({ data: { id, questionId: item.id, answer: v } })}
+              >
+                {v ? "Certo" : "Errado"}
+              </button>
+            ))}
+          </div>
+          {item.answer !== null && (
+            <div className={`answer-explanation ${item.is_correct ? "correct" : "incorrect"}`}>
+              <strong>
+                {item.is_correct ? "Você acertou!" : "Vamos revisar este ponto."} · Gabarito:{" "}
+                {item.key ? "Certo" : "Errado"}
+              </strong>
+              <h4>Base legal</h4>
+              <p>{item.legal_basis}</p>
+              <p>{item.detailed_explanation}</p>
+            </div>
+          )}
+        </div>
+      ))}
+      {completed ? (
+        <p className="source-notice">
+          Revisão registrada em {new Date(review.completed_at!).toLocaleString("pt-BR")} ·{" "}
+          {review.correct}/{review.answered} acertos.
+        </p>
+      ) : (
+        !locked && (
+          <button
+            className="button primary"
+            disabled={done.isPending}
+            onClick={() => done.mutate({ data: { id } })}
+          >
+            Registrar revisão
+          </button>
+        )
+      )}
+    </>
+  );
+}

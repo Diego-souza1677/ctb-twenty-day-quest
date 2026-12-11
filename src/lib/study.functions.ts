@@ -333,11 +333,16 @@ export const saveAnswer = createServerFn({ method: "POST" })
   });
 export const completeChapter = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator(z.object({ day: z.number().int().min(1).max(20) }))
+  .inputValidator(
+    z.object({
+      day: z.number().int().min(1).max(20),
+      timeZone: z.string().min(1).max(64).default("America/Sao_Paulo"),
+    }),
+  )
   .handler(async ({ data, context }) => {
     const { data: chapter } = await context.supabase
       .from("ctb_chapters")
-      .select("id")
+      .select("id,day_number")
       .eq("user_id", context.userId)
       .eq("day_number", data.day)
       .single();
@@ -353,5 +358,9 @@ export const completeChapter = createServerFn({ method: "POST" })
       .from("ctb_chapters")
       .update({ status: "completed" })
       .eq("id", chapter.id);
+    if (!error) {
+      const { scheduleChapterReviews } = await import("./learning.server");
+      await scheduleChapterReviews(context.userId, chapter, new Date(), data.timeZone);
+    }
     return { error: error ? "Não foi possível salvar seu progresso." : null };
   });

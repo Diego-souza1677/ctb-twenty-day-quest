@@ -176,6 +176,7 @@ export type Database = {
           assunto: string
           chapter_id: string
           created_at: string
+          dificuldade: number | null
           enunciado_html: string
           gabarito: string | null
           id: string
@@ -184,6 +185,7 @@ export type Database = {
           legislative_audit_status: string
           legislative_status_note: string | null
           materia: string
+          nivel: string | null
           numero: string
           prova_ano: string
           prova_banca: string
@@ -201,6 +203,7 @@ export type Database = {
           assunto?: string
           chapter_id: string
           created_at?: string
+          dificuldade?: number | null
           enunciado_html: string
           gabarito?: string | null
           id?: string
@@ -209,6 +212,7 @@ export type Database = {
           legislative_audit_status?: string
           legislative_status_note?: string | null
           materia?: string
+          nivel?: string | null
           numero?: string
           prova_ano?: string
           prova_banca?: string
@@ -225,6 +229,7 @@ export type Database = {
           assunto?: string
           chapter_id?: string
           created_at?: string
+          dificuldade?: number | null
           enunciado_html?: string
           gabarito?: string | null
           id?: string
@@ -233,6 +238,7 @@ export type Database = {
           legislative_audit_status?: string
           legislative_status_note?: string | null
           materia?: string
+          nivel?: string | null
           numero?: string
           prova_ano?: string
           prova_banca?: string
@@ -310,6 +316,100 @@ export type Database = {
           },
         ]
       }
+      question_block_items: {
+        Row: {
+          answer: boolean | null
+          block_id: string
+          id: string
+          is_correct: boolean | null
+          position: number
+          question_id: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          answer?: boolean | null
+          block_id: string
+          id?: string
+          is_correct?: boolean | null
+          position: number
+          question_id: string
+          user_id: string
+        }
+        Update: {
+          answer?: boolean | null
+          block_id?: string
+          id?: string
+          is_correct?: boolean | null
+          position?: number
+          question_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "question_block_items_block_id_fkey"
+            columns: ["block_id"]
+            isOneToOne: false
+            referencedRelation: "question_blocks"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "question_block_items_question_id_fkey"
+            columns: ["question_id"]
+            isOneToOne: false
+            referencedRelation: "official_questions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      question_blocks: {
+        Row: {
+          chapter_id: string
+          correct: number
+          created_at: string
+          day_number: number
+          finished_at: string | null
+          id: string
+          level: string
+          status: string
+          total: number
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          chapter_id: string
+          correct?: number
+          created_at?: string
+          day_number: number
+          finished_at?: string | null
+          id?: string
+          level: string
+          status?: string
+          total?: number
+          user_id: string
+        }
+        Update: {
+          chapter_id?: string
+          correct?: number
+          created_at?: string
+          day_number?: number
+          finished_at?: string | null
+          id?: string
+          level?: string
+          status?: string
+          total?: number
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "question_blocks_chapter_id_fkey"
+            columns: ["chapter_id"]
+            isOneToOne: false
+            referencedRelation: "ctb_chapters"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
       reference_materials: {
         Row: {
           category: string
@@ -337,6 +437,106 @@ export type Database = {
           user_id?: string
         }
         Relationships: []
+      }
+      review_answers: {
+        Row: {
+          answer: boolean
+          answered_at: string
+          id: string
+          is_correct: boolean
+          question_id: string
+          review_id: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          answer: boolean
+          answered_at?: string
+          id?: string
+          is_correct: boolean
+          question_id: string
+          review_id: string
+          user_id: string
+        }
+        Update: {
+          answer?: boolean
+          answered_at?: string
+          id?: string
+          is_correct?: boolean
+          question_id?: string
+          review_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "review_answers_question_id_fkey"
+            columns: ["question_id"]
+            isOneToOne: false
+            referencedRelation: "cespe_questions"
+            referencedColumns: ["id"]
+          },
+          {
+            foreignKeyName: "review_answers_review_id_fkey"
+            columns: ["review_id"]
+            isOneToOne: false
+            referencedRelation: "review_schedules"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      review_schedules: {
+        Row: {
+          answered: number
+          chapter_id: string
+          completed_at: string | null
+          correct: number
+          created_at: string
+          day_number: number
+          due_at: string
+          id: string
+          stage: number
+          studied_at: string
+          time_zone: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          answered?: number
+          chapter_id: string
+          completed_at?: string | null
+          correct?: number
+          created_at?: string
+          day_number: number
+          due_at: string
+          id?: string
+          stage: number
+          studied_at: string
+          time_zone?: string
+          user_id: string
+        }
+        Update: {
+          answered?: number
+          chapter_id?: string
+          completed_at?: string | null
+          correct?: number
+          created_at?: string
+          day_number?: number
+          due_at?: string
+          id?: string
+          stage?: number
+          studied_at?: string
+          time_zone?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "review_schedules_chapter_id_fkey"
+            columns: ["chapter_id"]
+            isOneToOne: false
+            referencedRelation: "ctb_chapters"
+            referencedColumns: ["id"]
+          },
+        ]
       }
     }
     Views: {

@@ -14,7 +14,11 @@ import { Route as AulasRouteImport } from './routes/aulas'
 import { Route as CronogramaRouteImport } from './routes/cronograma'
 import { Route as DesempenhoRouteImport } from './routes/desempenho'
 import { Route as MateriaisRouteImport } from './routes/materiais'
+import { Route as QuestoesRouteImport } from './routes/questoes'
+import { Route as RevisoesRouteImport } from './routes/revisoes'
 import { Route as AulaDiaRouteImport } from './routes/aula.$dia'
+import { Route as QuestoesBlocoRouteImport } from './routes/questoes.$bloco'
+import { Route as RevisaoIdRouteImport } from './routes/revisao.$id'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -41,9 +45,29 @@ const MateriaisRoute = MateriaisRouteImport.update({
   path: '/materiais',
   getParentRoute: () => rootRouteImport,
 } as any)
+const QuestoesRoute = QuestoesRouteImport.update({
+  id: '/questoes',
+  path: '/questoes',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const RevisoesRoute = RevisoesRouteImport.update({
+  id: '/revisoes',
+  path: '/revisoes',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AulaDiaRoute = AulaDiaRouteImport.update({
   id: '/aula/$dia',
   path: '/aula/$dia',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const QuestoesBlocoRoute = QuestoesBlocoRouteImport.update({
+  id: '/$bloco',
+  path: '/$bloco',
+  getParentRoute: () => QuestoesRoute,
+} as any)
+const RevisaoIdRoute = RevisaoIdRouteImport.update({
+  id: '/revisao/$id',
+  path: '/revisao/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
 
@@ -53,7 +77,11 @@ export interface FileRoutesByFullPath {
   '/cronograma': typeof CronogramaRoute
   '/desempenho': typeof DesempenhoRoute
   '/materiais': typeof MateriaisRoute
+  '/questoes': typeof QuestoesRouteWithChildren
+  '/revisoes': typeof RevisoesRoute
   '/aula/$dia': typeof AulaDiaRoute
+  '/questoes/$bloco': typeof QuestoesBlocoRoute
+  '/revisao/$id': typeof RevisaoIdRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -61,7 +89,11 @@ export interface FileRoutesByTo {
   '/cronograma': typeof CronogramaRoute
   '/desempenho': typeof DesempenhoRoute
   '/materiais': typeof MateriaisRoute
+  '/questoes': typeof QuestoesRouteWithChildren
+  '/revisoes': typeof RevisoesRoute
   '/aula/$dia': typeof AulaDiaRoute
+  '/questoes/$bloco': typeof QuestoesBlocoRoute
+  '/revisao/$id': typeof RevisaoIdRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -70,15 +102,37 @@ export interface FileRoutesById {
   '/cronograma': typeof CronogramaRoute
   '/desempenho': typeof DesempenhoRoute
   '/materiais': typeof MateriaisRoute
+  '/questoes': typeof QuestoesRouteWithChildren
+  '/revisoes': typeof RevisoesRoute
   '/aula/$dia': typeof AulaDiaRoute
+  '/questoes/$bloco': typeof QuestoesBlocoRoute
+  '/revisao/$id': typeof RevisaoIdRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
   fullPaths:
-    '/' | '/aulas' | '/cronograma' | '/desempenho' | '/materiais' | '/aula/$dia'
+    | '/'
+    | '/aulas'
+    | '/cronograma'
+    | '/desempenho'
+    | '/materiais'
+    | '/questoes'
+    | '/revisoes'
+    | '/aula/$dia'
+    | '/questoes/$bloco'
+    | '/revisao/$id'
   fileRoutesByTo: FileRoutesByTo
   to:
-    '/' | '/aulas' | '/cronograma' | '/desempenho' | '/materiais' | '/aula/$dia'
+    | '/'
+    | '/aulas'
+    | '/cronograma'
+    | '/desempenho'
+    | '/materiais'
+    | '/questoes'
+    | '/revisoes'
+    | '/aula/$dia'
+    | '/questoes/$bloco'
+    | '/revisao/$id'
   id:
     | '__root__'
     | '/'
@@ -86,7 +140,11 @@ export interface FileRouteTypes {
     | '/cronograma'
     | '/desempenho'
     | '/materiais'
+    | '/questoes'
+    | '/revisoes'
     | '/aula/$dia'
+    | '/questoes/$bloco'
+    | '/revisao/$id'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -95,7 +153,10 @@ export interface RootRouteChildren {
   CronogramaRoute: typeof CronogramaRoute
   DesempenhoRoute: typeof DesempenhoRoute
   MateriaisRoute: typeof MateriaisRoute
+  QuestoesRoute: typeof QuestoesRouteWithChildren
+  RevisoesRoute: typeof RevisoesRoute
   AulaDiaRoute: typeof AulaDiaRoute
+  RevisaoIdRoute: typeof RevisaoIdRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -135,6 +196,20 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof MateriaisRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/questoes': {
+      id: '/questoes'
+      path: '/questoes'
+      fullPath: '/questoes'
+      preLoaderRoute: typeof QuestoesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/revisoes': {
+      id: '/revisoes'
+      path: '/revisoes'
+      fullPath: '/revisoes'
+      preLoaderRoute: typeof RevisoesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/aula/$dia': {
       id: '/aula/$dia'
       path: '/aula/$dia'
@@ -142,8 +217,34 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AulaDiaRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/questoes/$bloco': {
+      id: '/questoes/$bloco'
+      path: '/$bloco'
+      fullPath: '/questoes/$bloco'
+      preLoaderRoute: typeof QuestoesBlocoRouteImport
+      parentRoute: typeof QuestoesRoute
+    }
+    '/revisao/$id': {
+      id: '/revisao/$id'
+      path: '/revisao/$id'
+      fullPath: '/revisao/$id'
+      preLoaderRoute: typeof RevisaoIdRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
+
+interface QuestoesRouteChildren {
+  QuestoesBlocoRoute: typeof QuestoesBlocoRoute
+}
+
+const QuestoesRouteChildren: QuestoesRouteChildren = {
+  QuestoesBlocoRoute: QuestoesBlocoRoute,
+}
+
+const QuestoesRouteWithChildren = QuestoesRoute._addFileChildren(
+  QuestoesRouteChildren,
+)
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
@@ -151,7 +252,10 @@ const rootRouteChildren: RootRouteChildren = {
   CronogramaRoute: CronogramaRoute,
   DesempenhoRoute: DesempenhoRoute,
   MateriaisRoute: MateriaisRoute,
+  QuestoesRoute: QuestoesRouteWithChildren,
+  RevisoesRoute: RevisoesRoute,
   AulaDiaRoute: AulaDiaRoute,
+  RevisaoIdRoute: RevisaoIdRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
