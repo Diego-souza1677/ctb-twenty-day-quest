@@ -10,33 +10,92 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AulasRouteImport } from './routes/aulas'
+import { Route as CronogramaRouteImport } from './routes/cronograma'
+import { Route as DesempenhoRouteImport } from './routes/desempenho'
+import { Route as MateriaisRouteImport } from './routes/materiais'
+import { Route as AulaDiaRouteImport } from './routes/aula.$dia'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AulasRoute = AulasRouteImport.update({
+  id: '/aulas',
+  path: '/aulas',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const CronogramaRoute = CronogramaRouteImport.update({
+  id: '/cronograma',
+  path: '/cronograma',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const DesempenhoRoute = DesempenhoRouteImport.update({
+  id: '/desempenho',
+  path: '/desempenho',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const MateriaisRoute = MateriaisRouteImport.update({
+  id: '/materiais',
+  path: '/materiais',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AulaDiaRoute = AulaDiaRouteImport.update({
+  id: '/aula/$dia',
+  path: '/aula/$dia',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/aulas': typeof AulasRoute
+  '/cronograma': typeof CronogramaRoute
+  '/desempenho': typeof DesempenhoRoute
+  '/materiais': typeof MateriaisRoute
+  '/aula/$dia': typeof AulaDiaRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/aulas': typeof AulasRoute
+  '/cronograma': typeof CronogramaRoute
+  '/desempenho': typeof DesempenhoRoute
+  '/materiais': typeof MateriaisRoute
+  '/aula/$dia': typeof AulaDiaRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/aulas': typeof AulasRoute
+  '/cronograma': typeof CronogramaRoute
+  '/desempenho': typeof DesempenhoRoute
+  '/materiais': typeof MateriaisRoute
+  '/aula/$dia': typeof AulaDiaRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    '/' | '/aulas' | '/cronograma' | '/desempenho' | '/materiais' | '/aula/$dia'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    '/' | '/aulas' | '/cronograma' | '/desempenho' | '/materiais' | '/aula/$dia'
+  id:
+    | '__root__'
+    | '/'
+    | '/aulas'
+    | '/cronograma'
+    | '/desempenho'
+    | '/materiais'
+    | '/aula/$dia'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AulasRoute: typeof AulasRoute
+  CronogramaRoute: typeof CronogramaRoute
+  DesempenhoRoute: typeof DesempenhoRoute
+  MateriaisRoute: typeof MateriaisRoute
+  AulaDiaRoute: typeof AulaDiaRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +107,51 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/aulas': {
+      id: '/aulas'
+      path: '/aulas'
+      fullPath: '/aulas'
+      preLoaderRoute: typeof AulasRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/cronograma': {
+      id: '/cronograma'
+      path: '/cronograma'
+      fullPath: '/cronograma'
+      preLoaderRoute: typeof CronogramaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/desempenho': {
+      id: '/desempenho'
+      path: '/desempenho'
+      fullPath: '/desempenho'
+      preLoaderRoute: typeof DesempenhoRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/materiais': {
+      id: '/materiais'
+      path: '/materiais'
+      fullPath: '/materiais'
+      preLoaderRoute: typeof MateriaisRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/aula/$dia': {
+      id: '/aula/$dia'
+      path: '/aula/$dia'
+      fullPath: '/aula/$dia'
+      preLoaderRoute: typeof AulaDiaRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AulasRoute: AulasRoute,
+  CronogramaRoute: CronogramaRoute,
+  DesempenhoRoute: DesempenhoRoute,
+  MateriaisRoute: MateriaisRoute,
+  AulaDiaRoute: AulaDiaRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

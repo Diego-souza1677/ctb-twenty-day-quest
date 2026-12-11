@@ -28,3 +28,12 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Study platform architecture
+- Keep the public study shell and chapter catalog SSR-accessible; student actions require verified Cloud auth so visitors can explore without exposing private data.
+- Store all student content and progress in user-scoped Cloud tables; public catalog rows have no owner and cannot be modified by students.
+- Keep app-internal CTB import and generation in TanStack server functions, not Edge Functions, to match the deployed runtime.
+- Use the user's Gemini credential only in server-side fetch calls; keep generation resumable through one persisted article batch per call.
+- Keep supplementary CTB chapters with their preceding main chapter to preserve exhaustive coverage in the 20-day plan.
+- Render generated lessons with safe Markdown and structured diagram data, without raw HTML, and export via an A4 print stylesheet.
+- Share study UI in src/components/study and client-safe parsing and scoring in src/lib/study.ts to keep rules testable.

@@ -1,0 +1,87 @@
+import { createServerFn } from '@tanstack/react-start';
+import { createClient } from '@supabase/supabase-js';
+import { z } from 'zod';
+import { requireSupabaseAuth } from '@/integrations/supabase/auth-middleware';
+import type { Database } from '@/integrations/supabase/types';
+import { CTB_URL, splitChapters, articleBatches } from './study';
+
+export const getCatalog = createServerFn({method:'GET'}).handler(async()=>{
+  const key=process.env['SUPABASE_PUBLISHABLE_KEY']!;
+  const client=createClient<Database>(process.env['SUPABASE_URL']!,key,{auth:{persistSession:false,autoRefreshToken:false},global:{fetch:(input,init)=>{const headers=new Headers(init?.headers);headers.set('apikey',key); if(key.startsWith('sb_'))headers.delete('Authorization');return fetch(input,{...init,headers});}}});
+  const {data,error}=await client.from('ctb_chapters').select('*').is('user_id',null).order('day_number');
+  if(error)throw new Error('Não foi possível carregar o plano de estudos.');return data;
+});
+export const getStudy = createServerFn({method:'GET'}).middleware([requireSupabaseAuth]).handler(async({context})=>{
+  const [chapters,lessons,materials,questions,answers]=await Promise.all([
+    context.supabase.from('ctb_chapters').select('*').eq('user_id',context.userId).order('day_number'),
+    context.supabase.from('lessons').select('id,chapter_id,is_complete,completed_batches,total_batches,generated_at').order('generated_at',{ascending:false}).limit(20),
+    context.supabase.from('reference_materials').select('id,title,category,created_at').order('created_at',{ascending:false}).limit(100),
+    context.supabase.from('cespe_questions').select('id,is_correct').limit(300),
+    context.supabase.from('question_answers').select('question_id,answer').limit(300)
+  ]);
+  if([chapters,lessons,materials,questions,answers].some(r=>r.error))throw new Error('Não foi possível carregar seus estudos. Tente novamente.');
+  return {chapters:chapters.data??[],lessons:lessons.data??[],materials:materials.data??[],questions:questions.data??[],answers:answers.data??[]};
+});
+export const syncCTB = createServerFn({method:'POST'}).middleware([requireSupabaseAuth]).inputValidator(z.object({markdown:z.string().max(2000000).optional()})).handler(async({data,context})=>{
+  try {
+    let text=data.markdown;
+    if(!text){const response=await fetch(CTB_URL,{signal:AbortSignal.timeout(20000)});if(!response.ok)throw new Error(); text=await response.text();}
+    const sections=splitChapters(text);
+    const {data:catalog,error}=await context.supabase.from('ctb_chapters').select('*').is('user_id',null).order('day_number');if(error||!catalog)throw new Error();
+    const {data:existing}=await context.supabase.from('ctb_chapters').select('day_number,raw_markdown_text,status').eq('user_id',context.userId);
+    if(existing?.some(c=>c.raw_markdown_text && c.raw_markdown_text!==sections.find(s=>s.day_number===c.day_number)?.text))return {error:'Você já tem uma edição do CTB salva. Para preservar suas aulas e respostas, use essa edição nos estudos.'};
+    const rows=catalog.map(c=>({user_id:context.userId,day_number:c.day_number,roman_numeral:c.roman_numeral,title:c.title,article_range:c.article_range,raw_markdown_text:sections.find(s=>s.day_number===c.day_number)?.text ?? '',status:existing?.find(e=>e.day_number===c.day_number)?.status ?? 'pending'}));
+    const {error:saveError}=await context.supabase.from('ctb_chapters').upsert(rows,{onConflict:'user_id,day_number'});if(saveError)throw new Error();
+    return {error:null};
+  }catch(e){return {error:e instanceof Error && e.message.startsWith('O texto')?e.message:'Não foi possível atualizar o CTB. Você pode importar o texto manualmente.'};}
+});
+export const saveMaterial = createServerFn({method:'POST'}).middleware([requireSupabaseAuth]).inputValidator(z.object({title:z.string().min(1).max(200),category:z.string().min(1).max(80),text:z.string().min(50).max(500000)})).handler(async({data,context})=>{
+  const {error}=await context.supabase.from('reference_materials').insert({user_id:context.userId,title:data.title,category:data.category,extracted_text:data.text});return {error:error?'Não foi possível salvar o material. Tente novamente.':null};
+});
+export const deleteMaterial = createServerFn({method:'POST'}).middleware([requireSupabaseAuth]).inputValidator(z.object({id:z.string().uuid()})).handler(async({data,context})=>{
+  const {error}=await context.supabase.from('reference_materials').delete().eq('id',data.id);return {error:error?'Não foi possível excluir o material.':null};
+});
+export const getLesson = createServerFn({method:'GET'}).middleware([requireSupabaseAuth]).inputValidator(z.object({day:z.number().int().min(1).max(20)})).handler(async({data,context})=>{
+  const {data:chapter}=await context.supabase.from('ctb_chapters').select('*').eq('user_id',context.userId).eq('day_number',data.day).maybeSingle();
+  if(!chapter)return {chapter:null,lesson:null,questions:[],answers:[]};
+  const {data:lesson}=await context.supabase.from('lessons').select('*').eq('chapter_id',chapter.id).maybeSingle();
+  if(!lesson)return {chapter,lesson:null,questions:[],answers:[]};
+  const {data:questions}=await context.supabase.from('cespe_questions').select('*').eq('lesson_id',lesson.id).order('item_number');
+  const {data:answers}=await context.supabase.from('question_answers').select('question_id,answer').in('question_id',(questions??[]).map(q=>q.id));
+  return {chapter,lesson,questions:questions??[],answers:answers??[]};
+});
+export const generateBatch = createServerFn({method:'POST'}).middleware([requireSupabaseAuth]).inputValidator(z.object({day:z.number().int().min(1).max(20)})).handler(async({data,context})=>{
+  try {
+    const {data:chapter}=await context.supabase.from('ctb_chapters').select('*').eq('user_id',context.userId).eq('day_number',data.day).single();
+    if(!chapter?.raw_markdown_text)return {error:'Atualize o CTB antes de gerar a aula.',done:false};
+    const batches=articleBatches(chapter.raw_markdown_text);if(!batches.length)return {error:'Nenhum artigo foi encontrado. Verifique o texto do capítulo.',done:false};
+    const {data:existing}=await context.supabase.from('lessons').select('*').eq('chapter_id',chapter.id).maybeSingle();
+    if(existing?.is_complete)return {error:null,done:true};
+    let lesson=existing;
+    if(!lesson){const {data:created,error}=await context.supabase.from('lessons').insert({user_id:context.userId,chapter_id:chapter.id,total_batches:batches.length}).select().single();if(error||!created)throw new Error();lesson=created;}
+    const batch=batches[lesson.completed_batches];
+    const {data:materials}=await context.supabase.from('reference_materials').select('title,extracted_text').order('created_at',{ascending:false}).limit(8);
+    const references=(materials??[]).map(m=>`${m.title}\n${m.extracted_text.slice(0,15000)}`).join('\n\n');
+    const {generateGemini}=await import('./gemini.server');
+    if(batch){
+      const result=await generateGemini({kind:'articles',title:chapter.title,articles:batch,references,first:lesson.completed_batches===0});
+      const content=lesson.content_markdown+(lesson.completed_batches===0?`# Capítulo ${chapter.roman_numeral} — ${chapter.title}\n\n${result.strategy ?? ''}\n\n`:'')+(result.articles??[]).map(a=>`## Art. ${a.id}\n\n### Base legal\n\n${batch.find(b=>b.id===a.id)?.text ?? ''}\n\n${a.explanation}\n\n`).join('');
+      const {error}=await context.supabase.from('lessons').update({content_markdown:content,completed_batches:lesson.completed_batches+1}).eq('id',lesson.id).eq('completed_batches',lesson.completed_batches);if(error)throw new Error();
+      await context.supabase.from('ctb_chapters').update({status:'in_progress'}).eq('id',chapter.id);
+      return {error:null,done:false,completed:lesson.completed_batches+1,total:batches.length+1};
+    }
+    const result=await generateGemini({kind:'questions',title:chapter.title,articles:[],references,first:false,source:chapter.raw_markdown_text});
+    const {error:qerror}=await context.supabase.from('cespe_questions').upsert((result.questions??[]).map((q,i)=>({...q,user_id:context.userId,lesson_id:lesson.id,item_number:i+1})),{onConflict:'lesson_id,item_number'});if(qerror)throw new Error();
+    const {error}=await context.supabase.from('lessons').update({is_complete:true,diagrams:result.diagrams??[],generated_at:new Date().toISOString()}).eq('id',lesson.id);if(error)throw new Error();
+    return {error:null,done:true,completed:batches.length+1,total:batches.length+1};
+  }catch(e){console.error('Lesson generation failed',e instanceof Error?e.message:'unknown');return {error:'A aula não pôde ser gerada agora. Seus trechos já preparados foram salvos; tente continuar em instantes.',done:false};}
+});
+export const saveAnswer = createServerFn({method:'POST'}).middleware([requireSupabaseAuth]).inputValidator(z.object({question_id:z.string().uuid(),answer:z.boolean()})).handler(async({data,context})=>{
+  const {error}=await context.supabase.from('question_answers').upsert({...data,user_id:context.userId},{onConflict:'user_id,question_id',ignoreDuplicates:true});return {error:error?'Não foi possível salvar sua resposta. Tente novamente.':null};
+});
+export const completeChapter = createServerFn({method:'POST'}).middleware([requireSupabaseAuth]).inputValidator(z.object({day:z.number().int().min(1).max(20)})).handler(async({data,context})=>{
+  const {data:chapter}=await context.supabase.from('ctb_chapters').select('id').eq('user_id',context.userId).eq('day_number',data.day).single();
+  if(!chapter)return {error:'Prepare a aula antes de concluir o capítulo.'};
+  const {data:lesson}=await context.supabase.from('lessons').select('is_complete').eq('chapter_id',chapter.id).maybeSingle();if(!lesson?.is_complete)return {error:'Conclua a geração da aula antes de marcar o capítulo.'};
+  const {error}=await context.supabase.from('ctb_chapters').update({status:'completed'}).eq('id',chapter.id);return {error:error?'Não foi possível salvar seu progresso.':null};
+});

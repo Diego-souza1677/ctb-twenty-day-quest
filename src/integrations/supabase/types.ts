@@ -14,7 +14,188 @@ export type Database = {
   }
   public: {
     Tables: {
-      [_ in never]: never
+      cespe_questions: {
+        Row: {
+          detailed_explanation: string
+          id: string
+          is_correct: boolean
+          item_number: number
+          legal_basis: string
+          lesson_id: string
+          statement: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          detailed_explanation: string
+          id?: string
+          is_correct: boolean
+          item_number: number
+          legal_basis: string
+          lesson_id: string
+          statement: string
+          user_id: string
+        }
+        Update: {
+          detailed_explanation?: string
+          id?: string
+          is_correct?: boolean
+          item_number?: number
+          legal_basis?: string
+          lesson_id?: string
+          statement?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "cespe_questions_lesson_id_fkey"
+            columns: ["lesson_id"]
+            isOneToOne: false
+            referencedRelation: "lessons"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      ctb_chapters: {
+        Row: {
+          article_range: string
+          day_number: number
+          id: string
+          raw_markdown_text: string
+          roman_numeral: string
+          status: string
+          title: string
+          user_id: string | null
+        }
+        ComputedFields: never
+        Insert: {
+          article_range: string
+          day_number: number
+          id?: string
+          raw_markdown_text?: string
+          roman_numeral: string
+          status?: string
+          title: string
+          user_id?: string | null
+        }
+        Update: {
+          article_range?: string
+          day_number?: number
+          id?: string
+          raw_markdown_text?: string
+          roman_numeral?: string
+          status?: string
+          title?: string
+          user_id?: string | null
+        }
+        Relationships: []
+      }
+      lessons: {
+        Row: {
+          chapter_id: string
+          completed_batches: number
+          content_markdown: string
+          diagrams: NonNullable<Json>
+          generated_at: string
+          id: string
+          is_complete: boolean
+          total_batches: number
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          chapter_id: string
+          completed_batches?: number
+          content_markdown?: string
+          diagrams?: NonNullable<Json>
+          generated_at?: string
+          id?: string
+          is_complete?: boolean
+          total_batches?: number
+          user_id: string
+        }
+        Update: {
+          chapter_id?: string
+          completed_batches?: number
+          content_markdown?: string
+          diagrams?: NonNullable<Json>
+          generated_at?: string
+          id?: string
+          is_complete?: boolean
+          total_batches?: number
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "lessons_chapter_id_fkey"
+            columns: ["chapter_id"]
+            isOneToOne: false
+            referencedRelation: "ctb_chapters"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      question_answers: {
+        Row: {
+          answer: boolean
+          answered_at: string
+          id: string
+          question_id: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          answer: boolean
+          answered_at?: string
+          id?: string
+          question_id: string
+          user_id: string
+        }
+        Update: {
+          answer?: boolean
+          answered_at?: string
+          id?: string
+          question_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "question_answers_question_id_fkey"
+            columns: ["question_id"]
+            isOneToOne: false
+            referencedRelation: "cespe_questions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      reference_materials: {
+        Row: {
+          category: string
+          created_at: string
+          extracted_text: string
+          id: string
+          title: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          category: string
+          created_at?: string
+          extracted_text: string
+          id?: string
+          title: string
+          user_id: string
+        }
+        Update: {
+          category?: string
+          created_at?: string
+          extracted_text?: string
+          id?: string
+          title?: string
+          user_id?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never

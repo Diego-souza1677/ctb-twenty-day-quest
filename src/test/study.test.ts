@@ -1,0 +1,20 @@
+import { describe,it,expect } from 'vitest';
+import { splitChapters,splitArticles,articleBatches,scoreAnswers,studyDay,ROMANS } from '@/lib/study';
+describe('CTB study rules',()=>{
+ it('maps all 20 main chapters in sequence and retains supplementary chapters',()=>{
+  const source=ROMANS.map((roman,i)=>`#### CAPÍTULO ${roman} — Título\n**Art. ${i+1}º** Regra.\n${roman==='III'?'#### CAPÍTULO III-A — Profissionais\n**Art. 67-A.** Regra suplementar.\n':''}`).join('\n');
+  const chapters=splitChapters(source);expect(chapters).toHaveLength(20);expect(chapters[2]?.text).toContain('CAPÍTULO III-A');expect(chapters[3]?.day_number).toBe(4);expect(chapters[19]?.day_number).toBe(20);
+ });
+ it('rejects incomplete law text instead of silently omitting chapters',()=>{expect(()=>splitChapters('CAPÍTULO I\nArt. 1º Regra.')).toThrow('I a XX');});
+ it('keeps every paragraph and inciso with its article and batches five articles sequentially',()=>{
+  const text=Array.from({length:12},(_,i)=>`**Art. ${i+1}.** Regra ${i+1}\n**§ 1º** Parágrafo ${i+1}\nI — Inciso ${i+1}`).join('\n');
+  expect(splitArticles(text)[0]?.text).toContain('I — Inciso 1');expect(articleBatches(text).map(b=>b.length)).toEqual([5,5,2]);expect(articleBatches(text).flat().map(a=>a.id)).toEqual(Array.from({length:12},(_,i)=>String(i+1)));
+ });
+ it('preserves letter-suffixed articles',()=>{expect(splitArticles('**Art. 67-A.** Norma\n**Art. 67-B.** Regra').map(a=>a.id)).toEqual(['67-A','67-B']);});
+ it('counts false answers, compares against the legal key and never counts unanswered questions',()=>{
+  expect(scoreAnswers([{id:'1',is_correct:true},{id:'2',is_correct:false},{id:'3',is_correct:true}],[{question_id:'1',answer:false},{question_id:'2',answer:false}])).toEqual({answered:2,correct:1,accuracy:50});
+ });
+ it('uses Monday through Friday over four weeks',()=>{
+  expect(studyDay(1)).toEqual({week:1,weekday:'Segunda-feira'});expect(studyDay(5)).toEqual({week:1,weekday:'Sexta-feira'});expect(studyDay(6)).toEqual({week:2,weekday:'Segunda-feira'});expect(studyDay(20)).toEqual({week:4,weekday:'Sexta-feira'});
+ });
+});
