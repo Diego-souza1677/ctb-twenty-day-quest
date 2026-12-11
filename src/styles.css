@@ -2868,3 +2868,33 @@ svg {
     padding-top: 15px;
   }
 }
+
+.quest-filters {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 16px;
+  margin: 20px 0;
+}
+.quest-filters label {
+  display: grid;
+  gap: 8px;
+  min-width: 0;
+}
+.quest-filters label:last-child {
+  display: flex;
+  align-items: center;
+}
+.quest-filters select {
+  width: 100%;
+  min-width: 0;
+  background: var(--card);
+  color: var(--foreground);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 10px;
+}
+@media (max-width: 640px) {
+  .quest-filters {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

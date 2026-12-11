@@ -37,3 +37,7 @@ use the editor.
 - Keep supplementary CTB chapters with their preceding main chapter to preserve exhaustive coverage in the 20-day plan.
 - Render generated lessons with safe Markdown and structured diagram data, without raw HTML, and export via an A4 print stylesheet.
 - Share study UI in src/components/study and client-safe parsing and scoring in src/lib/study.ts to keep rules testable.
+- Keep Quest calls in authenticated TanStack server functions through the linked connector; credentials stay server-side.
+- Cache official questions and cursors per student, deduplicate by student/provider ID, and allow only verified server handlers to write provider answers so client edits cannot poison them.
+- Sanitize official HTML on every read with an allowlist, allow only HTTPS attachment URLs, and identify AI commentary separately from official keys.
+- Use the live catalog's exact board, type and subject values and validate returned true/false items to avoid quota spent on irrelevant questions.

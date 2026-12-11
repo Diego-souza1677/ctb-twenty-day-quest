@@ -1,8 +1,7 @@
 # PRF AulaGen
-- [x] Create private saved study content and 20-chapter catalog.
-- [x] Build dark study dashboard, schedule, materials library and lesson reader.
-- [x] Add CTB sync/manual import and reference PDF/text extraction.
-- [x] Add sequential Gemini generation, 15-question practice and printable handouts.
-- [x] Verify interface, rules and saved data flow.
+- [x] Add private official-question cache, cursors and saved responses.
+- [x] Connect Quest API subject filters, paginated retrieval and on-demand answer commentary.
+- [x] Add official practice cards and complete commented print export.
+- [x] Verify real retrieval, answers, privacy, pagination and handout output.
 
-Verified with a temporary student: CTB import, PDF/text references, chapter I generation, 15 questions, saved answers, completion and A4 print. Live Gemini returned a temporary 503 during the initial check; resuming the saved lesson passed.
+Verified with a temporary student: real Quest questions, official answer and AI commentary, saved responses after reload, cursor deduplication, full chapter I generation, commented A4 export, performance and mobile layout. All 14 tests passed. Remaining chapters were not individually generated or legally reviewed.

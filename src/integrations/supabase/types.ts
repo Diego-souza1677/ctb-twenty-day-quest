@@ -135,6 +135,136 @@ export type Database = {
           },
         ]
       }
+      official_question_answers: {
+        Row: {
+          answer: boolean
+          answered_at: string
+          id: string
+          question_id: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          answer: boolean
+          answered_at?: string
+          id?: string
+          question_id: string
+          user_id: string
+        }
+        Update: {
+          answer?: boolean
+          answered_at?: string
+          id?: string
+          question_id?: string
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "official_question_answers_question_id_fkey"
+            columns: ["question_id"]
+            isOneToOne: false
+            referencedRelation: "official_questions"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      official_questions: {
+        Row: {
+          ai_explanation: string | null
+          alternativas: NonNullable<Json>
+          anexos: NonNullable<Json>
+          assunto: string
+          chapter_id: string
+          created_at: string
+          enunciado_html: string
+          gabarito: string | null
+          id: string
+          materia: string
+          numero: string
+          prova_ano: string
+          prova_banca: string
+          prova_cargo: string
+          prova_orgao: string
+          quest_api_id: string
+          textos_associados: NonNullable<Json>
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          ai_explanation?: string | null
+          alternativas?: NonNullable<Json>
+          anexos?: NonNullable<Json>
+          assunto?: string
+          chapter_id: string
+          created_at?: string
+          enunciado_html: string
+          gabarito?: string | null
+          id?: string
+          materia?: string
+          numero?: string
+          prova_ano?: string
+          prova_banca?: string
+          prova_cargo?: string
+          prova_orgao?: string
+          quest_api_id: string
+          textos_associados?: NonNullable<Json>
+          user_id: string
+        }
+        Update: {
+          ai_explanation?: string | null
+          alternativas?: NonNullable<Json>
+          anexos?: NonNullable<Json>
+          assunto?: string
+          chapter_id?: string
+          created_at?: string
+          enunciado_html?: string
+          gabarito?: string | null
+          id?: string
+          materia?: string
+          numero?: string
+          prova_ano?: string
+          prova_banca?: string
+          prova_cargo?: string
+          prova_orgao?: string
+          quest_api_id?: string
+          textos_associados?: NonNullable<Json>
+          user_id?: string
+        }
+        Relationships: [
+          {
+            foreignKeyName: "official_questions_chapter_id_fkey"
+            columns: ["chapter_id"]
+            isOneToOne: false
+            referencedRelation: "ctb_chapters"
+            referencedColumns: ["id"]
+          },
+        ]
+      }
+      quest_api_cursors: {
+        Row: {
+          filter_hash: string
+          has_more: boolean
+          id: string
+          next_cursor: string | null
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          filter_hash: string
+          has_more?: boolean
+          id?: string
+          next_cursor?: string | null
+          user_id: string
+        }
+        Update: {
+          filter_hash?: string
+          has_more?: boolean
+          id?: string
+          next_cursor?: string | null
+          user_id?: string
+        }
+        Relationships: []
+      }
       question_answers: {
         Row: {
           answer: boolean

@@ -31,6 +31,13 @@ import {
   saveAnswer,
 } from "@/lib/study.functions";
 import { normalizeLessonMarkdown, scoreAnswers, type Question, type Diagram } from "@/lib/study";
+import {
+  OfficialPractice,
+  OfficialContent,
+  useOfficialPractice,
+} from "@/components/study/official-practice";
+import { answerOfficialQuestion } from "@/lib/quest.functions";
+import { practiceCount } from "@/lib/quest";
 import { useStudy } from "@/components/study/study-provider";
 import { useChapters, pageMeta, RouteError } from "@/components/study/shared";
 export const Route = createFileRoute("/aula/$dia")({
@@ -99,6 +106,31 @@ function LessonPage() {
     };
   }, [day]);
   const lesson = query.data?.lesson;
+  const official = useOfficialPractice(day);
+  const officialQuestions = official.data?.questions ?? [];
+  const printAnswer = useServerFn(answerOfficialQuestion);
+  const printing = useMutation({ mutationFn: printAnswer });
+  const [printBusy, setPrintBusy] = useState(false);
+  async function exportHandout() {
+    setPrintBusy(true);
+    try {
+      for (const q of officialQuestions) {
+        if (!q.gabarito || !q.ai_explanation) {
+          const result = await printing.mutateAsync({ data: { id: q.id, forPrint: true } });
+          if (result.error) {
+            toast.error(result.error);
+            return;
+          }
+        }
+      }
+      await official.refetch();
+      requestAnimationFrame(() => requestAnimationFrame(() => window.print()));
+    } catch {
+      toast.error("Não foi possível preparar o gabarito completo. Tente novamente.");
+    } finally {
+      setPrintBusy(false);
+    }
+  }
   const questions = query.data?.questions ?? [];
   const answers = query.data?.answers ?? [];
   async function prepare() {
@@ -146,7 +178,11 @@ function LessonPage() {
   const tabs = [
     { value: "lesson", label: "Aula completa", icon: BookOpen },
     { value: "diagrams", label: "Esquemas visuais", icon: GitBranch },
-    { value: "quiz", label: "Simulado · 15 questões", icon: Target },
+    {
+      value: "quiz",
+      label: `Simulado · ${practiceCount(officialQuestions.length, questions.length || 15)} questões`,
+      icon: Target,
+    },
   ];
   return (
     <>
@@ -165,12 +201,19 @@ function LessonPage() {
         </div>
         <button
           className="button secondary"
-          disabled={!lesson?.is_complete}
-          onClick={() => window.print()}
+          disabled={!lesson?.is_complete || printBusy || official.isLoading || official.isError}
+          onClick={exportHandout}
         >
-          <Download size={15} /> Exportar Apostila PDF
+          <Download size={15} />{" "}
+          {printBusy ? "Preparando gabarito completo..." : "Exportar Apostila PDF"}
         </button>
       </div>
+      {officialQuestions.some((q) => !q.gabarito || !q.ai_explanation) && (
+        <p className="legal-note">
+          Ao exportar, os gabaritos oficiais pendentes serão consultados na Quest API e os
+          comentários preparados com IA. Isso usa sua cota e pode levar alguns minutos.
+        </p>
+      )}
       <div className="lesson-tabs">
         {tabs.map(({ value, label, icon: Icon }) => (
           <button
@@ -183,6 +226,9 @@ function LessonPage() {
           </button>
         ))}
       </div>
+      {tab === "quiz" && session && query.data?.chapter && (
+        <OfficialPractice day={day} roman={chapter.roman_numeral} />
+      )}
       {query.isLoading ? (
         <div className="empty-state">
           <LoaderCircle className="spinner" size={26} />
@@ -359,6 +405,13 @@ function LessonPage() {
         <Diagrams diagrams={lesson?.diagrams ?? []} />
         <section className="print-questions">
           <h2>Simulado · Certo ou Errado</h2>
+          {officialQuestions.map((q, i) => (
+            <div className="print-question" key={q.id}>
+              <strong>Questão oficial {i + 1}</strong>
+              <OfficialContent question={q} />
+              <p>( ) Certo &nbsp; ( ) Errado</p>
+            </div>
+          ))}
           {questions.map((q) => (
             <div className="print-question" key={q.id}>
               <strong>Questão {q.item_number}</strong>
@@ -369,6 +422,15 @@ function LessonPage() {
         </section>
         <section className="print-key">
           <h2>Gabarito completo e comentado</h2>
+          {officialQuestions.map((q, i) => (
+            <div className="print-question" key={q.id}>
+              <strong>
+                Oficial {i + 1}. {q.gabarito === "C" ? "CERTO" : "ERRADO"}
+              </strong>
+              <p>{q.ai_explanation}</p>
+              <small>Gabarito da Quest API; comentário gerado por IA, não oficial.</small>
+            </div>
+          ))}
           {questions.map((q) => (
             <div className="print-question" key={q.id}>
               <strong>
@@ -382,7 +444,8 @@ function LessonPage() {
           ))}
         </section>
         <div className="print-footer">
-          PRF AulaGen · Material para preparação · Questões inéditas, não oficiais.
+          PRF AulaGen · Questões oficiais identificadas por prova; questões inéditas e comentários
+          gerados por IA.
         </div>
       </div>
     </>

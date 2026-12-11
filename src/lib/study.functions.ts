@@ -29,33 +29,50 @@ export const getCatalog = createServerFn({ method: "GET" }).handler(async () => 
 export const getStudy = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }) => {
-    const [chapters, lessons, materials, questions, answers] = await Promise.all([
-      context.supabase
-        .from("ctb_chapters")
-        .select("*")
-        .eq("user_id", context.userId)
-        .order("day_number"),
-      context.supabase
-        .from("lessons")
-        .select("id,chapter_id,is_complete,completed_batches,total_batches,generated_at")
-        .order("generated_at", { ascending: false })
-        .limit(20),
-      context.supabase
-        .from("reference_materials")
-        .select("id,title,category,created_at")
-        .order("created_at", { ascending: false })
-        .limit(100),
-      context.supabase.from("cespe_questions").select("id,is_correct").limit(300),
-      context.supabase.from("question_answers").select("question_id,answer").limit(300),
-    ]);
-    if ([chapters, lessons, materials, questions, answers].some((r) => r.error))
+    const [chapters, lessons, materials, questions, answers, officialQuestions, officialAnswers] =
+      await Promise.all([
+        context.supabase
+          .from("ctb_chapters")
+          .select("*")
+          .eq("user_id", context.userId)
+          .order("day_number"),
+        context.supabase
+          .from("lessons")
+          .select("id,chapter_id,is_complete,completed_batches,total_batches,generated_at")
+          .order("generated_at", { ascending: false })
+          .limit(20),
+        context.supabase
+          .from("reference_materials")
+          .select("id,title,category,created_at")
+          .order("created_at", { ascending: false })
+          .limit(100),
+        context.supabase.from("cespe_questions").select("id,is_correct").limit(300),
+        context.supabase.from("question_answers").select("question_id,answer").limit(300),
+        context.supabase
+          .from("official_questions")
+          .select("id,gabarito")
+          .not("gabarito", "is", null)
+          .limit(500),
+        context.supabase.from("official_question_answers").select("question_id,answer").limit(500),
+      ]);
+    if (
+      [chapters, lessons, materials, questions, answers, officialQuestions, officialAnswers].some(
+        (r) => r.error,
+      )
+    )
       throw new Error("Não foi possível carregar seus estudos. Tente novamente.");
     return {
       chapters: chapters.data ?? [],
       lessons: lessons.data ?? [],
       materials: materials.data ?? [],
-      questions: questions.data ?? [],
-      answers: answers.data ?? [],
+      questions: [
+        ...(questions.data ?? []),
+        ...(officialQuestions.data ?? []).map((q) => ({
+          id: q.id,
+          is_correct: q.gabarito === "C",
+        })),
+      ],
+      answers: [...(answers.data ?? []), ...(officialAnswers.data ?? [])],
     };
   });
 export const syncCTB = createServerFn({ method: "POST" })
@@ -124,14 +141,12 @@ export const saveMaterial = createServerFn({ method: "POST" })
     }),
   )
   .handler(async ({ data, context }) => {
-    const { error } = await context.supabase
-      .from("reference_materials")
-      .insert({
-        user_id: context.userId,
-        title: data.title,
-        category: data.category,
-        extracted_text: data.text,
-      });
+    const { error } = await context.supabase.from("reference_materials").insert({
+      user_id: context.userId,
+      title: data.title,
+      category: data.category,
+      extracted_text: data.text,
+    });
     return { error: error ? "Não foi possível salvar o material. Tente novamente." : null };
   });
 export const deleteMaterial = createServerFn({ method: "POST" })

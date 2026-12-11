@@ -8,6 +8,20 @@
       "when": 1796997104563,
       "tag": "0000_prf_study_platform",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796998785115,
+      "tag": "0001_official_quest_practice",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796999118141,
+      "tag": "0002_restrict_official_cache_grants",
+      "breakpoints": true
     }
   ]
 }

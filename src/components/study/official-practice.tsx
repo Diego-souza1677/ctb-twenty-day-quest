@@ -1,0 +1,233 @@
+import { useState } from "react";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useServerFn } from "@tanstack/react-start";
+import { toast } from "sonner";
+import {
+  getOfficialPractice,
+  getQuestSubjects,
+  fetchOfficialQuestions,
+  answerOfficialQuestion,
+} from "@/lib/quest.functions";
+import { QUEST_MATERIA } from "@/lib/quest";
+import { useStudy } from "./study-provider";
+export function useOfficialPractice(day: number) {
+  const { session, ready } = useStudy();
+  const get = useServerFn(getOfficialPractice);
+  return useQuery({
+    queryKey: ["official", session?.user.id, day],
+    queryFn: () => get({ data: { day } }),
+    enabled: ready && !!session,
+    retry: false,
+  });
+}
+type Official = Awaited<ReturnType<typeof getOfficialPractice>>["questions"][number];
+export function OfficialContent({ question }: { question: Official }) {
+  return (
+    <>
+      <div className="question-meta">
+        <span>
+          Prova Oficial CEBRASPE • {question.prova_orgao || "Órgão não informado"} •{" "}
+          {question.prova_ano}
+        </span>
+      </div>
+      <p>
+        {question.prova_cargo} · {question.materia} · {question.assunto}
+      </p>
+      {question.textos_associados.map((text, i) => (
+        <div className="markdown" key={i} dangerouslySetInnerHTML={{ __html: text }} />
+      ))}
+      <div
+        className="markdown question-statement"
+        dangerouslySetInnerHTML={{ __html: question.enunciado_html }}
+      />
+      {question.alternativas.map((a, i) => (
+        <div key={i} className="markdown">
+          <b>{a.letra}. </b>
+          <span dangerouslySetInnerHTML={{ __html: a.texto }} />
+        </div>
+      ))}
+      {question.anexos.map((url, i) => (
+        <img
+          key={url}
+          src={url}
+          alt={`Anexo ${i + 1} da questão ${question.numero}`}
+          width={640}
+          height={360}
+          loading="lazy"
+          style={{ maxWidth: "100%", height: "auto", objectFit: "contain" }}
+        />
+      ))}
+    </>
+  );
+}
+export function OfficialPractice({ day, roman }: { day: number; roman: string }) {
+  const query = useOfficialPractice(day);
+  const { session, refresh } = useStudy();
+  const client = useQueryClient();
+  const [materia, setMateria] = useState(QUEST_MATERIA),
+    [assunto, setAssunto] = useState<string | null>(null),
+    [prf, setPrf] = useState(false),
+    [message, setMessage] = useState("");
+  const subjectsFn = useServerFn(getQuestSubjects);
+  const subjects = useQuery({
+    queryKey: ["quest-subjects", session?.user.id, materia],
+    queryFn: () => subjectsFn({ data: { materia, q: "", page: 1 } }),
+    enabled: !!session,
+    retry: false,
+    staleTime: 300000,
+  });
+  const exactChapter =
+    subjects.data?.items.find((s) =>
+      s.toLowerCase().startsWith(`capítulo ${roman.toLowerCase()} -`),
+    ) ?? "";
+  const selected = assunto ?? exactChapter;
+  const fetchFn = useServerFn(fetchOfficialQuestions),
+    answerFn = useServerFn(answerOfficialQuestion);
+  const fetching = useMutation({
+    mutationFn: fetchFn,
+    onSuccess: (r) => {
+      setMessage(
+        r.error ??
+          (r.added
+            ? `${r.added} novas questões oficiais salvas.`
+            : r.hasMore
+              ? "Nenhuma questão nova neste lote. Busque o próximo."
+              : "Não há mais questões para estes filtros."),
+      );
+      void client.invalidateQueries({ queryKey: ["official", session?.user.id, day] });
+    },
+    onError: () => setMessage("Não foi possível consultar as questões oficiais."),
+  });
+  const answering = useMutation({
+    mutationFn: answerFn,
+    onSuccess: (r) => {
+      if (r.error) toast.error(r.error);
+      void client.invalidateQueries({ queryKey: ["official", session?.user.id, day] });
+      refresh();
+    },
+    onError: () => toast.error("Não foi possível conferir a questão oficial."),
+  });
+  const questions = query.data?.questions ?? [],
+    answers = query.data?.answers ?? [];
+  return (
+    <>
+      <div className="panel question-card">
+        <h2>Questões oficiais Cebraspe</h2>
+        <p>
+          Selecione o assunto deste capítulo. “Todo o CTB” amplia a prática para outros capítulos.
+          Cada busca usa sua cota da Quest API; gabaritos são consultados só após responder ou
+          preparar a apostila.
+        </p>
+        <div className="quest-filters">
+          <label>
+            Matéria
+            <select
+              aria-label="Matéria das questões oficiais"
+              value={materia}
+              onChange={(e) => {
+                setMateria(e.target.value);
+                setAssunto(null);
+              }}
+            >
+              <option>{QUEST_MATERIA}</option>
+              <option>Legislação de Trânsito e CTB</option>
+            </select>
+          </label>
+          <label>
+            Assunto
+            <select
+              aria-label="Assunto das questões oficiais"
+              value={selected}
+              onChange={(e) => setAssunto(e.target.value)}
+            >
+              <option value="">Todo o CTB</option>
+              {subjects.data?.items.map((s) => (
+                <option key={s}>{s}</option>
+              ))}
+            </select>
+          </label>
+          <label>
+            <input type="checkbox" checked={prf} onChange={(e) => setPrf(e.target.checked)} />{" "}
+            Somente provas PRF
+          </label>
+        </div>
+        {subjects.isError && (
+          <p role="alert">Não foi possível carregar os assuntos. Tente novamente.</p>
+        )}
+        <button
+          className="button primary"
+          disabled={fetching.isPending || subjects.isLoading}
+          onClick={() => fetching.mutate({ data: { day, materia, assunto: selected, prf } })}
+        >
+          {fetching.isPending ? "Buscando questões..." : "Buscar próximo lote oficial"}
+        </button>
+        {message && <p role="status">{message}</p>}
+        <p>
+          {questions.length} questões oficiais · {answers.length} respostas salvas. Questões
+          inéditas complementam o simulado abaixo.
+        </p>
+      </div>
+      {query.isError && (
+        <div role="alert">
+          Não foi possível carregar suas questões oficiais.{" "}
+          <button onClick={() => query.refetch()}>Tentar novamente</button>
+        </div>
+      )}
+      {questions.map((q) => {
+        const answer = answers.find((a) => a.question_id === q.id);
+        return (
+          <div
+            key={q.id}
+            className="panel question-card"
+            data-testid={`official-${q.quest_api_id}`}
+          >
+            <OfficialContent question={q} />
+            <div className="question-choices">
+              {[true, false].map((value) => (
+                <button
+                  key={String(value)}
+                  className={`button secondary ${answer?.answer === value ? "chosen" : ""}`}
+                  disabled={!!answer || answering.isPending}
+                  onClick={() => answering.mutate({ data: { id: q.id, answer: value } })}
+                >
+                  {value ? "Certo" : "Errado"}
+                </button>
+              ))}
+            </div>
+            {answer && (
+              <div className="answer-explanation">
+                {q.gabarito ? (
+                  <strong>
+                    {answer.answer === (q.gabarito === "C")
+                      ? "Você acertou!"
+                      : "Vamos revisar este ponto."}{" "}
+                    · Gabarito oficial: {q.gabarito === "C" ? "Certo" : "Errado"}
+                  </strong>
+                ) : (
+                  <p>
+                    Sua resposta está salva. Confira o gabarito quando a consulta estiver
+                    disponível.
+                  </p>
+                )}
+                <p>{q.ai_explanation ?? "Comentário ainda não disponível."}</p>
+                <small>
+                  Comentário gerado por IA. Confira a lei vigente e as normas aplicáveis à data da
+                  prova.
+                </small>
+                {(!q.gabarito || !q.ai_explanation) && (
+                  <button
+                    className="button secondary"
+                    disabled={answering.isPending}
+                    onClick={() => answering.mutate({ data: { id: q.id, answer: answer.answer } })}
+                  >
+                    Conferir gabarito e comentário
+                  </button>
+                )}
+              </div>
+            )}
+          </div>
+        );
+      })}
+    </>
+  );
+}
