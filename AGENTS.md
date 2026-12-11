@@ -44,3 +44,4 @@ use the editor.
 - Limit official practice to the configured recent exam years on both provider retrieval and cached reads; persist a separate cursor per year and filter so older practice cannot reappear.
 - Preserve official keys during legislative review; require four commentary paragraphs and source-grounded quotes for current/outdated findings, and show uncertainty rather than certify legal currency.
 - Consult consolidated chapter text before an uncached official review; keep student lessons intact and identify reviews as AI-assisted, not guaranteed current law.
+- Keep the light study design in semantic CSS tokens and screen-only layout rules; preserve the independent A4 print layout and all study service behavior.

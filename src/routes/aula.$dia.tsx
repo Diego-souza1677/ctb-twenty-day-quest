@@ -551,7 +551,8 @@ function Quiz({
               ))}
             </div>
             {answer && (
-              <div className="answer-explanation">
+              <details className={`answer-explanation ${correct ? "correct" : "incorrect"}`} open>
+                <summary>Gabarito comentado</summary>
                 <div className={`answer-result ${correct ? "correct" : "incorrect"}`}>
                   {correct ? <Check size={16} /> : <X size={16} />}{" "}
                   {correct ? "Você acertou!" : "Vamos revisar este ponto."} · Gabarito:{" "}
@@ -561,7 +562,7 @@ function Quiz({
                 <p>{q.legal_basis}</p>
                 <h4>Gabarito comentado</h4>
                 <p>{q.detailed_explanation}</p>
-              </div>
+              </details>
             )}
           </div>
         );

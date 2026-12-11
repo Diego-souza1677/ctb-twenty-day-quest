@@ -1,3 +1,10 @@
+# Light-mode visual redesign
+- [x] Apply comfortable light tokens, editorial typography and pastel feedback across all study pages.
+- [x] Add the sidebar chapter plan and expandable question commentary without changing study services.
+- [x] Verify desktop, mobile, lesson reader and question cards; run existing study tests.
+
+Desktop and phone navigation passed, with no horizontal overflow. Display-only fixtures verified editorial lesson text, tables, diagrams and expandable official commentary; no fixture content was saved. All 19 existing tests passed. No study services or Cloud data were changed.
+
 # Legislative currency
 - [x] Restrict official retrieval and cached practice to 2026–2024, with cache-first loading.
 - [x] Save grounded legal basis, four-line commentary and cautious legislative review status.

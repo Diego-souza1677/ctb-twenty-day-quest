@@ -15,7 +15,8 @@ import {
   LifeBuoy,
 } from "lucide-react";
 import { useState, type ReactNode } from "react";
-import { useQueryClient } from "@tanstack/react-query";
+import { useSuspenseQuery, useQueryClient } from "@tanstack/react-query";
+import { catalogOptions } from "@/lib/study.queries";
 import { useStudy } from "./study-provider";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
@@ -44,6 +45,11 @@ export function StudyShell({ children }: { children: ReactNode }) {
   const { session, signIn, study } = useStudy();
   const [mobile, setMobile] = useState(false);
   const client = useQueryClient();
+  const { data: catalog } = useSuspenseQuery(catalogOptions);
+  const chapters = catalog.map(
+    (chapter) =>
+      study?.chapters.find((saved) => saved.day_number === chapter.day_number) ?? chapter,
+  );
   const name =
     (session?.user.user_metadata["full_name"] as string | undefined)?.split(" ")[0] || "Estudante";
   const completed = study?.chapters.filter((c) => c.status === "completed").length ?? 0;
@@ -81,31 +87,60 @@ export function StudyShell({ children }: { children: ReactNode }) {
             </Link>
           ))}
         </nav>
-        <div className="sidebar-course">
-          <div className="sidebar-course-top">
-            <ShieldCheck size={16} />
-            <span>MISSÃO PRF</span>
-            <span className="tiny-dot" />
+        <div className="sidebar-study-scroll">
+          <div className="sidebar-course">
+            <div className="sidebar-course-top">
+              <ShieldCheck size={16} />
+              <span>MISSÃO PRF</span>
+              <span className="tiny-dot" />
+            </div>
+            <h3>
+              Um capítulo por dia.
+              <br />
+              Uma conquista por vez.
+            </h3>
+            <p>
+              Seu futuro começa com a<br />
+              constância de hoje.
+            </p>
+            <div className="sidebar-progress">
+              <span>Progresso do Edital CTB</span>
+              <strong>{completed}/20</strong>
+            </div>
+            <div className="progress-track">
+              <i style={{ width: `${completed * 5}%` }} />
+            </div>
+            <Link to="/cronograma">
+              Ver meu plano <ArrowUpRight size={14} />
+            </Link>
           </div>
-          <h3>
-            Um capítulo por dia.
-            <br />
-            Uma conquista por vez.
-          </h3>
-          <p>
-            Seu futuro começa com a<br />
-            constância de hoje.
-          </p>
-          <div className="sidebar-progress">
-            <span>CTB completo</span>
-            <strong>{completed * 5}%</strong>
-          </div>
-          <div className="progress-track">
-            <i style={{ width: `${completed * 5}%` }} />
-          </div>
-          <Link to="/cronograma">
-            Ver meu plano <ArrowUpRight size={14} />
-          </Link>
+          <div className="sidebar-days-heading">SEU PLANO DE 20 DIAS</div>
+          <nav className="sidebar-days" aria-label="Capítulos do CTB">
+            {chapters.map((chapter) => (
+              <Link
+                key={chapter.id}
+                to="/aula/$dia"
+                params={{ dia: String(chapter.day_number) }}
+                onClick={() => setMobile(false)}
+                className={`sidebar-day ${pathname === `/aula/${chapter.day_number}` ? "active" : ""}`}
+                aria-current={pathname === `/aula/${chapter.day_number}` ? "page" : undefined}
+              >
+                <span className="sidebar-day-title">
+                  Dia {String(chapter.day_number).padStart(2, "0")}{" "}
+                  <span>• Capítulo {chapter.roman_numeral}</span>
+                </span>
+                <span
+                  className={`status ${chapter.status === "completed" ? "done" : chapter.status === "in_progress" ? "started" : ""}`}
+                >
+                  {chapter.status === "completed"
+                    ? "Concluído"
+                    : chapter.status === "in_progress"
+                      ? "Em estudo"
+                      : "Pendente"}
+                </span>
+              </Link>
+            ))}
+          </nav>
         </div>
         <div className="sidebar-bottom">
           <button

@@ -223,7 +223,11 @@ export function OfficialPractice({ day, roman }: { day: number; roman: string })
               Revelar Gabarito Comentado
             </button>
             {(answer || (q.gabarito && q.ai_explanation)) && (
-              <div className="answer-explanation">
+              <details
+                className={`answer-explanation ${answer && q.gabarito ? (answer.answer === (q.gabarito === "C") ? "correct" : "incorrect") : ""}`}
+                open
+              >
+                <summary>Gabarito Comentado</summary>
                 {q.gabarito ? (
                   <strong>
                     {!answer
@@ -264,7 +268,7 @@ export function OfficialPractice({ day, roman }: { day: number; roman: string })
                     Conferir gabarito e comentário
                   </button>
                 )}
-              </div>
+              </details>
             )}
           </div>
         );

@@ -134,12 +134,12 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      {/* Required: nested routes render here. Removing <StudyProvider><StudyShell><Outlet /></StudyShell><Toaster theme="dark" position="bottom-right" richColors /></StudyProvider> breaks all child routes. */}
+      {/* Keep the shared study shell around all child routes. */}
       <StudyProvider>
         <StudyShell>
           <Outlet />
         </StudyShell>
-        <Toaster theme="dark" position="bottom-right" richColors />
+        <Toaster theme="light" position="bottom-right" richColors />
       </StudyProvider>
     </QueryClientProvider>
   );
