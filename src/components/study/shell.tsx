@@ -13,6 +13,7 @@ import {
   Menu,
   X,
   LifeBuoy,
+  Shield,
 } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { useSuspenseQuery, useQueryClient } from "@tanstack/react-query";
@@ -31,7 +32,7 @@ export function Brand() {
   return (
     <div className="brand">
       <div className="brand-mark">
-        <BookOpen size={22} strokeWidth={1.8} />
+        <Shield size={21} strokeWidth={1.9} />
       </div>
       <span>
         PRF <strong>AulaGen</strong>

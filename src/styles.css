@@ -3842,3 +3842,255 @@ svg {
     min-width: 110px;
   }
 }
+
+/* PRF tactical identity: navy chrome, gold accents, grounded slate canvas. Screen only. */
+:root,
+.dark {
+  --background: oklch(0.96 0.007 248);
+  --foreground: oklch(0.279 0.041 260);
+  --card: oklch(0.988 0.003 265);
+  --secondary: oklch(0.94 0.01 250);
+  --muted: var(--secondary);
+  --border: oklch(0.869 0.022 252.9);
+  --input: var(--border);
+  --primary: oklch(0.24 0.05 257);
+  --ring: var(--primary);
+  --accent: oklch(0.93 0.018 255);
+  --navy-deep: oklch(0.205 0.04 255);
+  --navy: oklch(0.24 0.05 257);
+  --navy-raised: oklch(0.31 0.075 258);
+  --navy-border: oklch(0.34 0.07 252);
+  --navy-ink: oklch(0.985 0.003 250);
+  --navy-muted: oklch(0.78 0.03 252);
+  --prf-gold: oklch(0.769 0.165 70.1);
+  --prf-gold-deep: oklch(0.666 0.157 58.3);
+  --prf-gold-bright: oklch(0.828 0.189 84.4);
+  --on-gold: oklch(0.13 0.03 262);
+  --amber-pill: oklch(0.962 0.059 95.6);
+  --amber-pill-ink: oklch(0.414 0.112 45.9);
+  --amber-pill-border: oklch(0.879 0.169 91.6);
+  --emerald-pill: oklch(0.95 0.052 163);
+  --emerald-pill-ink: oklch(0.378 0.077 168.9);
+  --emerald-pill-border: oklch(0.845 0.143 164.98);
+  --callout-example: oklch(0.968 0.007 247.9);
+  --callout-trap: oklch(0.987 0.022 95.3);
+  --shadow-card: 0 1px 2px oklch(0.205 0.04 255 / 0.06), 0 4px 14px oklch(0.205 0.04 255 / 0.05);
+}
+@theme inline {
+  --color-navy: var(--navy);
+  --color-prf-gold: var(--prf-gold);
+}
+@media screen {
+  .sidebar,
+  .topbar {
+    --foreground: var(--navy-ink);
+    --muted-foreground: var(--navy-muted);
+    --subtle: oklch(0.68 0.04 252);
+    --border: var(--navy-border);
+    --secondary: color-mix(in oklch, var(--navy-ink) 7%, transparent);
+    --accent: color-mix(in oklch, var(--navy-ink) 9%, transparent);
+    --background: color-mix(in oklch, var(--navy-ink) 5%, transparent);
+    --card: var(--navy);
+    --primary: var(--prf-gold);
+    --primary-foreground: var(--on-gold);
+    color: var(--foreground);
+  }
+  .sidebar {
+    background: linear-gradient(180deg, var(--navy-deep), var(--navy));
+    border-right-color: var(--navy-border);
+  }
+  .topbar {
+    background: var(--navy-deep);
+    border-bottom: 1px solid var(--navy-border);
+    box-shadow: inset 0 -2px 0 color-mix(in oklch, var(--prf-gold) 55%, transparent);
+  }
+  .brand > span {
+    color: var(--navy-ink);
+  }
+  .brand small {
+    color: var(--prf-gold);
+  }
+  .brand-mark {
+    background: var(--navy-raised);
+    color: var(--prf-gold);
+    border: 1px solid color-mix(in oklch, var(--prf-gold) 55%, var(--navy-border));
+    box-shadow: 0 0 0 3px color-mix(in oklch, var(--prf-gold) 12%, transparent);
+  }
+  .nav-link {
+    position: relative;
+  }
+  .nav-link.active {
+    background: color-mix(in oklch, var(--navy-ink) 10%, transparent);
+    color: var(--navy-ink);
+  }
+  .nav-link.active::before {
+    content: "";
+    position: absolute;
+    left: -18px;
+    top: 8px;
+    bottom: 8px;
+    width: 4px;
+    border-radius: 0 4px 4px 0;
+    background: var(--prf-gold);
+  }
+  .nav-link.active svg {
+    color: var(--prf-gold);
+  }
+  .nav-link.active .nav-count {
+    color: var(--prf-gold);
+    border-color: color-mix(in oklch, var(--prf-gold) 45%, transparent);
+  }
+  .sidebar-course {
+    background: linear-gradient(150deg, var(--navy-raised), var(--navy));
+    border-color: var(--navy-border);
+  }
+  .sidebar-course-top,
+  .sidebar-progress strong {
+    color: var(--prf-gold);
+  }
+  .progress-track i {
+    background: linear-gradient(90deg, var(--prf-gold-deep), var(--prf-gold-bright));
+  }
+  .sidebar .progress-track {
+    background: var(--navy-border);
+  }
+  .sidebar-day.active {
+    background: color-mix(in oklch, var(--prf-gold) 12%, transparent);
+    border-color: color-mix(in oklch, var(--prf-gold) 40%, transparent);
+    color: var(--navy-ink);
+  }
+  .status {
+    border: 1px solid var(--border);
+    font-weight: 600;
+  }
+  .status.started,
+  .status.available {
+    background: var(--amber-pill);
+    color: var(--amber-pill-ink);
+    border-color: var(--amber-pill-border);
+  }
+  .status.done {
+    background: var(--emerald-pill);
+    color: var(--emerald-pill-ink);
+    border-color: var(--emerald-pill-border);
+  }
+  .sidebar .status:not(.started):not(.done):not(.available) {
+    background: transparent;
+    color: var(--navy-muted);
+  }
+  .avatar {
+    background: var(--prf-gold);
+    color: var(--on-gold);
+    border-color: var(--prf-gold-bright);
+  }
+  .topbar .exam-label .tiny-dot {
+    background: var(--prf-gold);
+  }
+  .breadcrumb strong {
+    color: var(--navy-ink);
+  }
+
+  /* Next-step hero */
+  .next-lesson {
+    --foreground: var(--navy-ink);
+    --muted-foreground: var(--navy-muted);
+    --primary: var(--prf-gold);
+    --primary-foreground: var(--on-gold);
+    --card: var(--navy-raised);
+    --border: var(--navy-border);
+    color: var(--navy-ink);
+    background: linear-gradient(120deg, var(--navy-deep), var(--navy-raised));
+    border: 1px solid var(--navy-border);
+    box-shadow: 0 12px 32px -14px oklch(0.205 0.04 255 / 0.55);
+  }
+  .next-lesson h2 {
+    color: var(--navy-ink);
+  }
+  .next-day {
+    background: color-mix(in oklch, var(--prf-gold) 16%, transparent);
+    border-color: color-mix(in oklch, var(--prf-gold) 55%, transparent);
+    color: var(--prf-gold-bright);
+  }
+  .next-day::after {
+    content: " • MISSÃO PRF";
+  }
+  .next-lesson .button.primary {
+    background: var(--prf-gold);
+    color: var(--on-gold);
+    font-weight: 600;
+    border-color: var(--prf-gold);
+  }
+  .next-lesson .button.primary:hover {
+    background: var(--prf-gold-deep);
+  }
+
+  /* Content surfaces with institutional accent bars */
+  .stat-card,
+  .panel,
+  .chapter-card,
+  .weekly-section,
+  .method-card,
+  .materials-promo,
+  .schedule-summary,
+  .question-card {
+    background: var(--card);
+    border-color: var(--border);
+    border-top: 3px solid var(--navy);
+  }
+  .lesson-content,
+  .question-card,
+  .chapter-card.current {
+    border-top-color: var(--prf-gold);
+  }
+  .question-meta > span:first-child {
+    background: var(--navy);
+    color: var(--prf-gold-bright);
+    border-color: var(--navy);
+  }
+  .page-heading h1,
+  .markdown h1,
+  .markdown h3 {
+    color: var(--navy);
+  }
+
+  /* Lesson callouts */
+  .markdown .callout-example,
+  .markdown .callout-trap {
+    padding: 12px 16px;
+    border-radius: 0 8px 8px 0;
+    border-left: 4px solid var(--navy);
+    background: var(--callout-example);
+    color: var(--navy);
+  }
+  .markdown .callout-trap {
+    border-left-color: var(--prf-gold);
+    background: var(--callout-trap);
+    color: var(--amber-pill-ink);
+  }
+  .markdown .callout-example + p,
+  .markdown .callout-example + ul,
+  .markdown .callout-example + ol {
+    margin-top: 0;
+    padding: 4px 16px 14px 20px;
+    background: var(--callout-example);
+    border-left: 4px solid var(--navy);
+  }
+  .markdown .callout-trap + p,
+  .markdown .callout-trap + ul,
+  .markdown .callout-trap + ol {
+    margin-top: 0;
+    padding: 4px 16px 14px 20px;
+    background: var(--callout-trap);
+    border-left: 4px solid var(--prf-gold);
+  }
+  .markdown ul.callout-example,
+  .markdown ul.callout-trap {
+    padding-left: 32px;
+  }
+}
+@media screen {
+  .next-lesson .road-art {
+    background: radial-gradient(circle at 60% 30%, color-mix(in oklch, var(--prf-gold) 10%, transparent), transparent 70%);
+    border-color: transparent;
+  }
+}

@@ -5,6 +5,36 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
+import type { Components } from "react-markdown";
+import { Children, isValidElement, type ReactNode } from "react";
+
+function plainText(node: ReactNode): string {
+  return Children.toArray(node)
+    .map((child) =>
+      typeof child === "string" || typeof child === "number"
+        ? String(child)
+        : isValidElement<{ children?: ReactNode }>(child)
+          ? plainText(child.props.children)
+          : "",
+    )
+    .join("");
+}
+function calloutClass(node: ReactNode) {
+  const text = plainText(node).trim().toLowerCase();
+  if (text.startsWith("exemplo prático")) return "callout-example";
+  if (text.startsWith("atenção cespe") || text.startsWith("atenção cebraspe"))
+    return "callout-trap";
+  return undefined;
+}
+const calloutTags = ["h2", "h3", "h4", "h5", "p"] as const;
+const lessonComponents: Components = Object.fromEntries(
+  calloutTags.map((Tag) => [
+    Tag,
+    ({ children }: { children?: ReactNode }) => (
+      <Tag className={calloutClass(children)}>{children}</Tag>
+    ),
+  ]),
+);
 import {
   ArrowRight,
   BookOpen,
@@ -327,7 +357,7 @@ function LessonPage() {
             <div className="panel lesson-content" style={{ marginTop: 22 }}>
               <span className="status started">AULA EM PREPARAÇÃO</span>
               <div className="markdown">
-                <ReactMarkdown remarkPlugins={[remarkGfm]}>
+                <ReactMarkdown remarkPlugins={[remarkGfm]} components={lessonComponents}>
                   {normalizeLessonMarkdown(lesson.content_markdown)}
                 </ReactMarkdown>
               </div>
@@ -344,7 +374,7 @@ function LessonPage() {
             <>
               <div className="panel lesson-content">
                 <div className="markdown">
-                  <ReactMarkdown remarkPlugins={[remarkGfm]}>
+                  <ReactMarkdown remarkPlugins={[remarkGfm]} components={lessonComponents}>
                     {normalizeLessonMarkdown(lesson.content_markdown)}
                   </ReactMarkdown>
                 </div>
