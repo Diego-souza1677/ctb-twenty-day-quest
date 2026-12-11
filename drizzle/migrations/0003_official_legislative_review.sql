@@ -1,0 +1,1 @@
+ALTER TABLE public.official_questions ADD COLUMN legal_basis text, ADD COLUMN is_outdated boolean NOT NULL DEFAULT false, ADD COLUMN legislative_status_note text, ADD COLUMN legislative_audit_status text NOT NULL DEFAULT 'pending';

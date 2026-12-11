@@ -179,6 +179,10 @@ export type Database = {
           enunciado_html: string
           gabarito: string | null
           id: string
+          is_outdated: boolean
+          legal_basis: string | null
+          legislative_audit_status: string
+          legislative_status_note: string | null
           materia: string
           numero: string
           prova_ano: string
@@ -200,6 +204,10 @@ export type Database = {
           enunciado_html: string
           gabarito?: string | null
           id?: string
+          is_outdated?: boolean
+          legal_basis?: string | null
+          legislative_audit_status?: string
+          legislative_status_note?: string | null
           materia?: string
           numero?: string
           prova_ano?: string
@@ -220,6 +228,10 @@ export type Database = {
           enunciado_html?: string
           gabarito?: string | null
           id?: string
+          is_outdated?: boolean
+          legal_basis?: string | null
+          legislative_audit_status?: string
+          legislative_status_note?: string | null
           materia?: string
           numero?: string
           prova_ano?: string

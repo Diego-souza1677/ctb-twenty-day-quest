@@ -6,6 +6,11 @@ import {
   filterIdentity,
   questFilters,
   practiceCount,
+  recentExam,
+  RECENT_EXAM_YEARS,
+  validateLegislativeReview,
+  reviewLabel,
+  sameLegalEdition,
 } from "@/lib/quest";
 import { safeOfficialHtml } from "@/lib/quest.server";
 import { scoreAnswers } from "@/lib/study";
@@ -62,4 +67,66 @@ describe("official exam practice rules", () => {
       ),
     ).toEqual({ answered: 2, correct: 1, accuracy: 50 });
   });
+});
+
+describe("recent exams and legislative audits", () => {
+  it("only accepts the requested recent years and the matching Cebraspe exam", () => {
+    const item = officialItemSchema.parse({
+      id: "1",
+      numero: 1,
+      enunciado: "Regra",
+      classificacao: { materia: "CTB", assunto: "Regra" },
+      provas: [{ ano: "2024", banca: "CESPE CEBRASPE", alternative_type: "CERTO_ERRADO" }],
+    });
+    expect(RECENT_EXAM_YEARS).toEqual(["2026", "2025", "2024"]);
+    expect(recentExam(item, "2024")).toBe(true);
+    expect(recentExam(item, "2025")).toBe(false);
+    expect(recentExam({ ...item, provas: [{ ...item.provas[0]!, ano: "2019" }] }, "2019")).toBe(
+      false,
+    );
+  });
+  it("stores at least four detailed lines and flags grounded outdated findings", () => {
+    const review = {
+      legal_basis: "Art. 1º, § 2º do CTB",
+      commentary_lines: [
+        "A regra atual está expressa no artigo citado do CTB.",
+        "O enunciado deve ser comparado à regra legal fornecida.",
+        "O gabarito oficial foi mantido como dado histórico da prova.",
+        "A alteração comprovada exige atenção antes de estudar o item.",
+      ],
+      status: "outdated",
+      legislative_status_note: "A regra da prova diverge do texto legal consultado.",
+      source_quotes: ["O trânsito em condições seguras é um direito de todos."],
+    };
+    const saved = validateLegislativeReview(
+      review,
+      "Art. 1º O trânsito em condições seguras é um direito de todos.",
+    );
+    expect(saved.is_outdated).toBe(true);
+    expect(saved.ai_explanation.split("\n\n")).toHaveLength(4);
+    expect(saved.legal_basis).toBe(review.legal_basis);
+    expect(() =>
+      validateLegislativeReview(
+        { ...review, commentary_lines: review.commentary_lines.slice(0, 3) },
+        "texto",
+      ),
+    ).toThrow();
+    expect(() => validateLegislativeReview(review, "Outro artigo sem a citação")).toThrow();
+  });
+  it("does not certify unsupported or pending legislative conclusions", () => {
+    expect(reviewLabel("pending", false)).toBe("Revisão legislativa pendente");
+    expect(reviewLabel("unverified", false)).toBe("Vigência não confirmada");
+    expect(reviewLabel("current", false)).toContain("revisão por IA");
+    expect(reviewLabel("outdated", true)).toContain("desatualizada");
+  });
+  it("keeps separate pagination positions for each exam year", () => {
+    const f = questFilters.parse({ day: 1 });
+    expect(filterIdentity(f, "1", "2026")).not.toBe(filterIdentity(f, "1", "2025"));
+    expect(filterIdentity(f, "1", "2024")).not.toBe(filterIdentity(f, "1"));
+  });
+});
+
+it("stops lesson continuation rather than mixing different legal editions", () => {
+  expect(sameLegalEdition("Art. 1 Regra anterior", "Art. 1 Regra nova")).toBe(false);
+  expect(sameLegalEdition("Art. 1 Regra vigente", "Art. 1 Regra vigente")).toBe(true);
 });

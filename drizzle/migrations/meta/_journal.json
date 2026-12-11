@@ -22,6 +22,13 @@
       "when": 1796999118141,
       "tag": "0002_restrict_official_cache_grants",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796999781982,
+      "tag": "0003_official_legislative_review",
+      "breakpoints": true
     }
   ]
 }

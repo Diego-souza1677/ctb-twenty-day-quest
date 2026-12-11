@@ -3,6 +3,7 @@ import { createClient } from "@supabase/supabase-js";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import type { Database } from "@/integrations/supabase/types";
+import { sameLegalEdition } from "./quest";
 import { CTB_URL, splitChapters, articleBatches } from "./study";
 
 export const getCatalog = createServerFn({ method: "GET" }).handler(async () => {
@@ -51,6 +52,7 @@ export const getStudy = createServerFn({ method: "GET" })
         context.supabase
           .from("official_questions")
           .select("id,gabarito")
+          .in("prova_ano", ["2026", "2025", "2024"])
           .not("gabarito", "is", null)
           .limit(500),
         context.supabase.from("official_question_answers").select("question_id,answer").limit(500),
@@ -200,7 +202,15 @@ export const generateBatch = createServerFn({ method: "POST" })
         .single();
       if (!chapter?.raw_markdown_text)
         return { error: "Atualize o CTB antes de gerar a aula.", done: false };
-      const batches = articleBatches(chapter.raw_markdown_text);
+      const { currentChapterText } = await import("./quest.server");
+      const consolidatedText = await currentChapterText(data.day);
+      if (!sameLegalEdition(chapter.raw_markdown_text, consolidatedText))
+        return {
+          error:
+            "O CTB consultado mudou desde sua importação. Para não misturar versões na aula salva, confira a edição consolidada antes de continuar.",
+          done: false,
+        };
+      const batches = articleBatches(consolidatedText);
       if (!batches.length)
         return {
           error: "Nenhum artigo foi encontrado. Verifique o texto do capítulo.",

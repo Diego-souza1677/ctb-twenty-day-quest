@@ -1,7 +1,13 @@
 import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
-import { questFilters, officialItemSchema, isTrueFalse, filterIdentity } from "./quest";
+import {
+  questFilters,
+  officialItemSchema,
+  recentExam,
+  RECENT_EXAM_YEARS,
+  filterIdentity,
+} from "./quest";
 const dayInput = z.object({ day: z.number().int().min(1).max(20) });
 export const getOfficialPractice = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
@@ -18,6 +24,8 @@ export const getOfficialPractice = createServerFn({ method: "GET" })
       .from("official_questions")
       .select("*")
       .eq("chapter_id", chapter.id)
+      .in("prova_ano", RECENT_EXAM_YEARS)
+      .order("prova_ano", { ascending: false })
       .order("created_at")
       .limit(100);
     if (error) throw new Error("Não foi possível carregar as questões oficiais.");
@@ -69,77 +77,99 @@ export const fetchOfficialQuestions = createServerFn({ method: "POST" })
         .single();
       if (!chapter)
         return { error: "Prepare o CTB para este capítulo primeiro.", hasMore: true, added: 0 };
-      const hash = filterIdentity(data, chapter.id);
-      const { data: cursor, error: cursorError } = await context.supabase
-        .from("quest_api_cursors")
-        .select("*")
-        .eq("user_id", context.userId)
-        .eq("filter_hash", hash)
-        .maybeSingle();
-      if (cursorError) throw new Error("Não foi possível recuperar sua posição de estudo.");
-      if (cursor && !cursor.has_more) return { error: null, hasMore: false, added: 0 };
-      const { questRequest } = await import("./quest.server");
-      // Use exact values confirmed against the live catalog, and validate returned items.
-      const body = z
-        .object({
-          data: z.object({
-            items: z.array(officialItemSchema),
-            next_cursor: z.string().nullable(),
-            has_more: z.boolean(),
-          }),
-        })
-        .parse(
-          await questRequest("/questoes", {
-            banca: "CESPE CEBRASPE",
-            tipo: "certo e errado",
-            anulada: "false",
-            tem_gabarito: "true",
-            include_gabarito: "false",
-            include_total: "false",
-            per_page: "10",
-            materia: data.materia,
-            ...(data.assunto ? { assunto: data.assunto } : {}),
-            ...(data.prf ? { orgao: "PRF" } : {}),
-            ...(cursor?.next_cursor ? { after_id: cursor.next_cursor } : {}),
-          }),
-        );
+      let cachedQuery = context.supabase
+        .from("official_questions")
+        .select("id")
+        .eq("chapter_id", chapter.id)
+        .in("prova_ano", RECENT_EXAM_YEARS)
+        .eq("materia", data.materia);
+      if (data.assunto) cachedQuery = cachedQuery.eq("assunto", data.assunto);
+      if (data.prf) cachedQuery = cachedQuery.ilike("prova_orgao", "%PRF%");
+      const { data: cached, error: cachedError } = await cachedQuery.limit(1);
+      if (cachedError) throw new Error("Não foi possível carregar as questões salvas.");
+      if (cached?.length && !data.nextBatch)
+        return { error: null, hasMore: true, added: 0, cached: true };
       const { supabaseAdmin: admin } = await import("@/integrations/supabase/client.server");
-      const rows = body.data.items.filter(isTrueFalse).map((q) => ({
-        user_id: context.userId,
-        chapter_id: chapter.id,
-        quest_api_id: q.id,
-        numero: q.numero,
-        enunciado_html: q.enunciado,
-        textos_associados: q.textos_associados,
-        alternativas: q.alternativas,
-        prova_orgao: q.provas[0]?.orgao ?? "",
-        prova_cargo: q.provas[0]?.cargo ?? "",
-        prova_ano: q.provas[0]?.ano ?? "",
-        prova_banca: q.provas[0]?.banca ?? "",
-        materia: q.classificacao.materia,
-        assunto: q.classificacao.assunto,
-        anexos: [...q.anexos, ...q.alternativas.flatMap((a) => a.imagens)],
-      }));
-      let added = 0;
-      if (rows.length) {
-        const { data: saved, error } = await admin
-          .from("official_questions")
-          .upsert(rows, { onConflict: "user_id,quest_api_id", ignoreDuplicates: true })
-          .select("id");
-        if (error) throw new Error("Não foi possível salvar as questões.");
-        added = saved?.length ?? 0;
+      for (const year of RECENT_EXAM_YEARS) {
+        const hash = filterIdentity(data, chapter.id, year);
+        const { data: cursor, error: cursorError } = await context.supabase
+          .from("quest_api_cursors")
+          .select("*")
+          .eq("user_id", context.userId)
+          .eq("filter_hash", hash)
+          .maybeSingle();
+        if (cursorError) throw new Error("Não foi possível recuperar sua posição de estudo.");
+        if (cursor && !cursor.has_more) continue;
+        const { questRequest } = await import("./quest.server");
+        // Use exact values confirmed against the live catalog, and validate returned items.
+        const body = z
+          .object({
+            data: z.object({
+              items: z.array(officialItemSchema),
+              next_cursor: z.string().nullable(),
+              has_more: z.boolean(),
+            }),
+          })
+          .parse(
+            await questRequest("/questoes", {
+              banca: "CESPE CEBRASPE",
+              tipo: "certo e errado",
+              anulada: "false",
+              tem_gabarito: "true",
+              include_gabarito: "false",
+              include_total: "false",
+              per_page: "10",
+              ano: year,
+              materia: data.materia,
+              ...(data.assunto ? { assunto: data.assunto } : {}),
+              ...(data.prf ? { orgao: "PRF" } : {}),
+              ...(cursor?.next_cursor ? { after_id: cursor.next_cursor } : {}),
+            }),
+          );
+        const rows = body.data.items
+          .filter((q) => recentExam(q, year))
+          .map((q) => ({
+            user_id: context.userId,
+            chapter_id: chapter.id,
+            quest_api_id: q.id,
+            numero: q.numero,
+            enunciado_html: q.enunciado,
+            textos_associados: q.textos_associados,
+            alternativas: q.alternativas,
+            prova_orgao:
+              q.provas.find((p) => p.ano === year && /CEBRASPE/i.test(p.banca))?.orgao ?? "",
+            prova_cargo:
+              q.provas.find((p) => p.ano === year && /CEBRASPE/i.test(p.banca))?.cargo ?? "",
+            prova_ano: q.provas.find((p) => p.ano === year && /CEBRASPE/i.test(p.banca))?.ano ?? "",
+            prova_banca:
+              q.provas.find((p) => p.ano === year && /CEBRASPE/i.test(p.banca))?.banca ?? "",
+            materia: q.classificacao.materia,
+            assunto: q.classificacao.assunto,
+            anexos: [...q.anexos, ...q.alternativas.flatMap((a) => a.imagens)],
+          }));
+        let added = 0;
+        if (rows.length) {
+          const { data: saved, error } = await admin
+            .from("official_questions")
+            .upsert(rows, { onConflict: "user_id,quest_api_id", ignoreDuplicates: true })
+            .select("id");
+          if (error) throw new Error("Não foi possível salvar as questões.");
+          added = saved?.length ?? 0;
+        }
+        const { error } = await admin.from("quest_api_cursors").upsert(
+          {
+            user_id: context.userId,
+            filter_hash: hash,
+            next_cursor: body.data.next_cursor,
+            has_more: body.data.has_more,
+          },
+          { onConflict: "user_id,filter_hash" },
+        );
+        if (error) throw new Error("As questões foram salvas, mas a posição não. Tente novamente.");
+        if (added || body.data.has_more)
+          return { error: null, hasMore: body.data.has_more || year !== "2024", added };
       }
-      const { error } = await admin.from("quest_api_cursors").upsert(
-        {
-          user_id: context.userId,
-          filter_hash: hash,
-          next_cursor: body.data.next_cursor,
-          has_more: body.data.has_more,
-        },
-        { onConflict: "user_id,filter_hash" },
-      );
-      if (error) throw new Error("As questões foram salvas, mas a posição não. Tente novamente.");
-      return { error: null, hasMore: body.data.has_more, added };
+      return { error: null, hasMore: false, added: 0 };
     } catch (e) {
       return {
         error:
@@ -171,9 +201,10 @@ export const answerOfficialQuestion = createServerFn({ method: "POST" })
         .eq("user_id", context.userId)
         .single();
       if (error || !q) throw new Error("Questão não encontrada.");
-      if (data.answer === undefined && !data.forPrint)
-        throw new Error("Escolha Certo ou Errado primeiro.");
-      const { questRequest, officialCommentary } = await import("./quest.server");
+      if (!RECENT_EXAM_YEARS.includes(q.prova_ano))
+        throw new Error("Esta questão não faz parte da prática recente de 2026–2024.");
+      const { questRequest, officialCommentary, currentChapterText } =
+        await import("./quest.server");
       const { supabaseAdmin: admin } = await import("@/integrations/supabase/client.server");
       if (data.answer !== undefined) {
         const { error: saveError } = await admin
@@ -197,20 +228,18 @@ export const answerOfficialQuestion = createServerFn({ method: "POST" })
           .eq("user_id", context.userId);
         if (saveError) throw new Error("Não foi possível salvar o gabarito.");
       }
-      if (!q.ai_explanation) {
+      if (!q.ai_explanation || !q.legal_basis || q.legislative_audit_status === "pending") {
         const { data: chapter } = await context.supabase
           .from("ctb_chapters")
-          .select("raw_markdown_text")
+          .select("day_number")
           .eq("id", q.chapter_id)
           .single();
-        const explanation = await officialCommentary(
-          q.enunciado_html,
-          key,
-          chapter?.raw_markdown_text ?? "",
-        );
+        if (!chapter) throw new Error("Capítulo não encontrado para revisão.");
+        const source = await currentChapterText(chapter.day_number);
+        const review = await officialCommentary(q.enunciado_html, key, source);
         const { error: saveError } = await admin
           .from("official_questions")
-          .update({ ai_explanation: explanation })
+          .update(review)
           .eq("id", q.id)
           .eq("user_id", context.userId);
         if (saveError) throw new Error("Não foi possível salvar o comentário.");

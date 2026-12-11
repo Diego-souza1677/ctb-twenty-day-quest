@@ -115,7 +115,12 @@ function LessonPage() {
     setPrintBusy(true);
     try {
       for (const q of officialQuestions) {
-        if (!q.gabarito || !q.ai_explanation) {
+        if (
+          !q.gabarito ||
+          !q.ai_explanation ||
+          !q.legal_basis ||
+          q.legislative_audit_status === "pending"
+        ) {
           const result = await printing.mutateAsync({ data: { id: q.id, forPrint: true } });
           if (result.error) {
             toast.error(result.error);
@@ -208,7 +213,13 @@ function LessonPage() {
           {printBusy ? "Preparando gabarito completo..." : "Exportar Apostila PDF"}
         </button>
       </div>
-      {officialQuestions.some((q) => !q.gabarito || !q.ai_explanation) && (
+      {officialQuestions.some(
+        (q) =>
+          !q.gabarito ||
+          !q.ai_explanation ||
+          !q.legal_basis ||
+          q.legislative_audit_status === "pending",
+      ) && (
         <p className="legal-note">
           Ao exportar, os gabaritos oficiais pendentes serão consultados na Quest API e os
           comentários preparados com IA. Isso usa sua cota e pode levar alguns minutos.
@@ -427,7 +438,13 @@ function LessonPage() {
               <strong>
                 Oficial {i + 1}. {q.gabarito === "C" ? "CERTO" : "ERRADO"}
               </strong>
-              <p>{q.ai_explanation}</p>
+              <p>
+                <b>Base legal:</b> {q.legal_basis}
+              </p>
+              <p>{q.legislative_status_note}</p>
+              {(q.ai_explanation ?? "").split("\n\n").map((line, j) => (
+                <p key={j}>{line}</p>
+              ))}
               <small>Gabarito da Quest API; comentário gerado por IA, não oficial.</small>
             </div>
           ))}

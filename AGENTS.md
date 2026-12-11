@@ -41,3 +41,6 @@ use the editor.
 - Cache official questions and cursors per student, deduplicate by student/provider ID, and allow only verified server handlers to write provider answers so client edits cannot poison them.
 - Sanitize official HTML on every read with an allowlist, allow only HTTPS attachment URLs, and identify AI commentary separately from official keys.
 - Use the live catalog's exact board, type and subject values and validate returned true/false items to avoid quota spent on irrelevant questions.
+- Limit official practice to the configured recent exam years on both provider retrieval and cached reads; persist a separate cursor per year and filter so older practice cannot reappear.
+- Preserve official keys during legislative review; require four commentary paragraphs and source-grounded quotes for current/outdated findings, and show uncertainty rather than certify legal currency.
+- Consult consolidated chapter text before an uncached official review; keep student lessons intact and identify reviews as AI-assisted, not guaranteed current law.

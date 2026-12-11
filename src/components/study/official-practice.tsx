@@ -8,7 +8,7 @@ import {
   fetchOfficialQuestions,
   answerOfficialQuestion,
 } from "@/lib/quest.functions";
-import { QUEST_MATERIA } from "@/lib/quest";
+import { QUEST_MATERIA, reviewLabel } from "@/lib/quest";
 import { useStudy } from "./study-provider";
 export function useOfficialPractice(day: number) {
   const { session, ready } = useStudy();
@@ -29,6 +29,13 @@ export function OfficialContent({ question }: { question: Official }) {
           Prova Oficial CEBRASPE • {question.prova_orgao || "Órgão não informado"} •{" "}
           {question.prova_ano}
         </span>
+      </div>
+      <div
+        className={question.is_outdated ? "error-message" : "source-notice"}
+        role={question.is_outdated ? "alert" : "status"}
+      >
+        {reviewLabel(question.legislative_audit_status, question.is_outdated)}
+        {question.legislative_status_note && <p>{question.legislative_status_note}</p>}
       </div>
       <p>
         {question.prova_cargo} · {question.materia} · {question.assunto}
@@ -88,11 +95,13 @@ export function OfficialPractice({ day, roman }: { day: number; roman: string })
     onSuccess: (r) => {
       setMessage(
         r.error ??
-          (r.added
-            ? `${r.added} novas questões oficiais salvas.`
-            : r.hasMore
-              ? "Nenhuma questão nova neste lote. Busque o próximo."
-              : "Não há mais questões para estes filtros."),
+          ("cached" in r && r.cached
+            ? "Questões recentes já salvas. Use o próximo lote para buscar novas."
+            : r.added
+              ? `${r.added} novas questões oficiais salvas.`
+              : r.hasMore
+                ? "Nenhuma questão nova neste lote. Busque o próximo."
+                : "Não há questões recentes disponíveis para estes filtros (2026–2024). As inéditas continuam disponíveis."),
       );
       void client.invalidateQueries({ queryKey: ["official", session?.user.id, day] });
     },
@@ -116,7 +125,8 @@ export function OfficialPractice({ day, roman }: { day: number; roman: string })
         <p>
           Selecione o assunto deste capítulo. “Todo o CTB” amplia a prática para outros capítulos.
           Cada busca usa sua cota da Quest API; gabaritos são consultados só após responder ou
-          preparar a apostila.
+          revelar o comentário ou preparar a apostila. Buscamos somente provas de 2026, 2025 e 2024,
+          nessa ordem. A revisão por IA não é garantia de vigência; confira o texto oficial.
         </p>
         <div className="quest-filters">
           <label>
@@ -159,7 +169,18 @@ export function OfficialPractice({ day, roman }: { day: number; roman: string })
           disabled={fetching.isPending || subjects.isLoading}
           onClick={() => fetching.mutate({ data: { day, materia, assunto: selected, prf } })}
         >
-          {fetching.isPending ? "Buscando questões..." : "Buscar próximo lote oficial"}
+          {fetching.isPending
+            ? "Buscando questões..."
+            : "Carregar Questões Oficiais Atualizadas (CEBRASPE)"}
+        </button>
+        <button
+          className="button secondary"
+          disabled={fetching.isPending || subjects.isLoading}
+          onClick={() =>
+            fetching.mutate({ data: { day, materia, assunto: selected, prf, nextBatch: true } })
+          }
+        >
+          Buscar próximo lote recente
         </button>
         {message && <p role="status">{message}</p>}
         <p>
@@ -194,13 +215,22 @@ export function OfficialPractice({ day, roman }: { day: number; roman: string })
                 </button>
               ))}
             </div>
-            {answer && (
+            <button
+              className="button secondary"
+              disabled={answering.isPending}
+              onClick={() => answering.mutate({ data: { id: q.id } })}
+            >
+              Revelar Gabarito Comentado
+            </button>
+            {(answer || (q.gabarito && q.ai_explanation)) && (
               <div className="answer-explanation">
                 {q.gabarito ? (
                   <strong>
-                    {answer.answer === (q.gabarito === "C")
-                      ? "Você acertou!"
-                      : "Vamos revisar este ponto."}{" "}
+                    {!answer
+                      ? "Gabarito revelado"
+                      : answer.answer === (q.gabarito === "C")
+                        ? "Você acertou!"
+                        : "Vamos revisar este ponto."}{" "}
                     · Gabarito oficial: {q.gabarito === "C" ? "Certo" : "Errado"}
                   </strong>
                 ) : (
@@ -209,7 +239,14 @@ export function OfficialPractice({ day, roman }: { day: number; roman: string })
                     disponível.
                   </p>
                 )}
-                <p>{q.ai_explanation ?? "Comentário ainda não disponível."}</p>
+                <h4>Base legal</h4>
+                <p>{q.legal_basis ?? "Fundamento ainda não revisado."}</p>
+                <h4>Gabarito Comentado</h4>
+                {(q.ai_explanation ?? "Comentário ainda não disponível.")
+                  .split("\n\n")
+                  .map((line, i) => (
+                    <p key={i}>{line}</p>
+                  ))}
                 <small>
                   Comentário gerado por IA. Confira a lei vigente e as normas aplicáveis à data da
                   prova.
@@ -218,7 +255,11 @@ export function OfficialPractice({ day, roman }: { day: number; roman: string })
                   <button
                     className="button secondary"
                     disabled={answering.isPending}
-                    onClick={() => answering.mutate({ data: { id: q.id, answer: answer.answer } })}
+                    onClick={() =>
+                      answering.mutate({
+                        data: { id: q.id, ...(answer ? { answer: answer.answer } : {}) },
+                      })
+                    }
                   >
                     Conferir gabarito e comentário
                   </button>
