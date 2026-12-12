@@ -4603,6 +4603,207 @@ svg {
   .visual-mindmap:has(.mindmap-illustration) {
     break-inside: auto;
   }
+  .lesson-audio-player {
+    display: none !important;
+  }
+}
+
+@media screen {
+  .lesson-audio-player {
+    background: linear-gradient(125deg, var(--navy-deep), var(--navy-raised));
+    border: 1px solid var(--navy-border);
+    border-top: 3px solid var(--prf-gold);
+    border-radius: 10px;
+    padding: 18px 20px;
+    margin-bottom: 22px;
+    color: var(--navy-ink);
+    box-shadow: 0 10px 28px -14px oklch(0.205 0.04 255 / 0.45);
+  }
+  .lesson-audio-empty {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .lesson-audio-empty .button.primary {
+    background: var(--prf-gold);
+    color: var(--on-gold);
+    border-color: var(--prf-gold);
+    font-weight: 600;
+  }
+  .lesson-audio-empty .button.primary:hover {
+    background: var(--prf-gold-deep);
+  }
+  .lesson-audio-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 14px;
+    flex-wrap: wrap;
+    margin-bottom: 14px;
+  }
+  .lesson-audio-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    min-width: 0;
+  }
+  .lesson-audio-badge {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    background: color-mix(in oklch, var(--prf-gold) 18%, transparent);
+    border: 1px solid color-mix(in oklch, var(--prf-gold) 45%, transparent);
+    color: var(--prf-gold-bright);
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+  }
+  .lesson-audio-eyebrow {
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    color: var(--prf-gold-bright);
+    margin-bottom: 2px;
+  }
+  .lesson-audio-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--navy-ink);
+    margin: 0;
+    line-height: 1.3;
+  }
+  .lesson-audio-actions {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+  .lesson-audio-speeds {
+    display: inline-flex;
+    background: color-mix(in oklch, var(--navy-deep) 65%, transparent);
+    border: 1px solid var(--navy-border);
+    border-radius: 6px;
+    padding: 2px;
+    gap: 2px;
+  }
+  .lesson-audio-speeds button {
+    border: 0;
+    background: transparent;
+    color: var(--navy-muted);
+    font-size: 11px;
+    font-weight: 600;
+    padding: 4px 8px;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: background 0.15s ease, color 0.15s ease;
+  }
+  .lesson-audio-speeds button:hover {
+    color: var(--navy-ink);
+  }
+  .lesson-audio-speeds button.active {
+    background: var(--prf-gold);
+    color: var(--on-gold);
+  }
+  .lesson-audio-icon-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 6px 10px;
+    border-radius: 6px;
+    border: 1px solid var(--navy-border);
+    background: color-mix(in oklch, var(--navy-raised) 80%, transparent);
+    color: var(--navy-ink);
+    font-size: 11px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: border-color 0.15s ease, background 0.15s ease;
+  }
+  .lesson-audio-icon-btn:hover:not(:disabled) {
+    border-color: var(--prf-gold);
+    background: color-mix(in oklch, var(--prf-gold) 14%, var(--navy-raised));
+  }
+  .lesson-audio-icon-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+  }
+  .lesson-audio-controls {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .lesson-audio-play {
+    width: 40px;
+    height: 40px;
+    border-radius: 999px;
+    border: 0;
+    background: var(--prf-gold);
+    color: var(--on-gold);
+    display: grid;
+    place-items: center;
+    flex-shrink: 0;
+    cursor: pointer;
+    box-shadow: 0 4px 12px color-mix(in oklch, var(--prf-gold) 28%, transparent);
+    transition: transform 0.15s ease, background 0.15s ease;
+  }
+  .lesson-audio-play:hover:not(:disabled) {
+    background: var(--prf-gold-deep);
+    transform: scale(1.03);
+  }
+  .lesson-audio-play:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+  .lesson-audio-progress-wrap {
+    flex: 1;
+    min-width: 0;
+  }
+  .lesson-audio-range {
+    width: 100%;
+    height: 6px;
+    appearance: none;
+    border-radius: 999px;
+    background: linear-gradient(
+      to right,
+      var(--prf-gold) 0%,
+      var(--prf-gold) var(--audio-progress, 0%),
+      color-mix(in oklch, var(--navy-ink) 18%, transparent) var(--audio-progress, 0%),
+      color-mix(in oklch, var(--navy-ink) 18%, transparent) 100%
+    );
+    cursor: pointer;
+    outline: none;
+  }
+  .lesson-audio-range::-webkit-slider-thumb {
+    appearance: none;
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--prf-gold-bright);
+    border: 2px solid var(--navy-deep);
+    cursor: pointer;
+  }
+  .lesson-audio-range::-moz-range-thumb {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background: var(--prf-gold-bright);
+    border: 2px solid var(--navy-deep);
+    cursor: pointer;
+  }
+  .lesson-audio-times {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+    font-variant-numeric: tabular-nums;
+    color: var(--navy-muted);
+    margin-top: 5px;
+  }
+  .lesson-audio-fallback {
+    margin: 10px 0 0;
+    font-size: 11px;
+    color: var(--navy-muted);
+  }
 }
 
 .auth-form { display: grid; gap: 0.75rem; margin-top: 1rem; text-align: left; }

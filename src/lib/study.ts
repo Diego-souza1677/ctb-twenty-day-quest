@@ -1,6 +1,21 @@
 import type { Database } from "@/integrations/supabase/types";
 export type Chapter = Database["public"]["Tables"]["ctb_chapters"]["Row"];
-export type Lesson = Database["public"]["Tables"]["lessons"]["Row"];
+export type LessonRow = {
+  id: string;
+  user_id: string;
+  chapter_id: string;
+  content_markdown: string;
+  generated_at: string;
+  completed_batches: number;
+  total_batches: number;
+  is_complete: boolean;
+  diagrams: unknown;
+  roteiro_audio: string;
+  audio_url: string | null;
+};
+export type Lesson = Database["public"]["Tables"] extends { lessons: { Row: infer R } }
+  ? R & { roteiro_audio?: string | null; audio_url?: string | null }
+  : LessonRow;
 export type Question = Database["public"]["Tables"]["cespe_questions"]["Row"];
 export const CTB_URL =
   "https://raw.githubusercontent.com/ctresb/leis/main/federal/leis-ordinarias/1997/lei-9503-1997-09-23.md";
@@ -83,4 +98,24 @@ export function normalizeLessonMarkdown(text: string) {
   return text.replace(/^([ \t]*\|[^\n]+)$/gm, (line) =>
     /\|[ \t]+\|[ \t]*:?-{3}/.test(line) ? line.replace(/\|[ \t]+\|/g, "|\n|") : line,
   );
+}
+
+/** Strip Markdown, tables, asterisks, and currency/LaTeX delimiters for spoken TTS scripts. */
+export function sanitizeAudioScript(text: string) {
+  return text
+    .replace(/```[\s\S]*?```/g, " ")
+    .replace(/\|[^\n]*\|/g, " ")
+    .replace(/^#{1,6}\s+/gm, "")
+    .replace(/[*_`~>$]/g, "")
+    .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+    .replace(/\r?\n{3,}/g, "\n\n")
+    .replace(/[ \t]{2,}/g, " ")
+    .trim();
+}
+
+/** Estimate spoken duration in seconds for Brazilian Portuguese (~140 wpm at 1x). */
+export function estimateAudioDurationSeconds(text: string) {
+  const words = sanitizeAudioScript(text).split(/\s+/).filter(Boolean).length;
+  if (!words) return 0;
+  return Math.max(15, Math.round((words / 140) * 60));
 }

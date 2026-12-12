@@ -7,6 +7,8 @@ import {
   studyDay,
   ROMANS,
   normalizeLessonMarkdown,
+  sanitizeAudioScript,
+  estimateAudioDurationSeconds,
 } from "@/lib/study";
 describe("CTB study rules", () => {
   it("restores comparison-table rows without changing ordinary legal text", () => {
@@ -71,5 +73,12 @@ describe("CTB study rules", () => {
     expect(studyDay(5)).toEqual({ week: 1, weekday: "Sexta-feira" });
     expect(studyDay(6)).toEqual({ week: 2, weekday: "Segunda-feira" });
     expect(studyDay(20)).toEqual({ week: 4, weekday: "Sexta-feira" });
+  });
+  it("strips markdown, tables and asterisks from audio scripts and estimates duration", () => {
+    const raw =
+      "## Resumo\n**Atenção** futuro PRF!\n| Col | Val |\n|---|---|\nRegra principal do artigo primeiro.";
+    expect(sanitizeAudioScript(raw)).toBe("Resumo\nAtenção futuro PRF!\nRegra principal do artigo primeiro.");
+    expect(estimateAudioDurationSeconds("")).toBe(0);
+    expect(estimateAudioDurationSeconds(Array(280).fill("palavra").join(" "))).toBe(120);
   });
 });

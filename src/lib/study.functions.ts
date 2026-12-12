@@ -314,6 +314,7 @@ export const generateBatch = createServerFn({ method: "POST" })
         .update({
           is_complete: true,
           diagrams: result.diagrams ?? [],
+          roteiro_audio: result.roteiro_audio ?? "",
           generated_at: new Date().toISOString(),
         })
         .eq("id", lesson.id);
@@ -372,4 +373,58 @@ export const completeChapter = createServerFn({ method: "POST" })
       await scheduleChapterReviews(context.userId, chapter, new Date(), data.timeZone);
     }
     return { error: error ? "Não foi possível salvar seu progresso." : null };
+  });
+
+export const regenerateLessonAudioScript = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator(z.object({ day: z.number().int().min(1).max(20) }))
+  .handler(async ({ data, context }) => {
+    try {
+      const { data: chapter } = await context.supabase
+        .from("ctb_chapters")
+        .select("id,title,raw_markdown_text")
+        .eq("user_id", context.userId)
+        .eq("day_number", data.day)
+        .maybeSingle();
+      if (!chapter?.raw_markdown_text) {
+        return { error: "Atualize o CTB antes de gerar o áudio da aula." };
+      }
+      const { data: lesson } = await context.supabase
+        .from("lessons")
+        .select("id,is_complete")
+        .eq("chapter_id", chapter.id)
+        .maybeSingle();
+      if (!lesson?.is_complete) {
+        return { error: "Conclua a geração da aula antes de gerar o roteiro em áudio." };
+      }
+      const { data: materials } = await context.supabase
+        .from("reference_materials")
+        .select("title,extracted_text")
+        .order("created_at", { ascending: false })
+        .limit(8);
+      const references = (materials ?? [])
+        .map((m) => `${m.title}\n${m.extracted_text.slice(0, 15000)}`)
+        .join("\n\n");
+      const { generateGemini } = await import("./gemini.server");
+      const result = await generateGemini({
+        kind: "audio_script",
+        title: chapter.title,
+        articles: [],
+        references,
+        first: false,
+        source: chapter.raw_markdown_text,
+      });
+      const roteiro = result.roteiro_audio ?? "";
+      const { error } = await context.supabase
+        .from("lessons")
+        .update({ roteiro_audio: roteiro, audio_url: null })
+        .eq("id", lesson.id);
+      if (error) throw new Error();
+      return { error: null, roteiro_audio: roteiro };
+    } catch (e) {
+      console.error("Audio script generation failed", e instanceof Error ? e.message : "unknown");
+      return {
+        error: "Não foi possível gerar o roteiro em áudio agora. Tente novamente em instantes.",
+      };
+    }
   });

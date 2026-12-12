@@ -4,6 +4,7 @@ import { useRef, useState, useEffect } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { LessonMarkdown } from "@/components/study/lesson-markdown";
+import { LessonAudioPlayer } from "@/components/study/lesson-audio-player";
 import { lessonMaps } from "@/lib/mindmap";
 import { prepareLessonMaps } from "@/lib/mindmap.functions";
 import {
@@ -30,6 +31,7 @@ import {
   generateBatch,
   completeChapter,
   saveAnswer,
+  regenerateLessonAudioScript,
 } from "@/lib/study.functions";
 import { scoreAnswers, type Question, type Diagram } from "@/lib/study";
 import {
@@ -114,6 +116,17 @@ function LessonPage() {
     }
   }
   const syncing = useMutation({ mutationFn: sync });
+  const regenerateAudio = useServerFn(regenerateLessonAudioScript);
+  const audioRegeneration = useMutation({ mutationFn: regenerateAudio });
+  async function handleRegenerateAudio() {
+    const result = await audioRegeneration.mutateAsync({ data: { day } });
+    if (result.error) {
+      toast.error(result.error);
+      return;
+    }
+    await queryClient.invalidateQueries({ queryKey: ["lesson", session?.user.id, day] });
+    toast.success("Roteiro em áudio atualizado!");
+  }
   const completing = useMutation({
     mutationFn: complete,
     onSuccess: (r) => {
@@ -374,6 +387,14 @@ function LessonPage() {
         <>
           {tab === "lesson" && (
             <>
+              <LessonAudioPlayer
+                chapterTitle={chapter.title}
+                dayNumber={day}
+                roteiroAudio={(lesson as { roteiro_audio?: string | null }).roteiro_audio}
+                audioUrl={(lesson as { audio_url?: string | null }).audio_url}
+                onRegenerate={handleRegenerateAudio}
+                regenerating={audioRegeneration.isPending}
+              />
               <div className="panel lesson-content">
                 <div className="markdown">
                   <LessonMarkdown text={lesson.content_markdown} lessonId={lesson.id} />
