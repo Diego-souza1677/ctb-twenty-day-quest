@@ -1,12 +1,17 @@
-import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+import {
+  createContext,
+  useContext,
+  useEffect,
+  useState,
+  type FormEvent,
+  type ReactNode,
+} from "react";
 import type { Session } from "@supabase/supabase-js";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import * as Dialog from "@radix-ui/react-dialog";
 import { X, BookOpen, ShieldCheck } from "lucide-react";
-import { LovableMark } from "@lovable.dev/cloud-auth-js/react";
 import { supabase } from "@/integrations/supabase/client";
-import { lovable } from "@/integrations/lovable";
 import { getStudy } from "@/lib/study.functions";
 import { toast } from "sonner";
 const Context = createContext<{
@@ -50,15 +55,38 @@ export function StudyProvider({ children }: { children: ReactNode }) {
     enabled: ready && !!session,
     retry: false,
   });
-  async function login(provider: "google" | "lovable") {
+  const [mode, setMode] = useState<"signin" | "signup">("signin");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
+  async function google() {
+    setBusy(true);
+    const { error } = await supabase.auth.signInWithOAuth({
+      provider: "google",
+      options: { redirectTo: window.location.origin },
+    });
+    if (error) toast.error("O acesso com Google ainda não está disponível. Use seu e-mail.");
+    setBusy(false);
+  }
+  async function submitEmail(e: FormEvent) {
+    e.preventDefault();
     setBusy(true);
     try {
-      const result = await lovable.auth.signInWithOAuth(provider, {
-        redirect_uri: window.location.origin,
-      });
-      if (result.error) toast.error("Não foi possível entrar. Tente novamente.");
-    } catch {
-      toast.error("Não foi possível entrar. Tente novamente.");
+      if (mode === "signup") {
+        const { data, error } = await supabase.auth.signUp({
+          email,
+          password,
+          options: { emailRedirectTo: window.location.origin },
+        });
+        if (error)
+          toast.error(
+            "Não foi possível criar a conta. Confira o e-mail e use uma senha de 6+ caracteres.",
+          );
+        else if (!data.session)
+          toast.success("Conta criada! Confirme pelo link enviado ao seu e-mail.");
+      } else {
+        const { error } = await supabase.auth.signInWithPassword({ email, password });
+        if (error) toast.error("E-mail ou senha incorretos.");
+      }
     } finally {
       setBusy(false);
     }
@@ -91,7 +119,7 @@ export function StudyProvider({ children }: { children: ReactNode }) {
             <Dialog.Description>
               Entre para salvar seu progresso, preparar aulas completas e estudar de onde parou.
             </Dialog.Description>
-            <button className="google-button" disabled={busy} onClick={() => login("google")}>
+            <button className="google-button" disabled={busy} onClick={() => void google()}>
               <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24">
                 <path
                   fill="#4285F4"
@@ -112,14 +140,39 @@ export function StudyProvider({ children }: { children: ReactNode }) {
               </svg>
               Continuar com Google
             </button>
-            <button
-              className="button secondary auth-button"
-              disabled={busy}
-              onClick={() => login("lovable")}
-            >
-              <LovableMark className="size-[18px]" />
-              Continuar com Lovable
-            </button>
+            <form className="auth-form" onSubmit={(e) => void submitEmail(e)}>
+              <label>
+                E-mail
+                <input
+                  type="email"
+                  required
+                  autoComplete="email"
+                  value={email}
+                  onChange={(e) => setEmail(e.target.value)}
+                />
+              </label>
+              <label>
+                Senha
+                <input
+                  type="password"
+                  required
+                  minLength={6}
+                  autoComplete={mode === "signup" ? "new-password" : "current-password"}
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                />
+              </label>
+              <button className="button primary auth-button" disabled={busy}>
+                {mode === "signup" ? "Criar conta" : "Entrar"}
+              </button>
+              <button
+                type="button"
+                className="auth-switch"
+                onClick={() => setMode(mode === "signup" ? "signin" : "signup")}
+              >
+                {mode === "signup" ? "Já tenho conta — entrar" : "Não tem conta? Criar conta"}
+              </button>
+            </form>
             <div className="auth-note">
               <ShieldCheck size={14} /> Suas aulas e seu progresso são privados.
             </div>
