@@ -7,7 +7,30 @@ const words = (max: number, chars = max * 12) =>
     .min(1)
     .max(chars)
     .refine((s) => s.split(/\s+/).length <= max);
+export const mapCategories = {
+  concept: "CONCEITO",
+  rule: "REGRA GERAL",
+  exception: "EXCEÇÃO",
+  condition: "CONDIÇÃO",
+  deadline: "PRAZO",
+  competence: "COMPETÊNCIA",
+  example: "EXEMPLO PRÁTICO",
+  attention: "ATENÇÃO",
+  trap: "PEGADINHA CEBRASPE",
+  difference: "DIFERENÇA ENTRE CONCEITOS",
+} as const;
+export const mapPointSchema = z.object({
+  category: z.enum(["concept", "rule", "exception", "condition", "deadline", "competence", "example", "attention", "trap", "difference"]),
+  text: z.string().trim().min(15).max(650),
+  reference: z.string().trim().min(6).max(120),
+  article_id: z.string().regex(/^\d+(?:-[A-Z]+)?$/),
+  source_quote: z.string().trim().min(15).max(700),
+  source_type: z.enum(["law", "lesson"]),
+});
+export type MapPoint = z.infer<typeof mapPointSchema>;
 export const mindmapSchema = z.object({
+  version: z.literal(2).optional(),
+  quality: z.object({ source_hash: z.string().length(64), reviewed_at: z.string(), review: z.literal("ai-assisted") }).optional(),
   title: z.string().trim().min(3).max(120),
   article_ids: z
     .array(z.string().regex(/^\d+(?:-[A-Z]+)?$/))
@@ -15,22 +38,33 @@ export const mindmapSchema = z.object({
     .max(5)
     .optional(),
   central_node: z.object({
-    label: words(7, 60),
+    label: words(12, 100),
     icon_name: z.string().max(40),
-    subtitle: words(12, 90),
+    subtitle: words(24, 180),
   }),
   branches: z
     .array(
       z.object({
         color: z.enum(["navy", "gold", "emerald", "crimson", "sky"]),
         icon: z.string().max(40),
-        title: words(4),
-        mnemonic_hook: words(14, 100),
-        leaves: z.array(words(8)).min(2).max(4),
+        title: words(12, 100),
+        mnemonic_hook: words(35, 250),
+        leaves: z.array(z.string().trim().min(1).max(650)).max(12),
+        subbranches: z.array(z.object({
+          title: words(16, 140),
+          points: z.array(mapPointSchema).min(1).max(12),
+        })).min(1).max(12).optional(),
       }),
     )
-    .min(3)
-    .max(6),
+    .min(1)
+    .max(24),
+}).superRefine((map, ctx) => {
+  if (map.version === 2 && (!map.article_ids?.length || map.branches.some((b) => !b.subbranches?.length || b.leaves.length))) {
+    ctx.addIssue({ code: "custom", message: "Deep maps require referenced subbranches, not legacy leaves." });
+  }
+  if (map.version !== 2 && map.branches.some((b) => b.leaves.length < 2)) {
+    ctx.addIssue({ code: "custom", message: "Legacy branches require at least two leaves." });
+  }
 });
 export type MindMap = z.infer<typeof mindmapSchema>;
 export type LessonPart =
@@ -100,4 +134,19 @@ export function wrapMapText(text: string, width: number) {
   }
   if (line) lines.push(line);
   return lines;
+}
+
+/** Retrieve complete selected-lesson article explanations; never truncate a source silently. */
+export function lessonArticleContext(text: string, ids: string[]) {
+  const plain = lessonTextOnly(text);
+  const sections = [...plain.matchAll(/^## Art\.\s*(\d+(?:-[A-Z]+)?)[^\n]*\n/gm)];
+  return sections.flatMap((match, i) => {
+    if (!ids.includes(match[1] ?? "")) return [];
+    const start = match.index ?? 0;
+    return [plain.slice(start, sections[i + 1]?.index ?? plain.length)];
+  }).join("\n\n");
+}
+
+export function mapPoints(map: MindMap) {
+  return map.branches.flatMap((b) => b.subbranches?.flatMap((s) => s.points) ?? []);
 }
