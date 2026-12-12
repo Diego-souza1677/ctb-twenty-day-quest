@@ -4122,3 +4122,18 @@ svg {
   .bank-card, .bank-panel, .review-sections > .panel { padding: 18px 20px; }
   .block-list li a { font-weight: 600; color: var(--primary); }
 }
+
+@media screen {
+  .bank-subject { display: grid; gap: 6px; margin: 16px 0; color: var(--muted-foreground); font-size: 13px; }
+  .bank-subject select { width: 100%; min-width: 0; border: 1px solid var(--border); border-radius: 8px; padding: 10px; background: var(--card); color: var(--foreground); }
+  .origin-badge { display: inline-block; border-radius: 999px; padding: 6px 12px; font-size: 12px; font-weight: 700; }
+  .origin-badge.official { background: var(--navy); color: var(--prf-gold); }
+  .origin-badge.generated { background: var(--amber-pill); color: var(--amber-pill-ink); border: 1px solid var(--amber-pill-border); }
+  .origin-results { padding: 24px; margin-bottom: 20px; }
+}
+@media screen {
+  .question-meta > span.origin-badge.generated { background: var(--amber-pill); color: var(--amber-pill-ink); border-color: var(--amber-pill-border); }
+}
+@media screen {
+  .block-nav .button:disabled { color: var(--muted-foreground); background: var(--card); border-color: var(--border); opacity: .65; }
+}

@@ -49,3 +49,8 @@ use the editor.
 - Bank blocks, block answers, review schedules and review answers are written only by verified server handlers (students have SELECT-only RLS) so scores cannot be edited from the browser.
 - Reviews are unique per student/chapter/stage; due times are absolute and "today" is computed in the student's time zone.
 - Diagnosis aggregates every saved attempt (lessons, official, bank, reviews) and never deletes earlier results.
+
+- Keep hybrid assembly in hybrid.server.ts with client-safe validators in hybrid.ts; persisted per-block leases and one small batch per call make generation resumable without duplicate blocks.
+- Treat generated: identifiers as internal only, never Quest IDs; every official fetch/read filters origin so AI practice cannot become a provider item.
+- Read protected bank keys and corrections only in authenticated owner-scoped server helpers; unfinished blocks redact all legal evidence and every alternate reveal path checks active membership.
+- Compare the stored chapter to the official Câmara CTB before hybrid generation; deterministic citation checks plus an independent semantic review reject unsupported items rather than certify law.

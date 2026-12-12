@@ -172,12 +172,13 @@ export async function ensureOfficialKey(id: string, userId: string) {
   const { supabaseAdmin: admin } = await import("@/integrations/supabase/client.server");
   const { data: q } = await admin
     .from("official_questions")
-    .select("id,quest_api_id,gabarito")
+    .select("id,quest_api_id,gabarito,origin")
     .eq("id", id)
     .eq("user_id", userId)
     .single();
   if (!q) throw new Error("Questão não encontrada.");
   if (q.gabarito === "C" || q.gabarito === "E") return q.gabarito;
+  if (q.origin === "generated") throw new Error("A questão inédita não tem gabarito validado.");
   const body = z
     .object({ data: z.object({ gabarito: z.enum(["C", "E"]) }) })
     .parse(await questRequest(`/questoes/${encodeURIComponent(q.quest_api_id)}/gabarito`));

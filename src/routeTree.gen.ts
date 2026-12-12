@@ -17,6 +17,7 @@ import { Route as MateriaisRouteImport } from './routes/materiais'
 import { Route as QuestoesRouteImport } from './routes/questoes'
 import { Route as RevisoesRouteImport } from './routes/revisoes'
 import { Route as AulaDiaRouteImport } from './routes/aula.$dia'
+import { Route as QuestoesIndexRouteImport } from './routes/questoes.index'
 import { Route as QuestoesBlocoRouteImport } from './routes/questoes.$bloco'
 import { Route as RevisaoIdRouteImport } from './routes/revisao.$id'
 
@@ -60,6 +61,11 @@ const AulaDiaRoute = AulaDiaRouteImport.update({
   path: '/aula/$dia',
   getParentRoute: () => rootRouteImport,
 } as any)
+const QuestoesIndexRoute = QuestoesIndexRouteImport.update({
+  id: '/',
+  path: '/',
+  getParentRoute: () => QuestoesRoute,
+} as any)
 const QuestoesBlocoRoute = QuestoesBlocoRouteImport.update({
   id: '/$bloco',
   path: '/$bloco',
@@ -82,6 +88,7 @@ export interface FileRoutesByFullPath {
   '/aula/$dia': typeof AulaDiaRoute
   '/questoes/$bloco': typeof QuestoesBlocoRoute
   '/revisao/$id': typeof RevisaoIdRoute
+  '/questoes/': typeof QuestoesIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -89,11 +96,11 @@ export interface FileRoutesByTo {
   '/cronograma': typeof CronogramaRoute
   '/desempenho': typeof DesempenhoRoute
   '/materiais': typeof MateriaisRoute
-  '/questoes': typeof QuestoesRouteWithChildren
   '/revisoes': typeof RevisoesRoute
   '/aula/$dia': typeof AulaDiaRoute
   '/questoes/$bloco': typeof QuestoesBlocoRoute
   '/revisao/$id': typeof RevisaoIdRoute
+  '/questoes': typeof QuestoesIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -107,6 +114,7 @@ export interface FileRoutesById {
   '/aula/$dia': typeof AulaDiaRoute
   '/questoes/$bloco': typeof QuestoesBlocoRoute
   '/revisao/$id': typeof RevisaoIdRoute
+  '/questoes/': typeof QuestoesIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -121,6 +129,7 @@ export interface FileRouteTypes {
     | '/aula/$dia'
     | '/questoes/$bloco'
     | '/revisao/$id'
+    | '/questoes/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -128,11 +137,11 @@ export interface FileRouteTypes {
     | '/cronograma'
     | '/desempenho'
     | '/materiais'
-    | '/questoes'
     | '/revisoes'
     | '/aula/$dia'
     | '/questoes/$bloco'
     | '/revisao/$id'
+    | '/questoes'
   id:
     | '__root__'
     | '/'
@@ -145,6 +154,7 @@ export interface FileRouteTypes {
     | '/aula/$dia'
     | '/questoes/$bloco'
     | '/revisao/$id'
+    | '/questoes/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -217,6 +227,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AulaDiaRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/questoes/': {
+      id: '/questoes/'
+      path: '/'
+      fullPath: '/questoes/'
+      preLoaderRoute: typeof QuestoesIndexRouteImport
+      parentRoute: typeof QuestoesRoute
+    }
     '/questoes/$bloco': {
       id: '/questoes/$bloco'
       path: '/$bloco'
@@ -236,10 +253,12 @@ declare module '@tanstack/react-router' {
 
 interface QuestoesRouteChildren {
   QuestoesBlocoRoute: typeof QuestoesBlocoRoute
+  QuestoesIndexRoute: typeof QuestoesIndexRoute
 }
 
 const QuestoesRouteChildren: QuestoesRouteChildren = {
   QuestoesBlocoRoute: QuestoesBlocoRoute,
+  QuestoesIndexRoute: QuestoesIndexRoute,
 }
 
 const QuestoesRouteWithChildren = QuestoesRoute._addFileChildren(

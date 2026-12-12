@@ -43,6 +43,21 @@ export function Diagnosis() {
           mantidos.
         </p>
       </div>
+      <div className="panel origin-results">
+        <h2>Aproveitamento por origem</h2>
+        {d.byOrigin.map((r) => (
+          <p key={r.name}>
+            <strong>
+              {r.name === "official" ? "Oficiais — CEBRASPE" : "Inéditas — Estilo CEBRASPE"}
+            </strong>{" "}
+            · {r.correct}/{r.total} acertos · {r.accuracy}%
+          </p>
+        ))}
+        <p className="muted">
+          As duas origens contribuem para o diagnóstico geral. Inéditas incluem a prática das aulas
+          e revisões.
+        </p>
+      </div>
       <div className="panel">
         <h2>Evolução histórica</h2>
         <div className="history-chart" role="img" aria-label="Aproveitamento acumulado por dia">

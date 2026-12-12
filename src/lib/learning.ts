@@ -57,6 +57,7 @@ export function reviewBucket(
 }
 export type AnswerRecord = {
   chapter: number;
+  origin?: "official" | "generated";
   subject: string;
   correct: boolean;
   at: string;
@@ -96,6 +97,7 @@ export function diagnose(records: AnswerRecord[], timeZone = "America/Sao_Paulo"
     wrong: records.length - correct,
     accuracy,
     level: classify(accuracy),
+    byOrigin: group((r) => r.origin ?? "generated"),
     byChapter,
     bySubject,
     history,

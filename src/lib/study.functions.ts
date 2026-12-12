@@ -30,6 +30,9 @@ export const getCatalog = createServerFn({ method: "GET" }).handler(async () => 
 export const getStudy = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
   .handler(async ({ context }) => {
+    const { supabaseAdmin: admin } = await import("@/integrations/supabase/client.server");
+    const { lockedQuestionIds } = await import("./hybrid.server");
+    const locked = await lockedQuestionIds(context.userId);
     const [chapters, lessons, materials, questions, answers, officialQuestions, officialAnswers] =
       await Promise.all([
         context.supabase
@@ -49,9 +52,11 @@ export const getStudy = createServerFn({ method: "GET" })
           .limit(100),
         context.supabase.from("cespe_questions").select("id,is_correct").limit(300),
         context.supabase.from("question_answers").select("question_id,answer").limit(300),
-        context.supabase
+        admin
           .from("official_questions")
           .select("id,gabarito")
+          .eq("user_id", context.userId)
+          .eq("origin", "official")
           .in("prova_ano", ["2026", "2025", "2024"])
           .not("gabarito", "is", null)
           .limit(500),
@@ -69,10 +74,12 @@ export const getStudy = createServerFn({ method: "GET" })
       materials: materials.data ?? [],
       questions: [
         ...(questions.data ?? []),
-        ...(officialQuestions.data ?? []).map((q) => ({
-          id: q.id,
-          is_correct: q.gabarito === "C",
-        })),
+        ...(officialQuestions.data ?? [])
+          .filter((q) => !locked.has(q.id))
+          .map((q) => ({
+            id: q.id,
+            is_correct: q.gabarito === "C",
+          })),
       ],
       answers: [...(answers.data ?? []), ...(officialAnswers.data ?? [])],
     };

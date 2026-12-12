@@ -9,9 +9,14 @@ import { useStudy } from "@/components/study/study-provider";
 import { OfficialContent } from "@/components/study/official-practice";
 import { getBlock, answerBlockItem, finishBlock } from "@/lib/learning.functions";
 import { answerOfficialQuestion } from "@/lib/quest.functions";
+import { originLabel } from "@/lib/hybrid";
 import { LEVEL_LABEL, type Level } from "@/lib/learning";
 export const Route = createFileRoute("/questoes/$bloco")({
-  head: () => pageMeta("Bloco de questões", "Resolva um bloco de questões oficiais CEBRASPE."),
+  head: () =>
+    pageMeta(
+      "Bloco de questões",
+      "Resolva um bloco de questões oficiais e inéditas no estilo CEBRASPE.",
+    ),
   component: BlockPage,
   errorComponent: RouteError,
 });
@@ -63,7 +68,24 @@ function Runner() {
       </div>
     );
   const { block, items } = query.data;
+  if (block.status === "assembling")
+    return (
+      <div className="panel empty-state">
+        <h1>Seu bloco está em preparação.</h1>
+        <p>
+          {block.total} de 20 questões preparadas. Volte ao banco e escolha o mesmo capítulo,
+          assunto e nível para retomar.
+        </p>
+        <Link to="/questoes" className="button primary">
+          Continuar montagem no banco
+        </Link>
+      </div>
+    );
   const finished = block.status === "finished";
+  const byOrigin = ["official", "generated"].map((origin) => {
+    const subset = items.filter((i) => (i.question?.origin ?? "official") === origin);
+    return { origin, total: subset.length, correct: subset.filter((i) => i.is_correct).length };
+  });
   const answered = items.filter((i) => i.answer !== null).length;
   const head = (
     <div className="page-heading">
@@ -87,6 +109,15 @@ function Runner() {
     return (
       <>
         {head}
+        <div className="panel origin-results">
+          <h2>Resultado por origem</h2>
+          {byOrigin.map((r) => (
+            <p key={r.origin}>
+              <strong>{originLabel(r.origin)}</strong> · {r.correct}/{r.total} acertos ·{" "}
+              {r.total ? Math.round((r.correct / r.total) * 100) : 0}%
+            </p>
+          ))}
+        </div>
         {message && (
           <p className="error-message" role="alert">
             {message}
@@ -100,7 +131,7 @@ function Runner() {
               <div className="question-meta">
                 <span>Questão {i.position}</span>
               </div>
-              <OfficialContent question={q} />
+              <BankContent question={q} />
               <div
                 className={`answer-explanation ${i.is_correct ? "correct" : i.answer === null ? "" : "incorrect"}`}
               >
@@ -111,7 +142,7 @@ function Runner() {
                       ? "Você acertou!"
                       : "Vamos revisar este ponto."}{" "}
                   · Sua resposta: {i.answer === null ? "—" : i.answer ? "Certo" : "Errado"} ·
-                  Gabarito oficial:{" "}
+                  {q.origin === "generated" ? "Gabarito da inédita" : "Gabarito oficial"}:{" "}
                   {q.gabarito === "C" ? "Certo" : q.gabarito === "E" ? "Errado" : "—"}
                 </strong>
                 <h4>Base legal</h4>
@@ -150,7 +181,7 @@ function Runner() {
       )}
       {item && q && (
         <div className="panel question-card">
-          <OfficialContent question={q} />
+          <BankContent question={q} />
           <div className="question-choices">
             {[true, false].map((v) => (
               <button
@@ -194,20 +225,41 @@ function Runner() {
         ) : (
           <button
             className="button primary"
-            disabled={finish.isPending}
-            onClick={() => {
-              if (
-                answered < items.length &&
-                !confirm("Há questões sem resposta. Finalizar mesmo assim?")
-              )
-                return;
-              finish.mutate({ data: { id: bloco } });
-            }}
+            disabled={finish.isPending || answer.isPending || (block.hybrid && answered !== 20)}
+            onClick={() => finish.mutate({ data: { id: bloco } })}
           >
             {finish.isPending ? "Conferindo gabaritos…" : "Finalizar bloco"}
           </button>
         )}
       </div>
+    </>
+  );
+}
+
+function BankContent({
+  question,
+}: {
+  question: NonNullable<
+    NonNullable<Awaited<ReturnType<typeof getBlock>>>["items"][number]["question"]
+  >;
+}) {
+  if (question.origin !== "generated")
+    return (
+      <>
+        <span className="origin-badge official">{originLabel("official")}</span>
+        <OfficialContent question={question} />
+      </>
+    );
+  return (
+    <>
+      <div className="question-meta">
+        <span className="origin-badge generated">{originLabel("generated")}</span>
+      </div>
+      <p className="muted">
+        {question.assunto} · {LEVEL_LABEL[question.nivel as Level]} · Produzida pelo Gemini, não
+        aplicada em prova oficial.
+      </p>
+      <p className="question-statement">{question.enunciado_html}</p>
     </>
   );
 }

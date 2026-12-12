@@ -13,6 +13,9 @@ export const getOfficialPractice = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
   .inputValidator(dayInput)
   .handler(async ({ data, context }) => {
+    const { supabaseAdmin: admin } = await import("@/integrations/supabase/client.server");
+    const { lockedQuestionIds } = await import("./hybrid.server");
+    const locked = await lockedQuestionIds(context.userId);
     const { data: chapter } = await context.supabase
       .from("ctb_chapters")
       .select("id")
@@ -20,10 +23,12 @@ export const getOfficialPractice = createServerFn({ method: "GET" })
       .eq("day_number", data.day)
       .maybeSingle();
     if (!chapter) return { questions: [], answers: [] };
-    const { data: questions, error } = await context.supabase
+    const { data: questions, error } = await admin
       .from("official_questions")
       .select("*")
       .eq("chapter_id", chapter.id)
+      .eq("user_id", context.userId)
+      .eq("origin", "official")
       .in("prova_ano", RECENT_EXAM_YEARS)
       .order("prova_ano", { ascending: false })
       .order("created_at")
@@ -39,7 +44,10 @@ export const getOfficialPractice = createServerFn({ method: "GET" })
       );
     if (answerError) throw new Error("Não foi possível carregar suas respostas oficiais.");
     const { officialDto } = await import("./quest.server");
-    return { questions: (questions ?? []).map(officialDto), answers: answers ?? [] };
+    return {
+      questions: (questions ?? []).filter((q) => !locked.has(q.id)).map(officialDto),
+      answers: answers ?? [],
+    };
   });
 export const getQuestSubjects = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
@@ -81,6 +89,7 @@ export const fetchOfficialQuestions = createServerFn({ method: "POST" })
         .from("official_questions")
         .select("id")
         .eq("chapter_id", chapter.id)
+        .eq("origin", "official")
         .in("prova_ano", RECENT_EXAM_YEARS)
         .eq("materia", data.materia);
       if (data.assunto) cachedQuery = cachedQuery.eq("assunto", data.assunto);
@@ -194,18 +203,21 @@ export const answerOfficialQuestion = createServerFn({ method: "POST" })
   )
   .handler(async ({ data, context }) => {
     try {
-      const { data: q, error } = await context.supabase
+      const { supabaseAdmin: admin } = await import("@/integrations/supabase/client.server");
+      const { lockedQuestionIds } = await import("./hybrid.server");
+      if ((await lockedQuestionIds(context.userId)).has(data.id))
+        throw new Error("Conclua o bloco antes de consultar o gabarito e o comentário.");
+      const { data: q, error } = await admin
         .from("official_questions")
         .select("*")
         .eq("id", data.id)
         .eq("user_id", context.userId)
         .single();
       if (error || !q) throw new Error("Questão não encontrada.");
-      if (!RECENT_EXAM_YEARS.includes(q.prova_ano))
+      if (q.origin !== "official" || !RECENT_EXAM_YEARS.includes(q.prova_ano))
         throw new Error("Esta questão não faz parte da prática recente de 2026–2024.");
       const { questRequest, officialCommentary, currentChapterText } =
         await import("./quest.server");
-      const { supabaseAdmin: admin } = await import("@/integrations/supabase/client.server");
       if (data.answer !== undefined) {
         const { error: saveError } = await admin
           .from("official_question_answers")

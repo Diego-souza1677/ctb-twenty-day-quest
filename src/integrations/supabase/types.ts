@@ -187,11 +187,16 @@ export type Database = {
           materia: string
           nivel: string | null
           numero: string
+          origin: string
           prova_ano: string
           prova_banca: string
           prova_cargo: string
           prova_orgao: string
           quest_api_id: string
+          question_fingerprint: string | null
+          source_checked_at: string | null
+          source_hash: string | null
+          source_quotes: NonNullable<Json>
           textos_associados: NonNullable<Json>
           user_id: string
         }
@@ -214,11 +219,16 @@ export type Database = {
           materia?: string
           nivel?: string | null
           numero?: string
+          origin?: string
           prova_ano?: string
           prova_banca?: string
           prova_cargo?: string
           prova_orgao?: string
           quest_api_id: string
+          question_fingerprint?: string | null
+          source_checked_at?: string | null
+          source_hash?: string | null
+          source_quotes?: NonNullable<Json>
           textos_associados?: NonNullable<Json>
           user_id: string
         }
@@ -240,11 +250,16 @@ export type Database = {
           materia?: string
           nivel?: string | null
           numero?: string
+          origin?: string
           prova_ano?: string
           prova_banca?: string
           prova_cargo?: string
           prova_orgao?: string
           quest_api_id?: string
+          question_fingerprint?: string | null
+          source_checked_at?: string | null
+          source_hash?: string | null
+          source_quotes?: NonNullable<Json>
           textos_associados?: NonNullable<Json>
           user_id?: string
         }
@@ -364,39 +379,54 @@ export type Database = {
       }
       question_blocks: {
         Row: {
+          assembly_locked_at: string | null
           chapter_id: string
           correct: number
           created_at: string
           day_number: number
           finished_at: string | null
+          generation_attempts: number
+          hybrid: boolean
           id: string
           level: string
+          official_search_done: boolean
           status: string
+          subject: string
           total: number
           user_id: string
         }
         ComputedFields: never
         Insert: {
+          assembly_locked_at?: string | null
           chapter_id: string
           correct?: number
           created_at?: string
           day_number: number
           finished_at?: string | null
+          generation_attempts?: number
+          hybrid?: boolean
           id?: string
           level: string
+          official_search_done?: boolean
           status?: string
+          subject?: string
           total?: number
           user_id: string
         }
         Update: {
+          assembly_locked_at?: string | null
           chapter_id?: string
           correct?: number
           created_at?: string
           day_number?: number
           finished_at?: string | null
+          generation_attempts?: number
+          hybrid?: boolean
           id?: string
           level?: string
+          official_search_done?: boolean
           status?: string
+          subject?: string
           total?: number
           user_id?: string
         }

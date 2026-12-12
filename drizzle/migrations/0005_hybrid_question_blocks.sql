@@ -1,0 +1,8 @@
+ALTER TABLE public.official_questions ADD COLUMN origin text NOT NULL DEFAULT 'official' CHECK (origin IN ('official','generated')), ADD COLUMN source_quotes jsonb NOT NULL DEFAULT '[]'::jsonb, ADD COLUMN source_hash text, ADD COLUMN source_checked_at timestamptz, ADD COLUMN question_fingerprint text;
+CREATE UNIQUE INDEX generated_question_dedup ON public.official_questions(user_id,chapter_id,nivel,assunto,question_fingerprint) WHERE origin='generated';
+ALTER TABLE public.question_blocks ADD COLUMN hybrid boolean NOT NULL DEFAULT false, ADD COLUMN subject text NOT NULL DEFAULT '', ADD COLUMN official_search_done boolean NOT NULL DEFAULT false, ADD COLUMN generation_attempts integer NOT NULL DEFAULT 0, ADD COLUMN assembly_locked_at timestamptz;
+CREATE UNIQUE INDEX one_hybrid_open_block ON public.question_blocks(user_id,chapter_id,level,subject) WHERE hybrid AND status IN ('assembling','in_progress');
+REVOKE SELECT ON public.official_questions FROM authenticated;
+GRANT SELECT(id,user_id,chapter_id,quest_api_id,numero,enunciado_html,textos_associados,alternativas,prova_orgao,prova_cargo,prova_ano,prova_banca,materia,assunto,anexos,created_at,dificuldade,nivel,origin) ON public.official_questions TO authenticated;
+REVOKE SELECT ON public.question_block_items FROM authenticated;
+GRANT SELECT(id,block_id,user_id,question_id,position,answer) ON public.question_block_items TO authenticated;
