@@ -59,7 +59,7 @@ describe("Gemini lesson maps", () => {
     expect(request.contents[0].parts[0].text).toContain("EXAUSTIVAMENTE");
     expect(fetchMock).toHaveBeenCalledTimes(1);
   });
-  it("rejects output missing an article map rather than saving incomplete coverage", async () => {
+  it("keeps the lesson text and drops maps with incomplete coverage", async () => {
     vi.stubEnv("GEMINI_API_KEY", "test-key-only");
     vi.stubGlobal(
       "fetch",
@@ -89,7 +89,9 @@ describe("Gemini lesson maps", () => {
         ),
     );
     const log = vi.spyOn(console, "error").mockImplementation(() => {});
-    await expect(generateGemini(input)).rejects.toThrow("Generation unavailable");
+    const result = await generateGemini(input);
+    expect(result.articles).toHaveLength(1);
+    expect(result.mindmaps).toEqual([]);
     log.mockRestore();
   });
 });

@@ -2,7 +2,18 @@ import { z } from "zod";
 import { mindmapSchema, validateMapCoverage } from "./mindmap";
 const mapResultSchema = z.object({ mindmaps: z.array(mindmapSchema).min(1).max(5) });
 const articleSchema = z.object({
-  mindmaps: z.array(mindmapSchema).min(1).max(5),
+  // Invalid maps are dropped so a map problem never blocks the lesson text.
+  mindmaps: z
+    .array(z.unknown())
+    .catch([])
+    .transform((maps) =>
+      maps
+        .flatMap((m) => {
+          const r = mindmapSchema.safeParse(m);
+          return r.success ? [r.data] : [];
+        })
+        .slice(0, 5),
+    ),
   strategy: z.string().optional(),
   articles: z.array(z.object({ id: z.string(), explanation: z.string().min(300) })),
 });
@@ -88,10 +99,14 @@ export async function generateGemini(input: Input) {
       if (input.kind === "articles") {
         const parsed = articleSchema.parse(raw);
         if (
+          !parsed.mindmaps.length ||
           !validateMapCoverage(
             parsed.mindmaps,
             input.articles.map((a) => a.id),
-          ) ||
+          )
+        )
+          parsed.mindmaps = [];
+        if (
           parsed.articles.length !== input.articles.length ||
           parsed.articles.some((a, i) => a.id !== input.articles[i]?.id)
         )
