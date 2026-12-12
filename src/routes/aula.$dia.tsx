@@ -3,38 +3,9 @@ import { z } from "zod";
 import { useRef, useState, useEffect } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
-import ReactMarkdown from "react-markdown";
-import remarkGfm from "remark-gfm";
-import type { Components } from "react-markdown";
-import { Children, isValidElement, type ReactNode } from "react";
-
-function plainText(node: ReactNode): string {
-  return Children.toArray(node)
-    .map((child) =>
-      typeof child === "string" || typeof child === "number"
-        ? String(child)
-        : isValidElement<{ children?: ReactNode }>(child)
-          ? plainText(child.props.children)
-          : "",
-    )
-    .join("");
-}
-function calloutClass(node: ReactNode) {
-  const text = plainText(node).trim().toLowerCase();
-  if (text.startsWith("exemplo prático")) return "callout-example";
-  if (text.startsWith("atenção cespe") || text.startsWith("atenção cebraspe"))
-    return "callout-trap";
-  return undefined;
-}
-const calloutTags = ["h2", "h3", "h4", "h5", "p"] as const;
-const lessonComponents: Components = Object.fromEntries(
-  calloutTags.map((Tag) => [
-    Tag,
-    ({ children }: { children?: ReactNode }) => (
-      <Tag className={calloutClass(children)}>{children}</Tag>
-    ),
-  ]),
-);
+import { LessonMarkdown } from "@/components/study/lesson-markdown";
+import { lessonMaps } from "@/lib/mindmap";
+import { prepareLessonMaps } from "@/lib/mindmap.functions";
 import {
   ArrowRight,
   BookOpen,
@@ -60,7 +31,7 @@ import {
   completeChapter,
   saveAnswer,
 } from "@/lib/study.functions";
-import { normalizeLessonMarkdown, scoreAnswers, type Question, type Diagram } from "@/lib/study";
+import { scoreAnswers, type Question, type Diagram } from "@/lib/study";
 import {
   OfficialPractice,
   OfficialContent,
@@ -117,6 +88,31 @@ function LessonPage() {
     retry: false,
   });
   const generation = useMutation({ mutationFn: generate });
+  const prepareMaps = useServerFn(prepareLessonMaps);
+  const mapGeneration = useMutation({ mutationFn: prepareMaps });
+  const [mapsBusy, setMapsBusy] = useState(false);
+  async function addMaps() {
+    setMapsBusy(true);
+    try {
+      for (let i = 0; i < 100; i++) {
+        if (cancel.current) break;
+        const result = await mapGeneration.mutateAsync({ data: { day } });
+        await queryClient.invalidateQueries({ queryKey: ["lesson", session?.user.id, day] });
+        if (result.error) {
+          toast.error(result.error);
+          break;
+        }
+        if (result.done) {
+          toast.success("Mapas mentais preparados!");
+          break;
+        }
+      }
+    } catch {
+      toast.error("Não foi possível continuar. Os mapas preparados estão salvos.");
+    } finally {
+      setMapsBusy(false);
+    }
+  }
   const syncing = useMutation({ mutationFn: sync });
   const completing = useMutation({
     mutationFn: complete,
@@ -159,7 +155,15 @@ function LessonPage() {
         }
       }
       await official.refetch();
-      requestAnimationFrame(() => requestAnimationFrame(() => window.print()));
+      await new Promise<void>((resolve) =>
+        requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
+      );
+      await Promise.all(
+        Array.from(document.querySelectorAll<HTMLImageElement>(".print-handout img")).map((image) =>
+          image.decode(),
+        ),
+      );
+      window.print();
     } catch {
       toast.error("Não foi possível preparar o gabarito completo. Tente novamente.");
     } finally {
@@ -357,9 +361,7 @@ function LessonPage() {
             <div className="panel lesson-content" style={{ marginTop: 22 }}>
               <span className="status started">AULA EM PREPARAÇÃO</span>
               <div className="markdown">
-                <ReactMarkdown remarkPlugins={[remarkGfm]} components={lessonComponents}>
-                  {normalizeLessonMarkdown(lesson.content_markdown)}
-                </ReactMarkdown>
+                <LessonMarkdown text={lesson.content_markdown} lessonId={lesson.id} />
               </div>
             </div>
           )}
@@ -374,9 +376,7 @@ function LessonPage() {
             <>
               <div className="panel lesson-content">
                 <div className="markdown">
-                  <ReactMarkdown remarkPlugins={[remarkGfm]} components={lessonComponents}>
-                    {normalizeLessonMarkdown(lesson.content_markdown)}
-                  </ReactMarkdown>
+                  <LessonMarkdown text={lesson.content_markdown} lessonId={lesson.id} />
                 </div>
               </div>
               <div className="source-notice">
@@ -418,6 +418,28 @@ function LessonPage() {
                   <p>Esquemas para consolidar os pontos-chave deste capítulo.</p>
                 </div>
               </div>
+              <div className="mindmap-prepare">
+                <p>
+                  Mapas ilustrativos por grupo de artigos, com gatilhos de memória e pegadinhas da
+                  banca.
+                </p>
+                <button
+                  type="button"
+                  className="button secondary"
+                  disabled={mapsBusy}
+                  onClick={addMaps}
+                >
+                  <Sparkles size={15} />
+                  {mapsBusy ? "Preparando mapas…" : "Preparar mapas mentais faltantes"}
+                </button>
+                <small>
+                  Usa sua cota Gemini somente nos trechos ainda sem mapas. A aula e suas respostas
+                  são preservadas.
+                </small>
+              </div>
+              {lessonMaps(lesson.content_markdown).length > 0 && (
+                <LessonMarkdown text={lesson.content_markdown} lessonId={lesson.id} mapsOnly />
+              )}
               <Diagrams diagrams={lesson.diagrams} />
             </>
           )}
@@ -443,9 +465,11 @@ function LessonPage() {
           Apostila de estudo gerada com IA. Confira com a legislação vigente antes da prova.
         </p>
         <div className="markdown">
-          <ReactMarkdown remarkPlugins={[remarkGfm]}>
-            {normalizeLessonMarkdown(lesson?.content_markdown ?? "")}
-          </ReactMarkdown>
+          <LessonMarkdown
+            text={lesson?.content_markdown ?? ""}
+            {...(lesson ? { lessonId: lesson.id } : {})}
+            printOnly
+          />
         </div>
         <Diagrams diagrams={lesson?.diagrams ?? []} />
         <section className="print-questions">

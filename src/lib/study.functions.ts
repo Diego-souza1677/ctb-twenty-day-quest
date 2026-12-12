@@ -5,6 +5,7 @@ import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import type { Database } from "@/integrations/supabase/types";
 import { sameLegalEdition } from "./quest";
 import { CTB_URL, splitChapters, articleBatches } from "./study";
+import { serializeMindMaps } from "./mindmap";
 
 export const getCatalog = createServerFn({ method: "GET" }).handler(async () => {
   const key = process.env["SUPABASE_PUBLISHABLE_KEY"]!;
@@ -271,7 +272,8 @@ export const generateBatch = createServerFn({ method: "POST" })
               (a) =>
                 `## Art. ${a.id}\n\n### Base legal\n\n${batch.find((b) => b.id === a.id)?.text ?? ""}\n\n${a.explanation}\n\n`,
             )
-            .join("");
+            .join("") +
+          serializeMindMaps(result.mindmaps ?? []);
         const { error } = await context.supabase
           .from("lessons")
           .update({ content_markdown: content, completed_batches: lesson.completed_batches + 1 })

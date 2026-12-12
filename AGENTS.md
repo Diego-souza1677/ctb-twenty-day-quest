@@ -54,3 +54,7 @@ use the editor.
 - Treat generated: identifiers as internal only, never Quest IDs; every official fetch/read filters origin so AI practice cannot become a provider item.
 - Read protected bank keys and corrections only in authenticated owner-scoped server helpers; unfinished blocks redact all legal evidence and every alternate reveal path checks active membership.
 - Compare the stored chapter to the official Câmara CTB before hybrid generation; deterministic citation checks plus an independent semantic review reject unsupported items rather than certify law.
+
+- Keep mind-map schemas/parsing in mindmap.ts and SVG rendering in study components; validate every batch article ID and consume invalid directives so model JSON never reaches readers or review summaries.
+- Print mind maps as fully expanded SVG without foreignObject or rasterization so A4 text and connectors stay crisp.
+- Keep optional illustrations in authenticated mindmap server functions and private owner/lesson/hash storage; a persistent unique request object prevents a second billed generation, including after uncertain failures.

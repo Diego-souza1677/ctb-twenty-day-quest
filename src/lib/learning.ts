@@ -1,3 +1,4 @@
+import { lessonTextOnly } from "./mindmap";
 /** Client-safe rules for the question bank, diagnosis and spaced reviews. */
 export const LEVELS = ["facil", "medio", "dificil"] as const;
 export type Level = (typeof LEVELS)[number];
@@ -106,6 +107,7 @@ export function diagnose(records: AnswerRecord[], timeZone = "America/Sao_Paulo"
 }
 /** Pulls "Atenção CESPE" traps and key-rule lines out of a generated lesson. */
 export function extractReviewPoints(markdown: string) {
+  markdown = lessonTextOnly(markdown);
   const traps: string[] = [],
     rules: string[] = [];
   let mode: "trap" | "rule" | null = null;

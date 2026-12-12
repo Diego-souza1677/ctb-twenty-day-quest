@@ -43,6 +43,13 @@
       "when": 1797041485010,
       "tag": "0005_hybrid_question_blocks",
       "breakpoints": true
+    },
+    {
+      "idx": 6,
+      "version": "7",
+      "when": 1797071928230,
+      "tag": "0006_private_mindmap_illustration_access",
+      "breakpoints": true
     }
   ]
 }

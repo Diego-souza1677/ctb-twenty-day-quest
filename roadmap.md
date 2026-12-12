@@ -1,8 +1,8 @@
-# Sistema híbrido de questões
-- [x] Inspecionar estrutura e preservar provas de 2026–2024.
-- [x] Acrescentar origem e montagem persistente com proteção dos gabaritos.
-- [x] Implementar consulta prioritária, geração e validação jurídica.
-- [x] Atualizar resolução, assunto e diagnóstico por origem.
-- [x] Testar regras, isolamento e fluxo no navegador; verificar geração real.
+# Lesson mind maps
 
-45 tests passed. A real Quest-first run completed a 20-item generated block through Gemini Flash fallback and independent validation. Real block opening and hidden keys were checked without submitting student answers. Mixed-origin completion/results used display-only samples, not saved records. Direct authenticated key/evidence/score reads are denied.
+- [x] Validate and generate maps per article group without changing lesson batches.
+- [x] Render interactive SVG maps in lessons, visual schemes, reviews and A4 printing.
+- [x] Add optional privately cached Gemini illustrations using existing server functions.
+- [x] Verify parsing, coverage, cache behavior, desktop/mobile and print output.
+
+58 tests passed. Desktop/mobile checks used temporary display-only lesson samples; vector A4 output, collapse/full-width/zoom and illustration confirmation were exercised. Live Gemini generation and image-provider availability were not tested; no saved student lessons or answers were changed.

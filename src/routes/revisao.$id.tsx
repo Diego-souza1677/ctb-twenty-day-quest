@@ -2,14 +2,12 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { useState } from "react";
-import ReactMarkdown from "react-markdown";
-import remarkGfm from "remark-gfm";
+import { LessonMarkdown } from "@/components/study/lesson-markdown";
 import { pageMeta, RouteError } from "@/components/study/shared";
 import { SignInGate } from "@/components/study/sign-in-gate";
 import { useStudy } from "@/components/study/study-provider";
 import { getReview, answerReview, completeReview } from "@/lib/learning.functions";
 import { extractReviewPoints } from "@/lib/learning";
-import { normalizeLessonMarkdown } from "@/lib/study";
 export const Route = createFileRoute("/revisao/$id")({
   head: () => pageMeta("Revisão", "Revisão espaçada do capítulo do CTB."),
   component: () => (
@@ -102,9 +100,7 @@ function ReviewPage() {
       <details className="panel">
         <summary>Conteúdo estudado</summary>
         <div className="markdown">
-          <ReactMarkdown remarkPlugins={[remarkGfm]}>
-            {normalizeLessonMarkdown(lesson)}
-          </ReactMarkdown>
+          <LessonMarkdown text={lesson} />
         </div>
       </details>
       <h2>Questões Certo ou Errado</h2>
