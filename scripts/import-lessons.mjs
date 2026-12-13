@@ -12,11 +12,11 @@ import { articleCoverageProblems } from "./lib/article-coverage.mjs";
 
 const TRACKS = new Set(["ctb", "contran"]);
 
-// Spoken words of roteiro_audio (without the [PROF]:/[ALUNO]: tags). CONTRAN modules are full
-// dialogued classes (about 8 to 12 minutes) that walk through the resolution article by article.
+// Spoken words of roteiro_audio (without the [PROF]:/[ALUNO]: tags). Every lesson, CTB or CONTRAN,
+// is a full dialogued class (about 10 to 15 minutes) that walks through the norm article by article.
 const PODCAST_WORDS = {
-  ctb: { min: 400, max: 550 },
-  contran: { min: 1100, max: 1800 },
+  ctb: { min: 1500, max: 2500 },
+  contran: { min: 1500, max: 2500 },
 };
 const CONTRAN_MODULES = 10;
 
@@ -224,8 +224,10 @@ function mindmapSchemaProblems(map) {
  * itself in the text and in the audio. See scripts/lib/article-coverage.mjs for the formats.
  */
 function validateArticleCoverage(item, contentMarkdown, roteiroAudio) {
-  // Mandatory on CONTRAN modules; the finished CTB track is checked only when it declares the list.
-  if (item.track === "ctb" && item.required_articles === undefined) return;
+  // Mandatory on every track: the list names each article and annex of the norm studied.
+  if (!Array.isArray(item.required_articles) || item.required_articles.length === 0) {
+    throw new Error(`Aula ${lessonLabel(item)}: required_articles é obrigatório e lista todos os artigos (e anexos) da norma estudada, como ["1", "2", "165-A", "Anexo I"].`);
+  }
   const { invalid, missingText, missingAudio } = articleCoverageProblems(
     item.required_articles,
     contentMarkdown,
