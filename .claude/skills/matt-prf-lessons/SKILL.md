@@ -79,8 +79,10 @@ O importador grava `content_markdown`, `diagrams` (jsonb), `roteiro_audio`, `aud
 
 Aplique a cada aula:
 
-- **Competência.** Separe o normativo/consultivo (CONTRAN, CETRAN, CONTRANDIFE) do executivo/fiscalizatório (SENATRAN, PRF, DNIT, DETRAN, órgãos municipais), e diga quem julga recursos (JARI na 1ª instância, CETRAN/CONTRANDIFE na 2ª).
-- **Atuação da PRF.** Atribua à PRF só o que o art. 20 dá a ela: advertência por escrito, multa e medidas administrativas. Suspensão e cassação da habilitação ficam com o DETRAN.
+- **Competência.** Separe o normativo/consultivo (CONTRAN, CETRAN, CONTRANDIFE) do executivo/fiscalizatório (SENATRAN, PRF, DNIT, DETRAN, órgãos municipais), e diga quem julga recursos: JARI na 1ª instância; na 2ª, colegiado especial da JARI para penalidade de órgão da União (PRF, DNIT), CETRAN para órgão estadual ou municipal e CONTRANDIFE para o DF (art. 289).
+- **Competência das penalidades.** A PRF aplica advertência por escrito, multa e medidas administrativas (art. 20). Na suspensão do direito de dirigir, separe as duas vias:
+  - **Suspensão por infração específica** (o tipo já prevê a suspensão, como os arts. 165 e 165-A): processo instaurado junto com o da multa e aplicado pelo órgão ou entidade que impôs a multa, inclusive a PRF (art. 261, § 10, Lei nº 14.071/2020).
+  - **Suspensão por acúmulo de pontos e cassação do documento de habilitação:** competência do órgão executivo de trânsito de registro do condutor (DETRAN).
 - **Penalidade × medida administrativa.** Rotule cada consequência como penalidade (art. 256) ou medida administrativa (art. 269). Retenção, remoção e recolhimento são medidas, não penalidades.
 - **Vigência.** Destaque as alterações recentes do CTB (Leis 14.071/2020, 14.229/2021, 14.440/2022, 14.599/2023) e das resoluções do tema, sinalizando o que mudou em relação a provas antigas.
 - **Pegadinhas.** Cada pegadinha mostra a troca exata que a banca faz (prazo, competência, "vedado"/"permitido", exceção) e a versão correta.
