@@ -46,7 +46,7 @@ Cada objeto de aula em `scripts/lessons-batch.json` deve conter os metadados do 
    - **`[ALUNO]`**: co-host concurseiro que faz perguntas práticas, pede exemplos de rodovia e aponta as pegadinhas da banca Cebraspe/CESPE.
    - **Formato estrito:** cada fala em **uma linha própria** (no JSON, separe as falas com `\n`), iniciada **exatamente** por `[PROF]:` ou `[ALUNO]:`. Nenhum outro rótulo, nome ou narrador. Alterne as falas (12 a 20 no total), começando e terminando com `[PROF]:`.
    - **Proibido:** Markdown, asteriscos (`*`), hashtags (`#`), tabelas (`|`), listas com marcadores, emojis, blocos de código ou cifrões (`$`). Prefira números e artigos por extenso ("artigo vinte e nove") para a leitura em voz alta.
-   - **Extensão:** cerca de **3 minutos** em voz alta (**400 a 550 palavras**, sem contar os prefixos).
+   - **Extensão:** na trilha `ctb`, cerca de **3 minutos** (**400 a 550 palavras**); na trilha `contran`, **8 a 12 minutos** (**1.100 a 1.800 palavras**), artigo por artigo. Os prefixos não contam.
    - **Conteúdo:** o diálogo deve cobrir (1) a regra principal vigente (CTB + CONTRAN), (2) uma cena prática de abordagem/fiscalização da PRF na rodovia, e (3) as principais pegadinhas do Cebraspe no tema, levantadas pelo `[ALUNO]` e desmontadas pelo `[PROF]`.
    - **Player:** o app lê `[PROF]` e `[ALUNO]` com duas vozes `pt-BR` distintas (Web Speech API), remove os prefixos da fala e da legenda e mostra quem está falando. Roteiros antigos em texto corrido continuam funcionando (lidos só pela voz do professor). Se `audio_url` tiver um MP3, ele tem prioridade.
    - **Exemplo:**
@@ -138,7 +138,7 @@ Cada objeto de aula em `scripts/lessons-batch.json` deve conter os metadados do 
    - `SUPABASE_SERVICE_ROLE_KEY` (recomendado para operações administrativas com bypass de RLS) **ou** `SUPABASE_PUBLISHABLE_KEY` + `SUPABASE_USER_EMAIL` + `SUPABASE_USER_PASSWORD`.
    - Opcionalmente, `SUPABASE_USER_ID` se houver múltiplos usuários em `ctb_chapters`.
 2. Gere ou atualize `scripts/lessons-batch.json` com o lote desejado (ex.: dias 1 a 5, 6 a 10, 11 a 15, 16 a 20).
-3. Valide o lote inteiro sem gravar nada (inclui os limites do schema de mapas mentais, que o app descartaria em silêncio, e o formato `[PROF]:`/`[ALUNO]:` com 400 a 550 palavras):
+3. Valide o lote inteiro sem gravar nada (inclui os limites do schema de mapas mentais, que o app descartaria em silêncio, o formato `[PROF]:`/`[ALUNO]:` com a extensão da trilha e, quando houver `required_articles`, a citação de cada artigo no texto e no áudio):
 
 ```powershell
 node scripts/import-lessons.mjs --check
@@ -192,7 +192,9 @@ Trilha separada dos 20 dias do CTB, com os 10 módulos de `src/lib/contran.ts` (
 ```
 
 - `module_number` (1 a 10), `title` e `resolutions` substituem `day_number`, `roman_numeral` e `article_range`. Em `article_ids` vão os artigos da resolução.
-- O `--check` exige, por módulo, pelo menos 2.200 palavras de texto fora dos mapas, 1.100 na `explicacao_esquematizada` e 2 tabelas Markdown, e recusa expressões vagas ("dentre outras", "entre outros", "etc.", "conforme critérios da norma", "nos termos da norma", "e assim por diante", "demais casos previstos"). A trilha `ctb` mantém o piso de 800 palavras, sem exigir tabelas.
+- `required_articles` (obrigatório): todos os artigos e anexos da norma, como `["1", "2", "Anexo I"]`; com mais de uma resolução no módulo, prefixe o número dela: `["945:1", "955:1", "955:Anexo"]`. O `--check` falha se qualquer item não estiver citado por si no `content_markdown` ("Art. 5º", "arts. 51 e 52", "Anexo II") e no `roteiro_audio` ("artigo quinto", "artigos cinquenta e um e cinquenta e dois", "anexo dois"). Intervalos ("arts. 1º a 5º") não contam.
+- `roteiro_audio` com 1.100 a 1.800 palavras faladas.
+- O `--check` exige, por módulo, pelo menos 3.000 palavras de texto fora dos mapas, 1.500 na `explicacao_esquematizada` e 2 tabelas Markdown, e recusa expressões vagas ("dentre outras", "entre outros", "etc.", "conforme critérios da norma", "nos termos da norma", "e assim por diante", "demais casos previstos"). A trilha `ctb` mantém o piso de 800 palavras, sem exigir tabelas.
 - Siga a seção **Completude Normativa e Didática Explicativa** da skill `matt-prf-lessons`.
 
 **Comandos.**
@@ -205,4 +207,4 @@ node scripts/generate-podcast-audio.mjs --track contran --modules 1-10
 
 O áudio sai como `contran-N.mp3` (+ `contran-N.cues.json`) no bucket `lesson-audios` e grava `track_lessons.audio_url`.
 
-**Tabela `public.track_lessons`** (crie com uma migração em `supabase/migrations/` aplicada por `npx supabase db push` e depois regenere `src/integrations/supabase/types.ts`, como descrito em `AGENTS.md`): `id uuid pk default gen_random_uuid()`, `track text not null check (track in ('contran'))`, `module_number int not null check (module_number between 1 and 10)`, `title text not null`, `resolutions text not null`, `content_markdown text not null`, `diagrams jsonb not null default '[]'`, `roteiro_audio text`, `audio_url text`, `is_complete boolean not null default false`, `generated_at timestamptz`, `created_at`/`updated_at timestamptz default now()`, `unique (track, module_number)`. RLS ligado, só com SELECT para `anon` e `authenticated`; a escrita fica com a service role do importador.
+**Tabela `public.track_lessons`** (migração `supabase/migrations/20261213120000_track_lessons.sql`, que também concede SELECT a `anon`/`authenticated` e escrita à `service_role`; aplique com `npx supabase db push` e regenere `src/integrations/supabase/types.ts`, como descrito em `AGENTS.md`): `id uuid pk default gen_random_uuid()`, `track text not null check (track in ('contran'))`, `module_number int not null check (module_number between 1 and 10)`, `title text not null`, `resolutions text not null`, `content_markdown text not null`, `diagrams jsonb not null default '[]'`, `roteiro_audio text`, `audio_url text`, `is_complete boolean not null default false`, `generated_at timestamptz`, `created_at`/`updated_at timestamptz default now()`, `unique (track, module_number)`. RLS ligado, só com SELECT para `anon` e `authenticated`; a escrita fica com a service role do importador.

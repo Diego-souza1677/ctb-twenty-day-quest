@@ -8,8 +8,16 @@ import {
   loadEnvFiles,
   normalizeAudioScript,
 } from "./lib/podcast-shared.mjs";
+import { articleCoverageProblems } from "./lib/article-coverage.mjs";
 
 const TRACKS = new Set(["ctb", "contran"]);
+
+// Spoken words of roteiro_audio (without the [PROF]:/[ALUNO]: tags). CONTRAN modules are full
+// dialogued classes (about 8 to 12 minutes) that walk through the resolution article by article.
+const PODCAST_WORDS = {
+  ctb: { min: 400, max: 550 },
+  contran: { min: 1100, max: 1800 },
+};
 const CONTRAN_MODULES = 10;
 
 // Minimum density of content_markdown (words outside the :::mindmap blocks). The CTB floor sits
@@ -17,7 +25,7 @@ const CONTRAN_MODULES = 10;
 // their annexes, so they need a deeper text, a longer explanation and at least one table.
 const DENSITY = {
   ctb: { contentWords: 800, explanationWords: 250, tables: 0 },
-  contran: { contentWords: 2200, explanationWords: 1100, tables: 2 },
+  contran: { contentWords: 3000, explanationWords: 1500, tables: 2 },
 };
 
 // Vague phrases that hide what a resolution actually lists. CONTRAN lessons must enumerate.
@@ -211,6 +219,29 @@ function mindmapSchemaProblems(map) {
   return problems;
 }
 
+/**
+ * Zero omission: every article (and annex) listed in required_articles must be explained by
+ * itself in the text and in the audio. See scripts/lib/article-coverage.mjs for the formats.
+ */
+function validateArticleCoverage(item, contentMarkdown, roteiroAudio) {
+  // Mandatory on CONTRAN modules; the finished CTB track is checked only when it declares the list.
+  if (item.track === "ctb" && item.required_articles === undefined) return;
+  const { invalid, missingText, missingAudio } = articleCoverageProblems(
+    item.required_articles,
+    contentMarkdown,
+    roteiroAudio,
+  );
+  if (invalid.length) {
+    throw new Error(`Aula ${lessonLabel(item)}: required_articles inválido (${invalid.join(", ")}). Use "5", "165-A", "Anexo II" ou, com várias resoluções, "945:5".`);
+  }
+  const problems = [];
+  if (missingText.length) problems.push(`fora do texto: ${missingText.join(", ")}`);
+  if (missingAudio.length) problems.push(`fora do áudio: ${missingAudio.join(", ")}`);
+  if (problems.length) {
+    throw new Error(`Aula ${lessonLabel(item)}: artigos sem explicação própria (${problems.join(" | ")}).`);
+  }
+}
+
 function validatePodcastScript(item, roteiroAudio) {
   const lines = roteiroAudio.split("\n");
   const untagged = lines.find((line) => !/^\[(PROF|ALUNO)\]: \S/.test(line));
@@ -221,8 +252,9 @@ function validatePodcastScript(item, roteiroAudio) {
     throw new Error(`Aula ${lessonLabel(item)}: roteiro_audio precisa de falas do [ALUNO].`);
   }
   const words = countSpokenWords(roteiroAudio);
-  if (words < 400 || words > 550) {
-    throw new Error(`Aula ${lessonLabel(item)}: roteiro_audio tem ${words} palavras (esperado 400 a 550).`);
+  const { min, max } = PODCAST_WORDS[item.track];
+  if (words < min || words > max) {
+    throw new Error(`Aula ${lessonLabel(item)}: roteiro_audio tem ${words} palavras (esperado ${min} a ${max}).`);
   }
 }
 
@@ -249,6 +281,7 @@ function prepareLesson(item) {
   validateVisualStructures(item, contentMarkdown);
   validatePodcastScript(item, roteiroAudio);
   const density = validateDensity(item, contentMarkdown);
+  validateArticleCoverage(item, contentMarkdown, roteiroAudio);
   return { contentMarkdown, roteiroAudio, density };
 }
 
@@ -402,9 +435,11 @@ async function importTrackLessons(client, lessons, prepared) {
       .eq("module_number", item.module_number)
       .maybeSingle();
     if (lookupError) {
-      const hint = /track_lessons/.test(lookupError.message)
-        ? " A tabela public.track_lessons ainda não existe: crie-a com a migração descrita em .agent/workflows/gerar-aulas.md (seção 5)."
-        : "";
+      const hint = /permission denied/i.test(lookupError.message)
+        ? " A tabela existe, mas faltam os GRANTs: aplique supabase/migrations/20261213120000_track_lessons.sql (npx supabase db push ou editor SQL do projeto)."
+        : /track_lessons/.test(lookupError.message)
+          ? " A tabela public.track_lessons ainda não existe: crie-a com supabase/migrations/20261213120000_track_lessons.sql (veja .agent/workflows/gerar-aulas.md, seção 5)."
+          : "";
       throw new Error(`Erro ao consultar track_lessons (${shortLabel(item)}): ${lookupError.message}.${hint}`);
     }
     const audioUrl =
@@ -474,7 +509,7 @@ async function main() {
   if (checkOnly) {
     for (const [i, item] of lessons.entries()) {
       console.log(
-        `[VALIDO] ${shortLabel(item)} (${item.title ?? "-"}) | texto=${prepared[i].density.words} palavras | explicação=${prepared[i].density.explanationWords} | tabelas=${prepared[i].density.tables} | roteiro_audio=${countSpokenWords(prepared[i].roteiroAudio)} palavras | diagrams=${item.diagrams.length} | mindmaps=${(item.mindmaps ?? []).length}`,
+        `[VALIDO] ${shortLabel(item)} (${item.title ?? "-"}) | texto=${prepared[i].density.words} palavras | explicação=${prepared[i].density.explanationWords} | tabelas=${prepared[i].density.tables} | artigos=${item.required_articles?.length ?? "-"} | roteiro_audio=${countSpokenWords(prepared[i].roteiroAudio)} palavras | diagrams=${item.diagrams.length} | mindmaps=${(item.mindmaps ?? []).length}`,
       );
     }
     console.log(`\nLote válido (trilha ${track}): ${lessons.length} aula(s). Nada foi gravado (--check).`);
