@@ -3853,19 +3853,25 @@ svg {
   --muted: var(--secondary);
   --border: oklch(0.869 0.022 252.9);
   --input: var(--border);
-  --primary: oklch(0.24 0.05 257);
+  --primary: oklch(0.363 0.123 259.3);
   --ring: var(--primary);
   --accent: oklch(0.93 0.018 255);
-  --navy-deep: oklch(0.205 0.04 255);
-  --navy: oklch(0.24 0.05 257);
-  --navy-raised: oklch(0.31 0.075 258);
-  --navy-border: oklch(0.34 0.07 252);
-  --navy-ink: oklch(0.985 0.003 250);
-  --navy-muted: oklch(0.78 0.03 252);
-  --prf-gold: oklch(0.769 0.165 70.1);
-  --prf-gold-deep: oklch(0.666 0.157 58.3);
-  --prf-gold-bright: oklch(0.828 0.189 84.4);
-  --on-gold: oklch(0.13 0.03 262);
+  /* Tactical chrome: matte black surfaces (#0B0D10, #131720). */
+  --navy-deep: oklch(0.158 0.007 258.4);
+  --navy-raised: oklch(0.205 0.019 266);
+  --navy-border: oklch(0.3 0.045 259);
+  --navy-ink: oklch(0.955 0.012 88);
+  --navy-muted: oklch(0.76 0.025 85);
+  /* Institutional PRF blue (#0E3A7D, #1652AD): badges, progress, structure. */
+  --navy: oklch(0.363 0.123 259.3);
+  --prf-blue: var(--navy);
+  --prf-blue-bright: oklch(0.457 0.158 259.3);
+  /* Tactical gold (#D4A437, #E5B84B) and stencil cream (#EAE0C8). */
+  --prf-gold: oklch(0.745 0.134 83.9);
+  --prf-gold-deep: oklch(0.672 0.13 80);
+  --prf-gold-bright: oklch(0.803 0.135 86.2);
+  --prf-cream: oklch(0.908 0.034 88.1);
+  --on-gold: oklch(0.158 0.007 258.4);
   --amber-pill: oklch(0.962 0.059 95.6);
   --amber-pill-ink: oklch(0.414 0.112 45.9);
   --amber-pill-border: oklch(0.879 0.169 91.6);
@@ -3879,6 +3885,10 @@ svg {
 @theme inline {
   --color-navy: var(--navy);
   --color-prf-gold: var(--prf-gold);
+  --color-prf-blue: var(--prf-blue);
+  --color-prf-cream: var(--prf-cream);
+  --font-stencil: "Black Ops One", "Barlow Condensed", sans-serif;
+  --font-tactical: "Barlow Condensed", "Inter", sans-serif;
 }
 @media screen {
   .sidebar,
@@ -3890,14 +3900,14 @@ svg {
     --secondary: color-mix(in oklch, var(--navy-ink) 7%, transparent);
     --accent: color-mix(in oklch, var(--navy-ink) 9%, transparent);
     --background: color-mix(in oklch, var(--navy-ink) 5%, transparent);
-    --card: var(--navy);
+    --card: var(--navy-raised);
     --primary: var(--prf-gold);
     --primary-foreground: var(--on-gold);
     color: var(--foreground);
   }
   .sidebar {
-    background: linear-gradient(180deg, var(--navy-deep), var(--navy));
-    border-right-color: var(--navy-border);
+    background: linear-gradient(180deg, var(--navy-deep), var(--navy-raised));
+    border-right-color: color-mix(in oklch, var(--prf-gold) 18%, transparent);
   }
   .topbar {
     background: var(--navy-deep);
@@ -3941,15 +3951,15 @@ svg {
     border-color: color-mix(in oklch, var(--prf-gold) 45%, transparent);
   }
   .sidebar-course {
-    background: linear-gradient(150deg, var(--navy-raised), var(--navy));
-    border-color: var(--navy-border);
+    background: linear-gradient(150deg, var(--navy-raised), var(--navy-deep));
+    border-color: color-mix(in oklch, var(--prf-gold) 30%, transparent);
   }
   .sidebar-course-top,
   .sidebar-progress strong {
     color: var(--prf-gold);
   }
   .progress-track i {
-    background: linear-gradient(90deg, var(--prf-gold-deep), var(--prf-gold-bright));
+    background: linear-gradient(90deg, var(--prf-blue), var(--prf-blue-bright));
   }
   .sidebar .progress-track {
     background: var(--navy-border);
@@ -4831,3 +4841,156 @@ svg {
 .auth-form label { display: grid; gap: 0.3rem; font-size: 0.875rem; font-weight: 600; }
 .auth-form input { border: 1px solid #cbd5e1; border-radius: 0.5rem; padding: 0.6rem 0.75rem; font: inherit; background: #fff; }
 .auth-switch { background: none; border: 0; color: #1e3a8a; font-size: 0.875rem; cursor: pointer; text-decoration: underline; }
+
+/* SEREI-PRF tactical typography: Black Ops One for the logo and badges, Barlow Condensed
+   for section titles and lesson headers. Reading text stays in Inter. Screen only. */
+@media screen {
+  .brand > span {
+    font-family: var(--font-stencil);
+    font-weight: 400;
+    font-size: 21px;
+    letter-spacing: 0.6px;
+    color: var(--prf-cream);
+  }
+  .brand strong {
+    font-weight: 400;
+    color: var(--prf-gold-bright);
+  }
+  .brand small {
+    font-family: var(--font-tactical);
+    font-weight: 700;
+    font-size: 9px;
+    letter-spacing: 2.2px;
+    margin-top: 4px;
+    color: var(--prf-gold);
+  }
+  .brand-mark {
+    background: var(--navy-deep);
+  }
+
+  .workspace-label,
+  .sidebar-days-heading,
+  .sidebar-course-top,
+  .eyebrow,
+  .lesson-audio-eyebrow,
+  .exam-label {
+    font-family: var(--font-tactical);
+    font-weight: 700;
+    letter-spacing: 1.8px;
+    text-transform: uppercase;
+  }
+  .workspace-label,
+  .sidebar-days-heading {
+    font-size: 11px;
+  }
+  .eyebrow,
+  .sidebar-course-top,
+  .lesson-audio-eyebrow {
+    font-size: 11px;
+  }
+
+  .sidebar-course {
+    border-top: 3px solid var(--prf-gold);
+  }
+  .sidebar-course h3 {
+    font-family: var(--font-tactical);
+    font-weight: 800;
+    font-size: 17px;
+    line-height: 1.2;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: var(--prf-cream);
+  }
+  .sidebar-course p {
+    font-style: italic;
+    font-size: 11px;
+    line-height: 1.6;
+    color: var(--navy-muted);
+  }
+  .sidebar-day-title {
+    font-family: var(--font-tactical);
+    font-weight: 700;
+    letter-spacing: 0.6px;
+  }
+
+  .page-heading h1,
+  .lesson-header h1,
+  .next-lesson h2,
+  .section-heading h2,
+  .lesson-audio-title {
+    font-family: var(--font-tactical);
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+  .page-heading h1 {
+    font-size: 34px;
+    line-height: 1.1;
+  }
+  .lesson-header h1 {
+    font-size: 32px;
+    line-height: 1.1;
+    color: var(--prf-blue);
+  }
+  .next-lesson h2 {
+    font-size: 30px;
+    line-height: 1.1;
+  }
+  .section-heading h2 {
+    font-size: 19px;
+    font-weight: 700;
+    color: var(--prf-blue);
+  }
+  .lesson-audio-title {
+    font-size: 17px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+  }
+
+  .stat-number,
+  .nav-count,
+  .next-day,
+  .question-meta > span:first-child,
+  .origin-badge {
+    font-family: var(--font-stencil);
+    font-weight: 400;
+    letter-spacing: 0.8px;
+  }
+  .stat-number {
+    color: var(--prf-blue);
+    letter-spacing: 0.5px;
+  }
+  .stat-number span {
+    font-family: var(--font-sans);
+  }
+  .stat-mini-track i {
+    background: var(--prf-blue-bright);
+  }
+  .question-meta > span:first-child,
+  .origin-badge.official {
+    background: var(--prf-blue);
+    color: var(--prf-gold-bright);
+    border-color: var(--prf-blue);
+  }
+
+  .button.primary {
+    background: var(--prf-gold);
+    color: var(--on-gold);
+    border-color: var(--prf-gold);
+    font-weight: 600;
+    box-shadow: 0 3px 14px color-mix(in oklch, var(--prf-gold) 22%, transparent);
+  }
+  .button.primary:hover {
+    background: var(--prf-gold-bright);
+  }
+
+  .lesson-audio-player {
+    border-color: color-mix(in oklch, var(--prf-blue-bright) 45%, var(--navy-border));
+    border-top-color: var(--prf-gold);
+    box-shadow: 0 10px 28px -14px oklch(0.158 0.007 258.4 / 0.6);
+  }
+  .lesson-audio-badge {
+    background: color-mix(in oklch, var(--prf-blue) 55%, transparent);
+    border-color: color-mix(in oklch, var(--prf-blue-bright) 70%, transparent);
+  }
+}
