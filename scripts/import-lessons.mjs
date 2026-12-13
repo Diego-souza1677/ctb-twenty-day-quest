@@ -9,22 +9,89 @@ import {
   normalizeAudioScript,
 } from "./lib/podcast-shared.mjs";
 
+const TRACKS = new Set(["ctb", "contran"]);
+const CONTRAN_MODULES = 10;
+
+// Minimum density of content_markdown (words outside the :::mindmap blocks). The CTB floor sits
+// below the thinnest CTB lesson already published; CONTRAN modules cover whole resolutions and
+// their annexes, so they need a deeper text, a longer explanation and at least one table.
+const DENSITY = {
+  ctb: { contentWords: 800, explanationWords: 250, tables: 0 },
+  contran: { contentWords: 2200, explanationWords: 1100, tables: 2 },
+};
+
+// Vague phrases that hide what a resolution actually lists. CONTRAN lessons must enumerate.
+const VAGUE_PHRASES = [
+  /dentre outr[ao]s/i,
+  /entre outr[ao]s/i,
+  /conforme crit[ée]rios da norma/i,
+  /nos termos da (norma|resolu[çc][ãa]o)(?! \d)/i,
+  /\betc\.?(?=[\s,;)]|$)/i,
+  /e assim por diante/i,
+  /demais casos previstos/i,
+];
+
+function lessonLabel(item) {
+  if (item.track === "contran") return `do módulo ${item.module_number ?? "?"}`;
+  return `do dia ${item.day_number ?? "?"}`;
+}
+
+function shortLabel(item) {
+  return item.track === "contran" ? `Módulo ${item.module_number ?? "-"}` : `Dia ${item.day_number ?? "-"}`;
+}
+
+function countWords(text) {
+  return String(text ?? "").split(/\s+/).filter(Boolean).length;
+}
+
+function validateDensity(item, contentMarkdown) {
+  const rules = DENSITY[item.track];
+  const prose = contentMarkdown.replace(/:::mindmap[\s\S]*?:::/g, " ");
+  const words = countWords(prose);
+  if (words < rules.contentWords) {
+    throw new Error(`Aula ${lessonLabel(item)} está rasa: content_markdown tem ${words} palavras (mínimo ${rules.contentWords}).`);
+  }
+  const explanation = item.explicacao_esquematizada ?? prose;
+  const explanationWords = countWords(explanation);
+  if (explanationWords < rules.explanationWords) {
+    throw new Error(`Aula ${lessonLabel(item)}: explicacao_esquematizada tem ${explanationWords} palavras (mínimo ${rules.explanationWords}).`);
+  }
+  const tables = (prose.match(/^\|[ :|-]*-[ :|-]*\|\s*$/gm) ?? []).length;
+  if (tables < rules.tables) {
+    throw new Error(`Aula ${lessonLabel(item)}: precisa de pelo menos ${rules.tables} tabela(s) comparativa(s) em Markdown (tem ${tables}).`);
+  }
+  if (item.track === "contran") {
+    for (const pattern of VAGUE_PHRASES) {
+      const hit = prose.match(pattern);
+      if (hit) {
+        throw new Error(`Aula ${lessonLabel(item)}: expressão vaga "${hit[0]}". Enumere todos os casos previstos na resolução.`);
+      }
+    }
+  }
+  return { words, explanationWords, tables };
+}
+
 function assembleContentMarkdown(item) {
   if (typeof item.content_markdown === "string" && item.content_markdown.trim().length > 0) {
     return item.content_markdown.trim();
   }
 
   const sections = [];
-  const headerTitle = item.title
-    ? `# ${item.roman_numeral ? `Capítulo ${item.roman_numeral} — ` : ""}${item.title}`
-    : `# Dia ${item.day_number}`;
+  const headerTitle =
+    item.track === "contran"
+      ? `# Módulo ${String(item.module_number).padStart(2, "0")} — ${item.title ?? "Resoluções CONTRAN"}`
+      : item.title
+        ? `# ${item.roman_numeral ? `Capítulo ${item.roman_numeral} — ` : ""}${item.title}`
+        : `# Dia ${item.day_number}`;
   sections.push(headerTitle);
 
   if (item.alerta_banca) {
     sections.push(`## Raio-X Estratégico e Alerta da Banca (Cebraspe/CESPE)\n\n${item.alerta_banca}`);
   }
   if (item.base_legal_destacada) {
-    sections.push(`## Base Legal Destacada (CTB + Resoluções CONTRAN)\n\n${item.base_legal_destacada}`);
+    const baseHeading =
+      item.track === "contran" ? "Base Legal Destacada (Resoluções CONTRAN + CTB)" : "Base Legal Destacada (CTB + Resoluções CONTRAN)";
+    sections.push(`## ${baseHeading}\n\n${item.base_legal_destacada}`);
   }
   if (item.explicacao_esquematizada) {
     sections.push(`## Explicação Esquematizada\n\n${item.explicacao_esquematizada}`);
@@ -60,13 +127,13 @@ const VALID_MAP_COLORS = new Set(["navy", "gold", "emerald", "crimson", "sky"]);
 function validateVisualStructures(item, contentMarkdown) {
   if (!Array.isArray(item.diagrams) || item.diagrams.length === 0) {
     throw new Error(
-      `Aula do dia ${item.day_number ?? "?"} precisa ter pelo menos 1 fluxograma em "diagrams".`,
+      `Aula ${lessonLabel(item)} precisa ter pelo menos 1 fluxograma em "diagrams".`,
     );
   }
   for (const [idx, diag] of item.diagrams.entries()) {
     if (!diag?.title || !Array.isArray(diag.nodes) || diag.nodes.length < 2) {
       throw new Error(
-        `Aula do dia ${item.day_number ?? "?"}: diagrams[${idx}] precisa de "title" e pelo menos 2 "nodes".`,
+        `Aula ${lessonLabel(item)}: diagrams[${idx}] precisa de "title" e pelo menos 2 "nodes".`,
       );
     }
   }
@@ -76,30 +143,30 @@ function validateVisualStructures(item, contentMarkdown) {
 
   if (!hasEmbeddedMindmap && mindmaps.length === 0) {
     throw new Error(
-      `Aula do dia ${item.day_number ?? "?"} precisa de pelo menos 1 mapa mental em "mindmaps" (ou bloco :::mindmap em content_markdown).`,
+      `Aula ${lessonLabel(item)} precisa de pelo menos 1 mapa mental em "mindmaps" (ou bloco :::mindmap em content_markdown).`,
     );
   }
 
   for (const [idx, map] of mindmaps.entries()) {
     if (!map?.title || !map?.central_node?.label || !map?.central_node?.subtitle) {
       throw new Error(
-        `Aula do dia ${item.day_number ?? "?"}: mindmaps[${idx}] precisa de "title" e "central_node" completo.`,
+        `Aula ${lessonLabel(item)}: mindmaps[${idx}] precisa de "title" e "central_node" completo.`,
       );
     }
     if (!Array.isArray(map.branches) || map.branches.length === 0) {
       throw new Error(
-        `Aula do dia ${item.day_number ?? "?"}: mindmaps[${idx}] precisa de pelo menos 1 ramo em "branches".`,
+        `Aula ${lessonLabel(item)}: mindmaps[${idx}] precisa de pelo menos 1 ramo em "branches".`,
       );
     }
     for (const [bIdx, branch] of map.branches.entries()) {
       if (!VALID_MAP_COLORS.has(branch.color)) {
         throw new Error(
-          `Aula do dia ${item.day_number ?? "?"}: mindmaps[${idx}].branches[${bIdx}].color inválido ("${branch.color}").`,
+          `Aula ${lessonLabel(item)}: mindmaps[${idx}].branches[${bIdx}].color inválido ("${branch.color}").`,
         );
       }
       if (!Array.isArray(branch.leaves) || branch.leaves.length < 2) {
         throw new Error(
-          `Aula do dia ${item.day_number ?? "?"}: mindmaps[${idx}].branches[${bIdx}] precisa de pelo menos 2 "leaves".`,
+          `Aula ${lessonLabel(item)}: mindmaps[${idx}].branches[${bIdx}] precisa de pelo menos 2 "leaves".`,
         );
       }
     }
@@ -107,7 +174,7 @@ function validateVisualStructures(item, contentMarkdown) {
     const problems = mindmapSchemaProblems(map);
     if (problems.length) {
       throw new Error(
-        `Aula do dia ${item.day_number ?? "?"}: mindmaps[${idx}] seria descartado pelo app: ${problems.join("; ")}.`,
+        `Aula ${lessonLabel(item)}: mindmaps[${idx}] seria descartado pelo app: ${problems.join("; ")}.`,
       );
     }
   }
@@ -145,18 +212,17 @@ function mindmapSchemaProblems(map) {
 }
 
 function validatePodcastScript(item, roteiroAudio) {
-  const day = item.day_number ?? "?";
   const lines = roteiroAudio.split("\n");
   const untagged = lines.find((line) => !/^\[(PROF|ALUNO)\]: \S/.test(line));
   if (untagged) {
-    throw new Error(`Aula do dia ${day}: toda fala de roteiro_audio deve começar com [PROF]: ou [ALUNO]: ("${untagged.slice(0, 60)}...").`);
+    throw new Error(`Aula ${lessonLabel(item)}: toda fala de roteiro_audio deve começar com [PROF]: ou [ALUNO]: ("${untagged.slice(0, 60)}...").`);
   }
   if (!lines.some((l) => l.startsWith("[ALUNO]:"))) {
-    throw new Error(`Aula do dia ${day}: roteiro_audio precisa de falas do [ALUNO].`);
+    throw new Error(`Aula ${lessonLabel(item)}: roteiro_audio precisa de falas do [ALUNO].`);
   }
   const words = countSpokenWords(roteiroAudio);
   if (words < 400 || words > 550) {
-    throw new Error(`Aula do dia ${day}: roteiro_audio tem ${words} palavras (esperado 400 a 550).`);
+    throw new Error(`Aula ${lessonLabel(item)}: roteiro_audio tem ${words} palavras (esperado 400 a 550).`);
   }
 }
 
@@ -164,18 +230,26 @@ function validatePodcastScript(item, roteiroAudio) {
 function prepareLesson(item) {
   const contentMarkdown = assembleContentMarkdown(item);
   const roteiroAudio = normalizeAudioScript(item.roteiro_audio ?? "");
-  if (!Number.isInteger(item.day_number) && !item.chapter_id) {
+  if (item.track === "contran") {
+    if (!Number.isInteger(item.module_number) || item.module_number < 1 || item.module_number > CONTRAN_MODULES) {
+      throw new Error(`Cada módulo CONTRAN precisa de module_number inteiro de 1 a ${CONTRAN_MODULES}.`);
+    }
+    if (!String(item.title ?? "").trim() || !String(item.resolutions ?? "").trim()) {
+      throw new Error(`Aula ${lessonLabel(item)} precisa de "title" e "resolutions".`);
+    }
+  } else if (!Number.isInteger(item.day_number) && !item.chapter_id) {
     throw new Error("Cada aula precisa ter chapter_id ou day_number (1 a 20).");
   }
   if (!contentMarkdown) {
-    throw new Error(`Aula do dia ${item.day_number ?? "?"} está sem content_markdown.`);
+    throw new Error(`Aula ${lessonLabel(item)} está sem content_markdown.`);
   }
   if (!roteiroAudio) {
-    throw new Error(`Aula do dia ${item.day_number ?? "?"} está sem roteiro_audio.`);
+    throw new Error(`Aula ${lessonLabel(item)} está sem roteiro_audio.`);
   }
   validateVisualStructures(item, contentMarkdown);
   validatePodcastScript(item, roteiroAudio);
-  return { contentMarkdown, roteiroAudio };
+  const density = validateDensity(item, contentMarkdown);
+  return { contentMarkdown, roteiroAudio, density };
 }
 
 async function createSupabaseClient() {
@@ -313,12 +387,64 @@ async function resolveChapterId(client, userId, item) {
   return createdChapter.id;
 }
 
+/**
+ * CONTRAN modules live in public.track_lessons (one shared catalog row per track/module),
+ * apart from the 20 CTB days in ctb_chapters/lessons, which this path never touches.
+ */
+async function importTrackLessons(client, lessons, prepared) {
+  let saved = 0;
+  for (const [index, item] of lessons.entries()) {
+    const { contentMarkdown, roteiroAudio } = prepared[index];
+    const { data: existing, error: lookupError } = await client
+      .from("track_lessons")
+      .select("id, roteiro_audio, audio_url")
+      .eq("track", item.track)
+      .eq("module_number", item.module_number)
+      .maybeSingle();
+    if (lookupError) {
+      const hint = /track_lessons/.test(lookupError.message)
+        ? " A tabela public.track_lessons ainda não existe: peça ao Lovable para criá-la (veja .agent/workflows/gerar-aulas.md)."
+        : "";
+      throw new Error(`Erro ao consultar track_lessons (${shortLabel(item)}): ${lookupError.message}.${hint}`);
+    }
+    const audioUrl =
+      "audio_url" in item ? item.audio_url : existing?.roteiro_audio === roteiroAudio ? (existing?.audio_url ?? null) : null;
+    if (existing?.audio_url && !audioUrl) {
+      console.log(`[AVISO] ${shortLabel(item)}: roteiro mudou; o MP3 antigo foi desvinculado. Gere de novo com scripts/generate-podcast-audio.mjs --track contran.`);
+    }
+    const payload = {
+      track: item.track,
+      module_number: item.module_number,
+      title: item.title,
+      resolutions: item.resolutions,
+      content_markdown: contentMarkdown,
+      diagrams: Array.isArray(item.diagrams) ? item.diagrams : [],
+      roteiro_audio: roteiroAudio,
+      audio_url: audioUrl ?? null,
+      is_complete: typeof item.is_complete === "boolean" ? item.is_complete : true,
+      generated_at: item.generated_at ?? new Date().toISOString(),
+    };
+    const { data, error } = await client
+      .from("track_lessons")
+      .upsert(payload, { onConflict: "track,module_number" })
+      .select("id")
+      .single();
+    if (error) throw new Error(`Erro ao gravar ${shortLabel(item)} em track_lessons: ${error.message}`);
+    saved += 1;
+    console.log(`[OK] ${shortLabel(item)} (${item.title}) -> lesson_id=${data.id} | roteiro_audio=${countSpokenWords(roteiroAudio)} palavras`);
+  }
+  console.log(`\nImportação concluída com sucesso: ${saved}/${lessons.length} aula(s) salva(s) em public.track_lessons.`);
+}
+
 async function main() {
   loadEnvFiles();
 
   const args = process.argv.slice(2);
   const checkOnly = args.includes("--check");
-  const batchArg = args.find((a) => !a.startsWith("--")) || "scripts/lessons-batch.json";
+  const trackFlag = args.indexOf("--track");
+  const trackArg = trackFlag >= 0 ? args[trackFlag + 1] : null;
+  const batchArg =
+    args.find((a, i) => !a.startsWith("--") && !(trackFlag >= 0 && i === trackFlag + 1)) || "scripts/lessons-batch.json";
   const batchPath = path.resolve(process.cwd(), batchArg);
 
   if (!fs.existsSync(batchPath)) {
@@ -326,10 +452,21 @@ async function main() {
   }
 
   const parsed = JSON.parse(fs.readFileSync(batchPath, "utf8"));
-  const lessons = Array.isArray(parsed) ? parsed : parsed.lessons;
+  const rawLessons = Array.isArray(parsed) ? parsed : parsed.lessons;
+  const track = trackArg ?? (Array.isArray(parsed) ? null : parsed.track) ?? "ctb";
+  if (!TRACKS.has(track)) {
+    throw new Error(`Trilha inválida: "${track}" (use ctb ou contran).`);
+  }
 
-  if (!Array.isArray(lessons) || lessons.length === 0) {
+  if (!Array.isArray(rawLessons) || rawLessons.length === 0) {
     throw new Error("O arquivo JSON precisa conter um array de aulas ou { lessons: [...] }.");
+  }
+  const lessons = rawLessons.map((item) => ({ ...item, track }));
+  const keyOf = (item) => (track === "contran" ? item.module_number : item.day_number);
+  const keys = lessons.map(keyOf).filter((k) => k != null);
+  const repeated = keys.filter((k, i) => keys.indexOf(k) !== i);
+  if (repeated.length) {
+    throw new Error(`Lote com ${track === "contran" ? "módulo" : "dia"} repetido: ${[...new Set(repeated)].join(", ")}.`);
   }
 
   // Validate the whole lot before any write, so a bad lesson never leaves a half-imported lot.
@@ -337,15 +474,20 @@ async function main() {
   if (checkOnly) {
     for (const [i, item] of lessons.entries()) {
       console.log(
-        `[VALIDO] Dia ${item.day_number ?? "-"} (${item.title ?? "-"}) | roteiro_audio=${countSpokenWords(prepared[i].roteiroAudio)} palavras | diagrams=${item.diagrams.length} | mindmaps=${(item.mindmaps ?? []).length}`,
+        `[VALIDO] ${shortLabel(item)} (${item.title ?? "-"}) | texto=${prepared[i].density.words} palavras | explicação=${prepared[i].density.explanationWords} | tabelas=${prepared[i].density.tables} | roteiro_audio=${countSpokenWords(prepared[i].roteiroAudio)} palavras | diagrams=${item.diagrams.length} | mindmaps=${(item.mindmaps ?? []).length}`,
       );
     }
-    console.log(`\nLote válido: ${lessons.length} aula(s). Nada foi gravado (--check).`);
+    console.log(`\nLote válido (trilha ${track}): ${lessons.length} aula(s). Nada foi gravado (--check).`);
     return;
   }
 
   const { client, authUserId, mode } = await createSupabaseClient();
-  console.log(`Conectado ao Supabase (modo: ${mode}). Importando ${lessons.length} aula(s)...`);
+  console.log(`Conectado ao Supabase (modo: ${mode}). Importando ${lessons.length} aula(s) da trilha ${track}...`);
+
+  if (track === "contran") {
+    await importTrackLessons(client, lessons, prepared);
+    return;
+  }
 
   let successCount = 0;
 

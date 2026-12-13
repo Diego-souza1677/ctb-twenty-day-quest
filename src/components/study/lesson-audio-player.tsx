@@ -24,6 +24,8 @@ const MAX_SEGMENT_CHARS = 220;
 type LessonAudioPlayerProps = {
   chapterTitle: string;
   dayNumber: number;
+  /** Prefix of the downloaded files: "dia" for the CTB track, "modulo" for CONTRAN. */
+  fileLabel?: string;
   roteiroAudio?: string | null | undefined;
   audioUrl?: string | null | undefined;
 };
@@ -123,6 +125,7 @@ function formatTime(seconds: number) {
 export function LessonAudioPlayer({
   chapterTitle,
   dayNumber,
+  fileLabel = "dia",
   roteiroAudio,
   audioUrl,
 }: LessonAudioPlayerProps) {
@@ -310,7 +313,7 @@ export function LessonAudioPlayer({
     if (hasAudioFile && audioUrl) {
       const link = document.createElement("a");
       link.href = audioUrl;
-      link.download = `aula-dia-${String(dayNumber).padStart(2, "0")}-prf.mp3`;
+      link.download = `aula-${fileLabel}-${String(dayNumber).padStart(2, "0")}-prf.mp3`;
       link.target = "_blank";
       link.rel = "noopener noreferrer";
       link.click();
@@ -327,7 +330,7 @@ export function LessonAudioPlayer({
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = url;
-    link.download = `roteiro-audio-dia-${String(dayNumber).padStart(2, "0")}.txt`;
+    link.download = `roteiro-audio-${fileLabel}-${String(dayNumber).padStart(2, "0")}.txt`;
     link.click();
     URL.revokeObjectURL(url);
   }

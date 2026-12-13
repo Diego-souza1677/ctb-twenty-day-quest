@@ -1,0 +1,109 @@
+import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { useQuery } from "@tanstack/react-query";
+import { BookOpen, ChevronRight, LoaderCircle, Scale, ShieldCheck, Target } from "lucide-react";
+import { LessonMarkdown } from "@/components/study/lesson-markdown";
+import { LessonAudioPlayer } from "@/components/study/lesson-audio-player";
+import { Diagrams } from "@/components/study/diagrams";
+import { pageMeta, RouteError } from "@/components/study/shared";
+import { CONTRAN_MODULES, CONTRAN_PREPARING, contranModule, moduleLabel } from "@/lib/contran";
+import { getContranLesson } from "@/lib/contran.functions";
+
+export const Route = createFileRoute("/resolucoes/$modulo")({
+  loader: ({ params }) => {
+    const module = contranModule(Number(params.modulo));
+    if (!module) throw notFound();
+    return module;
+  },
+  head: ({ loaderData }) =>
+    pageMeta(
+      loaderData ? `${moduleLabel(loaderData.number)} · ${loaderData.title}` : "Resoluções CONTRAN",
+      "Resolução do CONTRAN estudada por inteiro, com fiscalização PRF e pegadinhas Cebraspe.",
+    ),
+  component: ContranLessonPage,
+  errorComponent: RouteError,
+  notFoundComponent: () => (
+    <div className="empty-state">
+      <h2>Este módulo não faz parte da trilha.</h2>
+      <Link className="button secondary" to="/resolucoes">
+        Ver módulos
+      </Link>
+    </div>
+  ),
+});
+
+function ContranLessonPage() {
+  const module = Route.useLoaderData();
+  const query = useQuery({
+    queryKey: ["contran-lesson", module.number],
+    queryFn: () => getContranLesson({ data: { module: module.number } }),
+    staleTime: 300000,
+  });
+  const lesson = query.data;
+  return (
+    <>
+      <div className="lesson-breadcrumb">
+        <Link to="/resolucoes">Resoluções CONTRAN</Link>
+        <ChevronRight size={12} />
+        <span>{moduleLabel(module.number)}</span>
+      </div>
+      <div className="lesson-header">
+        <div>
+          <div className="eyebrow">
+            {moduleLabel(module.number)} DE {CONTRAN_MODULES.length} · RESOLUÇÕES CONTRAN
+          </div>
+          <h1>{module.title}</h1>
+          <p>{module.resolutions}</p>
+        </div>
+      </div>
+      {query.isLoading ? (
+        <div className="empty-state">
+          <LoaderCircle className="spinner" size={26} />
+          <h2>Preparando seu espaço de estudos...</h2>
+        </div>
+      ) : !lesson ? (
+        <div className="panel lesson-preparation">
+          <Scale size={28} />
+          <h2>Conteúdo em preparação</h2>
+          <p>{CONTRAN_PREPARING}.</p>
+          <div className="lesson-feature-grid">
+            <div className="lesson-feature">
+              <BookOpen size={20} />
+              <h3>Resolução por inteiro</h3>
+              <p>Dispositivos, exceções, anexos, prazos e valores, com tabelas comparativas.</p>
+            </div>
+            <div className="lesson-feature">
+              <ShieldCheck size={20} />
+              <h3>Da norma para a rodovia</h3>
+              <p>Como a PRF fiscaliza cada regra na abordagem.</p>
+            </div>
+            <div className="lesson-feature">
+              <Target size={20} />
+              <h3>Radar Cebraspe</h3>
+              <p>As trocas exatas que a banca faz em números, faixas e exceções.</p>
+            </div>
+          </div>
+        </div>
+      ) : (
+        <>
+          <LessonAudioPlayer
+            chapterTitle={lesson.title}
+            dayNumber={module.number}
+            fileLabel="modulo"
+            roteiroAudio={lesson.roteiro_audio}
+            audioUrl={lesson.audio_url}
+          />
+          <div className="panel lesson-content">
+            <div className="markdown">
+              <LessonMarkdown text={lesson.content_markdown} />
+            </div>
+          </div>
+          <Diagrams diagrams={lesson.diagrams} />
+          <div className="source-notice">
+            <strong>Atenção à legislação vigente.</strong> Este módulo segue o texto das resoluções
+            adotado na plataforma. Confira eventuais alterações antes da prova.
+          </div>
+        </>
+      )}
+    </>
+  );
+}

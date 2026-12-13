@@ -161,3 +161,48 @@ node scripts/generate-podcast-audio.mjs --days 6-10
    Use `--dry-run --out <pasta>` para gerar só os arquivos locais. Se um `roteiro_audio` mudar numa reimportação, o import desvincula o MP3 antigo (`[AVISO]`) e este passo deve ser repetido para o dia.
 
 7. Valide a aula diretamente na rota `/aula/<dia>` do SEREI-PRF.
+
+## 5. Trilha Resoluções CONTRAN (`track = "contran"`)
+
+Trilha separada dos 20 dias do CTB, com os 10 módulos de `src/lib/contran.ts` (rota `/resolucoes`). Um módulo sem linha publicada aparece como *"Conteúdo em preparação — este módulo estará disponível em breve no seu cronograma"*.
+
+**Lote.** Mesmos blocos, mapas, fluxogramas e roteiro das seções 2 e 3, com estas diferenças:
+
+```json
+{
+  "track": "contran",
+  "lessons": [
+    {
+      "module_number": 1,
+      "title": "Fiscalização de Alcoolemia e Substâncias Psicoativas",
+      "resolutions": "Res. 432/2013 e alterações vigentes",
+      "alerta_banca": "...",
+      "base_legal_destacada": "...",
+      "explicacao_esquematizada": "...",
+      "cena_operacional": "...",
+      "radar_pegadinhas": ["..."],
+      "sintese_relampago": ["...", "...", "...", "..."],
+      "roteiro_audio": "[PROF]: ...\n[ALUNO]: ...\n[PROF]: ...",
+      "diagrams": [{ "title": "...", "nodes": ["...", "..."] }],
+      "mindmaps": [{ "title": "...", "article_ids": ["1", "2"], "central_node": { "label": "...", "icon_name": "scale", "subtitle": "..." }, "branches": [] }],
+      "is_complete": true
+    }
+  ]
+}
+```
+
+- `module_number` (1 a 10), `title` e `resolutions` substituem `day_number`, `roman_numeral` e `article_range`. Em `article_ids` vão os artigos da resolução.
+- O `--check` exige, por módulo, pelo menos 2.200 palavras de texto fora dos mapas, 1.100 na `explicacao_esquematizada` e 2 tabelas Markdown, e recusa expressões vagas ("dentre outras", "entre outros", "etc.", "conforme critérios da norma", "nos termos da norma", "e assim por diante", "demais casos previstos"). A trilha `ctb` mantém o piso de 800 palavras, sem exigir tabelas.
+- Siga a seção **Completude Normativa e Didática Explicativa** da skill `matt-prf-lessons`.
+
+**Comandos.**
+
+```powershell
+node scripts/import-lessons.mjs --check          # o "track" vem do lote (ou --track contran)
+node scripts/import-lessons.mjs
+node scripts/generate-podcast-audio.mjs --track contran --modules 1-10
+```
+
+O áudio sai como `contran-N.mp3` (+ `contran-N.cues.json`) no bucket `lesson-audios` e grava `track_lessons.audio_url`.
+
+**Tabela `public.track_lessons`** (criada pelo Lovable; não escreva migração à mão): `id uuid pk default gen_random_uuid()`, `track text not null check (track in ('contran'))`, `module_number int not null check (module_number between 1 and 10)`, `title text not null`, `resolutions text not null`, `content_markdown text not null`, `diagrams jsonb not null default '[]'`, `roteiro_audio text`, `audio_url text`, `is_complete boolean not null default false`, `generated_at timestamptz`, `created_at`/`updated_at timestamptz default now()`, `unique (track, module_number)`. RLS ligado, só com SELECT para `anon` e `authenticated`; a escrita fica com a service role do importador.

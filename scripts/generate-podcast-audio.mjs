@@ -3,8 +3,10 @@
 //
 //   node scripts/generate-podcast-audio.mjs --days 1-5           generate, upload, update audio_url
 //   node scripts/generate-podcast-audio.mjs --days 1,3 --dry-run  only write MP3s to --out (default: OS temp)
+//   node scripts/generate-podcast-audio.mjs --track contran --modules 1-3
+//                                       CONTRAN modules: contran-N.mp3, sets track_lessons.audio_url
 //
-// Besides dia-N.mp3 it uploads dia-N.cues.json ([{speaker,start,end}] in seconds). The
+// Besides dia-N.mp3 (or contran-N.mp3) it uploads dia-N.cues.json ([{speaker,start,end}] in seconds). The
 // player does not read it today; it is a timing map (who speaks when) kept for future use.
 import fs from "node:fs";
 import os from "node:os";
@@ -20,6 +22,12 @@ const OUTPUT = OUTPUT_FORMAT.AUDIO_24KHZ_48KBITRATE_MONO_MP3;
 const BITRATE_BPS = 48_000; // constant bitrate of OUTPUT, used to time each fala
 const PAUSE_BETWEEN_TURNS_MS = 350;
 const MAX_ATTEMPTS = 5;
+
+// Where each track keeps its lessons and how its MP3 files are named.
+const TRACKS = {
+  ctb: { prefix: "dia", unit: "Dia" },
+  contran: { prefix: "contran", unit: "Módulo" },
+};
 
 // The Edge endpoint rejects SSML <break>, so pauses are silent MP3 frames in the exact format
 // of OUTPUT: MPEG-2 Layer III, 48 kbps, 24 kHz, mono, no CRC -> 144-byte frames of 24 ms.
@@ -45,11 +53,15 @@ function assertExpectedFormat(audio) {
 }
 
 function parseArgs(argv) {
-  const opts = { days: null, dryRun: false, out: path.join(os.tmpdir(), "prf-podcast-audio") };
+  const opts = { track: "ctb", days: null, dryRun: false, out: path.join(os.tmpdir(), "prf-podcast-audio") };
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
     if (arg === "--dry-run") opts.dryRun = true;
-    else if (arg === "--days") opts.days = parseDays(argv[++i] ?? "");
+    else if (arg === "--days" || arg === "--modules") opts.days = parseDays(argv[++i] ?? "");
+    else if (arg === "--track") {
+      opts.track = argv[++i] ?? "";
+      if (!TRACKS[opts.track]) throw new Error(`--track inválido: "${opts.track}" (use ctb ou contran)`);
+    }
     else if (arg === "--out") opts.out = path.resolve(argv[++i] ?? opts.out);
     else throw new Error(`Argumento desconhecido: ${arg}`);
   }
@@ -187,6 +199,25 @@ async function ensurePublicBucket(client) {
   console.log(`Bucket público "${BUCKET}" criado.`);
 }
 
+async function loadTrackLessons(client, track, modules) {
+  let query = client
+    .from("track_lessons")
+    .select("id, module_number, title, roteiro_audio")
+    .eq("track", track)
+    .not("roteiro_audio", "is", null);
+  if (modules) query = query.in("module_number", modules);
+  const { data, error } = await query;
+  if (error) throw new Error(`Erro ao ler public.track_lessons: ${error.message}`);
+  const lessons = (data ?? [])
+    .map((row) => ({ id: row.id, day: row.module_number, title: row.title, script: row.roteiro_audio ?? "" }))
+    .filter((l) => l.script.trim())
+    .sort((a, b) => a.day - b.day);
+  const found = new Set(lessons.map((l) => l.day));
+  const missing = (modules ?? []).filter((m) => !found.has(m));
+  if (missing.length) console.log(`[AVISO] Sem módulo com roteiro_audio: ${missing.join(", ")}.`);
+  return lessons;
+}
+
 async function loadLessons(client, days) {
   let query = client
     .from("lessons")
@@ -217,8 +248,8 @@ async function loadLessons(client, days) {
   return lessons;
 }
 
-async function publish(client, lesson, podcast) {
-  const base = `dia-${lesson.day}`;
+async function publish(client, track, lesson, podcast) {
+  const base = `${TRACKS[track].prefix}-${lesson.day}`;
   const uploads = [
     [`${base}.mp3`, podcast.mp3, "audio/mpeg"],
     [`${base}.cues.json`, Buffer.from(JSON.stringify(podcast.cues)), "application/json"],
@@ -232,8 +263,9 @@ async function publish(client, lesson, podcast) {
   const { data } = client.storage.from(BUCKET).getPublicUrl(`${base}.mp3`);
   // Version query defeats the CDN/browser cache when a day is regenerated.
   const audioUrl = `${data.publicUrl}?v=${Date.now()}`;
-  const { error } = await client.from("lessons").update({ audio_url: audioUrl }).eq("id", lesson.id);
-  if (error) throw new Error(`Erro ao atualizar audio_url do dia ${lesson.day}: ${error.message}`);
+  const table = track === "ctb" ? "lessons" : "track_lessons";
+  const { error } = await client.from(table).update({ audio_url: audioUrl }).eq("id", lesson.id);
+  if (error) throw new Error(`Erro ao atualizar audio_url (${TRACKS[track].unit} ${lesson.day}): ${error.message}`);
   return audioUrl;
 }
 
@@ -241,7 +273,9 @@ async function main() {
   loadEnvFiles();
   const opts = parseArgs(process.argv.slice(2));
   const client = createAdminClient();
-  const lessons = await loadLessons(client, opts.days);
+  const { prefix, unit } = TRACKS[opts.track];
+  const lessons =
+    opts.track === "ctb" ? await loadLessons(client, opts.days) : await loadTrackLessons(client, opts.track, opts.days);
   if (!lessons.length) throw new Error("Nenhuma aula com roteiro_audio encontrada.");
 
   if (opts.dryRun) fs.mkdirSync(opts.out, { recursive: true });
@@ -253,13 +287,13 @@ async function main() {
       const podcast = await buildPodcast(pool, lesson.script);
       const summary = `${podcast.turns} falas, ${Math.round(podcast.seconds)} s, ${(podcast.mp3.length / 1024).toFixed(0)} KB`;
       if (opts.dryRun) {
-        const file = path.join(opts.out, `dia-${lesson.day}.mp3`);
+        const file = path.join(opts.out, `${prefix}-${lesson.day}.mp3`);
         fs.writeFileSync(file, podcast.mp3);
         fs.writeFileSync(file.replace(/\.mp3$/, ".cues.json"), JSON.stringify(podcast.cues, null, 2));
-        console.log(`[DRY] Dia ${lesson.day} (${lesson.title}) | ${summary} -> ${file}`);
+        console.log(`[DRY] ${unit} ${lesson.day} (${lesson.title}) | ${summary} -> ${file}`);
       } else {
-        const url = await publish(client, lesson, podcast);
-        console.log(`[OK] Dia ${lesson.day} (${lesson.title}) | ${summary} -> ${url}`);
+        const url = await publish(client, opts.track, lesson, podcast);
+        console.log(`[OK] ${unit} ${lesson.day} (${lesson.title}) | ${summary} -> ${url}`);
       }
     }
   } finally {

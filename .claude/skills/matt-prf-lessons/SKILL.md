@@ -1,11 +1,15 @@
 ---
 name: matt-prf-lessons
-description: Metodologia Matt Pocock aplicada à estruturação pedagógica, schemas e geração determinística de aulas do CTB e Resoluções do CONTRAN para o concurso da PRF (banca Cebraspe). Use sempre que criar, revisar, estruturar ou importar lotes de aulas (Dias 1 a 20) no SEREI-PRF.
+description: Metodologia Matt Pocock aplicada à estruturação pedagógica, schemas e geração determinística de aulas do CTB e Resoluções do CONTRAN para o concurso da PRF (banca Cebraspe). Use sempre que criar, revisar, estruturar ou importar lotes de aulas no SEREI-PRF: os Dias 1 a 20 do CTB ou os Módulos 1 a 10 das Resoluções CONTRAN.
 ---
 
 # Aulas SEREI-PRF: Plan → Validate → Import → Audio
 
 Uma **aula** é a unidade de estudo de um dia (cerca de 5 h, 5 dias por semana, 20 dias). Um **lote** é o conjunto de aulas gravado de uma vez em `scripts/lessons-batch.json` e importado para `public.lessons`.
+
+Há duas **trilhas**, escolhidas pelo campo `"track"` do lote:
+- `ctb` (padrão, já completa): Dia N = Capítulo N do CTB, em `ctb_chapters`/`lessons`. Um lote CONTRAN nunca altera essa trilha.
+- `contran`: os 10 módulos de Resoluções do CONTRAN, cada aula identificada por `module_number` (1 a 10), gravada em `public.track_lessons` e com áudio `contran-N.mp3`. O catálogo dos módulos está em `src/lib/contran.ts`; o contrato extra fica na seção 5 do workflow.
 
 O **contrato** é a fonte única de verdade: o formato de cada campo, com exemplo completo, está em [`.agent/workflows/gerar-aulas.md`](../../../.agent/workflows/gerar-aulas.md), e o validador executável é `node scripts/import-lessons.mjs --check`. Leia o workflow antes de escrever a primeira aula do lote.
 
@@ -13,7 +17,7 @@ O **contrato** é a fonte única de verdade: o formato de cada campo, com exempl
 
 ### 1. Planejar o lote
 
-Monte uma tabela com uma linha por dia: dia → capítulo do CTB → `article_range` → Resoluções do CONTRAN correlatas.
+Monte uma tabela com uma linha por dia: dia → capítulo do CTB → `article_range` → Resoluções do CONTRAN correlatas. Na trilha `contran`, a linha é: módulo → resoluções do módulo (número, ano, alterações e revogações vigentes) → artigos e anexos de cada uma, para conferir a cobertura integral no passo 2.
 
 - O Dia N é o Capítulo N do CTB, em algarismo romano (`roman_numeral`). Os capítulos suplementares (III-A, XI-A, XIII-A) entram na aula do capítulo anterior.
 - Para cada resolução, registre o número, o ano e se está vigente. Cite número e ano somente quando tiver certeza. Na dúvida, escreva "conforme resolução do CONTRAN" e liste a dúvida para o usuário conferir. Uma resolução revogada só aparece acompanhada do alerta de revogação e da norma que a substituiu.
@@ -39,7 +43,7 @@ Substitua o conteúdo de `scripts/lessons-batch.json` pelo lote novo. Os lotes a
 - Texto pronto para a Web Speech API: só frases faladas, com números e artigos por extenso ("artigo vinte e nove").
 - O diálogo cobre a regra vigente, uma cena de abordagem da PRF e as pegadinhas da banca.
 
-**Concluído quando** toda aula do lote tem os seis blocos, de 1 a 2 mapas, de 1 a 3 fluxogramas e o roteiro, e todo item do checklist abaixo foi aplicado.
+**Concluído quando** toda aula do lote tem os seis blocos, de 1 a 2 mapas, de 1 a 3 fluxogramas e o roteiro, e todo item da Completude Normativa e do checklist abaixo foi aplicado.
 
 ### 3. Validar
 
@@ -47,9 +51,9 @@ Substitua o conteúdo de `scripts/lessons-batch.json` pelo lote novo. Os lotes a
 node scripts/import-lessons.mjs --check
 ```
 
-Corrija cada `[ERRO]` e rode de novo. O modo `--check` não conecta ao Supabase.
+Corrija cada `[ERRO]` e rode de novo. O modo `--check` não conecta ao Supabase. Além do schema, ele mede a **densidade** do `content_markdown` (palavras fora dos mapas, palavras da explicação e tabelas Markdown) e, na trilha `contran`, recusa expressões vagas como "dentre outras" e "conforme critérios da norma". Aula rasa se resolve completando a norma, nunca com enchimento.
 
-**Concluído quando** a saída termina em `Lote válido: N aula(s)`, com N igual ao número de aulas do lote.
+**Concluído quando** a saída termina em `Lote válido (trilha …): N aula(s)`, com N igual ao número de aulas do lote.
 
 ### 4. Importar
 
@@ -59,21 +63,31 @@ node scripts/import-lessons.mjs
 
 O script lê sozinho as credenciais do `.env` local. Rode-o sem abrir, imprimir ou copiar o `.env` nem a `SUPABASE_SERVICE_ROLE_KEY`, e faça commit apenas de `scripts/lessons-batch.json` e do código. O `.env` fica fora do git, pelo `.gitignore`.
 
-**Concluído quando** há uma linha `[OK] Dia X` por aula e a saída termina em `N/N aula(s) salva(s)`.
+**Concluído quando** há uma linha `[OK] Dia X` (ou `[OK] Módulo X`) por aula e a saída termina em `N/N aula(s) salva(s)`.
 
 ### 5. Publicar o podcast em MP3
 
 ```powershell
 node scripts/generate-podcast-audio.mjs --days 6-10
+node scripts/generate-podcast-audio.mjs --track contran --modules 1-2
 ```
 
-Gera o MP3 de cada dia com vozes neurais do Edge (`[PROF]` = `pt-BR-AntonioNeural`, `[ALUNO]` = `pt-BR-FranciscaNeural`), publica `dia-N.mp3` e `dia-N.cues.json` no bucket público `lesson-audios` e grava `audio_url`. São alguns minutos por dia; rode em segundo plano. Toda reimportação que muda um `roteiro_audio` desvincula o MP3 daquele dia (o import avisa com `[AVISO]`), então repita este passo para esses dias.
+Gera o MP3 de cada dia com vozes neurais do Edge (`[PROF]` = `pt-BR-AntonioNeural`, `[ALUNO]` = `pt-BR-FranciscaNeural`), publica `dia-N.mp3` (ou `contran-N.mp3`) e o `.cues.json` no bucket público `lesson-audios` e grava `audio_url`. São alguns minutos por dia; rode em segundo plano. Toda reimportação que muda um `roteiro_audio` desvincula o MP3 daquele dia (o import avisa com `[AVISO]`), então repita este passo para esses dias.
 
-**Concluído quando** há uma linha `[OK] Dia X` por aula do lote. Informe ao usuário os `lesson_id`, as URLs dos MP3 e as dúvidas de vigência do passo 1.
+**Concluído quando** há uma linha `[OK] Dia X` (ou `[OK] Módulo X`) por aula do lote. Informe ao usuário os `lesson_id`, as URLs dos MP3 e as dúvidas de vigência do passo 1.
 
 ## Schema de `public.lessons`
 
-O importador grava `content_markdown`, `diagrams` (jsonb), `roteiro_audio`, `audio_url`, `is_complete`, `completed_batches`, `total_batches` e `generated_at`, resolvendo `user_id` e `chapter_id` pelo `day_number` em `ctb_chapters`. As colunas `roteiro_audio` e `audio_url` existem no banco, mas faltam nos tipos gerados de `src/integrations/supabase/types.ts`. Mudanças de schema são feitas pelo Lovable (veja `AGENTS.md`).
+O importador grava `content_markdown`, `diagrams` (jsonb), `roteiro_audio`, `audio_url`, `is_complete`, `completed_batches`, `total_batches` e `generated_at`, resolvendo `user_id` e `chapter_id` pelo `day_number` em `ctb_chapters`. Na trilha `contran` ele grava em `public.track_lessons` (sem dono, uma linha por `track` + `module_number`). As colunas `roteiro_audio` e `audio_url` existem no banco, mas faltam nos tipos gerados de `src/integrations/supabase/types.ts`. Mudanças de schema são feitas pelo Lovable (veja `AGENTS.md`).
+
+## Completude Normativa e Didática Explicativa
+
+Obrigatória em toda aula, e com rigor máximo nas Resoluções do CONTRAN, onde a banca cobra o número exato:
+
+- **Cobertura 100% integral.** Toda aula percorre a norma do módulo de ponta a ponta: cada artigo, parágrafo, inciso e exceção, cada anexo técnico, e cada prazo, valor, porcentagem, dimensão e tolerância, além das alterações e revogações vigentes. É proibido omitir qualquer um deles. Um dispositivo revogado aparece identificado como tal, com a norma que o revogou.
+- **Zero generalização.** Enumere todos os casos que a resolução prevê, um a um. Expressões como "dentre outras exceções", "entre outros", "etc." ou "conforme critérios da norma" são proibidas: no lugar delas vai a lista completa. O `--check` da trilha `contran` recusa essas expressões.
+- **Explicação didática + aplicação prática.** Cada regra vem em linguagem clara de sala de aula, com três partes: o porquê da regra, como a PRF a fiscaliza na pista (equipamento, procedimento, documento, consequência) e um exemplo concreto. Números e faixas vão em tabela comparativa (limite × tolerância × consequência). Cada ponto que a banca costuma trocar ganha um alerta direto **Cebraspe/CESPE**.
+- **Foco estrito.** A aula começa no conteúdo do módulo e fica nele: sem introduções genéricas, histórico dispensável ou assuntos de outro módulo. O CTB só entra para amarrar a resolução (tipo infracional, penalidade, medida administrativa).
 
 ## Checklist de qualidade Cebraspe/PRF
 

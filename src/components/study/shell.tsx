@@ -16,6 +16,7 @@ import {
   Shield,
   ListChecks,
   Repeat,
+  Scale,
 } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { useSuspenseQuery, useQueryClient } from "@tanstack/react-query";
@@ -27,6 +28,7 @@ const navigation = [
   { to: "/", label: "Visão geral", icon: LayoutDashboard },
   { to: "/cronograma", label: "Cronograma", icon: CalendarDays },
   { to: "/aulas", label: "Minhas aulas", icon: BookOpen },
+  { to: "/resolucoes", label: "Resoluções CONTRAN", icon: Scale },
   { to: "/questoes", label: "Questões", icon: ListChecks },
   { to: "/revisoes", label: "Revisões", icon: Repeat },
   { to: "/materiais", label: "Materiais de apoio", icon: FolderOpen },
@@ -84,7 +86,7 @@ export function StudyShell({ children }: { children: ReactNode }) {
               key={to}
               to={to}
               onClick={() => setMobile(false)}
-              className={`nav-link ${pathname === to || (to === "/aulas" && pathname.startsWith("/aula/")) || (to === "/questoes" && pathname.startsWith("/questoes/")) || (to === "/revisoes" && pathname.startsWith("/revisao/")) ? "active" : ""}`}
+              className={`nav-link ${pathname === to || (to === "/aulas" && pathname.startsWith("/aula/")) || (to === "/questoes" && pathname.startsWith("/questoes/")) || (to === "/revisoes" && pathname.startsWith("/revisao/")) || (to === "/resolucoes" && pathname.startsWith("/resolucoes")) ? "active" : ""}`}
             >
               <Icon size={18} />
               <span>{label}</span>
@@ -184,7 +186,8 @@ export function StudyShell({ children }: { children: ReactNode }) {
             </button>
             <span>Área de estudos</span>
             <ChevronRight size={13} />
-            <strong>{navigation.find((n) => n.to === pathname)?.label || "Minha aula"}</strong>
+            <strong>{navigation.find((n) => n.to === pathname)?.label ||
+              (pathname.startsWith("/resolucoes") ? "Resoluções CONTRAN" : "Minha aula")}</strong>
           </div>
           <div className="topbar-right">
             <span className="exam-label">

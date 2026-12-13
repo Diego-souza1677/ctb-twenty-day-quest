@@ -5,6 +5,7 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { LessonMarkdown } from "@/components/study/lesson-markdown";
 import { LessonAudioPlayer } from "@/components/study/lesson-audio-player";
+import { Diagrams } from "@/components/study/diagrams";
 import { lessonMaps } from "@/lib/mindmap";
 import {
   ArrowRight,
@@ -23,7 +24,7 @@ import {
 import { toast } from "sonner";
 import { catalogOptions } from "@/lib/study.queries";
 import { getLesson, completeChapter, saveAnswer } from "@/lib/study.functions";
-import { scoreAnswers, type Question, type Diagram } from "@/lib/study";
+import { scoreAnswers, type Question } from "@/lib/study";
 import {
   OfficialPractice,
   OfficialContent,
@@ -378,26 +379,6 @@ function LessonPage() {
           elaborados para estudo, não oficiais.
         </div>
       </div>
-    </>
-  );
-}
-function Diagrams({ diagrams }: { diagrams: unknown }) {
-  const safe = Array.isArray(diagrams) ? (diagrams as Diagram[]) : [];
-  return (
-    <>
-      {safe.map((diagram, i) => (
-        <div className="panel diagram-panel" key={i}>
-          <h3>{diagram.title}</h3>
-          <div className="diagram-nodes">
-            {diagram.nodes.map((node, j) => (
-              <div key={j} style={{ display: "contents" }}>
-                <div className="diagram-node">{node}</div>
-                {j < diagram.nodes.length - 1 && <ArrowRight size={17} className="diagram-arrow" />}
-              </div>
-            ))}
-          </div>
-        </div>
-      ))}
     </>
   );
 }
