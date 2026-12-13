@@ -92,6 +92,7 @@ export type Database = {
       }
       lessons: {
         Row: {
+          audio_url: string | null
           chapter_id: string
           completed_batches: number
           content_markdown: string
@@ -99,11 +100,13 @@ export type Database = {
           generated_at: string
           id: string
           is_complete: boolean
+          roteiro_audio: string
           total_batches: number
           user_id: string
         }
         ComputedFields: never
         Insert: {
+          audio_url?: string | null
           chapter_id: string
           completed_batches?: number
           content_markdown?: string
@@ -111,10 +114,12 @@ export type Database = {
           generated_at?: string
           id?: string
           is_complete?: boolean
+          roteiro_audio?: string
           total_batches?: number
           user_id: string
         }
         Update: {
+          audio_url?: string | null
           chapter_id?: string
           completed_batches?: number
           content_markdown?: string
@@ -122,6 +127,7 @@ export type Database = {
           generated_at?: string
           id?: string
           is_complete?: boolean
+          roteiro_audio?: string
           total_batches?: number
           user_id?: string
         }
