@@ -399,15 +399,7 @@ export function LessonAudioPlayer({
             <Volume2 size={17} />
           </div>
           <div>
-            <div className="lesson-audio-eyebrow">
-              PODCAST PRF ·{" "}
-              {hasAudioFile
-                ? "ÁUDIO HD · VOZES NEURAIS"
-                : podcastMode
-                  ? "BATE-PAPO · 2 VOZES PT-BR"
-                  : "VOZ PT-BR"}{" "}
-              · ~3 MIN
-            </div>
+            <div className="lesson-audio-eyebrow">PODCAST PRF · ~3 MIN</div>
             <h2 className="lesson-audio-title">Resumo Tático: {chapterTitle}</h2>
           </div>
         </div>
