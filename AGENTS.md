@@ -1,33 +1,12 @@
-<!-- LOVABLE:BEGIN -->
-> [!IMPORTANT]
-> This project is connected to [Lovable](https://lovable.dev). Avoid rewriting
-> published git history — force pushing, or rebasing/amending/squashing commits
-> that are already pushed — as it rewrites history on Lovable's side and the
-> user will likely lose their project history.
->
-> Commits you push to the connected branch sync back to Lovable and show up in
-> the editor, so keep the branch in a working state.
+## Development and database
 
-## What Lovable manages
+The project is developed directly in VS Code against the Supabase project `zqqezumdpvubfkddmpse` (`supabase/config.toml`); no external editor syncs this repo.
 
-Rules outside this block are the project's own. Change the pieces below in
-Lovable, not by hand. With the [Lovable MCP](https://mcp.lovable.dev)
-connected, `send_message` asks Lovable to do it; otherwise ask the user to
-use the editor.
-
-- **Database.** Do not add or edit `supabase/migrations/` or `drizzle/`.
-  Ask Lovable to change the schema.
-- **Generated files.** Do not edit a file whose header says it is automatically
-  generated.
-- **AI gateway.** Keep model calls on Lovable's gateway, and keep
-  `LOVABLE_API_KEY` out of browser code.
-- **Connectors.** Lovable provides native connectors. `list_connectors` shows
-  which are enabled; `get_connector_setup_url` only returns the dashboard link. When a
-  connector is enabled, calls go through the connector gateway and need
-  `LOVABLE_API_KEY`. When Lovable does not provide one, users can bring their
-  own key and store it in Secrets.
-- **Secrets.** Lovable manages them. Do not put secret values in the repo.
-<!-- LOVABLE:END -->
+- **Schema changes.** Write each change as a SQL migration in `supabase/migrations/` (`npx supabase migration new <name>`) and apply it with `npx supabase db push` (or the Supabase SQL editor, then commit the same SQL as a migration). Every new table enables RLS in the same migration.
+- **Generated types.** After a schema change, regenerate `src/integrations/supabase/types.ts` with `npx supabase gen types typescript --project-id zqqezumdpvubfkddmpse > src/integrations/supabase/types.ts`. Generated files (that one and `src/routeTree.gen.ts`) are regenerated, never edited by hand.
+- **Secrets.** Keys live in the local `.env` (git-ignored) and in the hosting environment, read only server-side. Never commit, print or paste them.
+- **History.** `main` is the published branch: keep it building, and add new commits instead of force-pushing or rewriting pushed commits.
+- **Quest connector.** `src/lib/quest.server.ts` still calls the connector gateway with `LOVABLE_API_KEY`; keep that key server-side.
 
 ## Study platform architecture
 - Student-facing text speaks as the SEREI-PRF study platform: name commentary "Comentário SEREI-PRF, não oficial", new items "Questão inédita no padrão Cebraspe", and keep the reminder to check current law. Leave AI, models, prompts, APIs, quotas, scripts and storage out of the UI; lesson, audio and map production runs offline through `.claude/skills/matt-prf-lessons`, and an unready item shows "Conteúdo em preparação".

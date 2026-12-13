@@ -403,7 +403,7 @@ async function importTrackLessons(client, lessons, prepared) {
       .maybeSingle();
     if (lookupError) {
       const hint = /track_lessons/.test(lookupError.message)
-        ? " A tabela public.track_lessons ainda não existe: peça ao Lovable para criá-la (veja .agent/workflows/gerar-aulas.md)."
+        ? " A tabela public.track_lessons ainda não existe: crie-a com a migração descrita em .agent/workflows/gerar-aulas.md (seção 5)."
         : "";
       throw new Error(`Erro ao consultar track_lessons (${shortLabel(item)}): ${lookupError.message}.${hint}`);
     }

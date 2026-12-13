@@ -78,7 +78,7 @@ Gera o MP3 de cada dia com vozes neurais do Edge (`[PROF]` = `pt-BR-AntonioNeura
 
 ## Schema de `public.lessons`
 
-O importador grava `content_markdown`, `diagrams` (jsonb), `roteiro_audio`, `audio_url`, `is_complete`, `completed_batches`, `total_batches` e `generated_at`, resolvendo `user_id` e `chapter_id` pelo `day_number` em `ctb_chapters`. Na trilha `contran` ele grava em `public.track_lessons` (sem dono, uma linha por `track` + `module_number`). As colunas `roteiro_audio` e `audio_url` existem no banco, mas faltam nos tipos gerados de `src/integrations/supabase/types.ts`. Mudanças de schema são feitas pelo Lovable (veja `AGENTS.md`).
+O importador grava `content_markdown`, `diagrams` (jsonb), `roteiro_audio`, `audio_url`, `is_complete`, `completed_batches`, `total_batches` e `generated_at`, resolvendo `user_id` e `chapter_id` pelo `day_number` em `ctb_chapters`. Na trilha `contran` ele grava em `public.track_lessons` (sem dono, uma linha por `track` + `module_number`). As colunas `roteiro_audio` e `audio_url` existem no banco, mas faltam nos tipos gerados de `src/integrations/supabase/types.ts`. Mudanças de schema são migrações em `supabase/migrations/`, seguidas da regeneração dos tipos (veja `AGENTS.md`).
 
 ## Completude Normativa e Didática Explicativa
 
