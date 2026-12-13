@@ -138,10 +138,26 @@ Cada objeto de aula em `scripts/lessons-batch.json` deve conter os metadados do 
    - `SUPABASE_SERVICE_ROLE_KEY` (recomendado para operações administrativas com bypass de RLS) **ou** `SUPABASE_PUBLISHABLE_KEY` + `SUPABASE_USER_EMAIL` + `SUPABASE_USER_PASSWORD`.
    - Opcionalmente, `SUPABASE_USER_ID` se houver múltiplos usuários em `ctb_chapters`.
 2. Gere ou atualize `scripts/lessons-batch.json` com o lote desejado (ex.: dias 1 a 5, 6 a 10, 11 a 15, 16 a 20).
-3. Execute no terminal, na raiz do projeto:
+3. Valide o lote inteiro sem gravar nada (inclui os limites do schema de mapas mentais, que o app descartaria em silêncio, e o formato `[PROF]:`/`[ALUNO]:` com 400 a 550 palavras):
+
+```powershell
+node scripts/import-lessons.mjs --check
+```
+
+4. Com `Lote válido`, importe. O script valida o lote todo antes da primeira escrita:
 
 ```powershell
 node scripts/import-lessons.mjs
 ```
 
-4. Confira a saída no terminal (`[OK] Dia X ... -> lesson_id=...`) e valide a aula diretamente na rota `/aula/<dia>` do PRF AulaGen.
+5. Confira a saída no terminal (`[OK] Dia X ... -> lesson_id=...`).
+
+6. Gere e publique o podcast em MP3 com vozes neurais (`[PROF]` = `pt-BR-AntonioNeural`, `[ALUNO]` = `pt-BR-FranciscaNeural`). O script sobe `dia-N.mp3` e `dia-N.cues.json` (tempo de cada fala, usado pelo indicador de locutor) no bucket público `lesson-audios` e grava `audio_url`. Leva alguns minutos por dia:
+
+```powershell
+node scripts/generate-podcast-audio.mjs --days 6-10
+```
+
+   Use `--dry-run --out <pasta>` para gerar só os arquivos locais. Se um `roteiro_audio` mudar numa reimportação, o import desvincula o MP3 antigo (`[AVISO]`) e este passo deve ser repetido para o dia.
+
+7. Valide a aula diretamente na rota `/aula/<dia>` do PRF AulaGen.

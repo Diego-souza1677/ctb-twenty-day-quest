@@ -100,11 +100,51 @@ function pickVoicePair(): VoicePair {
   const pool = ptBr.length ? ptBr : all.filter((v) => v.lang.toLowerCase().startsWith("pt"));
   if (!pool.length) return { prof: null, aluno: null, distinct: false };
 
-  const male = pool.find((v) => MALE_HINTS.test(v.name));
-  const female = pool.find((v) => FEMALE_HINTS.test(v.name) && v !== male);
-  const prof = male ?? pool.find((v) => v !== female) ?? pool[0]!;
-  const aluno = female ?? pool.find((v) => v !== prof) ?? prof;
+  // Use only the best quality tier present: with any neural voice installed, legacy desktop
+  // voices (Microsoft Daniel, Microsoft Maria) are never chosen; one neural voice is then
+  // shared by both hosts with a pitch shift.
+  const best = Math.max(...pool.map(voiceQuality));
+  const tier = pool
+    .filter((v) => voiceQuality(v) === best)
+    .sort((a, b) => Number(NATURAL_HINT.test(b.name)) - Number(NATURAL_HINT.test(a.name)));
+
+  const male = tier.find((v) => MALE_HINTS.test(v.name));
+  const female = tier.find((v) => FEMALE_HINTS.test(v.name) && v !== male);
+  const prof = male ?? tier.find((v) => v !== female) ?? tier[0]!;
+  const aluno = female ?? tier.find((v) => v !== prof) ?? prof;
   return { prof, aluno, distinct: aluno !== prof };
+}
+
+const NATURAL_HINT = /natural/i;
+
+/** 2 = neural ("Natural" in Edge, "Google" in Chrome), 1 = legacy system voice. */
+function voiceQuality(voice: SpeechSynthesisVoice) {
+  return NATURAL_HINT.test(voice.name) || /google/i.test(voice.name) ? 2 : 1;
+}
+
+type AudioCue = { speaker: PodcastSpeaker; start: number; end: number };
+
+/** dia-N.mp3?v=... -> dia-N.cues.json?v=..., published next to the MP3 by generate-podcast-audio. */
+function cuesUrlFor(audioUrl: string) {
+  try {
+    const url = new URL(audioUrl);
+    if (!/\.mp3$/i.test(url.pathname)) return null;
+    url.pathname = url.pathname.replace(/\.mp3$/i, ".cues.json");
+    return url.toString();
+  } catch {
+    return null;
+  }
+}
+
+function parseCues(value: unknown): AudioCue[] {
+  if (!Array.isArray(value)) return [];
+  return value.filter(
+    (c): c is AudioCue =>
+      !!c &&
+      (c.speaker === "prof" || c.speaker === "aluno") &&
+      typeof c.start === "number" &&
+      typeof c.end === "number",
+  );
 }
 
 function formatTime(seconds: number) {
@@ -142,14 +182,15 @@ export function LessonAudioPlayer({
   const [audioDuration, setAudioDuration] = useState(0);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [started, setStarted] = useState(false);
-  const [voices, setVoices] = useState<VoicePair>({ prof: null, aluno: null, distinct: false });
+  const [cues, setCues] = useState<AudioCue[]>([]);
+  const [audioTime, setAudioTime] = useState(0);
 
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const playingRef = useRef(false);
   const speedRef = useRef<PlaybackSpeed>(1);
   const indexRef = useRef(0);
   const sessionTokenRef = useRef(0);
-  const voicesRef = useRef<VoicePair>(voices);
+  const voicesRef = useRef<VoicePair>({ prof: null, aluno: null, distinct: false });
 
   useEffect(() => {
     if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
@@ -157,12 +198,24 @@ export function LessonAudioPlayer({
     const refresh = () => {
       const pair = pickVoicePair();
       voicesRef.current = pair;
-      setVoices(pair);
     };
     refresh();
     window.speechSynthesis.addEventListener("voiceschanged", refresh);
     return () => window.speechSynthesis.removeEventListener("voiceschanged", refresh);
   }, []);
+
+  useEffect(() => {
+    setCues([]);
+    setAudioTime(0);
+    const url = audioUrl?.trim() ? cuesUrlFor(audioUrl.trim()) : null;
+    if (!url) return;
+    const controller = new AbortController();
+    fetch(url, { signal: controller.signal })
+      .then((res) => (res.ok ? res.json() : []))
+      .then((data) => setCues(parseCues(data)))
+      .catch(() => setCues([])); // no cues: the MP3 still plays, just without the speaker badge
+    return () => controller.abort();
+  }, [audioUrl]);
 
   useEffect(() => {
     speedRef.current = speed;
@@ -280,6 +333,7 @@ export function LessonAudioPlayer({
       audioRef.current.currentTime = 0;
       setPlaying(false);
       setProgressRatio(0);
+      setAudioTime(0);
       return;
     }
     cancelSpeech();
@@ -351,14 +405,16 @@ export function LessonAudioPlayer({
   const totalSeconds = hasAudioFile && audioDuration > 0 ? audioDuration : estimatedDuration;
   const effectiveTotal = totalSeconds > 0 ? totalSeconds / speed : 0;
   const elapsedSeconds = effectiveTotal * progressRatio;
-  const currentSegment = segments[currentIndex];
-  const showLiveCaption = !hasAudioFile && speechSupported && segments.length > 0;
-  const voiceHint =
-    podcastMode && speechSupported && voices.prof
-      ? voices.distinct
-        ? `Vozes: ${voices.prof.name} · ${voices.aluno?.name ?? ""}`
-        : "Apenas uma voz pt-BR instalada: o co-host usa tom mais agudo"
+  // Who is speaking: MP3 follows its published cues, speech synthesis its current segment.
+  const mp3Cue = cues.find((c) => audioTime >= c.start && audioTime < c.end + 0.4);
+  const activeSpeaker: PodcastSpeaker | null = hasAudioFile
+    ? audioTime > 0 || playing
+      ? (mp3Cue?.speaker ?? null)
+      : null
+    : started
+      ? (segments[currentIndex]?.speaker ?? null)
       : null;
+  const showSpeakers = podcastMode && (hasAudioFile ? cues.length > 0 : speechSupported);
 
   if (!cleanScript && !hasAudioFile) {
     return (
@@ -397,11 +453,13 @@ export function LessonAudioPlayer({
           onLoadedMetadata={(e) => setAudioDuration(e.currentTarget.duration || 0)}
           onTimeUpdate={(e) => {
             const d = e.currentTarget.duration;
+            setAudioTime(e.currentTarget.currentTime);
             if (d > 0) setProgressRatio(e.currentTarget.currentTime / d);
           }}
           onEnded={() => {
             setPlaying(false);
             setProgressRatio(1);
+            setAudioTime(0);
           }}
         />
       )}
@@ -413,7 +471,13 @@ export function LessonAudioPlayer({
           </div>
           <div>
             <div className="lesson-audio-eyebrow">
-              PODCAST PRF · {hasAudioFile ? "ÁUDIO HD" : podcastMode ? "BATE-PAPO · 2 VOZES PT-BR" : "VOZ PT-BR"} · ~3 MIN
+              PODCAST PRF ·{" "}
+              {hasAudioFile
+                ? "ÁUDIO HD · VOZES NEURAIS"
+                : podcastMode
+                  ? "BATE-PAPO · 2 VOZES PT-BR"
+                  : "VOZ PT-BR"}{" "}
+              · ~3 MIN
             </div>
             <h2 className="lesson-audio-title">Resumo Tático: {chapterTitle}</h2>
           </div>
@@ -500,35 +564,23 @@ export function LessonAudioPlayer({
         </div>
       </div>
 
-      {showLiveCaption && currentSegment && (
-        <div
-          className={`lesson-audio-stage speaker-${currentSegment.speaker}${playing ? " is-live" : ""}`}
-        >
-          {podcastMode && (
-            <div className="lesson-audio-speakers" aria-label="Quem está falando">
-              {(["prof", "aluno"] as const).map((who) => (
-                <span
-                  key={who}
-                  className={`lesson-audio-speaker ${who}${
-                    started && currentSegment.speaker === who ? " active" : ""
-                  }`}
-                >
-                  {started && playing && currentSegment.speaker === who && (
-                    <span className="lesson-audio-eq" aria-hidden="true">
-                      <i />
-                      <i />
-                      <i />
-                    </span>
-                  )}
-                  {SPEAKER_LABEL[who]}
+      {showSpeakers && (
+        <div className="lesson-audio-speakers" aria-label="Quem está falando">
+          {(["prof", "aluno"] as const).map((who) => (
+            <span
+              key={who}
+              className={`lesson-audio-speaker ${who}${activeSpeaker === who ? " active" : ""}`}
+            >
+              {playing && activeSpeaker === who && (
+                <span className="lesson-audio-eq" aria-hidden="true">
+                  <i />
+                  <i />
+                  <i />
                 </span>
-              ))}
-            </div>
-          )}
-          <p className="lesson-audio-caption" aria-live="polite">
-            {started ? currentSegment.text : "Aperte o play para ouvir o bate-papo da aula."}
-          </p>
-          {voiceHint && <p className="lesson-audio-voice-hint">{voiceHint}</p>}
+              )}
+              {SPEAKER_LABEL[who]}
+            </span>
+          ))}
         </div>
       )}
 

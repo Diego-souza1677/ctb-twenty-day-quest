@@ -4825,23 +4825,11 @@ svg {
     opacity: 0.45;
     cursor: not-allowed;
   }
-  .lesson-audio-stage {
-    margin-top: 14px;
-    padding: 12px 14px;
-    border-radius: 8px;
-    border: 1px solid var(--navy-border);
-    border-left: 3px solid var(--prf-gold);
-    background: color-mix(in oklch, var(--navy-deep) 55%, transparent);
-    transition: border-color 0.2s ease;
-  }
-  .lesson-audio-stage.speaker-aluno {
-    border-left-color: var(--navy-ink);
-  }
   .lesson-audio-speakers {
     display: flex;
     flex-wrap: wrap;
     gap: 8px;
-    margin-bottom: 8px;
+    margin-top: 12px;
   }
   .lesson-audio-speaker {
     display: inline-flex;
@@ -4888,18 +4876,6 @@ svg {
   }
   .lesson-audio-eq i:nth-child(3) {
     animation-delay: 0.3s;
-  }
-  .lesson-audio-caption {
-    margin: 0;
-    font-size: 13px;
-    line-height: 1.55;
-    color: var(--navy-ink);
-    min-height: 2.6em;
-  }
-  .lesson-audio-voice-hint {
-    margin: 8px 0 0;
-    font-size: 10px;
-    color: var(--navy-muted);
   }
   @keyframes lesson-audio-eq {
     0%,

@@ -1,0 +1,86 @@
+---
+name: matt-prf-lessons
+description: Metodologia Matt Pocock aplicada à estruturação pedagógica, schemas e geração determinística de aulas do CTB e Resoluções do CONTRAN para o concurso da PRF (banca Cebraspe). Use sempre que criar, revisar, estruturar ou importar lotes de aulas (Dias 1 a 20) no PRF AulaGen.
+---
+
+# Aulas PRF AulaGen: Plan → Validate → Import → Audio
+
+Uma **aula** é a unidade de estudo de um dia (cerca de 5 h, 5 dias por semana, 20 dias). Um **lote** é o conjunto de aulas gravado de uma vez em `scripts/lessons-batch.json` e importado para `public.lessons`.
+
+O **contrato** é a fonte única de verdade: o formato de cada campo, com exemplo completo, está em [`.agent/workflows/gerar-aulas.md`](../../../.agent/workflows/gerar-aulas.md), e o validador executável é `node scripts/import-lessons.mjs --check`. Leia o workflow antes de escrever a primeira aula do lote.
+
+## Passos
+
+### 1. Planejar o lote
+
+Monte uma tabela com uma linha por dia: dia → capítulo do CTB → `article_range` → Resoluções do CONTRAN correlatas.
+
+- O Dia N é o Capítulo N do CTB, em algarismo romano (`roman_numeral`). Os capítulos suplementares (III-A, XI-A, XIII-A) entram na aula do capítulo anterior.
+- Para cada resolução, registre o número, o ano e se está vigente. Cite número e ano somente quando tiver certeza. Na dúvida, escreva "conforme resolução do CONTRAN" e liste a dúvida para o usuário conferir. Uma resolução revogada só aparece acompanhada do alerta de revogação e da norma que a substituiu.
+
+**Concluído quando** todo dia do lote tem a linha preenchida e toda resolução citada tem status de vigência ou está na lista de dúvidas.
+
+### 2. Escrever as aulas no contrato
+
+Substitua o conteúdo de `scripts/lessons-batch.json` pelo lote novo. Os lotes anteriores ficam no histórico do git e no Supabase. Cada aula tem os blocos atômicos abaixo.
+
+**Teoria esquematizada.** Escreva os seis blocos textuais (`alerta_banca`, `base_legal_destacada`, `explicacao_esquematizada`, `cena_operacional`, `radar_pegadinhas`, `sintese_relampago`). O importador monta o `content_markdown` a partir deles e anexa os mapas mentais. Use tópicos diretos, tabelas comparativas de prazos, penalidades e medidas administrativas, exceções legais em **negrito** e alertas de pegadinhas Cebraspe/CESPE. A cobertura é **exaustiva**: todo artigo do `article_range` aparece na explicação, inclusive os vetados e revogados, identificados como tal.
+
+**Mapas mentais (`mindmaps`).** De 1 a 2 mapas por aula, cada um com `title`, `article_ids`, `central_node` e `branches`. Cada ramo tem `color`, `icon`, `title`, `mnemonic_hook` e de 2 a 12 `leaves`. O app **descarta em silêncio** o mapa que viola o schema de `src/lib/mindmap.ts`, e as violações mais comuns são:
+- `article_ids` com 1 a 5 itens, no formato `"29"` ou `"25-A"`. Capítulo com mais artigos vira mais de um mapa.
+- `central_node.label` com até 12 palavras e `subtitle` com até 24; ramo com `title` de até 12 palavras e `mnemonic_hook` de até 35.
+- `color` entre `navy`, `gold`, `emerald`, `crimson` e `sky`.
+
+**Fluxogramas (`diagrams`).** De 1 a 3 por aula, no formato `[{ "title": "...", "nodes": ["Passo 1", "Passo 2"] }]`, com 2 a 6 nós. Use-os para hierarquias do SNT, competências e procedimentos de fiscalização na BR.
+
+**Roteiro podcast (`roteiro_audio`).** Bate-papo descontraído entre `[PROF]` (professor especialista na PRF) e `[ALUNO]` (co-host que pergunta e aponta pegadinhas). Regras:
+- Cada fala ocupa uma linha e começa com `[PROF]:` ou `[ALUNO]:`. A primeira e a última falas são do `[PROF]`.
+- De 400 a 550 palavras (cerca de 3 minutos), sem contar os prefixos.
+- Texto pronto para a Web Speech API: só frases faladas, com números e artigos por extenso ("artigo vinte e nove").
+- O diálogo cobre a regra vigente, uma cena de abordagem da PRF e as pegadinhas da banca.
+
+**Concluído quando** toda aula do lote tem os seis blocos, de 1 a 2 mapas, de 1 a 3 fluxogramas e o roteiro, e todo item do checklist abaixo foi aplicado.
+
+### 3. Validar
+
+```powershell
+node scripts/import-lessons.mjs --check
+```
+
+Corrija cada `[ERRO]` e rode de novo. O modo `--check` não conecta ao Supabase.
+
+**Concluído quando** a saída termina em `Lote válido: N aula(s)`, com N igual ao número de aulas do lote.
+
+### 4. Importar
+
+```powershell
+node scripts/import-lessons.mjs
+```
+
+O script lê sozinho as credenciais do `.env` local. Rode-o sem abrir, imprimir ou copiar o `.env` nem a `SUPABASE_SERVICE_ROLE_KEY`, e faça commit apenas de `scripts/lessons-batch.json` e do código. O `.env` fica fora do git, pelo `.gitignore`.
+
+**Concluído quando** há uma linha `[OK] Dia X` por aula e a saída termina em `N/N aula(s) salva(s)`.
+
+### 5. Publicar o podcast em MP3
+
+```powershell
+node scripts/generate-podcast-audio.mjs --days 6-10
+```
+
+Gera o MP3 de cada dia com vozes neurais do Edge (`[PROF]` = `pt-BR-AntonioNeural`, `[ALUNO]` = `pt-BR-FranciscaNeural`), publica `dia-N.mp3` e `dia-N.cues.json` no bucket público `lesson-audios` e grava `audio_url`. São alguns minutos por dia; rode em segundo plano. Toda reimportação que muda um `roteiro_audio` desvincula o MP3 daquele dia (o import avisa com `[AVISO]`), então repita este passo para esses dias.
+
+**Concluído quando** há uma linha `[OK] Dia X` por aula do lote. Informe ao usuário os `lesson_id`, as URLs dos MP3 e as dúvidas de vigência do passo 1.
+
+## Schema de `public.lessons`
+
+O importador grava `content_markdown`, `diagrams` (jsonb), `roteiro_audio`, `audio_url`, `is_complete`, `completed_batches`, `total_batches` e `generated_at`, resolvendo `user_id` e `chapter_id` pelo `day_number` em `ctb_chapters`. As colunas `roteiro_audio` e `audio_url` existem no banco, mas faltam nos tipos gerados de `src/integrations/supabase/types.ts`. Mudanças de schema são feitas pelo Lovable (veja `AGENTS.md`).
+
+## Checklist de qualidade Cebraspe/PRF
+
+Aplique a cada aula:
+
+- **Competência.** Separe o normativo/consultivo (CONTRAN, CETRAN, CONTRANDIFE) do executivo/fiscalizatório (SENATRAN, PRF, DNIT, DETRAN, órgãos municipais), e diga quem julga recursos (JARI na 1ª instância, CETRAN/CONTRANDIFE na 2ª).
+- **Atuação da PRF.** Atribua à PRF só o que o art. 20 dá a ela: advertência por escrito, multa e medidas administrativas. Suspensão e cassação da habilitação ficam com o DETRAN.
+- **Penalidade × medida administrativa.** Rotule cada consequência como penalidade (art. 256) ou medida administrativa (art. 269). Retenção, remoção e recolhimento são medidas, não penalidades.
+- **Vigência.** Destaque as alterações recentes do CTB (Leis 14.071/2020, 14.229/2021, 14.440/2022, 14.599/2023) e das resoluções do tema, sinalizando o que mudou em relação a provas antigas.
+- **Pegadinhas.** Cada pegadinha mostra a troca exata que a banca faz (prazo, competência, "vedado"/"permitido", exceção) e a versão correta.

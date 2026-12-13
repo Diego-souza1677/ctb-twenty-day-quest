@@ -1,0 +1,273 @@
+// Generate the two-voice podcast MP3 of each lesson with Edge neural voices (no API key),
+// publish it to the public Supabase Storage bucket "lesson-audios" and set lessons.audio_url.
+//
+//   node scripts/generate-podcast-audio.mjs --days 1-5           generate, upload, update audio_url
+//   node scripts/generate-podcast-audio.mjs --days 1,3 --dry-run  only write MP3s to --out (default: OS temp)
+//
+// Besides dia-N.mp3 it uploads dia-N.cues.json ([{speaker,start,end}] in seconds), which the
+// player uses to show who is speaking while the MP3 plays.
+import fs from "node:fs";
+import os from "node:os";
+import path from "node:path";
+import process from "node:process";
+import { createClient } from "@supabase/supabase-js";
+import { MsEdgeTTS, OUTPUT_FORMAT } from "msedge-tts";
+import { createSupabaseFetch, loadEnvFiles, parsePodcastTurns } from "./lib/podcast-shared.mjs";
+
+const BUCKET = "lesson-audios";
+const VOICES = { PROF: "pt-BR-AntonioNeural", ALUNO: "pt-BR-FranciscaNeural" };
+const OUTPUT = OUTPUT_FORMAT.AUDIO_24KHZ_48KBITRATE_MONO_MP3;
+const BITRATE_BPS = 48_000; // constant bitrate of OUTPUT, used to time each fala
+const PAUSE_BETWEEN_TURNS_MS = 350;
+const MAX_ATTEMPTS = 5;
+
+// The Edge endpoint rejects SSML <break>, so pauses are silent MP3 frames in the exact format
+// of OUTPUT: MPEG-2 Layer III, 48 kbps, 24 kHz, mono, no CRC -> 144-byte frames of 24 ms.
+const SILENT_FRAME_HEADER = Buffer.from([0xff, 0xf3, 0x64, 0xc0]);
+const SILENT_FRAME_BYTES = 144;
+const SILENT_FRAME_SECONDS = 576 / 24_000;
+
+function silence(ms) {
+  const frame = Buffer.alloc(SILENT_FRAME_BYTES); // zeroed side info and main data decode as silence
+  SILENT_FRAME_HEADER.copy(frame);
+  const count = Math.max(1, Math.round(ms / 1000 / SILENT_FRAME_SECONDS));
+  return Buffer.concat(Array.from({ length: count }, () => frame));
+}
+
+/** Ensure Edge still returns the format the silent frames imitate (first frame header). */
+function assertExpectedFormat(audio) {
+  const start = audio.indexOf(0xff);
+  const header = audio.subarray(start, start + 4);
+  // Compare everything except the padding/private bits of byte 3.
+  if (header[1] !== 0xf3 || (header[2] & 0xfc) !== 0x64 || (header[3] & 0xc0) !== 0xc0) {
+    throw new Error(`Formato MP3 inesperado do Edge (cabeçalho ${header.toString("hex")}); ajuste SILENT_FRAME_HEADER.`);
+  }
+}
+
+function parseArgs(argv) {
+  const opts = { days: null, dryRun: false, out: path.join(os.tmpdir(), "prf-podcast-audio") };
+  for (let i = 0; i < argv.length; i += 1) {
+    const arg = argv[i];
+    if (arg === "--dry-run") opts.dryRun = true;
+    else if (arg === "--days") opts.days = parseDays(argv[++i] ?? "");
+    else if (arg === "--out") opts.out = path.resolve(argv[++i] ?? opts.out);
+    else throw new Error(`Argumento desconhecido: ${arg}`);
+  }
+  return opts;
+}
+
+function parseDays(spec) {
+  const days = new Set();
+  for (const part of spec.split(",").map((p) => p.trim()).filter(Boolean)) {
+    const range = part.match(/^(\d+)-(\d+)$/);
+    if (range) {
+      for (let d = Number(range[1]); d <= Number(range[2]); d += 1) days.add(d);
+    } else if (/^\d+$/.test(part)) {
+      days.add(Number(part));
+    } else {
+      throw new Error(`--days inválido: "${spec}" (use 1-5 ou 1,2,3)`);
+    }
+  }
+  if (!days.size) throw new Error("--days precisa de pelo menos um dia.");
+  return [...days].sort((a, b) => a - b);
+}
+
+function escapeXml(text) {
+  return text
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;")
+    .replace(/'/g, "&apos;");
+}
+
+/** One TTS client per voice, reused across falas and recreated after a failure. */
+class VoicePool {
+  constructor() {
+    this.clients = new Map();
+  }
+  async get(voice) {
+    if (!this.clients.has(voice)) {
+      const tts = new MsEdgeTTS({ connectionTimeoutMs: 30_000, synthesisTimeoutMs: 60_000 });
+      await tts.setMetadata(voice, OUTPUT);
+      this.clients.set(voice, tts);
+    }
+    return this.clients.get(voice);
+  }
+  drop(voice) {
+    this.clients.get(voice)?.close();
+    this.clients.delete(voice);
+  }
+  closeAll() {
+    for (const voice of [...this.clients.keys()]) this.drop(voice);
+  }
+}
+
+async function synthesize(pool, voice, text) {
+  const ssml = escapeXml(text);
+  let lastError;
+  for (let attempt = 1; attempt <= MAX_ATTEMPTS; attempt += 1) {
+    try {
+      const tts = await pool.get(voice);
+      const { audioStream } = tts.toStream(ssml);
+      const chunks = [];
+      for await (const chunk of audioStream) chunks.push(chunk);
+      const audio = Buffer.concat(chunks);
+      if (!audio.length) throw new Error("áudio vazio");
+      return audio;
+    } catch (error) {
+      lastError = error;
+      pool.drop(voice);
+      await new Promise((r) => setTimeout(r, 2000 * attempt));
+    }
+  }
+  throw new Error(`Falha ao sintetizar com ${voice}: ${lastError instanceof Error ? lastError.message : lastError}`);
+}
+
+async function buildPodcast(pool, script) {
+  const turns = parsePodcastTurns(script);
+  if (!turns.length) throw new Error("roteiro_audio vazio.");
+  const pause = silence(PAUSE_BETWEEN_TURNS_MS);
+  const pauseSeconds = (pause.length * 8) / BITRATE_BPS;
+  const parts = [];
+  const cues = [];
+  let elapsed = 0;
+  for (const [index, turn] of turns.entries()) {
+    const audio = await synthesize(pool, VOICES[turn.speaker] ?? VOICES.PROF, turn.text);
+    if (index === 0) assertExpectedFormat(audio);
+    const seconds = (audio.length * 8) / BITRATE_BPS;
+    cues.push({
+      speaker: turn.speaker === "ALUNO" ? "aluno" : "prof",
+      start: Number(elapsed.toFixed(2)),
+      end: Number((elapsed + seconds).toFixed(2)),
+    });
+    elapsed += seconds;
+    parts.push(audio);
+    if (index < turns.length - 1) {
+      parts.push(pause);
+      elapsed += pauseSeconds;
+    }
+  }
+  // Same codec, sample rate and bitrate in every part, so MP3 frames concatenate cleanly.
+  return { mp3: Buffer.concat(parts), cues, seconds: elapsed, turns: turns.length };
+}
+
+function createAdminClient() {
+  const url = process.env.SUPABASE_URL || process.env.VITE_SUPABASE_URL;
+  const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
+  if (!url || !key) {
+    throw new Error(
+      "Defina SUPABASE_URL e SUPABASE_SERVICE_ROLE_KEY no .env (o Storage exige a service role para criar o bucket).",
+    );
+  }
+  return createClient(url, key, {
+    global: { fetch: createSupabaseFetch(key) },
+    auth: { persistSession: false, autoRefreshToken: false },
+  });
+}
+
+async function ensurePublicBucket(client) {
+  const { data, error } = await client.storage.getBucket(BUCKET);
+  if (data) {
+    if (!data.public) {
+      const { error: updateError } = await client.storage.updateBucket(BUCKET, { public: true });
+      if (updateError) throw new Error(`Erro ao tornar o bucket público: ${updateError.message}`);
+    }
+    return;
+  }
+  if (error && !/not found/i.test(error.message)) {
+    throw new Error(`Erro ao consultar o bucket ${BUCKET}: ${error.message}`);
+  }
+  const { error: createError } = await client.storage.createBucket(BUCKET, {
+    public: true,
+    allowedMimeTypes: ["audio/mpeg", "application/json"],
+    fileSizeLimit: "20MB",
+  });
+  if (createError) throw new Error(`Erro ao criar o bucket ${BUCKET}: ${createError.message}`);
+  console.log(`Bucket público "${BUCKET}" criado.`);
+}
+
+async function loadLessons(client, days) {
+  let query = client
+    .from("lessons")
+    .select("id, roteiro_audio, ctb_chapters!inner(day_number, title)")
+    .not("roteiro_audio", "is", null);
+  if (days) query = query.in("ctb_chapters.day_number", days);
+  const { data, error } = await query;
+  if (error) throw new Error(`Erro ao ler public.lessons: ${error.message}`);
+
+  const lessons = (data ?? [])
+    .map((row) => ({
+      id: row.id,
+      day: row.ctb_chapters.day_number,
+      title: row.ctb_chapters.title,
+      script: row.roteiro_audio ?? "",
+    }))
+    .filter((l) => l.script.trim())
+    .sort((a, b) => a.day - b.day);
+
+  const perDay = new Map();
+  for (const l of lessons) perDay.set(l.day, (perDay.get(l.day) ?? 0) + 1);
+  const shared = [...perDay].filter(([, n]) => n > 1).map(([d]) => d);
+  if (shared.length) {
+    throw new Error(`Há mais de uma aula para o(s) dia(s) ${shared.join(", ")}; os arquivos dia-N.mp3 seriam sobrescritos.`);
+  }
+  const missing = (days ?? []).filter((d) => !perDay.has(d));
+  if (missing.length) console.log(`[AVISO] Sem aula com roteiro_audio para o(s) dia(s): ${missing.join(", ")}.`);
+  return lessons;
+}
+
+async function publish(client, lesson, podcast) {
+  const base = `dia-${lesson.day}`;
+  const uploads = [
+    [`${base}.mp3`, podcast.mp3, "audio/mpeg"],
+    [`${base}.cues.json`, Buffer.from(JSON.stringify(podcast.cues)), "application/json"],
+  ];
+  for (const [objectPath, body, contentType] of uploads) {
+    const { error } = await client.storage
+      .from(BUCKET)
+      .upload(objectPath, body, { contentType, upsert: true, cacheControl: "3600" });
+    if (error) throw new Error(`Erro no upload de ${objectPath}: ${error.message}`);
+  }
+  const { data } = client.storage.from(BUCKET).getPublicUrl(`${base}.mp3`);
+  // Version query defeats the CDN/browser cache when a day is regenerated.
+  const audioUrl = `${data.publicUrl}?v=${Date.now()}`;
+  const { error } = await client.from("lessons").update({ audio_url: audioUrl }).eq("id", lesson.id);
+  if (error) throw new Error(`Erro ao atualizar audio_url do dia ${lesson.day}: ${error.message}`);
+  return audioUrl;
+}
+
+async function main() {
+  loadEnvFiles();
+  const opts = parseArgs(process.argv.slice(2));
+  const client = createAdminClient();
+  const lessons = await loadLessons(client, opts.days);
+  if (!lessons.length) throw new Error("Nenhuma aula com roteiro_audio encontrada.");
+
+  if (opts.dryRun) fs.mkdirSync(opts.out, { recursive: true });
+  else await ensurePublicBucket(client);
+
+  const pool = new VoicePool();
+  try {
+    for (const lesson of lessons) {
+      const podcast = await buildPodcast(pool, lesson.script);
+      const summary = `${podcast.turns} falas, ${Math.round(podcast.seconds)} s, ${(podcast.mp3.length / 1024).toFixed(0)} KB`;
+      if (opts.dryRun) {
+        const file = path.join(opts.out, `dia-${lesson.day}.mp3`);
+        fs.writeFileSync(file, podcast.mp3);
+        fs.writeFileSync(file.replace(/\.mp3$/, ".cues.json"), JSON.stringify(podcast.cues, null, 2));
+        console.log(`[DRY] Dia ${lesson.day} (${lesson.title}) | ${summary} -> ${file}`);
+      } else {
+        const url = await publish(client, lesson, podcast);
+        console.log(`[OK] Dia ${lesson.day} (${lesson.title}) | ${summary} -> ${url}`);
+      }
+    }
+  } finally {
+    pool.closeAll();
+  }
+}
+
+main().catch((err) => {
+  console.error(`\n[ERRO] ${err instanceof Error ? err.message : String(err)}`);
+  process.exit(1);
+});

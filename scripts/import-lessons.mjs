@@ -2,94 +2,12 @@ import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
 import { createClient } from "@supabase/supabase-js";
-
-function loadEnvFiles() {
-  const cwd = process.cwd();
-  for (const filename of [".env", ".env.local"]) {
-    const filePath = path.join(cwd, filename);
-    if (!fs.existsSync(filePath)) continue;
-    const raw = fs.readFileSync(filePath, "utf8");
-    for (const line of raw.split(/\r?\n/)) {
-      const trimmed = line.trim();
-      if (!trimmed || trimmed.startsWith("#")) continue;
-      const eqIndex = trimmed.indexOf("=");
-      if (eqIndex <= 0) continue;
-      const key = trimmed.slice(0, eqIndex).trim();
-      let value = trimmed.slice(eqIndex + 1).trim();
-      if (
-        (value.startsWith('"') && value.endsWith('"')) ||
-        (value.startsWith("'") && value.endsWith("'"))
-      ) {
-        value = value.slice(1, -1);
-      }
-      if (!(key in process.env)) {
-        process.env[key] = value;
-      }
-    }
-  }
-}
-
-function isNewSupabaseApiKey(value) {
-  return value.startsWith("sb_publishable_") || value.startsWith("sb_secret_");
-}
-
-function createSupabaseFetch(supabaseKey) {
-  return (input, init) => {
-    const headers = new Headers(
-      typeof Request !== "undefined" && input instanceof Request ? input.headers : undefined,
-    );
-    if (init?.headers) {
-      new Headers(init.headers).forEach((value, key) => headers.set(key, value));
-    }
-    if (isNewSupabaseApiKey(supabaseKey) && headers.get("Authorization") === `Bearer ${supabaseKey}`) {
-      headers.delete("Authorization");
-    }
-    headers.set("apikey", supabaseKey);
-    return fetch(input, { ...init, headers });
-  };
-}
-
-function sanitizeAudioScript(text) {
-  return String(text ?? "")
-    .replace(/```[\s\S]*?```/g, " ")
-    .replace(/\|[^\n]*\|/g, " ")
-    .replace(/^#{1,6}\s+/gm, "")
-    .replace(/[*_`~>$]/g, "")
-    .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
-    .replace(/^[ \t]+$\n?/gm, "")
-    .replace(/\r?\n{3,}/g, "\n\n")
-    .replace(/[ \t]{2,}/g, " ")
-    .trim();
-}
-
-const PODCAST_TAG = /\[\s*(PROF|ALUNO)\s*\]\s*:?/gi;
-
-/** Mirror of normalizeAudioScript in src/lib/study.ts: one "[PROF]:"/"[ALUNO]:" fala per line. */
-function normalizeAudioScript(text) {
-  const clean = sanitizeAudioScript(text);
-  if (!/\[\s*(PROF|ALUNO)\s*\]\s*:?/i.test(clean)) return clean;
-  const turns = [];
-  let speaker = "PROF";
-  let cursor = 0;
-  const push = (who, raw) => {
-    const body = raw.replace(/\s+/g, " ").trim();
-    if (!body) return;
-    const last = turns[turns.length - 1];
-    if (last && last.speaker === who) last.text += ` ${body}`;
-    else turns.push({ speaker: who, text: body });
-  };
-  for (const match of clean.matchAll(PODCAST_TAG)) {
-    push(speaker, clean.slice(cursor, match.index));
-    speaker = match[1].toUpperCase();
-    cursor = match.index + match[0].length;
-  }
-  push(speaker, clean.slice(cursor));
-  return turns.map((t) => `[${t.speaker}]: ${t.text}`).join("\n");
-}
-
-function countSpokenWords(script) {
-  return script.replace(PODCAST_TAG, " ").split(/\s+/).filter(Boolean).length;
-}
+import {
+  countSpokenWords,
+  createSupabaseFetch,
+  loadEnvFiles,
+  normalizeAudioScript,
+} from "./lib/podcast-shared.mjs";
 
 function assembleContentMarkdown(item) {
   if (typeof item.content_markdown === "string" && item.content_markdown.trim().length > 0) {
@@ -185,7 +103,79 @@ function validateVisualStructures(item, contentMarkdown) {
         );
       }
     }
+    // The app silently drops maps that fail src/lib/mindmap.ts, so mirror its limits here.
+    const problems = mindmapSchemaProblems(map);
+    if (problems.length) {
+      throw new Error(
+        `Aula do dia ${item.day_number ?? "?"}: mindmaps[${idx}] seria descartado pelo app: ${problems.join("; ")}.`,
+      );
+    }
   }
+}
+
+/** Mirror of mindmapSchema (legacy maps) in src/lib/mindmap.ts. Keep both in sync. */
+function mindmapSchemaProblems(map) {
+  const problems = [];
+  const fits = (value, maxWords, maxChars = maxWords * 12) => {
+    const s = String(value ?? "").trim();
+    return s.length >= 1 && s.length <= maxChars && s.split(/\s+/).length <= maxWords;
+  };
+  const title = String(map.title ?? "").trim();
+  if (title.length < 3 || title.length > 120) problems.push("title deve ter 3 a 120 caracteres");
+  if (map.article_ids !== undefined) {
+    if (!Array.isArray(map.article_ids) || map.article_ids.length < 1 || map.article_ids.length > 5)
+      problems.push("article_ids deve ter de 1 a 5 itens (divida em mais mapas)");
+    else if (map.article_ids.some((id) => !/^\d+(?:-[A-Z]+)?$/.test(String(id))))
+      problems.push('article_ids só aceita "29" ou "25-A" (sem º, "Art." ou espaços)');
+  }
+  if (!fits(map.central_node?.label, 12, 100)) problems.push("central_node.label: até 12 palavras/100 caracteres");
+  if (!fits(map.central_node?.subtitle, 24, 180)) problems.push("central_node.subtitle: até 24 palavras/180 caracteres");
+  if (String(map.central_node?.icon_name ?? "").length > 40) problems.push("central_node.icon_name: até 40 caracteres");
+  if (map.branches.length > 24) problems.push("no máximo 24 branches");
+  for (const [bIdx, b] of map.branches.entries()) {
+    const at = `branches[${bIdx}]`;
+    if (String(b.icon ?? "").length > 40) problems.push(`${at}.icon: até 40 caracteres`);
+    if (!fits(b.title, 12, 100)) problems.push(`${at}.title: até 12 palavras/100 caracteres`);
+    if (!fits(b.mnemonic_hook, 35, 250)) problems.push(`${at}.mnemonic_hook: até 35 palavras/250 caracteres`);
+    if (b.leaves.length > 12) problems.push(`${at}.leaves: no máximo 12`);
+    if (b.leaves.some((leaf) => !String(leaf ?? "").trim() || String(leaf).trim().length > 650))
+      problems.push(`${at}.leaves: cada folha com 1 a 650 caracteres`);
+  }
+  return problems;
+}
+
+function validatePodcastScript(item, roteiroAudio) {
+  const day = item.day_number ?? "?";
+  const lines = roteiroAudio.split("\n");
+  const untagged = lines.find((line) => !/^\[(PROF|ALUNO)\]: \S/.test(line));
+  if (untagged) {
+    throw new Error(`Aula do dia ${day}: toda fala de roteiro_audio deve começar com [PROF]: ou [ALUNO]: ("${untagged.slice(0, 60)}...").`);
+  }
+  if (!lines.some((l) => l.startsWith("[ALUNO]:"))) {
+    throw new Error(`Aula do dia ${day}: roteiro_audio precisa de falas do [ALUNO].`);
+  }
+  const words = countSpokenWords(roteiroAudio);
+  if (words < 400 || words > 550) {
+    throw new Error(`Aula do dia ${day}: roteiro_audio tem ${words} palavras (esperado 400 a 550).`);
+  }
+}
+
+/** Validate one lesson without touching Supabase; returns the values to persist. */
+function prepareLesson(item) {
+  const contentMarkdown = assembleContentMarkdown(item);
+  const roteiroAudio = normalizeAudioScript(item.roteiro_audio ?? "");
+  if (!Number.isInteger(item.day_number) && !item.chapter_id) {
+    throw new Error("Cada aula precisa ter chapter_id ou day_number (1 a 20).");
+  }
+  if (!contentMarkdown) {
+    throw new Error(`Aula do dia ${item.day_number ?? "?"} está sem content_markdown.`);
+  }
+  if (!roteiroAudio) {
+    throw new Error(`Aula do dia ${item.day_number ?? "?"} está sem roteiro_audio.`);
+  }
+  validateVisualStructures(item, contentMarkdown);
+  validatePodcastScript(item, roteiroAudio);
+  return { contentMarkdown, roteiroAudio };
 }
 
 async function createSupabaseClient() {
@@ -326,7 +316,9 @@ async function resolveChapterId(client, userId, item) {
 async function main() {
   loadEnvFiles();
 
-  const batchArg = process.argv[2] || "scripts/lessons-batch.json";
+  const args = process.argv.slice(2);
+  const checkOnly = args.includes("--check");
+  const batchArg = args.find((a) => !a.startsWith("--")) || "scripts/lessons-batch.json";
   const batchPath = path.resolve(process.cwd(), batchArg);
 
   if (!fs.existsSync(batchPath)) {
@@ -340,34 +332,49 @@ async function main() {
     throw new Error("O arquivo JSON precisa conter um array de aulas ou { lessons: [...] }.");
   }
 
+  // Validate the whole lot before any write, so a bad lesson never leaves a half-imported lot.
+  const prepared = lessons.map((item) => prepareLesson(item));
+  if (checkOnly) {
+    for (const [i, item] of lessons.entries()) {
+      console.log(
+        `[VALIDO] Dia ${item.day_number ?? "-"} (${item.title ?? "-"}) | roteiro_audio=${countSpokenWords(prepared[i].roteiroAudio)} palavras | diagrams=${item.diagrams.length} | mindmaps=${(item.mindmaps ?? []).length}`,
+      );
+    }
+    console.log(`\nLote válido: ${lessons.length} aula(s). Nada foi gravado (--check).`);
+    return;
+  }
+
   const { client, authUserId, mode } = await createSupabaseClient();
   console.log(`Conectado ao Supabase (modo: ${mode}). Importando ${lessons.length} aula(s)...`);
 
   let successCount = 0;
 
-  for (const item of lessons) {
+  for (const [index, item] of lessons.entries()) {
     const userId = await resolveTargetUserId(client, authUserId, item);
     const chapterId = await resolveChapterId(client, userId, item);
-    const contentMarkdown = assembleContentMarkdown(item);
-    const roteiroAudio = normalizeAudioScript(item.roteiro_audio ?? "");
-
-    if (!contentMarkdown) {
-      throw new Error(`Aula do dia ${item.day_number ?? "?"} está sem content_markdown.`);
-    }
-    if (!roteiroAudio) {
-      throw new Error(`Aula do dia ${item.day_number ?? "?"} está sem roteiro_audio.`);
-    }
-    validateVisualStructures(item, contentMarkdown);
+    const { contentMarkdown, roteiroAudio } = prepared[index];
 
     const { data: existingLesson, error: lookupError } = await client
       .from("lessons")
-      .select("id")
+      .select("id, roteiro_audio, audio_url")
       .eq("chapter_id", chapterId)
       .eq("user_id", userId)
       .maybeSingle();
 
     if (lookupError) {
       throw new Error(`Erro ao verificar aula existente (chapter_id=${chapterId}): ${lookupError.message}`);
+    }
+
+    // Keep the published MP3 while the script it was made from is unchanged; a new script
+    // makes the MP3 stale (regenerate it with scripts/generate-podcast-audio.mjs).
+    const audioUrl =
+      "audio_url" in item
+        ? item.audio_url
+        : existingLesson?.roteiro_audio === roteiroAudio
+          ? (existingLesson?.audio_url ?? null)
+          : null;
+    if (existingLesson?.audio_url && !audioUrl) {
+      console.log(`[AVISO] Dia ${item.day_number ?? "-"}: roteiro mudou; o MP3 antigo foi desvinculado. Gere de novo com scripts/generate-podcast-audio.mjs.`);
     }
 
     const payload = {
@@ -381,7 +388,7 @@ async function main() {
       is_complete: typeof item.is_complete === "boolean" ? item.is_complete : true,
       generated_at: item.generated_at ?? new Date().toISOString(),
       roteiro_audio: roteiroAudio,
-      audio_url: item.audio_url ?? null,
+      audio_url: audioUrl ?? null,
     };
 
     const { data: saved, error: upsertError } = await client
