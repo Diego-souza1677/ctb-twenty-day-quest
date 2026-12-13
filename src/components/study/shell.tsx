@@ -151,7 +151,7 @@ export function StudyShell({ children }: { children: ReactNode }) {
           <button
             onClick={() =>
               toast.info(
-                "Comece pelo capítulo I, prepare sua aula e pratique as questões. Em Materiais de apoio, adicione suas provas de referência.",
+                "Comece pelo capítulo I: estude a apostila, ouça o resumo em áudio e pratique as questões. Em Materiais de apoio, guarde suas provas e anotações.",
               )
             }
           >

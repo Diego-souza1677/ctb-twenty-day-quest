@@ -45,7 +45,7 @@ function Materials() {
     onSuccess: (r) => {
       if (r.error) setError(r.error);
       else {
-        toast.success("Material adicionado à sua preparação.");
+        toast.success("Material salvo na sua biblioteca.");
         setOpen(false);
         setText("");
         setTitle("");
@@ -73,14 +73,14 @@ function Materials() {
         setError(r.error);
         toast.error(r.error);
       } else {
-        toast.success("CTB preparado: seus 20 capítulos estão prontos para gerar aulas.");
+        toast.success("CTB pronto: seus 20 capítulos estão disponíveis para estudo.");
         setManual(false);
         setMarkdown("");
         setError("");
         refresh();
       }
     },
-    onError: () => toast.error("Não foi possível atualizar o CTB. Tente a importação manual."),
+    onError: () => toast.error("Não foi possível atualizar o CTB. Tente enviar o texto da lei."),
   });
   const prepared = study?.chapters.filter((c) => c.raw_markdown_text).length === 20;
   function requireSession(action: () => void) {
@@ -149,7 +149,7 @@ function Materials() {
       <PageHeading
         eyebrow="SEU REPERTÓRIO, MAIS FORTE"
         title="Materiais de apoio"
-        description="Suas referências tornam a preparação mais completa e as aulas mais estratégicas."
+        description="Reúna provas anteriores, resumos e anotações em uma biblioteca de estudo só sua."
         action={
           <button className="button primary" onClick={() => requireSession(() => setOpen(true))}>
             <Plus size={16} /> Adicionar material
@@ -161,7 +161,7 @@ function Materials() {
           <Upload size={29} />
           <h2>Traga suas referências para cá.</h2>
           <p>
-            Adicione provas, apostilas ou textos para enriquecer suas aulas.
+            Guarde provas, apostilas e textos para revisar quando quiser.
             <br />
             PDF, TXT ou Markdown · Até 20 MB por arquivo
           </p>
@@ -185,9 +185,6 @@ function Materials() {
               <Check size={14} /> Seus resumos e anotações
             </li>
           </ul>
-          <p>
-            O conteúdo extraído será usado como referência nas próximas aulas que você preparar.
-          </p>
         </div>
       </div>
       <div className="panel material-list">
@@ -199,7 +196,7 @@ function Materials() {
           <div className="empty-state">
             <FileText size={29} />
             <h2>Sua biblioteca começa com uma referência.</h2>
-            <p>Adicione o primeiro material para deixar suas aulas ainda mais completas.</p>
+            <p>Adicione seu primeiro material de estudo.</p>
           </div>
         ) : (
           study.materials.map((m) => (
@@ -229,16 +226,14 @@ function Materials() {
           ))
         )}
       </div>
+      {!prepared && (
       <div className="panel ctb-import-card">
         <BookOpen size={24} />
         <div>
           <h3>Código de Trânsito Brasileiro</h3>
           <p>
-            {prepared
-              ? "Seus 20 capítulos estão preparados para estudar."
-              : "Prepare o texto da Lei nº 9.503/1997 para gerar suas aulas completas."}
-            <br />
-            Os capítulos complementares III-A, XI-A e XIII-A são incluídos no plano.
+            Carregue o texto da Lei nº 9.503/1997 para liberar os 20 capítulos do seu plano de
+            estudos, incluindo os capítulos complementares III-A, XI-A e XIII-A.
           </p>
         </div>
         <div className="ctb-actions">
@@ -252,16 +247,17 @@ function Materials() {
             ) : (
               <RefreshCw size={14} />
             )}{" "}
-            {syncing.isPending ? "Preparando CTB..." : prepared ? "Conferir CTB" : "Atualizar CTB"}
+            {syncing.isPending ? "Carregando CTB..." : "Carregar CTB"}
           </button>
           <button
             className="button secondary"
             onClick={() => requireSession(() => setManual(true))}
           >
-            Importar texto
+            Enviar texto da lei
           </button>
         </div>
       </div>
+      )}
       <p className="legal-note">
         <ShieldCheck size={14} /> O texto de referência deve ser conferido com a legislação vigente.
         Seus materiais são privados.
@@ -351,7 +347,7 @@ function Materials() {
             <Dialog.Close className="modal-close" aria-label="Fechar">
               <X size={18} />
             </Dialog.Close>
-            <Dialog.Title>Importar texto do CTB</Dialog.Title>
+            <Dialog.Title>Enviar texto do CTB</Dialog.Title>
             <Dialog.Description>
               Cole o texto completo com os títulos dos capítulos I a XX, ou escolha um arquivo de
               texto.
@@ -399,7 +395,7 @@ function Materials() {
                   Cancelar
                 </Dialog.Close>
                 <button className="button primary" disabled={syncing.isPending}>
-                  {syncing.isPending ? "Importando..." : "Preparar 20 capítulos"}
+                  {syncing.isPending ? "Carregando..." : "Liberar 20 capítulos"}
                 </button>
               </div>
             </form>

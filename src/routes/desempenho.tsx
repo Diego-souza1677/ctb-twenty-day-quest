@@ -88,7 +88,7 @@ function Performance() {
           <Target size={35} />
           <h2>Seu primeiro resultado começa com uma questão.</h2>
           <p>
-            Prepare uma aula e pratique o simulado de 15 itens Certo ou Errado.
+            Estude uma aula e pratique o simulado de 15 itens Certo ou Errado.
             <br />
             Seu desempenho aparece aqui, a cada resposta.
           </p>

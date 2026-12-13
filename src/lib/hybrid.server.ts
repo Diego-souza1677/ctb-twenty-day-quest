@@ -96,7 +96,7 @@ async function geminiJson(prompt: string): Promise<unknown> {
     }
   }
   throw new Error(
-    "O Gemini não conseguiu preparar questões fundamentadas agora. Sua montagem foi salva; tente novamente.",
+    "Não foi possível montar as questões inéditas agora. Seu bloco foi salvo; tente novamente.",
   );
 }
 export async function generateHybridBatch(input: {
@@ -512,7 +512,7 @@ export async function assembleHybrid(
                 question_fingerprint: fingerprint(q.statement),
                 legislative_audit_status: "current",
                 legislative_status_note:
-                  "Fundamentação comparada ao CTB salvo e à fonte oficial da Câmara dos Deputados. Revisão por IA, não certificação jurídica.",
+                  "Fundamentação comparada ao CTB e à fonte oficial da Câmara dos Deputados. Material de estudo, não certificação jurídica.",
               })),
               { onConflict: "user_id,quest_api_id", ignoreDuplicates: true },
             )

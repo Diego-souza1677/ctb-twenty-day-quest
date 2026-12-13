@@ -96,11 +96,11 @@ export function OfficialPractice({ day, roman }: { day: number; roman: string })
       setMessage(
         r.error ??
           ("cached" in r && r.cached
-            ? "Questões recentes já salvas. Use o próximo lote para buscar novas."
+            ? "Você já tem as questões recentes. Carregue novamente para ver mais."
             : r.added
               ? `${r.added} novas questões oficiais salvas.`
               : r.hasMore
-                ? "Nenhuma questão nova neste lote. Busque o próximo."
+                ? "Nenhuma questão nova desta vez. Carregue novamente para ver mais."
                 : "Não há questões recentes disponíveis para estes filtros (2026–2024). As inéditas continuam disponíveis."),
       );
       void client.invalidateQueries({ queryKey: ["official", session?.user.id, day] });
@@ -124,9 +124,9 @@ export function OfficialPractice({ day, roman }: { day: number; roman: string })
         <h2>Questões oficiais Cebraspe</h2>
         <p>
           Selecione o assunto deste capítulo. “Todo o CTB” amplia a prática para outros capítulos.
-          Cada busca usa sua cota da Quest API; gabaritos são consultados só após responder ou
-          revelar o comentário ou preparar a apostila. Buscamos somente provas de 2026, 2025 e 2024,
-          nessa ordem. A revisão por IA não é garantia de vigência; confira o texto oficial.
+          O gabarito aparece depois que você responde ou abre o comentário. São exibidas somente
+          provas de 2026, 2025 e 2024, nessa ordem. Os comentários não garantem a vigência da
+          norma; confira o texto oficial.
         </p>
         <div className="quest-filters">
           <label>
@@ -180,7 +180,7 @@ export function OfficialPractice({ day, roman }: { day: number; roman: string })
             fetching.mutate({ data: { day, materia, assunto: selected, prf, nextBatch: true } })
           }
         >
-          Buscar próximo lote recente
+          Carregar mais questões recentes
         </button>
         {message && <p role="status">{message}</p>}
         <p>
@@ -252,8 +252,8 @@ export function OfficialPractice({ day, roman }: { day: number; roman: string })
                     <p key={i}>{line}</p>
                   ))}
                 <small>
-                  Comentário gerado por IA. Confira a lei vigente e as normas aplicáveis à data da
-                  prova.
+                  Comentário SEREI-PRF, não oficial. Confira a lei vigente e as normas aplicáveis à
+                  data da prova.
                 </small>
                 {(!q.gabarito || !q.ai_explanation) && (
                   <button

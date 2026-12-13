@@ -117,7 +117,7 @@ export function StudyProvider({ children }: { children: ReactNode }) {
             </div>
             <Dialog.Title>Seu próximo destino: a aprovação.</Dialog.Title>
             <Dialog.Description>
-              Entre para salvar seu progresso, preparar aulas completas e estudar de onde parou.
+              Entre para salvar seu progresso, acessar suas aulas e estudar de onde parou.
             </Dialog.Description>
             <button className="google-button" disabled={busy} onClick={() => void google()}>
               <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24">

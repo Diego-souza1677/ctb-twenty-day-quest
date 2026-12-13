@@ -48,7 +48,7 @@ function Bank() {
         const result = await startFn(input);
         if (!result.pending) return result;
         setMessage(
-          `${result.count} de 20 questões preparadas. Consultando oficiais e validando as inéditas…`,
+          `${result.count} de 20 questões prontas. Montando seu bloco…`,
         );
       }
       return {
@@ -71,7 +71,7 @@ function Bank() {
       <PageHeading
         eyebrow="BANCO DE QUESTÕES"
         title="Questões oficiais e inéditas."
-        description="A Quest é consultada primeiro: provas oficiais de 2026–2024. Se faltarem questões, o Gemini completa as 20 com inéditas identificadas e fundamentadas. Responda a todas antes de finalizar."
+        description="Blocos de 20 questões por capítulo, assunto e nível: primeiro as de provas oficiais recentes (2026–2024), completadas por inéditas no padrão Cebraspe. Responda a todas antes de finalizar."
       />
       <SignInGate text="Seus blocos e respostas ficam salvos na sua conta.">
         {message && (

@@ -42,7 +42,7 @@ function Lessons() {
         <div className="filter-tabs">
           {[
             { value: "all", label: "Todos os capítulos" },
-            { value: "ready", label: `Aulas preparadas (${stats.lessons})` },
+            { value: "ready", label: `Aulas disponíveis (${stats.lessons})` },
             { value: "completed", label: "Concluídos" },
           ].map((f) => (
             <button
@@ -76,7 +76,7 @@ function Lessons() {
           <p>
             {q
               ? "Tente buscar por outro termo."
-              : "Abra um capítulo para preparar sua primeira aula completa."}
+              : "Suas aulas aparecem aqui conforme ficam disponíveis no cronograma."}
           </p>
           <Link to="/aulas" search={{ filter: "all" }} className="button primary">
             Explorar capítulos <ArrowRight size={15} />

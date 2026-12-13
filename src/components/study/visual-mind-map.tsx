@@ -10,7 +10,6 @@ import {
   RotateCcw,
   Scale,
   Shield,
-  Sparkles,
   X,
   ZoomIn,
   ZoomOut,
@@ -240,14 +239,10 @@ function MapSvg({
 export function VisualMindMap({
   map,
   illustrationUrl,
-  onIllustrate,
-  illustrationBusy = false,
   printOnly = false,
 }: {
   map: MindMap;
   illustrationUrl?: string;
-  onIllustrate?: () => void;
-  illustrationBusy?: boolean;
   printOnly?: boolean;
 }) {
   const [collapsed, setCollapsed] = useState(new Set<number>());
@@ -327,15 +322,6 @@ export function VisualMindMap({
       </header>
       {!printOnly && <div className="mindmap-interactive">{interactive}</div>}
       <MapSvg map={map} collapsed={new Set()} toggle={() => {}} print />
-      {!printOnly && onIllustrate && !illustrationUrl && (
-        <footer className="mindmap-footer">
-          <button type="button" disabled={illustrationBusy} onClick={onIllustrate}>
-            <Sparkles size={15} />
-            {illustrationBusy ? "Preparando cena…" : "Ilustrar Conceito com IA"}
-          </button>
-          <small>Opcional · Usa sua cota Gemini uma vez por mapa.</small>
-        </footer>
-      )}
       {illustrationUrl && (
         <figure className="mindmap-illustration">
           <img
@@ -346,13 +332,12 @@ export function VisualMindMap({
             loading={printOnly ? "eager" : "lazy"}
           />
           <figcaption>
-            Cena ilustrativa gerada com IA · Confira as regras no texto legal, não na imagem.
+            Cena ilustrativa · Confira as regras no texto legal, não na imagem.
           </figcaption>
         </figure>
       )}
       <p className="mindmap-caption">
-        Conecte os ramos, recorde os gatilhos e confira a base legal. Material de memorização gerado
-        com IA.
+        Conecte os ramos, recorde os gatilhos e confira a base legal.
       </p>
       {!printOnly && (
         <dialog ref={dialog} className="mindmap-dialog" onClose={() => setLarge(false)}>

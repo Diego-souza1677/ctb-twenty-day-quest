@@ -365,7 +365,7 @@ export const completeChapter = createServerFn({ method: "POST" })
       .eq("chapter_id", chapter.id)
       .maybeSingle();
     if (!lesson?.is_complete)
-      return { error: "Conclua a geração da aula antes de marcar o capítulo." };
+      return { error: "Esta aula ainda está em preparação. Tente novamente quando ela estiver disponível." };
     const { error } = await context.supabase
       .from("ctb_chapters")
       .update({ status: "completed" })

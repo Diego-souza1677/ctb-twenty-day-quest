@@ -2,10 +2,8 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import {
   Download,
   Headphones,
-  LoaderCircle,
   Pause,
   Play,
-  RefreshCw,
   Square,
   Volume2,
 } from "lucide-react";
@@ -28,8 +26,6 @@ type LessonAudioPlayerProps = {
   dayNumber: number;
   roteiroAudio?: string | null | undefined;
   audioUrl?: string | null | undefined;
-  onRegenerate: () => Promise<void>;
-  regenerating?: boolean;
 };
 
 type SpeechSegment = {
@@ -129,8 +125,6 @@ export function LessonAudioPlayer({
   dayNumber,
   roteiroAudio,
   audioUrl,
-  onRegenerate,
-  regenerating = false,
 }: LessonAudioPlayerProps) {
   const cleanScript = useMemo(() => sanitizeAudioScript(roteiroAudio ?? ""), [roteiroAudio]);
   const podcastMode = useMemo(() => isPodcastScript(cleanScript), [cleanScript]);
@@ -338,11 +332,6 @@ export function LessonAudioPlayer({
     URL.revokeObjectURL(url);
   }
 
-  async function handleRegenerateClick() {
-    cancelSpeech();
-    if (audioRef.current) audioRef.current.pause();
-    await onRegenerate();
-  }
 
   const totalSeconds = hasAudioFile && audioDuration > 0 ? audioDuration : estimatedDuration;
   const effectiveTotal = totalSeconds > 0 ? totalSeconds / speed : 0;
@@ -357,19 +346,10 @@ export function LessonAudioPlayer({
           <div>
             <div className="lesson-audio-eyebrow">PODCAST PRF · RESUMO EM ÁUDIO</div>
             <p className="lesson-audio-title">
-              Resumo em áudio ainda não gerado para este capítulo.
+              Resumo em Áudio em preparação. Em breve disponível para este capítulo.
             </p>
           </div>
         </div>
-        <button
-          type="button"
-          className="button primary"
-          disabled={regenerating}
-          onClick={handleRegenerateClick}
-        >
-          {regenerating ? <LoaderCircle className="spinner" size={15} /> : <RefreshCw size={15} />}
-          {regenerating ? "Gerando roteiro..." : "Gerar áudio resumo"}
-        </button>
       </section>
     );
   }
@@ -400,7 +380,7 @@ export function LessonAudioPlayer({
           </div>
           <div>
             <div className="lesson-audio-eyebrow">PODCAST PRF · ~3 MIN</div>
-            <h2 className="lesson-audio-title">Resumo Tático: {chapterTitle}</h2>
+            <h2 className="lesson-audio-title">Resumo em Áudio: {chapterTitle}</h2>
           </div>
         </div>
 
@@ -430,17 +410,6 @@ export function LessonAudioPlayer({
             <span>Baixar</span>
           </button>
 
-          <button
-            type="button"
-            className="lesson-audio-icon-btn"
-            disabled={regenerating}
-            onClick={handleRegenerateClick}
-            title="Regenerar roteiro em áudio com IA"
-            aria-label="Regenerar áudio"
-          >
-            {regenerating ? <LoaderCircle className="spinner" size={14} /> : <RefreshCw size={14} />}
-            <span>{regenerating ? "Gerando..." : "Regenerar"}</span>
-          </button>
         </div>
       </div>
 
@@ -448,7 +417,7 @@ export function LessonAudioPlayer({
         <button
           type="button"
           className="lesson-audio-play"
-          disabled={regenerating || (!hasAudioFile && !speechSupported)}
+          disabled={!hasAudioFile && !speechSupported}
           onClick={togglePlay}
           aria-label={playing ? "Pausar áudio" : "Reproduzir áudio"}
         >
@@ -458,7 +427,7 @@ export function LessonAudioPlayer({
         <button
           type="button"
           className="lesson-audio-stop"
-          disabled={regenerating || (!playing && progressRatio === 0)}
+          disabled={!playing && progressRatio === 0}
           onClick={handleStop}
           aria-label="Parar áudio"
           title="Parar e voltar ao início"
@@ -487,8 +456,7 @@ export function LessonAudioPlayer({
 
       {!hasAudioFile && !speechSupported && (
         <p className="lesson-audio-fallback">
-          Seu navegador não suporta síntese de voz (Web Speech API). Use o botão Baixar para ler o
-          roteiro.
+          Seu navegador não reproduz o Resumo em Áudio. Use o botão Baixar para ler o roteiro.
         </p>
       )}
     </section>

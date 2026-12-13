@@ -237,7 +237,7 @@ function Dashboard() {
               <br />
               ainda mais completa.
             </h3>
-            <p>Adicione provas anteriores e materiais de apoio para enriquecer suas aulas.</p>
+            <p>Organize provas anteriores, resumos e anotações na sua biblioteca de estudo.</p>
             <span>
               Adicionar materiais <ArrowUpRight size={14} />
             </span>

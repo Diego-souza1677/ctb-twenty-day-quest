@@ -1,12 +1,11 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { z } from "zod";
-import { useRef, useState, useEffect } from "react";
+import { useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { LessonMarkdown } from "@/components/study/lesson-markdown";
 import { LessonAudioPlayer } from "@/components/study/lesson-audio-player";
 import { lessonMaps } from "@/lib/mindmap";
-import { prepareLessonMaps } from "@/lib/mindmap.functions";
 import {
   ArrowRight,
   BookOpen,
@@ -14,10 +13,8 @@ import {
   CheckCheck,
   ChevronRight,
   Download,
-  FileText,
   GitBranch,
   LoaderCircle,
-  RefreshCw,
   ShieldCheck,
   Sparkles,
   Target,
@@ -25,14 +22,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import { catalogOptions } from "@/lib/study.queries";
-import {
-  getLesson,
-  syncCTB,
-  generateBatch,
-  completeChapter,
-  saveAnswer,
-  regenerateLessonAudioScript,
-} from "@/lib/study.functions";
+import { getLesson, completeChapter, saveAnswer } from "@/lib/study.functions";
 import { scoreAnswers, type Question, type Diagram } from "@/lib/study";
 import {
   OfficialPractice,
@@ -74,14 +64,7 @@ function LessonPage() {
   const catalog = useChapters();
   const chapter = catalog.find((c) => c.day_number === day);
   const { session, ready, signIn, refresh } = useStudy();
-  const queryClient = useQueryClient();
-  const [generating, setGenerating] = useState(false);
-  const [progress, setProgress] = useState({ completed: 0, total: 1 });
-  const [error, setError] = useState("");
-  const cancel = useRef(false);
   const get = useServerFn(getLesson),
-    sync = useServerFn(syncCTB),
-    generate = useServerFn(generateBatch),
     complete = useServerFn(completeChapter);
   const query = useQuery({
     queryKey: ["lesson", session?.user.id, day],
@@ -89,44 +72,6 @@ function LessonPage() {
     enabled: ready && !!session,
     retry: false,
   });
-  const generation = useMutation({ mutationFn: generate });
-  const prepareMaps = useServerFn(prepareLessonMaps);
-  const mapGeneration = useMutation({ mutationFn: prepareMaps });
-  const [mapsBusy, setMapsBusy] = useState(false);
-  async function addMaps() {
-    setMapsBusy(true);
-    try {
-      for (let i = 0; i < 100; i++) {
-        if (cancel.current) break;
-        const result = await mapGeneration.mutateAsync({ data: { day } });
-        await queryClient.invalidateQueries({ queryKey: ["lesson", session?.user.id, day] });
-        if (result.error) {
-          toast.error(result.error);
-          break;
-        }
-        if (result.done) {
-          toast.success("Mapas mentais preparados!");
-          break;
-        }
-      }
-    } catch {
-      toast.error("Não foi possível continuar. Os mapas preparados estão salvos.");
-    } finally {
-      setMapsBusy(false);
-    }
-  }
-  const syncing = useMutation({ mutationFn: sync });
-  const regenerateAudio = useServerFn(regenerateLessonAudioScript);
-  const audioRegeneration = useMutation({ mutationFn: regenerateAudio });
-  async function handleRegenerateAudio() {
-    const result = await audioRegeneration.mutateAsync({ data: { day } });
-    if (result.error) {
-      toast.error(result.error);
-      return;
-    }
-    await queryClient.invalidateQueries({ queryKey: ["lesson", session?.user.id, day] });
-    toast.success("Roteiro em áudio atualizado!");
-  }
   const completing = useMutation({
     mutationFn: complete,
     onSuccess: (r) => {
@@ -138,12 +83,6 @@ function LessonPage() {
     },
     onError: () => toast.error("Não foi possível salvar seu progresso."),
   });
-  useEffect(() => {
-    cancel.current = false;
-    return () => {
-      cancel.current = true;
-    };
-  }, [day]);
   const lesson = query.data?.lesson;
   const official = useOfficialPractice(day);
   const officialQuestions = official.data?.questions ?? [];
@@ -185,51 +124,10 @@ function LessonPage() {
   }
   const questions = query.data?.questions ?? [];
   const answers = query.data?.answers ?? [];
-  async function prepare() {
-    if (!session) {
-      signIn();
-      return;
-    }
-    setError("");
-    setGenerating(true);
-    cancel.current = false;
-    try {
-      if (!query.data?.chapter?.raw_markdown_text) {
-        const result = await syncing.mutateAsync({ data: {} });
-        if (result.error) {
-          setError(result.error);
-          return;
-        }
-        refresh();
-      }
-      for (let i = 0; i < 100; i++) {
-        if (cancel.current) break;
-        const result = await generation.mutateAsync({ data: { day } });
-        if (result.error) {
-          setError(result.error);
-          break;
-        }
-        setProgress({ completed: result.completed ?? 1, total: result.total ?? 1 });
-        await queryClient.invalidateQueries({ queryKey: ["lesson", session.user.id, day] });
-        if (result.done) {
-          toast.success("Sua aula completa está pronta. Bons estudos!");
-          refresh();
-          break;
-        }
-      }
-    } catch {
-      setError(
-        "Não foi possível continuar agora. Seus trechos preparados estão salvos. Tente novamente.",
-      );
-    } finally {
-      setGenerating(false);
-      refresh();
-    }
-  }
   if (!chapter) return null;
   const tabs = [
-    { value: "lesson", label: "Aula completa", icon: BookOpen },
-    { value: "diagrams", label: "Esquemas visuais", icon: GitBranch },
+    { value: "lesson", label: "Apostila Esquematizada", icon: BookOpen },
+    { value: "diagrams", label: "Mapas Mentais", icon: GitBranch },
     {
       value: "quiz",
       label: `Simulado · ${practiceCount(officialQuestions.length, questions.length || 15)} questões`,
@@ -268,8 +166,8 @@ function LessonPage() {
           q.legislative_audit_status === "pending",
       ) && (
         <p className="legal-note">
-          Ao exportar, os gabaritos oficiais pendentes serão consultados na Quest API e os
-          comentários preparados com IA. Isso usa sua cota e pode levar alguns minutos.
+          Ao exportar, o gabarito comentado das questões oficiais é montado na apostila. Isso
+          pode levar alguns minutos.
         </p>
       )}
       <div className="lesson-tabs">
@@ -300,89 +198,39 @@ function LessonPage() {
           </button>
         </div>
       ) : !lesson?.is_complete ? (
-        <>
-          <div className="panel lesson-preparation">
-            <Sparkles size={28} />
-            <h2>
-              {lesson
-                ? "Sua aula está tomando forma."
-                : "Uma aula completa. Nenhum artigo deixado para trás."}
-            </h2>
-            <p>
-              Prepare uma masterclass deste capítulo, com a base legal, explicações detalhadas,
-              exemplos de abordagem PRF e um simulado no padrão Cebraspe.
-            </p>
-            <div className="lesson-feature-grid">
-              <div className="lesson-feature">
-                <BookOpen size={20} />
-                <h3>Artigo por artigo</h3>
-                <p>Todos os parágrafos e incisos, com linguagem clara e tabelas comparativas.</p>
-              </div>
-              <div className="lesson-feature">
-                <ShieldCheck size={20} />
-                <h3>Da lei para a rodovia</h3>
-                <p>Aplicação prática e atenção às pegadinhas da banca.</p>
-              </div>
-              <div className="lesson-feature">
-                <Target size={20} />
-                <h3>15 questões comentadas</h3>
-                <p>Certo ou Errado, com base legal e explicação do gabarito.</p>
-              </div>
+        <div className="panel lesson-preparation">
+          <Sparkles size={28} />
+          <h2>Conteúdo em preparação</h2>
+          <p>
+            {session
+              ? "Esta aula estará disponível em breve no seu cronograma. Enquanto isso, revise os capítulos anteriores e pratique questões."
+              : "Entre na sua conta para acessar a aula deste capítulo e acompanhar seu progresso."}
+          </p>
+          <div className="lesson-feature-grid">
+            <div className="lesson-feature">
+              <BookOpen size={20} />
+              <h3>Apostila Esquematizada</h3>
+              <p>Todos os parágrafos e incisos, com linguagem clara e tabelas comparativas.</p>
             </div>
-            <div className="preparation-footer">
-              <button className="button primary" disabled={generating} onClick={prepare}>
-                {generating ? (
-                  <LoaderCircle className="spinner" size={15} />
-                ) : (
-                  <Sparkles size={15} />
-                )}{" "}
-                {generating
-                  ? "Preparando sua aula..."
-                  : lesson
-                    ? "Continuar preparação"
-                    : "Gerar minha aula completa"}
-              </button>
-              <span>
-                {session
-                  ? "As referências da sua biblioteca serão consideradas."
-                  : "Entre para preparar e salvar suas aulas."}
-              </span>
+            <div className="lesson-feature">
+              <ShieldCheck size={20} />
+              <h3>Da lei para a rodovia</h3>
+              <p>Aplicação prática e atenção às pegadinhas da banca.</p>
             </div>
-            {generating && (
-              <div className="generation-status" role="status">
-                <strong>
-                  <LoaderCircle size={15} className="spinner" /> Estudando cada detalhe do capítulo
-                </strong>
-                <p>
-                  Etapa {progress.completed} de {progress.total}. Cada trecho é salvo conforme fica
-                  pronto.
-                  <br />
-                  Mantenha esta página aberta. A preparação pode levar alguns minutos.
-                </p>
-                <div className="progress-track">
-                  <i style={{ width: `${(progress.completed / progress.total) * 100}%` }} />
-                </div>
-              </div>
-            )}
-            {error && (
-              <div role="alert" className="error-message">
-                {error}
-              </div>
-            )}
+            <div className="lesson-feature">
+              <Target size={20} />
+              <h3>Questões Comentadas Cebraspe</h3>
+              <p>Certo ou Errado, com base legal e explicação do gabarito.</p>
+            </div>
           </div>
-          {lesson?.content_markdown && tab === "lesson" && (
-            <div className="panel lesson-content" style={{ marginTop: 22 }}>
-              <span className="status started">AULA EM PREPARAÇÃO</span>
-              <div className="markdown">
-                <LessonMarkdown text={lesson.content_markdown} lessonId={lesson.id} />
-              </div>
+          {!session && (
+            <div className="preparation-footer">
+              <button className="button primary" onClick={signIn}>
+                Entrar para estudar
+              </button>
             </div>
           )}
-          <p className="legal-note">
-            <ShieldCheck size={14} /> Aulas e questões geradas com IA para estudo. Confira a base
-            legal com o texto vigente. As questões são inéditas, não oficiais.
-          </p>
-        </>
+        </div>
       ) : (
         <>
           {tab === "lesson" && (
@@ -392,8 +240,6 @@ function LessonPage() {
                 dayNumber={day}
                 roteiroAudio={(lesson as { roteiro_audio?: string | null }).roteiro_audio}
                 audioUrl={(lesson as { audio_url?: string | null }).audio_url}
-                onRegenerate={handleRegenerateAudio}
-                regenerating={audioRegeneration.isPending}
               />
               <div className="panel lesson-content">
                 <div className="markdown">
@@ -401,8 +247,8 @@ function LessonPage() {
                 </div>
               </div>
               <div className="source-notice">
-                <strong>Atenção à legislação vigente.</strong> Esta aula foi gerada com base na
-                edição do CTB importada para seus estudos. Confira alterações legais antes da prova.
+                <strong>Atenção à legislação vigente.</strong> Esta aula segue o texto do CTB adotado
+                na plataforma. Confira eventuais alterações legais antes da prova.
               </div>
               <div className="panel lesson-complete-row">
                 <p>
@@ -439,37 +285,25 @@ function LessonPage() {
                   <p>Esquemas para consolidar os pontos-chave deste capítulo.</p>
                 </div>
               </div>
-              <div className="mindmap-prepare">
-                <p>
-                  Mapas ilustrativos por grupo de artigos, com gatilhos de memória e pegadinhas da
-                  banca.
-                </p>
-                <button
-                  type="button"
-                  className="button secondary"
-                  disabled={mapsBusy}
-                  onClick={addMaps}
-                >
-                  <Sparkles size={15} />
-                  {mapsBusy ? "Preparando mapas…" : "Preparar mapas mentais faltantes"}
-                </button>
-                <small>
-                  Usa sua cota Gemini somente nos trechos ainda sem mapas. A aula e suas respostas
-                  são preservadas.
-                </small>
-              </div>
               {lessonMaps(lesson.content_markdown).length > 0 && (
                 <LessonMarkdown text={lesson.content_markdown} lessonId={lesson.id} mapsOnly />
               )}
               <Diagrams diagrams={lesson.diagrams} />
+              {lessonMaps(lesson.content_markdown).length === 0 &&
+                !(Array.isArray(lesson.diagrams) && lesson.diagrams.length > 0) && (
+                  <div className="empty-state">
+                    <h2>Mapas Mentais em preparação</h2>
+                    <p>Em breve, os esquemas deste capítulo estarão disponíveis aqui.</p>
+                  </div>
+                )}
             </>
           )}
           {tab === "quiz" && (
             <>
               <Quiz questions={questions} answers={answers} day={day} />
               <p className="legal-note">
-                <ShieldCheck size={14} /> Questões inéditas de estudo inspiradas no padrão
-                CESPE/Cebraspe. Não são itens oficiais da PRF 2021.
+                <ShieldCheck size={14} /> Questões inéditas no padrão Cebraspe, elaboradas para
+                estudo. Não são itens de provas oficiais.
               </p>
             </>
           )}
@@ -483,7 +317,7 @@ function LessonPage() {
         <p>
           {chapter.article_range} · Lei nº 9.503/1997
           <br />
-          Apostila de estudo gerada com IA. Confira com a legislação vigente antes da prova.
+          Apostila Esquematizada. Confira com a legislação vigente antes da prova.
         </p>
         <div className="markdown">
           <LessonMarkdown
@@ -524,7 +358,7 @@ function LessonPage() {
               {(q.ai_explanation ?? "").split("\n\n").map((line, j) => (
                 <p key={j}>{line}</p>
               ))}
-              <small>Gabarito da Quest API; comentário gerado por IA, não oficial.</small>
+              <small>Gabarito oficial Cebraspe. Comentário SEREI-PRF, não oficial.</small>
             </div>
           ))}
           {questions.map((q) => (
@@ -541,7 +375,7 @@ function LessonPage() {
         </section>
         <div className="print-footer">
           SEREI-PRF · Questões oficiais identificadas por prova; questões inéditas e comentários
-          gerados por IA.
+          elaborados para estudo, não oficiais.
         </div>
       </div>
     </>

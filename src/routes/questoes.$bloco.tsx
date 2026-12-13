@@ -146,7 +146,7 @@ function Runner() {
                   {q.gabarito === "C" ? "Certo" : q.gabarito === "E" ? "Errado" : "—"}
                 </strong>
                 <h4>Base legal</h4>
-                <p>{q.legal_basis ?? "Fundamento ainda não preparado."}</p>
+                <p>{q.legal_basis ?? "Fundamento em revisão."}</p>
                 <h4>Comentário</h4>
                 {q.ai_explanation ? (
                   q.ai_explanation.split("\n\n").map((line, n) => <p key={n}>{line}</p>)
@@ -156,10 +156,10 @@ function Runner() {
                     disabled={comment.isPending}
                     onClick={() => comment.mutate({ data: { id: q.id } })}
                   >
-                    {comment.isPending ? "Preparando comentário…" : "Gerar comentário fundamentado"}
+                    {comment.isPending ? "Carregando comentário…" : "Ver comentário do gabarito"}
                   </button>
                 )}
-                <small>Comentário gerado por IA. Confira a lei vigente.</small>
+                <small>Comentário SEREI-PRF, não oficial. Confira a lei vigente.</small>
               </div>
             </div>
           );
@@ -256,8 +256,8 @@ function BankContent({
         <span className="origin-badge generated">{originLabel("generated")}</span>
       </div>
       <p className="muted">
-        {question.assunto} · {LEVEL_LABEL[question.nivel as Level]} · Produzida pelo Gemini, não
-        aplicada em prova oficial.
+        {question.assunto} · {LEVEL_LABEL[question.nivel as Level]} · Questão inédita no padrão
+        Cebraspe, não aplicada em prova oficial.
       </p>
       <p className="question-statement">{question.enunciado_html}</p>
     </>

@@ -105,7 +105,7 @@ function ReviewPage() {
       </details>
       <h2>Questões Certo ou Errado</h2>
       {questions.length === 0 && (
-        <p className="muted">Gere a aula deste capítulo para ter questões de revisão.</p>
+        <p className="muted">As questões de revisão deste capítulo estarão disponíveis em breve.</p>
       )}
       {questions.map((item, n) => (
         <div className="panel question-card" key={item.id}>

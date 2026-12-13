@@ -1,12 +1,11 @@
 import { Children, isValidElement, type ReactNode } from "react";
 import ReactMarkdown, { type Components } from "react-markdown";
 import remarkGfm from "remark-gfm";
-import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
+import { useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
-import { toast } from "sonner";
 import { normalizeLessonMarkdown } from "@/lib/study";
 import { parseLesson } from "@/lib/mindmap";
-import { getMindMapIllustrations, generateMindMapIllustration } from "@/lib/mindmap.functions";
+import { getMindMapIllustrations } from "@/lib/mindmap.functions";
 import { VisualMindMap } from "./visual-mind-map";
 function plainText(node: ReactNode): string {
   return Children.toArray(node)
@@ -44,25 +43,13 @@ export function LessonMarkdown({
   mapsOnly?: boolean;
   printOnly?: boolean;
 }) {
-  const client = useQueryClient();
-  const get = useServerFn(getMindMapIllustrations),
-    generate = useServerFn(generateMindMapIllustration);
-  const key = ["mindmap-illustrations", lessonId];
+  const get = useServerFn(getMindMapIllustrations);
   const images = useQuery({
-    queryKey: key,
+    queryKey: ["mindmap-illustrations", lessonId],
     queryFn: () => get({ data: { lessonId: lessonId! } }),
     enabled: !!lessonId,
     staleTime: 3_000_000,
     retry: false,
-  });
-  const mutation = useMutation({
-    mutationFn: generate,
-    onSuccess: (r) => {
-      if (r.error) toast.error(r.error);
-      else void client.invalidateQueries({ queryKey: key });
-    },
-    onError: () =>
-      toast.error("Não foi possível consultar a cena. Reabra a aula antes de tentar novamente."),
   });
   let mapIndex = 0;
   return (
@@ -88,19 +75,6 @@ export function LessonMarkdown({
             map={part.map}
             printOnly={printOnly}
             {...(url ? { illustrationUrl: url } : {})}
-            illustrationBusy={mutation.isPending}
-            {...(!printOnly && lessonId
-              ? {
-                  onIllustrate: () => {
-                    if (
-                      window.confirm(
-                        "Gerar uma cena visual com sua cota Gemini? A solicitação pode gerar uma cobrança no Google. A imagem será salva e não será gerada novamente.",
-                      )
-                    )
-                      mutation.mutate({ data: { lessonId, mapIndex: current } });
-                  },
-                }
-              : {})}
           />
         );
       })}
