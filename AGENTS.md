@@ -30,6 +30,7 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Study platform architecture
+- Student-facing text speaks as the SEREI-PRF study platform: name commentary "Comentário SEREI-PRF, não oficial", new items "Questão inédita no padrão Cebraspe", and keep the reminder to check current law. Leave AI, models, prompts, APIs, quotas, scripts and storage out of the UI; lesson, audio and map production runs offline through `.claude/skills/matt-prf-lessons`, and an unready item shows "Conteúdo em preparação".
 - Keep the public study shell and chapter catalog SSR-accessible; student actions require verified Cloud auth so visitors can explore without exposing private data.
 - Store all student content and progress in user-scoped Cloud tables; public catalog rows have no owner and cannot be modified by students.
 - Keep app-internal CTB import and generation in TanStack server functions, not Edge Functions, to match the deployed runtime.
@@ -39,11 +40,11 @@ use the editor.
 - Share study UI in src/components/study and client-safe parsing and scoring in src/lib/study.ts to keep rules testable.
 - Keep Quest calls in authenticated TanStack server functions through the linked connector; credentials stay server-side.
 - Cache official questions and cursors per student, deduplicate by student/provider ID, and allow only verified server handlers to write provider answers so client edits cannot poison them.
-- Sanitize official HTML on every read with an allowlist, allow only HTTPS attachment URLs, and identify AI commentary separately from official keys.
+- Sanitize official HTML on every read with an allowlist, allow only HTTPS attachment URLs, and keep commentary visibly separate from official keys, labelled "Gabarito oficial Cebraspe. Comentário SEREI-PRF, não oficial."
 - Use the live catalog's exact board, type and subject values and validate returned true/false items to avoid quota spent on irrelevant questions.
 - Limit official practice to the configured recent exam years on both provider retrieval and cached reads; persist a separate cursor per year and filter so older practice cannot reappear.
 - Preserve official keys during legislative review; require four commentary paragraphs and source-grounded quotes for current/outdated findings, and show uncertainty rather than certify legal currency.
-- Consult consolidated chapter text before an uncached official review; keep student lessons intact and identify reviews as AI-assisted, not guaranteed current law.
+- Consult consolidated chapter text before an uncached official review; keep student lessons intact and present reviews as study material, not guaranteed current law.
 - Keep the light study design in semantic CSS tokens and screen-only layout rules; preserve the independent A4 print layout and all study service behavior.
 - Question bank levels come from Quest's real `dificuldade` (1–5) mapped in src/lib/learning.ts; never invent API parameters.
 - Bank blocks, block answers, review schedules and review answers are written only by verified server handlers (students have SELECT-only RLS) so scores cannot be edited from the browser.

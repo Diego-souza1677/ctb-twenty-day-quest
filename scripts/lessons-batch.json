@@ -1,197 +1,144 @@
 {
   "lessons": [
     {
-      "day_number": 1,
-      "roman_numeral": "I",
-      "title": "Disposições Preliminares",
-      "article_range": "Arts. 1º a 4º",
-      "alerta_banca": "O Cebraspe/CESPE explora intensamente o alcance territorial e material do CTB (Art. 1º e Art. 2º), especialmente a equiparação das vias internas de condomínios e estacionamentos privados de uso coletivo às vias terrestres, bem como a responsabilidade civil objetiva dos órgãos componentes do Sistema Nacional de Trânsito (Art. 1º, § 3º). Atenção às atualizações trazidas pela Lei nº 13.146/2015 e Lei nº 14.071/2020 (definições e diretrizes de segurança viária) e à Resolução CONTRAN nº 973/2022 (Regulamento de Sinalização Viária / MBST) e Resolução CONTRAN nº 996/2023 (circulação de bicicletas elétricas e equipamentos de mobilidade em áreas de uso coletivo).",
-      "base_legal_destacada": "**CTB, Art. 1º:** O trânsito de qualquer natureza nas **vias terrestres do território nacional**, **abertas à circulação**, rege-se por este Código.\n- **§ 1º** Considera-se trânsito a utilização das vias por **pessoas, veículos e animais**, **isolados ou em grupos**, conduzidos ou não, para fins de **circulação, parada, estacionamento e operação de carga ou descarga**.\n- **§ 2º** O trânsito, em **condições seguras**, é um **direito de todos** e **dever dos órgãos e entidades** componentes do Sistema Nacional de Trânsito, a estes cabendo, no âmbito das respectivas competências, adotar as medidas destinadas a assegurar esse direito.\n- **§ 3º** Os órgãos e entidades componentes do Sistema Nacional de Trânsito respondem, no âmbito das respectivas competências, **objetivamente**, por danos causados aos cidadãos em virtude de ação, omissão ou erro na execução e manutenção de programas, projetos e serviços que garantam o exercício do direito do trânsito seguro.\n- **§ 5º** Os órgãos e entidades de trânsito pertencentes ao Sistema Nacional de Trânsito darão **prioridade** em suas ações à **defesa da vida**, nela incluída a **preservação da saúde e do meio ambiente**.\n\n**CTB, Art. 2º:** São vias terrestres urbanas e rurais as **ruas, as avenidas, os logradouros, os caminhos, as passagens, as estradas e as rodovias**, que terão seu uso regulamentado pelo órgão ou entidade com circunscrição sobre elas, de acordo com as peculiaridades locais e as circunstâncias especiais.\n- **Parágrafo único.** Para os efeitos deste Código, **são consideradas vias terrestres** as **praias abertas à circulação pública**, as **vias internas pertencentes aos condomínios constituídos por unidades autônomas** e as **vias e áreas de estacionamento de estabelecimentos privados de uso coletivo**.\n\n**CTB, Art. 3º:** As disposições deste Código são aplicáveis a **qualquer veículo**, bem como aos **proprietários, condutores dos veículos nacionais ou estrangeiros** e às **pessoas nele expressamente mencionadas**.\n\n**CTB, Art. 4º:** Os conceitos e definições estabelecidos para os efeitos deste Código são os constantes do **Anexo I**.\n\n**Resolução CONTRAN nº 973/2022 (Regulamento de Sinalização Viária):** Consolida o Manual Brasileiro de Sinalização de Trânsito (MBST), vinculando a validade da fiscalização em vias abertas à circulação (inclusive áreas privadas de uso coletivo) à sinalização regulamentar implantada conforme os padrões do CONTRAN.",
-      "explicacao_esquematizada": "O Capítulo I estabelece as fundações jurídicas de todo o Direito de Trânsito brasileiro. O **Art. 1º** define o objeto do CTB: o trânsito de qualquer natureza em **vias terrestres abertas à circulação**. Não se trata apenas de carros em movimento; o conceito legal abrange **pessoas, veículos e animais**, em quatro situações específicas: **circulação, parada, estacionamento e operação de carga ou descarga**.\n\nNo plano da responsabilidade estatal, o **Art. 1º, § 3º** consagra a **responsabilidade civil objetiva** dos órgãos do SNT por danos decorrentes de ação, omissão ou erro em programas, projetos e serviços de trânsito seguro. Note que o CTB adota a responsabilidade objetiva inclusive para a **omissão específica** do órgão de trânsito (por exemplo, deixar de sinalizar um buraco aberto em obra viária ou manter semáforo defeituoso que cause sinistro).\n\nO **Art. 2º, parágrafo único**, ampliado historicamente pela Lei nº 13.146/2015 e Lei nº 13.281/2016, equipara a vias terrestres três espaços que frequentemente geram dúvida em prova:\n\n| Espaço Equiparado | Abrangência do CTB | Competência de Sinalização e Fiscalização |\n| :--- | :--- | :--- |\n| Praias abertas à circulação pública | Aplicação integral do CTB | Órgão executivo de trânsito com circunscrição sobre a via |\n| Vias internas de condomínios de unidades autônomas | Aplicação integral das regras de circulação e infrações | Órgão municipal/circunscrição local (sinalização conforme CONTRAN nº 973/2022) |\n| Vias e estacionamentos de estabelecimentos privados de uso coletivo (ex.: shoppings, supermercados) | Aplicação do CTB (ex.: autuação em vaga reservada a idoso ou PcD) | Órgão de trânsito competente; sinalização deve seguir o padrão CONTRAN |\n\nPor fim, o **Art. 3º** fixa o princípio da territorialidade: o CTB alcança veículos e condutores **nacionais ou estrangeiros** em território brasileiro, sem exceção de nacionalidade, e o **Art. 4º** remete todos os conceitos técnicos (como via rural, rodovia, estrada, ciclo, ciclomotor, etc.) ao **Anexo I**, complementado tecnicamente pela **Resolução CONTRAN nº 996/2023** no que tange à classificação de ciclomotores, bicicletas elétricas e equipamentos de mobilidade individual autopropelidos.",
-      "cena_operacional": "Durante operação de rotina na BR-101, uma equipe da PRF é acionada para atender a um sinistro em pátio de estacionamento aberto de um grande posto de combustíveis às margens da rodovia federal (área privada de uso coletivo com acesso direto à faixa de domínio). Ao chegar ao local, o condutor de um caminhão alega que não poderia ser autuado por estacionar sobre vaga sinalizada para pessoa com deficiência nem por estar com o licenciamento vencido, argumentando tratar-se de propriedade particular.\n\nA equipe PRF esclarece tecnicamente, com base no **Art. 2º, parágrafo único, do CTB**, que as vias e áreas de estacionamento de estabelecimentos privados de uso coletivo são consideradas vias terrestres para os efeitos do Código. Verificada a regularidade da sinalização conforme a **Resolução CONTRAN nº 973/2022**, os policiais lavram o auto de infração pertinente e adotam a medida administrativa prevista, além de orientar sobre a aplicabilidade integral do CTB a condutores nacionais e estrangeiros (Art. 3º).",
+      "day_number": 6,
+      "roman_numeral": "VI",
+      "title": "Da Educação para o Trânsito",
+      "article_range": "Arts. 74 a 79",
+      "alerta_banca": "Capítulo curto e **muito literal**. O Cebraspe cobra quem faz o quê: **CONTRAN** define anualmente temas e cronogramas das campanhas nacionais; **Ministério da Educação** promove o currículo interdisciplinar **mediante proposta do Contran e do Conselho de Reitores**; **Ministério da Saúde** cuida da campanha de **primeiros socorros**, por meio do **SUS**.\n\n**Alterações recentes que derrubam provas antigas:**\n- **Lei nº 14.599/2023** trocou o termo \"acidentes\" por **\"sinistros de trânsito\"** nos arts. 76, 77 e 78 e reescreveu o parágrafo único do art. 76.\n- **Lei Complementar nº 207/2024** substituiu o antigo DPVAT pelo **SPVAT** no art. 78: o repasse ao Coordenador do SNT passou a ser de **até 5%** dos valores destinados à Seguridade Social (o texto antigo falava em 10% do DPVAT).\n- O **art. 77-F** foi **vetado** (Lei nº 14.304/2022): não existe regra vigente nele.",
+      "base_legal_destacada": "**Art. 74.** A educação para o trânsito é **direito de todos** e constitui **dever prioritário** para os componentes do Sistema Nacional de Trânsito.\n- **§ 1º** É **obrigatória** a existência de **coordenação educacional** em cada órgão ou entidade do SNT.\n- **§ 2º** Os órgãos **executivos** de trânsito deverão promover, na própria estrutura **ou mediante convênio**, o funcionamento de **Escolas Públicas de Trânsito**, nos moldes do **CONTRAN**.\n\n**Art. 75.** O **CONTRAN** estabelecerá, **anualmente**, os temas e os cronogramas das campanhas nacionais, em especial nas **férias escolares**, **feriados prolongados** e na **Semana Nacional de Trânsito**.\n- **§ 2º** As campanhas são de **caráter permanente**, e os serviços de rádio e TV **explorados pelo poder público** são **obrigados a difundi-las gratuitamente**.\n\n**Art. 76.** A educação para o trânsito será promovida da **pré-escola** às escolas de **1º, 2º e 3º graus**. **Parágrafo único:** o **Ministério da Educação**, **mediante proposta do Contran e do Conselho de Reitores das Universidades Brasileiras**, promoverá currículo interdisciplinar, formação de professores, corpos técnicos para dados estatísticos e **planos de redução de sinistros** com núcleos universitários.\n\n**Art. 77.** Cabe ao **Ministério da Saúde**, **mediante proposta do Contran**, estabelecer campanha nacional sobre **primeiros socorros** em sinistros de trânsito, com caráter **permanente** pelo **SUS**.\n\n**Arts. 77-A a 77-E.** Toda peça publicitária de produto da **indústria automobilística ou afim** (veículos, componentes, peças e acessórios), em **rádio, televisão, jornal, revista ou outdoor**, inclui **obrigatoriamente** mensagem educativa de trânsito. Equiparam-se ao fabricante o **montador, o encarroçador, o importador e o revendedor autorizado**. No **outdoor à margem de rodovia**, dentro **ou fora** da faixa de domínio, a obrigação vale para **qualquer produto e anunciante**, **inclusive institucional ou eleitoral**.\n\n**Art. 78.** Os Ministérios da Saúde, da Educação, do Trabalho e Emprego, dos Transportes e da Justiça e Segurança Pública, **por intermédio do Contran**, desenvolverão programas de **prevenção de sinistros**. Repasse mensal ao Coordenador do SNT de **até 5%** dos valores do **SPVAT** destinados à Seguridade Social.\n\n**Art. 79.** Os órgãos **executivos** de trânsito **poderão** firmar **convênio** com os órgãos de educação da União, Estados, DF e Municípios.",
+      "explicacao_esquematizada": "### 1. A lógica do capítulo\nA educação para o trânsito é tratada como **política pública permanente**, e não como ação eventual. O capítulo distribui tarefas entre o **SNT** (coordenação educacional, escolas públicas, campanhas) e os **ministérios** (currículo escolar, primeiros socorros, prevenção).\n\n### 2. Quem faz o quê\n\n| Tarefa | Responsável | Artigo |\n|---|---|---|\n| Coordenação educacional | **Todo** órgão ou entidade do SNT (obrigatória) | Art. 74, § 1º |\n| Escolas Públicas de Trânsito | Órgãos **executivos** de trânsito (estrutura própria ou convênio), padrão do CONTRAN | Art. 74, § 2º |\n| Temas e cronogramas das campanhas nacionais | **CONTRAN**, anualmente | Art. 75 |\n| Campanhas locais | Cada órgão do SNT, na sua circunscrição | Art. 75, § 1º |\n| Currículo interdisciplinar e formação de professores | **Ministério da Educação**, mediante proposta do Contran e do Conselho de Reitores | Art. 76, parágrafo único |\n| Campanha de primeiros socorros | **Ministério da Saúde**, mediante proposta do Contran, pelo SUS | Art. 77 |\n| Conteúdo e padrão das mensagens em publicidade | **Contran** | Art. 77-D |\n| Programas de prevenção de sinistros | Cinco ministérios, **por intermédio do Contran** | Art. 78 |\n\n### 3. Campanhas: quando e como\n- **Períodos prioritários (art. 75):** férias escolares, feriados prolongados e Semana Nacional de Trânsito (comemorada de **18 a 25 de setembro**, conforme o art. 326 do CTB).\n- **Caráter permanente** e **difusão gratuita obrigatória** pelos serviços de rádio e TV **explorados pelo poder público**. A obrigação não recai sobre emissoras privadas em geral.\n\n### 4. Mensagem educativa na publicidade (arts. 77-A a 77-E)\n\n| Situação | Regra |\n|---|---|\n| Produto da indústria automobilística ou afim | Mensagem educativa **obrigatória** em rádio, TV, jornal, revista e outdoor |\n| Quem responde como fabricante | Fabricante, **montador, encarroçador, importador e revendedor autorizado** |\n| Outdoor à margem de rodovia | Vale para **qualquer produto**, inclusive propaganda **institucional ou eleitoral**, dentro ou fora da faixa de domínio |\n\n**Sanções do art. 77-E**, aplicadas **isolada ou cumulativamente**:\n\n| Sanção | Detalhe |\n|---|---|\n| Advertência por escrito | Primeira resposta possível |\n| Suspensão de outras propagandas do produto | Nos veículos de divulgação, por **até 60 dias** |\n| Multa | De **1.627 a 8.135 reais**, cobrada **do dobro até o quíntuplo** na reincidência |\n\nAlém disso, **qualquer infração** gera a **imediata suspensão da veiculação** da peça até que as exigências sejam cumpridas (art. 77-E, § 2º).\n\n### 5. Dispositivo vetado\n- **Art. 77-F:** **vetado** na Lei nº 14.304/2022. Não cobre nada como regra vigente.\n\n### 6. Financiamento (art. 78)\nO repasse mensal ao Coordenador do SNT é de **até 5%** do total arrecadado do **SPVAT** destinado à Seguridade Social (redação da **LC nº 207/2024**), aplicado nos programas de prevenção e na divulgação do SPVAT.",
+      "cena_operacional": "Durante patrulhamento na **BR-101**, uma equipe da PRF observa, às margens da rodovia e **fora da faixa de domínio**, um outdoor de campanha **institucional** de uma prefeitura sem qualquer mensagem educativa de trânsito. Na mesma semana, a Superintendência participa da programação da **Semana Nacional de Trânsito** com palestras em escolas da região.\n\n**Desfecho técnico:**\n1. Pelo **art. 77-C**, o outdoor à margem de rodovia, **dentro ou fora** da faixa de domínio, deve trazer a mensagem educativa para **qualquer anunciante**, inclusive institucional. A equipe registra a ocorrência e comunica o órgão com circunscrição sobre a via, porque as sanções do **art. 77-E** (advertência, suspensão de até 60 dias ou multa) seguem o regulamento próprio.\n2. A ação educativa nas escolas concretiza o **art. 74** (dever prioritário do SNT) e o **art. 75** (campanha intensificada na Semana Nacional de Trânsito).",
       "radar_pegadinhas": [
-        "**Responsabilidade subjetiva vs. objetiva (Art. 1º, § 3º):** O Cebraspe costuma afirmar que a responsabilidade dos órgãos do SNT por omissão é subjetiva. ERRADO: a literalidade do Art. 1º, § 3º estabelece responsabilidade **objetiva** por ação, omissão ou erro.",
-        "**Praias e condomínios:** A banca tenta restringir o conceito de via terrestre apenas a ruas, avenidas, estradas e rodovias públicas. ERRADO: praias abertas à circulação pública, vias internas de condomínios de unidades autônomas e estacionamentos de estabelecimentos privados de uso coletivo são vias terrestres para fins do CTB.",
-        "**Operação de carga e descarga:** O candidato apressado esquece que 'trânsito' no Art. 1º, § 1º não é só deslocamento. Inclui também parada, estacionamento e **operação de carga ou descarga**.",
-        "**Veículos estrangeiros (Art. 3º):** É falsa a assertiva de que condutores estrangeiros em trânsito turístico pelo Brasil se submetem apenas às regras de seu país de origem. O CTB aplica-se a veículos e condutores nacionais ou estrangeiros."
+        "**Quem define as campanhas nacionais:** a banca troca CONTRAN por SENATRAN ou por Ministério. ERRADO: é o **CONTRAN**, **anualmente** (art. 75).",
+        "**Primeiros socorros:** a banca atribui a campanha ao CONTRAN ou ao Ministério da Educação. ERRADO: é o **Ministério da Saúde**, **mediante proposta do Contran**, pelo **SUS** (art. 77).",
+        "**Outdoor eleitoral à margem de rodovia:** a banca diz que a mensagem educativa só vale para produtos automotivos. ERRADO: no outdoor à margem de rodovia vale para **qualquer produto e anunciante**, inclusive **institucional ou eleitoral** (art. 77-C).",
+        "**Percentual do seguro (art. 78):** questões antigas falam em 10% do DPVAT. Hoje é **até 5%** do **SPVAT** destinado à Seguridade Social (LC nº 207/2024).",
+        "**Difusão gratuita:** a obrigação recai sobre rádio e TV **explorados pelo poder público**, não sobre toda emissora privada (art. 75, § 2º)."
       ],
       "sintese_relampago": [
-        "O CTB rege o trânsito de pessoas, veículos e animais em vias terrestres abertas à circulação, abrangendo circulação, parada, estacionamento e carga/descarga.",
-        "Órgãos do SNT respondem objetivamente por danos causados por ação, omissão ou erro na garantia do trânsito seguro, priorizando a defesa da vida, saúde e meio ambiente.",
-        "São equiparadas a vias terrestres: praias abertas à circulação pública, vias internas de condomínios de unidades autônomas e estacionamentos privados de uso coletivo.",
-        "O CTB aplica-se a veículos e condutores nacionais ou estrangeiros, e os conceitos legais constam do Anexo I, integrados às Resoluções do CONTRAN (como a 973/2022 e 996/2023)."
+        "Educação para o trânsito: direito de todos e dever prioritário do SNT, com coordenação educacional obrigatória em cada órgão.",
+        "CONTRAN fixa anualmente temas e cronogramas das campanhas, intensificadas em férias, feriados prolongados e na Semana Nacional de Trânsito.",
+        "MEC cuida do currículo (proposta do Contran e do Conselho de Reitores); Ministério da Saúde, dos primeiros socorros pelo SUS.",
+        "Publicidade automotiva exige mensagem educativa; outdoor à margem de rodovia exige para qualquer anunciante; sanções do art. 77-E."
       ],
-      "roteiro_audio": "[PROF]: Fala, futuro Policial Rodoviário Federal! Começa agora o nosso podcast de trânsito, e hoje a missão é o Capítulo Um do CTB, Disposições Preliminares, do artigo primeiro ao quarto.\n[ALUNO]: Professor, capítulo um costuma ser aquele que a gente lê rapidinho e pula. Vale mesmo a pena?\n[PROF]: Vale ouro! O artigo primeiro diz que o CTB rege o trânsito de qualquer natureza nas vias terrestres do território nacional abertas à circulação. E o parágrafo primeiro define trânsito como a utilização das vias por pessoas, veículos e animais, isolados ou em grupos, conduzidos ou não, para circulação, parada, estacionamento e operação de carga ou descarga.\n[ALUNO]: Então até o caminhão parado descarregando mercadoria já está fazendo trânsito?\n[PROF]: Exatamente. Parar, estacionar e carregar também é trânsito. E tem mais: o parágrafo terceiro diz que os órgãos e entidades do Sistema Nacional de Trânsito respondem objetivamente por danos causados aos cidadãos por ação, omissão ou erro na execução e manutenção dos serviços que garantam o trânsito seguro.\n[ALUNO]: Opa, aqui eu sinto cheiro de pegadinha. A banca troca objetiva por subjetiva, né?\n[PROF]: Na mosca! Se o item disser que a responsabilidade por omissão depende de culpa, ou que é subjetiva, marque errado. E lembre do parágrafo quinto: a prioridade dos órgãos do sistema é a defesa da vida, incluída a preservação da saúde e do meio ambiente.\n[ALUNO]: Beleza. E o artigo segundo? Eu sempre confundo o que conta como via terrestre.\n[PROF]: O parágrafo único do artigo segundo equipara a via terrestre três locais: as praias abertas à circulação pública, as vias internas dos condomínios constituídos por unidades autônomas e as vias e áreas de estacionamento de estabelecimentos privados de uso coletivo, como shoppings e supermercados.\n[ALUNO]: Me dá uma cena real disso na rodovia, professor.\n[PROF]: Imagina um grande posto de combustíveis às margens da BR, aberto ao público. O motorista para na vaga reservada a pessoa com deficiência e diz para a equipe PRF que ali é área privada e ninguém pode multar. A equipe explica que se trata de área privada de uso coletivo, equiparada a via terrestre, e que, estando a vaga sinalizada conforme as normas do CONTRAN, a autuação é perfeitamente válida.\n[ALUNO]: Então a segunda pegadinha é a banca dizer que estacionamento de supermercado ou rua de condomínio está fora do CTB.\n[PROF]: Isso mesmo, item errado. E a terceira está no artigo terceiro: as disposições do código valem para qualquer veículo e para os proprietários e condutores de veículos nacionais ou estrangeiros. Estrangeiro rodando no Brasil segue o CTB, sim senhor.\n[ALUNO]: E o artigo quarto, fica de fora?\n[PROF]: Não fica. Ele manda adotar os conceitos e definições do Anexo Um, que é a base de vocabulário de todo o código. Então, revisando: trânsito inclui parada e carga e descarga, responsabilidade objetiva, vias equiparadas e alcance sobre estrangeiros. Revise esses quatro artigos e nos vemos no próximo episódio!",
+      "roteiro_audio": "[PROF]: Fala, futuro PRF! Hoje o episódio é sobre o Capítulo Seis do CTB, Da Educação para o Trânsito, do artigo setenta e quatro ao setenta e nove.\n[ALUNO]: Professor, educação para o trânsito cai mesmo? Parece capítulo de leitura rápida.\n[PROF]: Cai, e de forma bem literal. O artigo setenta e quatro diz que a educação para o trânsito é direito de todos e dever prioritário do Sistema Nacional de Trânsito. E é obrigatória a coordenação educacional em cada órgão do sistema.\n[ALUNO]: E as campanhas, quem decide o tema?\n[PROF]: O CONTRAN, todo ano. Ele fixa os temas e os cronogramas das campanhas nacionais, com reforço nas férias escolares, nos feriados prolongados e na Semana Nacional de Trânsito, que vai de dezoito a vinte e cinco de setembro.\n[ALUNO]: Já imagino a pegadinha: a banca coloca a SENATRAN no lugar do CONTRAN.\n[PROF]: Exatamente, item errado. E guarde mais dois donos de tarefa. O Ministério da Educação cuida do currículo, mediante proposta do Contran e do Conselho de Reitores. Já a campanha de primeiros socorros é do Ministério da Saúde, por meio do SUS.\n[ALUNO]: Agora me explica a parte da publicidade, que eu sempre confundo.\n[PROF]: Propaganda de produto da indústria automobilística, como veículos e peças, em rádio, TV, jornal, revista ou outdoor, tem que trazer mensagem educativa de trânsito. E o montador, o encarroçador, o importador e o revendedor autorizado respondem como se fossem o fabricante.\n[ALUNO]: E o outdoor na beira da rodovia?\n[PROF]: Aí a regra fica mais ampla. No outdoor à margem de rodovia, dentro ou fora da faixa de domínio, a mensagem vale para qualquer produto e qualquer anunciante, inclusive propaganda institucional ou eleitoral.\n[ALUNO]: Me dá uma cena na BR, professor.\n[PROF]: A equipe da PRF patrulha a BR cento e um e vê um outdoor de campanha institucional de uma prefeitura, fora da faixa de domínio, sem nenhuma mensagem educativa. Pelo artigo setenta e sete C, isso descumpre a lei. As sanções do artigo setenta e sete E vão de advertência por escrito até suspensão de outras propagandas por até sessenta dias, ou multa.\n[ALUNO]: E tem número de multa que a banca adora trocar, né?\n[PROF]: Tem, mas o mais traiçoeiro é outro. No artigo setenta e oito, o repasse para os programas de prevenção hoje é de até cinco por cento do seguro SPVAT. Questão antiga fala em dez por cento do DPVAT, e isso está desatualizado.\n[ALUNO]: Então revisando: CONTRAN define campanha, Saúde cuida dos primeiros socorros, outdoor na rodovia vale para todo mundo e o repasse é de até cinco por cento.\n[PROF]: Perfeito! E lembre que o artigo setenta e sete F foi vetado. Revise esses pontos e até o próximo episódio!",
       "diagrams": [
         {
-          "title": "Abrangência Territorial e Material do CTB (Arts. 1º a 3º)",
+          "title": "Quem faz o quê na educação para o trânsito",
           "nodes": [
-            "Vias terrestres abertas à circulação",
-            "Urbanas, rurais e equiparadas (praias, condomínios, estacionamentos coletivos)",
-            "Pessoas, veículos (nacionais/estrangeiros) e animais",
-            "Circulação, parada, estacionamento e carga/descarga"
+            "CONTRAN: temas e cronogramas anuais das campanhas nacionais",
+            "Órgãos do SNT: coordenação educacional obrigatória e campanhas locais",
+            "Ministério da Educação: currículo interdisciplinar (proposta do Contran e do Conselho de Reitores)",
+            "Ministério da Saúde: campanha de primeiros socorros pelo SUS"
           ]
         },
         {
-          "title": "Responsabilidade e Prioridade do SNT (Art. 1º, §§ 2º, 3º e 5º)",
+          "title": "Publicidade sem mensagem educativa (arts. 77-B a 77-E)",
           "nodes": [
-            "Trânsito seguro: direito de todos e dever do SNT",
-            "Prioridade máxima: defesa da vida, saúde e meio ambiente",
-            "Ação, omissão ou erro do órgão: responsabilidade civil objetiva"
+            "Peça publicitária veiculada sem a mensagem obrigatória",
+            "Suspensão imediata da veiculação até cumprir as exigências",
+            "Sanções isoladas ou cumulativas: advertência, suspensão de até 60 dias ou multa",
+            "Reincidência: multa do dobro até o quíntuplo"
           ]
         }
       ],
       "mindmaps": [
         {
-          "title": "Disposições Preliminares — Arts. 1º a 4º",
-          "article_ids": ["1", "2", "3", "4"],
+          "title": "Educação para o Trânsito — Arts. 74 a 77",
+          "article_ids": [
+            "74",
+            "75",
+            "76",
+            "77"
+          ],
           "central_node": {
-            "label": "Disposições Preliminares do CTB",
+            "label": "Educação para o Trânsito",
             "icon_name": "shield",
-            "subtitle": "Alcance nas vias terrestres, responsabilidade objetiva e prioridade à vida"
+            "subtitle": "Direito de todos e dever prioritário do SNT, com campanhas permanentes"
           },
           "branches": [
             {
               "color": "navy",
-              "icon": "car",
-              "title": "Conceito de Trânsito (Art. 1º)",
-              "mnemonic_hook": "C-P-E-C: Circulação, Parada, Estacionamento e Carga/Descarga",
+              "icon": "shield",
+              "title": "Dever do SNT",
+              "mnemonic_hook": "C-E: Coordenação educacional obrigatória e Escolas Públicas de Trânsito",
               "leaves": [
-                "Pessoas, veículos e animais (isolados ou em grupos)",
-                "Somente em vias terrestres abertas à circulação",
-                "Prioridade absoluta: defesa da vida, saúde e meio ambiente"
-              ]
-            },
-            {
-              "color": "crimson",
-              "icon": "alert-triangle",
-              "title": "Responsabilidade Objetiva (§ 3º)",
-              "mnemonic_hook": "Pegadinha: até na OMISSÃO a responsabilidade do SNT é objetiva!",
-              "leaves": [
-                "Órgãos respondem objetivamente por ação, omissão ou erro",
-                "Não exige prova de dolo ou culpa do agente público"
+                "Coordenação educacional obrigatória em cada órgão do SNT",
+                "Escolas Públicas de Trânsito nos órgãos executivos, na estrutura própria ou por convênio",
+                "Padrões das escolas definidos pelo CONTRAN"
               ]
             },
             {
               "color": "gold",
-              "icon": "scale",
-              "title": "Vias Equiparadas (Art. 2º)",
-              "mnemonic_hook": "Praia, Condomínio e Shopping: CTB vale com sinalização CONTRAN 973/22",
+              "icon": "clock",
+              "title": "Campanhas Nacionais",
+              "mnemonic_hook": "F-F-S: Férias escolares, Feriados prolongados e Semana Nacional de Trânsito",
               "leaves": [
-                "Praias abertas à circulação pública",
-                "Vias internas de condomínios de unidades autônomas",
-                "Estacionamentos de estabelecimentos privados de uso coletivo"
+                "CONTRAN fixa temas e cronogramas anualmente",
+                "Caráter permanente",
+                "Rádio e TV explorados pelo poder público difundem gratuitamente",
+                "Pegadinha: não é a SENATRAN quem define as campanhas"
               ]
             },
             {
               "color": "emerald",
               "icon": "file-check",
-              "title": "Territorialidade e Anexo I",
-              "mnemonic_hook": "Placa estrangeira no Brasil segue o CTB integralmente",
+              "title": "Escola e Saúde",
+              "mnemonic_hook": "MEC ensina, Saúde socorre, Contran propõe",
               "leaves": [
-                "Aplica-se a veículos e condutores nacionais ou estrangeiros",
-                "Definições no Anexo I + classificação Res. CONTRAN 996/2023"
+                "MEC: currículo interdisciplinar da pré-escola ao ensino superior",
+                "Proposta do Contran e do Conselho de Reitores",
+                "Ministério da Saúde: primeiros socorros pelo SUS"
               ]
             }
           ]
-        }
-      ],
-      "is_complete": true
-    },
-    {
-      "day_number": 2,
-      "roman_numeral": "II",
-      "title": "Do Sistema Nacional de Trânsito",
-      "article_range": "Arts. 5º a 25-A",
-      "alerta_banca": "Capítulo de altíssima incidência na prova da PRF! O Cebraspe cobra a distinção exata entre órgãos normativos/consultivos (CONTRAN, CETRAN, CONTRANDIFE) e órgãos executivos/fiscalizadores (SENATRAN, PRF, DNIT, DETRAN, órgãos municipais, JARI). Atenção redobrada às alterações da Lei nº 14.071/2020 (composição ministerial do CONTRAN e prazo de 180 dias para normas de regulamentação no art. 12, § 5º), da Lei nº 14.229/2021 e da Lei nº 14.599/2023 (mudanças no art. 10, ampliação da participação técnica, competências da PRF no art. 20 e criação do art. 25-A sobre agentes de trânsito e vedação de remuneração vinculada a multas).",
-      "base_legal_destacada": "**CTB, Art. 7º (Composição do SNT):** Compõem o Sistema Nacional de Trânsito: I - **CONTRAN** (coordenador do Sistema e órgão máximo normativo e consultivo); II - **CETRAN** e **CONTRANDIFE** (órgãos normativos, consultivos e coordenadores nos Estados e DF); III - órgãos e entidades **executivos de trânsito** da União (SENATRAN), dos Estados, do DF e dos Municípios; IV - órgãos e entidades **executivos rodoviários** da União (DNIT), dos Estados, do DF e dos Municípios; V - **Polícia Rodoviária Federal (PRF)**; VI - **Polícias Militares** dos Estados e do DF; VII - **Juntas Administrativas de Recursos de Infrações (JARI)**.\n\n**CTB, Art. 12 (Competência do CONTRAN):** Compete ao CONTRAN estabelecer as normas regulamentares referidas neste Código e as diretrizes da Política Nacional de Trânsito.\n- **§ 5º** O processo de regulamentação de novas exigências pelo CONTRAN observará análise de impacto regulatório, e as normas que imponham novas obrigações entrarão em vigor em prazo não inferior a **90 dias** (regra geral de vigência após publicação para obrigações novas — atenção à redação vigente do CTB).\n\n**CTB, Art. 20 (Competência da PRF — foco máximo):** Compete à **Polícia Rodoviária Federal**, no âmbito das **rodovias e estradas federais**:\n- I - cumprir e fazer cumprir a legislação e as normas de trânsito, no âmbito de suas atribuições;\n- II - realizar o **patrulhamento ostensivo**, executando operações relacionadas com a **segurança pública**, com o objetivo de preservar a ordem, incolumidade das pessoas, o patrimônio da União e o de terceiros;\n- III - executar a **fiscalização de trânsito**, aplicar as **penalidades de advertência por escrito e multa** e as **medidas administrativas** cabíveis, com a notificação dos infratores e a arrecadação das multas aplicadas e dos valores provenientes de estadia e remoção de veículos, objetos e animais e de escolta de veículos de cargas superdimensionadas ou perigosas;\n- IV - efetuar **levantamento dos locais de sinistros de trânsito** e dos serviços de atendimento, socorro e salvamento de vítimas;\n- V - **credenciar os serviços de escolta**, fiscalizar e adotar medidas de segurança relativas aos serviços de remoção de veículos, escolta e transporte de cargas indivisíveis;\n- **Art. 20, § 1º (incluído pela Lei nº 14.599/2023):** A PRF poderá atuar em **convênio** ou em apoio operacional na forma prevista em lei.\n\n**CTB, Art. 23 (Polícias Militares):** Compete às Polícias Militares executar a fiscalização de trânsito, **quando e conforme convênio firmado**, como **agente do órgão ou entidade executivos de trânsito ou executivos rodoviários**, concomitantemente com os demais agentes credenciados.\n\n**CTB, Art. 25 e 25-A:** Os órgãos e entidades executivos do SNT poderão celebrar **convênio** delegando as atividades previstas neste Código, com vistas à maior eficiência e segurança. O **Art. 25-A** (incluído pela Lei nº 14.229/2021) determina que os agentes de trânsito têm suas atribuições definidas em lei, sendo **vedada** a vinculação de sua remuneração à quantidade de autuações aplicadas.\n\n**Resolução CONTRAN nº 900/2022:** Consolida as normas sobre o processo administrativo de formação de resoluções, funcionamento das Câmaras Temáticas do CONTRAN e padronização de procedimentos do Sistema Nacional de Trânsito.",
-      "explicacao_esquematizada": "O **Sistema Nacional de Trânsito (SNT)** é o conjunto de órgãos e entidades da União, dos Estados, do Distrito Federal e dos Municípios que tem por finalidade o exercício das atividades de planejamento, administração, normatização, pesquisa, registro e licenciamento de veículos, formação, habilitação e reciclagem de condutores, educação, engenharia, operação do sistema viário, policiamento, fiscalização, julgamento de infrações e de recursos e aplicação de penalidades (Art. 5º).\n\nA arquitetura do SNT divide-se claramente em funções normativas, executivas e julgadoras:\n\n| Órgão / Entidade | Esfera | Natureza / Função Principal | Pegadinha Comum |\n| :--- | :--- | :--- | :--- |\n| **CONTRAN** | União | Órgão **máximo normativo e consultivo** e **coordenador** do SNT | Não julga recursos de multas em última instância administrativa (isso cabe ao CETRAN/CONTRANDIFE/Colegiado) |\n| **SENATRAN** | União | Órgão **máximo executivo de trânsito** da União (antigo DENATRAN) | Não edita resoluções normativas gerais; essa função é do CONTRAN |\n| **PRF** | União | Patrulhamento ostensivo e fiscalização nas **rodovias e estradas federais** | Não aplica suspensão do direito de dirigir nem cassação da CNH (competência do DETRAN) |\n| **DNIT** | União | Órgão **executivo rodoviário** da União (engenharia, obras, pesagem, velocidade) | Não faz patrulhamento ostensivo de segurança pública |\n| **CETRAN / CONTRANDIFE** | Estados / DF | Órgãos normativos, consultivos e coordenadores locais; julgam recursos em 2ª instância | Não têm competência para criar normas que contrariem o CTB ou Resoluções do CONTRAN |\n| **DETRAN** | Estados / DF | Órgão executivo de trânsito (CNH, registro, licenciamento, suspensão/cassação) | Não fiscaliza trânsito por competência originária fora de convênios/agentes próprios |\n| **JARI** | Todos os entes | Órgão colegiado responsável pelo julgamento dos recursos em **1ª instância** | Funciona junto a cada órgão/entidade executivo ou rodoviário, inclusive junto à PRF |\n\nDestaque especial para o **Art. 20 (PRF)**: a PRF aplica as penalidades de **advertência por escrito e multa**, além das **medidas administrativas** cabíveis (retenção, remoção, recolhimento de documentos, transbordo, teste de alcoolemia). Contudo, a PRF **não aplica** penalidades de suspensão do direito de dirigir, cassação da CNH ou frequência obrigatória em curso de reciclagem (que competem ao órgão executivo de trânsito de registro da CNH, ou seja, o DETRAN, conforme o Art. 22 e o Art. 256).",
-      "cena_operacional": "Em fiscalização na BR-040, uma equipe da PRF aborda um conjunto veicular transportando carga indivisível superdimensionada sem a devida Autorização Especial de Trânsito (AET) e sem o serviço de escolta credenciado exigido para as dimensões do carregamento. Durante a abordagem, o motorista apresenta CNH vencida há mais de 30 dias e atinge pontuação superior ao limite legal no prontuário.\n\nNo exercício estrito do **Art. 20 do CTB**: (1) a equipe PRF lavra os autos de infração pelas infrações constatadas e aplica as medidas administrativas cabíveis (como retenção do veículo para regularização e recolhimento do documento de habilitação vencido, se aplicável); (2) verifica o credenciamento do serviço de escolta (Art. 20, V); e (3) **não** instaura nem aplica diretamente a penalidade de suspensão do direito de dirigir pelo acúmulo de pontos — essa competência é do órgão executivo de trânsito estadual (DETRAN) onde o condutor é habilitado. Caso o condutor recorra da multa lavrada pela PRF, o recurso em primeira instância será julgado pela **JARI** que funciona junto à própria PRF.",
-      "radar_pegadinhas": [
-        "**CONTRAN vs. SENATRAN:** O Cebraspe troca constantemente os papéis, afirmando que a SENATRAN é o órgão máximo normativo ou que o CONTRAN é o órgão máximo executivo. ERRADO: CONTRAN é máximo **normativo e consultivo**; SENATRAN é máximo **executivo** de trânsito da União.",
-        "**Polícia Militar sem convênio (Art. 23):** A PM só executa a fiscalização de trânsito **quando e conforme convênio firmado** como agente do órgão executivo de trânsito ou rodoviário. Sem convênio, não possui competência originária de fiscalização de trânsito (diferentemente da PRF nas rodovias federais, que tem competência legal direta no Art. 20).",
-        "**PRF aplicando suspensão de CNH:** A PRF aplica **advertência por escrito e multa** (Art. 20, III), além das medidas administrativas. Ela **não** aplica suspensão do direito de dirigir ou cassação da CNH.",
-        "**Remuneração vinculada a multas (Art. 25-A):** É expressamente **vedada** qualquer vinculação da remuneração dos agentes de trânsito à quantidade de autos de infração lavrados."
-      ],
-      "sintese_relampago": [
-        "O CONTRAN é o órgão máximo normativo e consultivo da União; a SENATRAN é o órgão máximo executivo de trânsito da União.",
-        "A PRF atua nas rodovias e estradas federais realizando patrulhamento ostensivo, fiscalização de trânsito, aplicação de advertência por escrito, multa e medidas administrativas, além de credenciar serviços de escolta.",
-        "As Polícias Militares dependem de convênio firmado para executar a fiscalização de trânsito como agentes dos órgãos executivos.",
-        "A JARI julga recursos de infrações em 1ª instância junto ao órgão autuador; CETRAN e CONTRANDIFE julgam em 2ª instância (e o Colegiado Especial/CONTRAN em hipóteses específicas de órgãos da União)."
-      ],
-      "roteiro_audio": "[PROF]: Olá, guerreiro! Bem-vindo a mais um episódio. Hoje é o Capítulo Dois do CTB, o Sistema Nacional de Trânsito, do artigo quinto ao vinte e cinco A. É um dos capítulos mais cobrados na prova da PRF.\n[ALUNO]: Professor, eu me perco no meio de tanta sigla. CONTRAN, SENATRAN, CETRAN... por onde eu começo?\n[PROF]: Começa pela divisão de ouro no nível da União. O CONTRAN é o órgão máximo normativo e consultivo, coordenador do sistema e responsável por editar as resoluções. A SENATRAN, antiga DENATRAN, é o órgão máximo executivo de trânsito da União.\n[ALUNO]: E aí a banca inverte, dizendo que a SENATRAN é o órgão máximo normativo.\n[PROF]: Pegadinha número um! CONTRAN normatiza, SENATRAN executa. Inverteu, está errado. E guarde também que CETRAN e CONTRANDIFE são normativos e consultivos nos estados e no Distrito Federal.\n[ALUNO]: Agora a parte que mais me interessa: o que a PRF pode fazer, segundo a lei?\n[PROF]: Está no artigo vinte. Nas rodovias e estradas federais, compete à PRF realizar o patrulhamento ostensivo, executar a fiscalização de trânsito, aplicar as penalidades de advertência por escrito e multa, adotar as medidas administrativas cabíveis, fazer o levantamento dos locais de sinistros de trânsito e credenciar os serviços de escolta.\n[ALUNO]: Então dá para imaginar uma abordagem completa, né?\n[PROF]: Claro. Pensa numa equipe na BR quarenta abordando um conjunto veicular com carga indivisível superdimensionada, sem a autorização especial de trânsito e sem escolta credenciada. Pra piorar, o motorista já estourou a pontuação no prontuário. A PRF lavra os autos de infração, aplica as medidas administrativas, como a retenção do veículo para regularização, e verifica o credenciamento da escolta.\n[ALUNO]: E a suspensão do direito de dirigir por causa da pontuação? O policial já aplica ali na hora?\n[PROF]: Não! Essa é a pegadinha número dois. A PRF não aplica suspensão nem cassação da habilitação. Essa competência é do órgão executivo de trânsito estadual, o DETRAN onde o condutor é habilitado. E se o motorista recorrer da multa lavrada pela PRF, quem julga em primeira instância é a JARI que funciona junto à própria PRF.\n[ALUNO]: E a Polícia Militar? Ela pode fiscalizar trânsito por conta própria?\n[PROF]: Pelo artigo vinte e três, a Polícia Militar só executa a fiscalização de trânsito quando e conforme convênio firmado, como agente do órgão executivo de trânsito ou rodoviário. Sem convênio, não tem competência originária. Bem diferente da PRF, que tem competência direta no artigo vinte.\n[ALUNO]: Última, professor: aquela história de meta de multas para o agente é verdade?\n[PROF]: O artigo vinte e cinco A responde: é vedado vincular a remuneração dos agentes de trânsito à quantidade de autos de infração lavrados. Resumindo o episódio: CONTRAN normatiza, SENATRAN executa, a PRF aplica advertência e multa, mas não suspende CNH, e a PM depende de convênio. Bons estudos e até amanhã!",
-      "diagrams": [
-        {
-          "title": "Estrutura Hierárquica e Julgadora do SNT (Art. 7º)",
-          "nodes": [
-            "Normativo Máximo: CONTRAN (União)",
-            "Normativos Regionais: CETRAN (Estados) e CONTRANDIFE (DF)",
-            "Executivos: SENATRAN, DNIT, DETRAN e Órgãos Municipais",
-            "Fiscalização: PRF (rodovias federais) e PM (mediante convênio)",
-            "Recursos: JARI (1ª instância) -> CETRAN/CONTRANDIFE (2ª instância)"
-          ]
         },
         {
-          "title": "Competências e Limites da PRF (Art. 20 e Art. 25-A)",
-          "nodes": [
-            "Patrulhamento ostensivo e levantamento de sinistros em rodovias federais",
-            "Aplica advertência por escrito, multa e medidas administrativas",
-            "Credencia escoltas e arrecada multas/estadias",
-            "NÃO aplica suspensão ou cassação da CNH (competência do DETRAN)"
-          ]
-        }
-      ],
-      "mindmaps": [
-        {
-          "title": "Sistema Nacional de Trânsito — Arts. 5º a 25-A",
-          "article_ids": ["7", "12", "20", "23", "25"],
+          "title": "Publicidade e Prevenção — Arts. 77-B a 78",
+          "article_ids": [
+            "77-B",
+            "77-C",
+            "77-E",
+            "78"
+          ],
           "central_node": {
-            "label": "Sistema Nacional de Trânsito",
-            "icon_name": "git-branch",
-            "subtitle": "Órgãos normativos, executivos, fiscalização da PRF e julgamento de recursos"
+            "label": "Mensagem educativa na publicidade",
+            "icon_name": "alert-triangle",
+            "subtitle": "Obrigatória na propaganda automotiva e em todo outdoor à margem de rodovia"
           },
           "branches": [
             {
-              "color": "navy",
-              "icon": "scale",
-              "title": "Normativos vs. Executivos",
-              "mnemonic_hook": "CONTRAN cria norma (Conselho); SENATRAN executa (Secretaria)",
+              "color": "crimson",
+              "icon": "alert-triangle",
+              "title": "Onde é obrigatória",
+              "mnemonic_hook": "R-T-J-R-O: Rádio, TV, Jornal, Revista e Outdoor",
               "leaves": [
-                "CONTRAN: órgão máximo normativo, consultivo e coordenador (Res. 900/22)",
-                "CETRAN / CONTRANDIFE: normativos nos Estados e DF + 2ª instância",
-                "SENATRAN: órgão máximo executivo de trânsito da União"
+                "Produto da indústria automobilística ou afim",
+                "Montador, encarroçador, importador e revendedor equiparados ao fabricante",
+                "Outdoor à margem de rodovia: qualquer anunciante, inclusive institucional ou eleitoral"
               ]
             },
             {
               "color": "gold",
-              "icon": "shield",
-              "title": "Competências da PRF (Art. 20)",
-              "mnemonic_hook": "PRF nas BRs: Patrulha, Autua, Mede sinistro e Credencia escolta",
+              "icon": "scale",
+              "title": "Sanções do art. 77-E",
+              "mnemonic_hook": "A-S-M: Advertência, Suspensão de até 60 dias e Multa",
               "leaves": [
-                "Patrulhamento ostensivo e segurança pública em rodovias/estradas federais",
-                "Aplica advertência por escrito, multa e medidas administrativas",
-                "Credencia serviços de escolta de cargas indivisíveis/perigosas"
-              ]
-            },
-            {
-              "color": "crimson",
-              "icon": "alert-triangle",
-              "title": "Pegadinhas Cebraspe no SNT",
-              "mnemonic_hook": "PM precisa de convênio; PRF não suspende CNH; zero meta de multa",
-              "leaves": [
-                "PM só fiscaliza trânsito quando e conforme convênio (Art. 23)",
-                "PRF NÃO aplica suspensão nem cassação da CNH (cabe ao DETRAN)",
-                "Art. 25-A: vedada remuneração vinculada à quantidade de multas"
+                "Aplicação isolada ou cumulativa",
+                "Multa do dobro ao quíntuplo na reincidência",
+                "Suspensão imediata da peça irregular"
               ]
             },
             {
               "color": "sky",
-              "icon": "file-check",
-              "title": "Recursos e Convênios",
-              "mnemonic_hook": "1ª instância sempre na JARI junto ao órgão autuador",
+              "icon": "check",
+              "title": "Prevenção de sinistros",
+              "mnemonic_hook": "Cinco ministérios por intermédio do Contran, até 5% do SPVAT",
               "leaves": [
-                "JARI julga recursos em 1ª instância junto à PRF e demais órgãos",
-                "Art. 25: convênios delegam atividades para eficiência e segurança"
+                "Saúde, Educação, Trabalho, Transportes e Justiça",
+                "Repasse de até 5% do SPVAT destinado à Seguridade Social",
+                "Pegadinha: o texto antigo falava em 10% do DPVAT"
               ]
             }
           ]
@@ -200,286 +147,527 @@
       "is_complete": true
     },
     {
-      "day_number": 3,
-      "roman_numeral": "III",
-      "title": "Normas Gerais de Circulação e Conduta (e Motoristas Profissionais)",
-      "article_range": "Arts. 26 a 67-E",
-      "alerta_banca": "Este é o coração operacional do CTB (Capítulos III e III-A). O Cebraspe cobra exaustivamente as regras de preferência de passagem (Art. 29), uso de faróis em rodovias (Art. 40 + Lei nº 14.071/2020 + Resolução CONTRAN nº 970/2022), limites de velocidade na ausência de sinalização (Art. 61 + Resolução CONTRAN nº 798/2020), transporte de crianças em dispositivos de retenção (Art. 64 + Lei nº 14.071/2020 + Resolução CONTRAN nº 915/2022) e tempo de direção e descanso dos motoristas profissionais (Arts. 67-A a 67-E + Lei nº 13.103/2015 + Resolução CONTRAN nº 806/2020). Atenção à alteração da Lei nº 14.071/2020 sobre farol baixo de dia apenas em rodovias de pista simples fora dos perímetros urbanos quando o veículo não possuir DRL.",
-      "base_legal_destacada": "**CTB, Art. 29 (Regras de Circulação e Preferência):** O trânsito de veículos nas vias terrestres abertas à circulação obedecerá às seguintes normas:\n- **III - Preferência em cruzamento não sinalizado:** terá preferência de passagem: a) no caso de **apenas um fluxo ser proveniente de rodovia**, aquele que estiver circulando por ela; b) no caso de **rotatória**, aquele que estiver circulando por ela; c) nos demais casos, o que vier pela **direita do condutor**.\n- **VII - Veículos de emergência:** os veículos destinados a socorro de incêndio e salvamento, os de polícia, os de fiscalização e operação de trânsito e as ambulâncias, além de prioridade no trânsito, gozam de **livre circulação, estacionamento e parada**, quando em **serviço de urgência, de policiamento ostensivo ou de preservação da ordem pública** (com dispositivos sonoro e luminoso acionados).\n\n**CTB, Art. 40, I (Uso de Faróis — redação da Lei nº 14.071/2020 + Resolução CONTRAN nº 970/2022):** O condutor manterá acesos os faróis do veículo, por meio da utilização da **luz baixa**: à noite; e, mesmo durante o dia, em **túneis** e sob **chuva, neblina ou cerração**. Nos veículos que **não dispuserem de luzes de rodagem diurna (DRL)**, manter acesos os faróis durante o dia nas **rodovias de pista simples situadas fora dos perímetros urbanos**.\n\n**CTB, Art. 61 (Limites de Velocidade onde não existir sinalização regulamentadora):**\n- Nas vias **urbanas**: **80 km/h** (trânsito rápido); **60 km/h** (arterial); **40 km/h** (coletora); **30 km/h** (local).\n- Nas vias **rurais**:\n  - **Rodovias de pista dupla:** **110 km/h** para automóveis, camionetas, caminhonetes e motocicletas (atenção: motocicletas foram incluídas nos 110 km/h pela Lei nº 14.071/2020); **90 km/h** para os demais veículos.\n  - **Rodovias de pista simples:** **100 km/h** para automóveis, camionetas, caminhonetes e motocicletas; **90 km/h** para os demais veículos.\n  - **Estradas:** **60 km/h** para todos os veículos.\n\n**CTB, Art. 64 (Transporte de Crianças — Lei nº 14.071/2020 + Resolução CONTRAN nº 915/2022):** As crianças com **idade inferior a 10 anos** que **não tenham atingido 1,45 m de altura** devem ser transportadas nos **bancos traseiros**, em **dispositivo de retenção adequado** para cada idade, peso e altura, **salvo exceções** regulamentadas pelo CONTRAN.\n\n**CTB, Arts. 67-A a 67-E (Motorista Profissional — Capítulo III-A):** É **vedado** ao motorista profissional dirigir por mais de **5 horas e meia ininterruptas** veículos de transporte rodoviário coletivo de passageiros ou de transporte rodoviário de cargas (Art. 67-C). São observados **30 minutos** para descanso a cada **6 horas** na condução de veículo de transporte de carga (permitido fracionamento do tempo de direção e do intervalo) e **30 minutos** a cada **4 horas** na condução de transporte coletivo de passageiros. Descanso mínimo diário de **11 horas** a cada período de **24 horas** (Art. 67-C, § 3º).",
-      "explicacao_esquematizada": "O Capítulo III organiza a convivência segura nas vias, e o Capítulo III-A (Arts. 67-A a 67-E) disciplina a jornada de direção dos motoristas profissionais de carga e de passageiros, tema cotidiano na fiscalização das rodovias federais pela PRF.\n\n### Quadro Comparativo de Velocidades Máximas sem Sinalização (Art. 61)\n\n| Tipo de Via | Subtipo | Automóveis, Camionetas, Caminhonetes e Motocicletas | Demais Veículos (caminhões, ônibus, micro-ônibus etc.) |\n| :--- | :--- | :--- | :--- |\n| **Urbana** | Trânsito rápido | 80 km/h | 80 km/h |\n| **Urbana** | Arterial | 60 km/h | 60 km/h |\n| **Urbana** | Coletora | 40 km/h | 40 km/h |\n| **Urbana** | Local | 30 km/h | 30 km/h |\n| **Rural** | Rodovia de pista dupla | **110 km/h** | **90 km/h** |\n| **Rural** | Rodovia de pista simples | **100 km/h** | **90 km/h** |\n| **Rural** | Estrada (não pavimentada) | **60 km/h** | **60 km/h** |\n\n### Quadro Comparativo de Uso de Faróis de Dia (Art. 40 + Res. CONTRAN nº 970/2022)\n\n| Situação Diurna | Veículo SEM DRL | Veículo COM DRL |\n| :--- | :--- | :--- |\n| Rodovia de pista simples fora do perímetro urbano | **Farol baixo obrigatório** | **DRL atende à exigência** (dispensa farol baixo) |\n| Rodovia de pista dupla (dia claro, fora de túnel) | **Dispensado** | **Dispensado** |\n| Túneis, chuva, neblina ou cerração | **Farol baixo obrigatório** | **Farol baixo obrigatório** (DRL não substitui sob chuva/neblina/túnel) |\n\n### Jornada de Direção do Motorista Profissional (Art. 67-C)\n\n- **Limite máximo ininterrupto:** **5 horas e 30 minutos** (tanto carga quanto passageiros).\n- **Intervalo de descanso (Carga):** 30 minutos a cada 6 horas de condução (fracionável).\n- **Intervalo de descanso (Passageiros):** 30 minutos a cada 4 horas de condução (fracionável).\n- **Repouso diário:** 11 horas dentro de cada período de 24 horas (observadas as regras da Lei nº 13.103/2015 e Resolução CONTRAN nº 806/2020 sobre o registrador instantâneo e inalterável de velocidade e tempo — cronotacógrafo).",
-      "cena_operacional": "Em fiscalização na BR-116 (trecho de rodovia de pista simples fora de perímetro urbano, sob forte neblina matinal), uma equipe da PRF realiza abordagem dupla: primeiro, um automóvel moderno trafegando apenas com a luz de rodagem diurna (DRL) acesa, sem acionar o farol baixo; segundo, um caminhão bitrem cujo disco-diagrama do cronotacógrafo revela condução ininterrupta por 6 horas e 40 minutos sem parada.\n\nAplicando o CTB e as Resoluções do CONTRAN: (1) em relação ao automóvel, embora o DRL dispense o farol baixo em rodovia de pista simples durante o dia com tempo bom, **sob neblina, chuva, cerração ou em túneis**, o **Art. 40, I, do CTB** e a **Resolução CONTRAN nº 970/2022** exigem o **farol baixo aceso**, configurando infração média; (2) em relação ao caminhão, o motorista ultrapassou o limite máximo de **5 horas e meia ininterruptas** previsto no **Art. 67-C do CTB**, sendo lavrado o auto de infração específico (Art. 230, XXIII) e aplicada a medida administrativa de retenção do veículo para cumprimento do tempo de descanso obrigatório.",
+      "day_number": 7,
+      "roman_numeral": "VII",
+      "title": "Da Sinalização de Trânsito",
+      "article_range": "Arts. 80 a 90",
+      "alerta_banca": "Um dos capítulos **mais cobrados** pelo Cebraspe. Foco total em três pontos: a **ordem de prevalência** da sinalização (art. 89), a **classificação dos sinais** (art. 87) e a regra de que **não há sanção** quando a sinalização é **insuficiente ou incorreta** (art. 90).\n\n**Alterações que mudam o gabarito:**\n- **Lei nº 14.599/2023:** a autorização de sinalização **experimental** (art. 80, § 2º) passou a ser do **órgão máximo executivo de trânsito da União** (SENATRAN).\n- **Lei nº 13.281/2016:** a sinalização das vias internas de **condomínios** e dos **estacionamentos privados de uso coletivo** é responsabilidade do **proprietário** (art. 80, § 3º).\n- **Lei nº 13.146/2015 (Estatuto da Pessoa com Deficiência):** criou o **art. 86-A** sobre a sinalização das vagas reservadas.",
+      "base_legal_destacada": "**Art. 80.** Sempre que necessário, será colocada ao longo da via a sinalização prevista no CTB e em legislação complementar, **vedada a utilização de qualquer outra**.\n- **§ 1º** Visível e legível **de dia e de noite**, conforme normas do **CONTRAN**.\n- **§ 2º** O **órgão máximo executivo de trânsito da União** poderá autorizar, **em caráter experimental e por período prefixado**, sinalização e equipamentos não previstos no CTB.\n- **§ 3º** Em **condomínios** e **estacionamentos privados de uso coletivo**, a instalação da sinalização é do **proprietário**.\n\n**Arts. 81 a 84.** É **proibido** colocar luzes, publicidade, vegetação ou mobiliário que prejudiquem a sinalização; é **proibido** afixar publicidade **sobre a sinalização e seus suportes**; publicidade ao longo das vias depende de **prévia aprovação** do órgão com circunscrição; o órgão pode **retirar** o elemento que prejudique a visibilidade, **com ônus para quem o colocou**.\n\n**Art. 85.** Travessias de pedestres sinalizadas com **faixas pintadas ou demarcadas** no leito da via.\n\n**Art. 86.** Entradas e saídas de **postos de gasolina, oficinas, estacionamentos ou garagens de uso coletivo** identificadas na forma do **CONTRAN**. **Art. 86-A:** vagas reservadas do art. 181, XVII, sinalizadas com placa de destinação **e** placa com os dados da infração.\n\n**Art. 87.** Os sinais classificam-se em: **verticais; horizontais; dispositivos de sinalização auxiliar; luminosos; sonoros; gestos do agente de trânsito e do condutor**.\n\n**Art. 88.** **Nenhuma via pavimentada** será entregue ou reaberta após obras **enquanto não estiver sinalizada, vertical e horizontalmente**.\n\n**Art. 89.** Ordem de prevalência: **I** ordens do **agente** sobre as normas de circulação e outros sinais; **II** **semáforo** sobre os demais sinais; **III** **sinais** sobre as demais normas de trânsito.\n\n**Art. 90.** **Não serão aplicadas as sanções** por inobservância à sinalização **quando esta for insuficiente ou incorreta**. O órgão com circunscrição sobre a via **responde** pela falta, insuficiência ou incorreta colocação.",
+      "explicacao_esquematizada": "### 1. Sinalização oficial e exclusiva (art. 80)\nSó vale a sinalização prevista no CTB e na legislação complementar (normas do CONTRAN). A exceção é a sinalização **experimental**, autorizada pelo **órgão máximo executivo da União**, sempre **por período prefixado**.\n\n### 2. Classificação dos sinais (art. 87)\n\n| Tipo | Exemplos |\n|---|---|\n| Verticais | Placas de regulamentação, advertência e indicação |\n| Horizontais | Faixas, setas e marcas pintadas no pavimento |\n| Dispositivos auxiliares | Tachas, tachões, cones e balizadores |\n| Luminosos | Semáforos e painéis luminosos |\n| Sonoros | Silvos de apito do agente |\n| Gestos | Do **agente de trânsito** e do **condutor** |\n\n### 3. Ordem de prevalência (art. 89)\n\n| Posição | Prevalece | Sobre |\n|---|---|---|\n| 1º | Ordens do **agente de trânsito** | Normas de circulação e demais sinais |\n| 2º | **Semáforo** | Demais sinais |\n| 3º | **Sinais** (placas e marcas) | Demais normas de trânsito (regras gerais do CTB) |\n\nExemplo: se o semáforo está verde, mas o agente manda parar, o condutor **para**. Se uma placa permite 80 km/h em trecho onde a regra geral seria outra, **vale a placa**.\n\n### 4. Publicidade e obstáculos (arts. 81 a 84)\n\n| Regra | Artigo |\n|---|---|\n| Proibido colocar luzes, publicidade, vegetação ou mobiliário que confundam ou tirem a visibilidade | 81 |\n| Proibido afixar publicidade **sobre a sinalização ou seus suportes** | 82 |\n| Publicidade ao longo da via exige **prévia aprovação** do órgão com circunscrição | 83 |\n| Retirada do elemento prejudicial **com ônus para quem o colocou** | 84 |\n\n### 5. Responsabilidade pela sinalização\n\n| Local | Responsável |\n|---|---|\n| Via pública | Órgão ou entidade **com circunscrição sobre a via** (art. 90, § 1º) |\n| Condomínio de unidades autônomas e estacionamento privado de uso coletivo | **Proprietário** (art. 80, § 3º) |\n| Via em obras | Sinalização específica obrigatória (art. 88, parágrafo único) |\n\n### 6. Sinalização deficiente afasta a sanção (art. 90)\nSe a sinalização for **insuficiente ou incorreta**, **não se aplicam as sanções** por inobservância dela, e o órgão responde pela falha. Atenção: a regra protege contra a infração **da sinalização**, não autoriza descumprir regras gerais do CTB que independem de placa.\n\n### 7. Vias novas e obras (art. 88)\nNenhuma via **pavimentada** é entregue ou reaberta sem sinalização **vertical e horizontal**.",
+      "cena_operacional": "Na **BR-116**, um trecho acaba de ser reaberto após recapeamento, ainda **sem a pintura das faixas** e com a placa de velocidade máxima de 60 km/h **coberta por vegetação**. Um condutor é flagrado a 75 km/h. No mesmo dia, durante uma interdição parcial, um policial rodoviário federal faz gesto de parada a um motorista que avançava com o **semáforo provisório verde**.\n\n**Desfecho técnico:**\n1. Pelo **art. 90**, com a placa encoberta (sinalização **insuficiente**), não cabe sanção pelo limite indicado na placa. O órgão com circunscrição responde pela falha (§ 1º), e a reabertura sem sinalização horizontal descumpre o **art. 88**.\n2. Pelo **art. 89, I**, a ordem do **agente** prevalece sobre o **semáforo**: o motorista deveria ter parado. Desobedecer à ordem do agente é infração própria do CTB, sujeita a autuação.",
       "radar_pegadinhas": [
-        "**Motocicletas na rodovia (Art. 61):** Em provas antigas, motocicleta tinha limite de 90 km/h. Com a Lei nº 14.071/2020, motocicletas passaram a ter o mesmo limite de automóveis, camionetas e caminhonetes: **110 km/h** em pista dupla e **100 km/h** em pista simples (quando sem sinalização).",
-        "**Farol baixo em pista dupla:** O Cebraspe afirma que o farol baixo é obrigatório durante o dia em *todas* as rodovias federais. ERRADO: com a Lei nº 14.071/2020, a obrigatoriedade diurna sem chuva/neblina restringe-se às **rodovias de pista simples fora dos perímetros urbanos**, e apenas se o veículo não tiver DRL.",
-        "**Cadeirinha — critério duplo (Art. 64):** Não basta ter menos de 10 anos! A regra exige cumulativamente **idade inferior a 10 anos** que **não tenham atingido 1,45 m de altura**.",
-        "**Preferência em cruzamento não sinalizado (Art. 29, III):** A preferência da **direita** só vale se não houver fluxo proveniente de **rodovia** nem de **rotatória**, pois rodovia e rotatória têm preferência anterior à regra da direita.",
-        "**Descanso de carga vs. passageiros (Art. 67-C):** O limite contínuo é o mesmo (5h30), mas a proporção do descanso varia: 30 min a cada **6h** (carga) e 30 min a cada **4h** (passageiros)."
+        "**Ordem de prevalência:** a banca coloca o semáforo acima do agente. ERRADO: **agente > semáforo > sinais > demais normas** (art. 89).",
+        "**Sinalização experimental:** a banca atribui ao CONTRAN ou ao órgão estadual. ERRADO: autoriza o **órgão máximo executivo de trânsito da União**, por **período prefixado** (art. 80, § 2º).",
+        "**Sinalização insuficiente:** a banca diz que o condutor responde mesmo assim. ERRADO: **não se aplicam as sanções** quando a sinalização é **insuficiente ou incorreta** (art. 90).",
+        "**Condomínio e shopping:** a banca diz que a sinalização interna cabe ao órgão municipal. ERRADO: é do **proprietário** (art. 80, § 3º).",
+        "**Classificação:** a banca omite os **gestos do condutor** ou os sinais **sonoros**. São **seis** classes no art. 87."
       ],
       "sintese_relampago": [
-        "Preferência em cruzamento sem sinalização: primeiro quem vem de rodovia, segundo quem circula na rotatória, terceiro quem vem pela direita.",
-        "Velocidade sem sinalização: urbana (80/60/40/30 km/h); rodovia pista dupla (110 para leves e motos / 90 demais); pista simples (100 para leves e motos / 90 demais); estrada (60 km/h).",
-        "Farol baixo de dia com tempo bom só é obrigatório em rodovia de pista simples fora do perímetro urbano para veículos sem DRL; em túnel, chuva, neblina ou cerração é obrigatório para todos.",
-        "Motorista profissional não pode dirigir por mais de 5h30 ininterruptas, devendo cumprir 30 min de descanso a cada 6h (carga) ou a cada 4h (passageiros) e 11h de repouso a cada 24h."
+        "Só vale a sinalização prevista no CTB e nas normas do CONTRAN; a experimental depende do órgão máximo executivo da União.",
+        "Seis classes de sinais: verticais, horizontais, auxiliares, luminosos, sonoros e gestos do agente e do condutor.",
+        "Prevalência: agente sobre semáforo, semáforo sobre os demais sinais, sinais sobre as normas gerais.",
+        "Sinalização insuficiente ou incorreta afasta a sanção, e o órgão com circunscrição responde pela falha."
       ],
-      "roteiro_audio": "[PROF]: Fala, futuro PRF! Hoje o episódio é o coração operacional do CTB: Normas Gerais de Circulação e Conduta e Motoristas Profissionais, do artigo vinte e seis ao sessenta e sete E.\n[ALUNO]: Professor, é muita coisa! Vamos começar pelo cruzamento sem sinalização, que eu sempre erro?\n[PROF]: Vamos. Pelo artigo vinte e nove, a preferência é, primeiro, de quem vem de rodovia; segundo, de quem já circula na rotatória; e só nos demais casos, de quem vem pela direita do condutor.\n[ALUNO]: Então a pegadinha é a banca aplicar a regra da direita quando um dos carros vem de rodovia.\n[PROF]: Exatamente. A direita é a última da fila. Agora, velocidade sem placa, artigo sessenta e um. Nas rodovias de pista dupla, cento e dez quilômetros por hora para automóveis, camionetas, caminhonetes e motocicletas, e noventa para os demais. Na pista simples, cem para esses mesmos veículos e noventa para os demais. Nas estradas, sessenta.\n[ALUNO]: Motocicleta não era noventa? Eu estudei por uma apostila antiga.\n[PROF]: Era, mas a Lei catorze mil e setenta e um, de dois mil e vinte, igualou as motos aos automóveis. Se a questão disser noventa para moto em pista dupla, está desatualizada e errada.\n[ALUNO]: E o farol baixo de dia? Eu ouço que é obrigatório em toda rodovia federal.\n[PROF]: Essa é clássica! Durante o dia, com tempo bom, o farol baixo só é obrigatório nas rodovias de pista simples fora do perímetro urbano, e somente para o veículo que não tiver luz de rodagem diurna, o DRL. Pista dupla ficou de fora.\n[ALUNO]: Então o carro com DRL está liberado sempre?\n[PROF]: Não! Olha a cena: manhã de neblina forte na BR cento e dezesseis, pista simples. Um carro moderno passa só com o DRL aceso. Infração! Em túneis e sob chuva, neblina ou cerração, o farol baixo é obrigatório para todo mundo, tenha DRL ou não.\n[ALUNO]: E nessa mesma abordagem, se aparecer um caminhão bitrem?\n[PROF]: A equipe confere o cronotacógrafo e vê seis horas e quarenta minutos de direção sem parada. Pelo artigo sessenta e sete C, o motorista profissional não pode dirigir mais de cinco horas e meia ininterruptas. A PRF autua e retém o veículo até o cumprimento do descanso.\n[ALUNO]: E o descanso é igual para carga e para passageiros?\n[PROF]: O limite contínuo é o mesmo, mas o descanso muda: trinta minutos a cada seis horas no transporte de carga e trinta minutos a cada quatro horas no de passageiros. Além disso, onze horas de repouso a cada vinte e quatro horas.\n[ALUNO]: Fechando com a cadeirinha, professor, que a banca adora.\n[PROF]: Critério duplo no artigo sessenta e quatro: menos de dez anos e altura inferior a um metro e quarenta e cinco centímetros. Não basta só a idade. Revise preferência, velocidades, faróis e descanso, e avante!",
+      "roteiro_audio": "[PROF]: Fala, futuro PRF! Hoje o episódio é sobre um capítulo que despenca na prova: o Capítulo Sete do CTB, Da Sinalização de Trânsito, do artigo oitenta ao noventa.\n[ALUNO]: Professor, já começo com a dúvida clássica: se o semáforo está verde e o policial manda parar, quem vence?\n[PROF]: O policial, sempre. O artigo oitenta e nove traz a ordem de prevalência. Primeiro, as ordens do agente de trânsito. Depois, as indicações do semáforo. Depois, os demais sinais. E por último, as normas gerais de circulação.\n[ALUNO]: Então a pegadinha é a banca colocar o semáforo acima do agente.\n[PROF]: Exatamente, item errado na certa. Agora a classificação, artigo oitenta e sete. São seis tipos de sinais: verticais, horizontais, dispositivos de sinalização auxiliar, luminosos, sonoros e gestos, tanto do agente quanto do condutor.\n[ALUNO]: Gesto do condutor também conta como sinal?\n[PROF]: Conta, e a banca adora omitir esse detalhe. Outro ponto quente é o artigo noventa: quando a sinalização é insuficiente ou incorreta, não se aplicam as sanções por desobedecer a ela. E o órgão com circunscrição sobre a via responde pela falha.\n[ALUNO]: Me dá uma cena na BR, professor.\n[PROF]: Trecho da BR cento e dezesseis reaberto depois de recapeamento, ainda sem a pintura das faixas. A placa de sessenta quilômetros por hora está coberta pelo mato. Um carro passa a setenta e cinco. Com a placa encoberta, a sinalização é insuficiente, e não cabe a sanção pelo limite da placa.\n[ALUNO]: E reabrir a via sem pintura pode?\n[PROF]: Não pode. O artigo oitenta e oito diz que nenhuma via pavimentada é entregue ou reaberta sem sinalização vertical e horizontal. A falha é do órgão responsável pela via.\n[ALUNO]: E quem pode autorizar uma placa que não existe no código?\n[PROF]: O órgão máximo executivo de trânsito da União, a SENATRAN, em caráter experimental e por período prefixado. A banca costuma trocar pelo CONTRAN, e aí o item fica errado.\n[ALUNO]: E a sinalização dentro de condomínio ou estacionamento de shopping?\n[PROF]: É responsabilidade do proprietário, pelo parágrafo terceiro do artigo oitenta. E lembre: é proibido pendurar publicidade na placa ou no suporte dela, e o órgão pode retirar o que atrapalhar a visibilidade, com o custo para quem colocou.\n[ALUNO]: Fechando: agente, semáforo, sinais e normas; seis tipos de sinais; e sinalização falha não gera multa.\n[PROF]: Perfeito! E lembre que a faixa de pedestre é sinalizada com faixas pintadas ou demarcadas no leito da via. Revise a ordem de prevalência até sair no automático e até o próximo episódio!",
       "diagrams": [
         {
-          "title": "Ordem de Preferência em Cruzamento Não Sinalizado (Art. 29, III)",
+          "title": "Ordem de prevalência da sinalização (art. 89)",
           "nodes": [
-            "1º Fluxo proveniente de rodovia",
-            "2º Veículo já circulando na rotatória",
-            "3º Veículo que vier pela direita do condutor"
+            "Ordens do agente de trânsito",
+            "Indicações do semáforo",
+            "Demais sinais (placas e marcas)",
+            "Normas gerais de circulação do CTB"
           ]
         },
         {
-          "title": "Jornada do Motorista Profissional (Arts. 67-A a 67-E)",
+          "title": "Sinalização insuficiente ou incorreta (art. 90)",
           "nodes": [
-            "Condução contínua máxima: 5h30 (carga e passageiros)",
-            "Descanso carga: 30 min a cada 6h | Passageiros: 30 min a cada 4h",
-            "Repouso diário mínimo: 11h a cada período de 24h"
+            "Condutor descumpre a sinalização",
+            "Sinalização era suficiente e correta?",
+            "Sim: aplica-se a sanção prevista no CTB",
+            "Não: não se aplica a sanção, e o órgão com circunscrição responde pela falha"
           ]
         }
       ],
       "mindmaps": [
         {
-          "title": "Circulação, Velocidades e Faróis — Arts. 29, 40, 61 e 64",
-          "article_ids": ["29", "40", "61", "64"],
+          "title": "Sinalização de Trânsito — Arts. 80, 87, 88, 89 e 90",
+          "article_ids": [
+            "80",
+            "87",
+            "88",
+            "89",
+            "90"
+          ],
           "central_node": {
-            "label": "Normas Gerais de Circulação",
-            "icon_name": "car",
-            "subtitle": "Preferência, velocidades máximas, farol baixo/DRL e transporte de crianças"
+            "label": "Sinalização de Trânsito",
+            "icon_name": "alert-triangle",
+            "subtitle": "Oficial, visível, com ordem de prevalência e sem sanção quando falha"
           },
           "branches": [
+            {
+              "color": "crimson",
+              "icon": "alert-triangle",
+              "title": "Ordem de prevalência",
+              "mnemonic_hook": "A-S-S-N: Agente, Semáforo, Sinais e Normas, de cima para baixo",
+              "leaves": [
+                "Agente prevalece sobre normas e demais sinais",
+                "Semáforo prevalece sobre os demais sinais",
+                "Sinais prevalecem sobre as normas gerais",
+                "Pegadinha: semáforo nunca vence o agente"
+              ]
+            },
             {
               "color": "navy",
               "icon": "git-branch",
-              "title": "Preferência (Art. 29, III)",
-              "mnemonic_hook": "RO-RO-DI: Rodovia -> Rotatória -> Direita",
+              "title": "Seis classes de sinais",
+              "mnemonic_hook": "V-H-A-L-S-G: Verticais, Horizontais, Auxiliares, Luminosos, Sonoros e Gestos",
               "leaves": [
-                "1º Quem vem de rodovia; 2º Quem circula na rotatória; 3º Direita",
-                "Veículo de emergência com sonoro+luminoso: livre circulação, parada e estacionamento"
-              ]
-            },
-            {
-              "color": "emerald",
-              "icon": "clock",
-              "title": "Velocidades sem Placa (Art. 61)",
-              "mnemonic_hook": "Urbanas: 80-60-40-30 | Pista dupla: 110 (com motos!) / 90",
-              "leaves": [
-                "Rodovia pista dupla: 110 km/h (leves e motos) / 90 km/h (demais)",
-                "Rodovia pista simples: 100 km/h (leves e motos) / 90 km/h (demais)",
-                "Estrada não pavimentada: 60 km/h para todos os veículos"
-              ]
-            },
-            {
-              "color": "gold",
-              "icon": "car",
-              "title": "Faróis de Dia (Art. 40 + Res. 970/22)",
-              "mnemonic_hook": "Pista simples fora da cidade sem DRL = farol baixo obrigatório",
-              "leaves": [
-                "Pista simples fora do perímetro urbano: farol baixo se não tiver DRL",
-                "Túnel, chuva, neblina ou cerração: farol baixo obrigatório (DRL não substitui)"
-              ]
-            },
-            {
-              "color": "crimson",
-              "icon": "alert-triangle",
-              "title": "Crianças e Motorista Profissional",
-              "mnemonic_hook": "Cadeirinha: < 10 anos E < 1,45m | Direção contínua: máx 5h30",
-              "leaves": [
-                "Art. 64 (Res. 915/22): menores de 10 anos que não atingiram 1,45 m atrás",
-                "Art. 67-C: 5h30 contínuas; 30m/6h carga; 30m/4h passageiros; 11h/24h repouso"
-              ]
-            }
-          ]
-        }
-      ],
-      "is_complete": true
-    },
-    {
-      "day_number": 4,
-      "roman_numeral": "IV",
-      "title": "Dos Pedestres e Condutores de Veículos Não Motorizados",
-      "article_range": "Arts. 68 a 71",
-      "alerta_banca": "Capítulo curto, mas repleto de detalhes literais cobrados pelo Cebraspe sobre circulação de pedestres em vias rurais (rodovias/estradas), uso de passeios/calçadas por ciclistas desmontados e prioridade na faixa de travessia. Atenção especial à Resolução CONTRAN nº 996/2023, que regulamentou a circulação de bicicletas, bicicletas elétricas e equipamentos de mobilidade individual autopropelidos em ciclovias, ciclofaixas e passeios, diferenciando-os claramente dos ciclomotores.",
-      "base_legal_destacada": "**CTB, Art. 68:** É assegurada ao pedestre a utilização dos **passeios ou passagens apropriadas** das vias urbanas e dos **acostamentos** das vias rurais para circulação, podendo a autoridade competente permitir a utilização de parte da calçada para outros fins, desde que não seja prejudicial ao fluxo de pedestres.\n- **§ 1º** O **ciclista desmontado** empurrando a bicicleta **equipara-se ao pedestre** em direitos e deveres.\n- **§ 2º** Nas áreas urbanas, quando não houver passeios ou quando não for possível a utilização destes, a circulação de pedestres na pista de rolamento será feita com **prioridade sobre os veículos**, pelos **bordos da pista**, em **fila única**, **exceto** em locais proibidos pela sinalização e nas situações em que a segurança ficar comprometida.\n- **§ 3º** Nas vias **rurais**, quando não houver acostamento ou quando não for possível a utilização dele, a circulação de pedestres, na pista de rolamento, será feita com **prioridade sobre os veículos**, pelos **bordos da pista**, em **fila única**, em **sentido contrário ao deslocamento de veículos**, **exceto** em locais proibidos pela sinalização e nas situações em que a segurança ficar comprometida.\n- **§ 6º** Onde houver obstrução da calçada ou da passagem para pedestres, o órgão ou entidade com circunscrição sobre a via deverá assegurar a **devida sinalização e proteção** para circulação de pedestres.\n\n**CTB, Art. 69:** Para cruzar a pista de rolamento o pedestre tomará precauções de segurança, levando em conta, principalmente, a visibilidade, a distância e a velocidade dos veículos, utilizando **sempre** as faixas ou passagens a ele destinadas sempre que estas existirem numa distância de até **50 metros** dele.\n\n**CTB, Art. 70:** Os pedestres que estiverem atravessando a via sobre as faixas delimitadas para esse fim terão **prioridade de passagem**, **exceto** nos locais com **sinalização semafórica**, onde deverão ser respeitadas as disposições deste Código.\n- **Parágrafo único.** Nos locais em que houver sinalização semafórica de controle de passagem será dada preferência aos pedestres que **não tenham concluído a travessia**, mesmo em caso de mudança do semáforo liberando a passagem dos veículos.\n\n**CTB, Art. 71:** O órgão ou entidade com circunscrição sobre a via manterá, obrigatoriamente, as faixas e passagens de pedestres em **boas condições de visibilidade, higiene, segurança e sinalização**.\n\n**Resolução CONTRAN nº 996/2023:** Estabelece os requisitos e regras de circulação para ciclomotores, bicicletas elétricas e equipamentos de mobilidade individual autopropelidos (patinetes, monociclos etc.), determinando que equipamentos autopropelidos e bicicletas elétricas (com assistência até 32 km/h e sem acelerador) circulam em ciclovias, ciclofaixas e, quando autorizado pelo órgão local, em áreas de circulação de pedestres com velocidade máxima controlada (até 6 km/h em calçadas), ao passo que **ciclomotores** têm circulação **vedada** em ciclovias/ciclofaixas e calçadas.",
-      "explicacao_esquematizada": "Embora o Art. 29, § 2º já consagre que os veículos de maior porte serão sempre responsáveis pela segurança dos menores, os motorizados pelos não motorizados e todos pela incolumidade dos pedestres, o Capítulo IV detalha as regras específicas de comportamento do pedestre e do ciclista.\n\n### Quadro Comparativo: Circulação do Pedestre na Pista de Rolamento (Art. 68)\n\n| Critério | Via Urbana (sem passeio utilizável) | Via Rural — Rodovia/Estrada (sem acostamento utilizável) |\n| :--- | :--- | :--- |\n| **Prioridade sobre veículos?** | Sim | Sim |\n| **Posicionamento na pista** | Pelos bordos da pista, em **fila única** | Pelos bordos da pista, em **fila única** |\n| **Sentido de deslocamento** | O CTB **não** exige sentido contrário na via urbana | **Sentido contrário ao deslocamento de veículos** (de frente para o fluxo) |\n| **Exceção** | Locais proibidos ou segurança comprometida | Locais proibidos ou segurança comprometida |\n\n### Regras de Travessia e Distância da Faixa (Arts. 69 e 70)\n\n1. **Regra dos 50 metros (Art. 69):** O pedestre é obrigado a utilizar faixas, passarelas ou passagens subterrâneas sempre que existirem a uma distância de até **50 metros** dele.\n2. **Prioridade na faixa (Art. 70):** Sem semáforo, a prioridade na faixa é absoluta do pedestre. Com semáforo, o pedestre aguarda o sinal verde para ele; porém, se já iniciou a travessia e o sinal abriu para os veículos, o **parágrafo único** assegura preferência ao pedestre para **concluir a travessia**.\n\n### Integração com a Resolução CONTRAN nº 996/2023 (Bicicletas, Elétricas e Autopropelidos)\n\n- **Ciclista desmontado** empurrando a bicicleta: equipara-se ao **pedestre** em direitos e deveres (Art. 68, § 1º), podendo usar a calçada e a faixa de pedestres.\n- **Bicicleta elétrica** (motor auxiliar até 1000 W, sem acelerador, assistência até 32 km/h) e **autopropelidos** (patinetes/skates elétricos até 32 km/h): equiparam-se ao regime de circulação de bicicletas em ciclovias e ciclofaixas; em áreas de pedestres (quando autorizado pelo órgão com circunscrição), limite de **6 km/h**.\n- **Ciclomotor** (2 ou 3 rodas, motor até 50 cm³ ou elétrico até 4 kW, velocidade até 50 km/h): **exige ACC ou CNH A, registro, licenciamento e emplacamento**, e sua circulação em calçadas, ciclovias e ciclofaixas é **proibida**.",
-      "cena_operacional": "Durante patrulhamento preventivo em trecho de travessia urbana de uma rodovia federal (BR-232) sem acostamento pavimentado e sem semáforo, a equipe PRF observa um grupo de três pedestres caminhando lado a lado, na mesma direção dos carros, no bordo direito da pista, além de um condutor de ciclomotor trafegando pela calçada adjacente.\n\nA equipe atua em duas frentes: (1) aborda o condutor do ciclomotor, aplicando o CTB e a **Resolução CONTRAN nº 996/2023**, pois ciclomotor é veículo automotor sujeito a registro/habilitação (ACC ou CNH A) e com circulação **vedada** em calçadas e ciclovias (não se confundindo com bicicleta elétrica ou ciclista desmontado); e (2) orienta preventivamente os pedestres, com base no **Art. 68, § 3º, do CTB**, a caminharem em **fila única** e no **sentido contrário ao deslocamento dos veículos** pelo bordo da pista, garantindo visualização antecipada do tráfego que se aproxima.",
-      "radar_pegadinhas": [
-        "**Sentido contrário na via urbana vs. rural:** O Cebraspe costuma afirmar que o pedestre deve andar em sentido contrário aos veículos *tanto nas vias urbanas quanto nas rurais*. ERRADO: a exigência de **sentido contrário ao deslocamento de veículos** (Art. 68, § 3º) aplica-se às **vias rurais** (quando sem acostamento); no Art. 68, § 2º (vias urbanas), não há essa exigência.",
-        "**Ciclista montado na calçada:** O Art. 68, § 1º equipara ao pedestre apenas o **ciclista desmontado empurrando a bicicleta**. Pedalar sobre a calçada sem autorização/sinalização específica configura infração média (Art. 255).",
-        "**Distância obrigatória da faixa (Art. 69):** A banca troca **50 metros** por 100 metros ou 30 metros. Guarde: **50 metros**.",
-        "**Semáforo mudou durante a travessia (Art. 70, parágrafo único):** Mesmo que o semáforo abra para os veículos, a preferência continua sendo do pedestre que ainda **não tenha concluído a travessia**."
-      ],
-      "sintese_relampago": [
-        "Ciclista desmontado empurrando a bicicleta equipara-se ao pedestre em direitos e deveres (Art. 68, § 1º).",
-        "Na falta de acostamento em via rural, o pedestre anda pelos bordos da pista, em fila única, em sentido contrário ao dos veículos e com prioridade sobre eles.",
-        "O pedestre deve usar a faixa ou passagem destinada a ele sempre que existir a uma distância de até 50 metros.",
-        "Pela Resolução CONTRAN nº 996/2023, ciclomotores exigem ACC/CNH A e emplacamento e não podem circular em calçadas, ciclovias ou ciclofaixas."
-      ],
-      "roteiro_audio": "[PROF]: Olá, futuro Policial Rodoviário Federal! No episódio de hoje, o Capítulo Quatro do CTB, Dos Pedestres e Condutores de Veículos Não Motorizados, artigos sessenta e oito a setenta e um.\n[ALUNO]: Capítulo curtinho, professor. Dá para ir tranquilo?\n[PROF]: Curto, mas cheio de detalhe literal que o Cebraspe adora. O artigo sessenta e oito garante ao pedestre o uso dos passeios nas vias urbanas e dos acostamentos nas vias rurais. E o parágrafo primeiro diz que o ciclista desmontado, empurrando a bicicleta, equipara-se ao pedestre em direitos e deveres.\n[ALUNO]: Desmontado. Então se ele estiver pedalando na calçada, não é pedestre?\n[PROF]: Não é. Pedalar na calçada sem sinalização que permita é infração média, prevista no artigo duzentos e cinquenta e cinco. Equiparação só com o ciclista a pé, empurrando a bike.\n[ALUNO]: E quando não tem calçada nem acostamento? Para onde o pedestre vai?\n[PROF]: Aqui mora a diferença crucial. Na via urbana sem passeio, o pedestre anda pelos bordos da pista, em fila única, com prioridade sobre os veículos. Na via rural sem acostamento, ele também anda pelos bordos, em fila única e com prioridade, mas em sentido contrário ao deslocamento dos veículos, ou seja, de frente para os carros.\n[ALUNO]: Então a pegadinha é dizer que o sentido contrário vale tanto na cidade quanto na rodovia.\n[PROF]: Exatamente, item errado. O sentido contrário é regra expressa do parágrafo terceiro, para as vias rurais.\n[ALUNO]: E a faixa de pedestres? Tem uma distância que eu nunca lembro.\n[PROF]: Cinquenta metros, artigo sessenta e nove. O pedestre deve usar a faixa ou passagem destinada a ele sempre que existir a até cinquenta metros. A banca troca por cem ou por trinta. Não caia!\n[ALUNO]: E se o semáforo abrir para os carros no meio da travessia?\n[PROF]: O parágrafo único do artigo setenta resolve: a preferência continua sendo do pedestre que ainda não concluiu a travessia, mesmo com o semáforo liberando os veículos.\n[ALUNO]: Me dá uma cena de rodovia, professor.\n[PROF]: Travessia urbana da BR duzentos e trinta e dois, sem acostamento pavimentado e sem semáforo. A equipe PRF vê três pedestres andando lado a lado, no mesmo sentido dos carros, e um ciclomotor rodando na calçada. Os pedestres são orientados a seguir em fila única e de frente para o tráfego. Já o condutor do ciclomotor é abordado.\n[ALUNO]: Mas ciclomotor não é tipo uma bicicleta elétrica?\n[PROF]: Não é! Pela Resolução CONTRAN novecentos e noventa e seis, de dois mil e vinte e três, ciclomotor é veículo automotor, exige ACC ou CNH categoria A, emplacamento e não pode circular em calçadas, ciclovias ou ciclofaixas. Revise: ciclista desmontado, sentido contrário na via rural, cinquenta metros e preferência na travessia. Rumo à aprovação!",
-      "diagrams": [
-        {
-          "title": "Circulação de Pedestres na Pista sem Passeio/Acostamento (Art. 68)",
-          "nodes": [
-            "Via urbana sem passeio: bordos da pista + fila única + prioridade",
-            "Via rural sem acostamento: bordos + fila única + sentido contrário aos veículos",
-            "Ciclista desmontado empurrando bicicleta = equiparado ao pedestre"
-          ]
-        },
-        {
-          "title": "Travessia e Micromobilidade (Arts. 69–70 + Res. CONTRAN 996/2023)",
-          "nodes": [
-            "Faixa ou passagem a até 50 metros: uso obrigatório pelo pedestre",
-            "Semáforo mudou durante travessia: preferência para concluir",
-            "Ciclomotor: exige ACC/CNH A e placa; vedado em calçada/ciclovia"
-          ]
-        }
-      ],
-      "mindmaps": [
-        {
-          "title": "Pedestres e Não Motorizados — Arts. 68 a 71",
-          "article_ids": ["68", "69", "70", "71"],
-          "central_node": {
-            "label": "Pedestres e Ciclistas",
-            "icon_name": "shield",
-            "subtitle": "Regras de circulação, travessia nos 50m e Resolução CONTRAN 996/2023"
-          },
-          "branches": [
-            {
-              "color": "navy",
-              "icon": "car",
-              "title": "Circulação na Pista (Art. 68)",
-              "mnemonic_hook": "Rural = de frente para o perigo (sentido contrário)",
-              "leaves": [
-                "Urbana sem passeio: bordos, fila única, com prioridade",
-                "Rural sem acostamento: bordos, fila única e sentido contrário ao fluxo"
-              ]
-            },
-            {
-              "color": "emerald",
-              "icon": "check",
-              "title": "Travessia e Faixa (Arts. 69–70)",
-              "mnemonic_hook": "50 metros para usar a faixa; começou no verde, termina com preferência",
-              "leaves": [
-                "Uso obrigatório de faixa/passagem existente a até 50 metros",
-                "Prioridade para concluir travessia mesmo se o semáforo abrir aos veículos"
+                "Gestos do agente e também do condutor",
+                "Dispositivos auxiliares: cones, tachas e balizadores",
+                "Sonoros: silvos de apito"
               ]
             },
             {
               "color": "gold",
               "icon": "scale",
-              "title": "Ciclistas e Res. 996/2023",
-              "mnemonic_hook": "Empurrou = pedestre | Pedalou = veículo | Ciclomotor = placa + CNH A/ACC",
+              "title": "Sinalização falha",
+              "mnemonic_hook": "Placa ruim, multa nenhuma",
               "leaves": [
-                "Ciclista desmontado empurrando a bike equipara-se ao pedestre",
-                "Bike elétrica (até 32 km/h sem acelerador) e autopropelido: ciclovia/ciclofaixa"
+                "Insuficiente ou incorreta: não se aplica a sanção",
+                "Órgão com circunscrição responde pela falha",
+                "Via pavimentada só reabre sinalizada vertical e horizontalmente"
               ]
             },
             {
-              "color": "crimson",
-              "icon": "alert-triangle",
-              "title": "Pegadinhas Cebraspe",
-              "mnemonic_hook": "Ciclomotor NUNCA vai na calçada ou ciclovia",
+              "color": "emerald",
+              "icon": "shield",
+              "title": "Quem sinaliza",
+              "mnemonic_hook": "Via pública é do órgão; condomínio e shopping são do dono",
               "leaves": [
-                "Sentido contrário aos veículos é exigência expressa para vias RURAIS",
-                "Ciclomotor exige registro, emplacamento e ACC/CNH A; proibido em calçadas"
+                "Experimental: órgão máximo executivo da União, por período prefixado",
+                "Condomínio e estacionamento privado de uso coletivo: proprietário"
               ]
             }
           ]
-        }
-      ],
-      "is_complete": true
-    },
-    {
-      "day_number": 5,
-      "roman_numeral": "V",
-      "title": "Do Cidadão",
-      "article_range": "Arts. 72 a 73",
-      "alerta_banca": "Capítulo V é pequeno (apenas dois artigos), mas muito cobrado em provas de Certo/Errado do Cebraspe para testar prazos de resposta dos órgãos do SNT, legitimidade para solicitar sinalização e fiscalização, e o dever de resposta fundamentada. Integra-se diretamente com a Resolução CONTRAN nº 918/2022 (processo administrativo de trânsito e canais de manifestação/defesa) e com a Resolução CONTRAN nº 973/2022 (critérios técnicos para atendimento de solicitações de sinalização viária).",
-      "base_legal_destacada": "**CTB, Art. 72:** Todo **cidadão ou entidade civil** tem o direito de **solicitar**, **por escrito**, aos órgãos ou entidades do Sistema Nacional de Trânsito, **sinalização, fiscalização e implantação de equipamentos de segurança**, bem como **sugerir alterações em normas, legislação e outros assuntos pertinentes a este Código**.\n\n**CTB, Art. 73:** Os órgãos ou entidades pertencentes ao Sistema Nacional de Trânsito têm o **dever** de **analisar** as solicitações e **responder, por escrito, dentro de prazos mínimos**, sobre a **possibilidade ou não de atendimento**, **esclarecendo ou justificando** a análise efetuada, e, se pertinente, **informando ao solicitante quando tal evento ocorrerá**.\n- **Parágrafo único.** As campanhas de trânsito devem esclarecer quais as **atribuições** dos órgãos e entidades pertencentes ao Sistema Nacional de Trânsito e **como proceder** a tais solicitações.\n\n**Integração com Resoluções CONTRAN vigentes (Resolução CONTRAN nº 973/2022 e nº 918/2022):** Embora o cidadão possa solicitar sinalização ou equipamentos de segurança (como lombadas, faixas ou radares), a implantação efetiva depende de **estudo técnico de engenharia de tráfego** conforme os critérios do Manual Brasileiro de Sinalização de Trânsito (Resolução CONTRAN nº 973/2022) e de disponibilidade orçamentária/circunscrição do órgão competente.",
-      "explicacao_esquematizada": "O Capítulo V materializa o princípio da participação social e da transparência administrativa no Sistema Nacional de Trânsito, concretizando o direito constitucional de petição no âmbito viário.\n\n### Análise Estruturada dos Direitos e Deveres (Arts. 72 e 73)\n\n| Aspecto | Regra Legal (CTB) | Detalhe Crítico para Prova |\n| :--- | :--- | :--- |\n| **Legitimados Ativos** | **Todo cidadão ou entidade civil** | Não exige advogado, nem prova de residência no município da via, nem condição de condutor habilitado |\n| **Forma do Pedido** | **Por escrito** | Abrange requerimentos físicos e meios eletrônicos oficiais (ouvidorias/protocolos digitais) |\n| **Objeto da Solicitação** | Sinalização, fiscalização, equipamentos de segurança e **sugestão de alterações normativas/legislativas** | Não se limita a pedir semáforo ou quebra-molas; inclui sugerir mudanças na legislação de trânsito |\n| **Dever do Órgão do SNT** | **Analisar e responder por escrito**, dentro de prazos mínimos | O órgão **não é obrigado a deferir/implantar**, mas é **obrigado a analisar e responder justificadamente** |\n| **Conteúdo da Resposta** | Possibilidade ou não de atendimento + justificativa técnica + previsão de execução (se pertinente) | Se for indeferido, deve esclarecer os motivos; se for deferido, informar quando ocorrerá |\n| **Educação / Campanhas** | Parágrafo único do Art. 73 | Campanhas de trânsito devem informar as atribuições dos órgãos do SNT e como protocolar solicitações |\n\nNote o ponto mais sutil da norma: o **Art. 73** menciona que a resposta deve ocorrer \"dentro de prazos mínimos\" (expressão literal da lei, referindo-se aos prazos regulamentares definidos por cada órgão/ente), e **não** fixa no próprio artigo um número fechado em dias (como 15 ou 30 dias). Além disso, o cidadão tem direito à **resposta fundamentada**, mas não tem direito subjetivo absoluto à imediata instalação de equipamento sem estudo técnico prévio (conforme a **Resolução CONTRAN nº 973/2022**).",
-      "cena_operacional": "Uma associação de moradores de uma comunidade ribeirinha cortada pela BR-163 protocola, por escrito, junto à Superintendência da Polícia Rodoviária Federal no Estado, um pedido formal solicitando intensificação da fiscalização de velocidade no trecho escolar e a instalação de redutores eletrônicos de velocidade (radares) e faixa de pedestres.\n\nCom base nos **Arts. 72 e 73 do CTB**: (1) a associação é **entidade civil plenamente legitimada** para apresentar a solicitação por escrito; (2) a PRF, como órgão componente do SNT, tem o **dever de analisar e responder por escrito**, justificando a viabilidade de intensificar a fiscalização ostensiva no trecho (competência própria do Art. 20) e esclarecendo, quanto à instalação física de faixa de pedestres e equipamentos fixos de engenharia/velocidade na rodovia federal, a atribuição do órgão executivo rodoviário da União (**DNIT**) e a necessidade de estudo técnico segundo as **Resoluções CONTRAN nº 798/2020 e nº 973/2022**.",
-      "radar_pegadinhas": [
-        "**Prazo fixo no Art. 73:** O Cebraspe costuma inventar que o Art. 73 fixa o prazo de *30 dias* ou *15 dias* para o órgão responder. ERRADO: o texto literal do Art. 73 fala em **\"dentro de prazos mínimos\"**, sem especificar quantidade de dias no CTB.",
-        "**Obrigatoriedade de atender o pedido:** A banca afirma que os órgãos do SNT são obrigados a implantar a sinalização solicitada pelo cidadão. ERRADO: são obrigados a **analisar e responder por escrito sobre a possibilidade ou não de atendimento**, esclarecendo ou justificando a análise.",
-        "**Exigência de habilitação ou entidade jurídica:** Qualquer **cidadão** (mesmo não habilitado ou pedestre) ou **entidade civil** pode exercer o direito do Art. 72.",
-        "**Apenas sinalização e fiscalização:** O Art. 72 também garante o direito de **sugerir alterações em normas, legislação e outros assuntos pertinentes ao CTB**."
-      ],
-      "sintese_relampago": [
-        "Todo cidadão ou entidade civil pode solicitar, por escrito, sinalização, fiscalização, equipamentos de segurança e sugerir alterações normativas/legislativas aos órgãos do SNT.",
-        "Os órgãos do SNT têm o dever de analisar e responder por escrito, dentro de prazos mínimos, justificando a possibilidade ou não de atendimento.",
-        "Quando o atendimento for pertinente, o órgão deve informar ao solicitante quando a medida ocorrerá.",
-        "Campanhas de trânsito devem divulgar as atribuições de cada órgão do SNT e orientar o cidadão sobre como apresentar solicitações."
-      ],
-      "roteiro_audio": "[PROF]: Fala, futuro Policial Rodoviário Federal! Último episódio da primeira semana: Capítulo Cinco do CTB, Do Cidadão, artigos setenta e dois e setenta e três.\n[ALUNO]: Só dois artigos, professor? Isso cai mesmo na prova?\n[PROF]: Cai, e com frequência em Certo ou Errado, porque mistura cidadania com dever administrativo dos órgãos de trânsito. O artigo setenta e dois diz que todo cidadão ou entidade civil tem o direito de solicitar, por escrito, aos órgãos e entidades do Sistema Nacional de Trânsito, sinalização, fiscalização e implantação de equipamentos de segurança.\n[ALUNO]: Precisa ser motorista habilitado para pedir?\n[PROF]: Não precisa. Basta ser cidadão ou entidade civil, inclusive um pedestre. E o direito vai além: também pode sugerir alterações em normas, na legislação e em outros assuntos pertinentes ao código.\n[ALUNO]: Então a pegadinha seria a banca dizer que o artigo só fala de sinalização e fiscalização.\n[PROF]: Isso! Esqueceu das sugestões normativas, está incompleto e pode virar item errado. E o pedido tem que ser por escrito, guarde isso.\n[ALUNO]: E o órgão é obrigado a fazer o que eu pedir?\n[PROF]: Aí está a pegadinha mais famosa. O artigo setenta e três obriga o órgão a analisar e responder por escrito, informando a possibilidade ou não de atendimento, esclarecendo ou justificando a análise e, quando pertinente, informando quando a medida vai acontecer. Obrigação de responder, não de atender.\n[ALUNO]: E qual é o prazo para essa resposta? Quinze dias? Trinta?\n[PROF]: Nenhum dos dois! O texto literal fala em dentro de prazos mínimos, sem fixar número de dias. Se a questão cravar quinze ou trinta dias, desconfie e marque errado.\n[ALUNO]: Professor, e onde entra a PRF nessa história?\n[PROF]: Olha a cena: uma associação de moradores cortada pela BR cento e sessenta e três protocola por escrito na Superintendência da PRF um pedido de mais fiscalização de velocidade perto da escola, de radar e de faixa de pedestres. A associação é entidade civil legitimada. A PRF analisa e responde por escrito, explicando o planejamento da fiscalização ostensiva, que é atribuição dela, e orientando que obras e sinalização física na rodovia federal cabem ao DNIT, com estudo técnico conforme as resoluções do CONTRAN.\n[ALUNO]: E o parágrafo único do setenta e três?\n[PROF]: Ele manda que as campanhas de trânsito esclareçam as atribuições de cada órgão e como o cidadão pode fazer esses pedidos. Revisando: qualquer cidadão ou entidade pede por escrito, o órgão responde por escrito e justificadamente, em prazos mínimos, sem obrigação de atender tudo. Excelente primeira semana e até o próximo episódio!",
-      "diagrams": [
-        {
-          "title": "Fluxo da Solicitação Cidadã ao SNT (Arts. 72 e 73)",
-          "nodes": [
-            "Todo cidadão ou entidade civil protocola pedido por escrito",
-            "Pedido: sinalização, fiscalização, segurança ou alteração normativa",
-            "Órgão do SNT analisa viabilidade técnica (Res. CONTRAN 973/2022)",
-            "Resposta por escrito em prazos mínimos com justificativa e previsão"
-          ]
         },
         {
-          "title": "Limites do Dever de Resposta (Art. 73 e Parágrafo Único)",
-          "nodes": [
-            "Obrigação de analisar e responder justificadamente (não de deferir tudo)",
-            "CTB não fixa prazo em dias (usa expressão 'prazos mínimos')",
-            "Campanhas devem divulgar atribuições dos órgãos e como solicitar"
-          ]
-        }
-      ],
-      "mindmaps": [
-        {
-          "title": "Do Cidadão no SNT — Arts. 72 e 73",
-          "article_ids": ["72", "73"],
+          "title": "Publicidade e Travessias — Arts. 81 a 86-A",
+          "article_ids": [
+            "81",
+            "82",
+            "83",
+            "84",
+            "86-A"
+          ],
           "central_node": {
-            "label": "Direitos do Cidadão no SNT",
-            "icon_name": "file-check",
-            "subtitle": "Petição por escrito, dever de resposta fundamentada e campanhas"
+            "label": "Nada pode esconder a sinalização",
+            "icon_name": "shield",
+            "subtitle": "Publicidade, vegetação e mobiliário não podem prejudicar a visibilidade dos sinais"
           },
           "branches": [
             {
-              "color": "navy",
-              "icon": "check",
-              "title": "Quem Pode e Como Pedir",
-              "mnemonic_hook": "Qualquer cidadão ou entidade civil, sempre POR ESCRITO",
+              "color": "crimson",
+              "icon": "alert-triangle",
+              "title": "Proibições",
+              "mnemonic_hook": "Na placa e no suporte, só a mensagem da sinalização",
               "leaves": [
-                "Legitimados: todo cidadão (mesmo sem CNH) ou entidade civil",
-                "Forma obrigatória: solicitação por escrito"
+                "Luzes, publicidade, vegetação ou mobiliário que confundam",
+                "Publicidade sobre a sinalização ou seus suportes"
               ]
             },
             {
               "color": "sky",
-              "icon": "scale",
-              "title": "Objeto da Solicitação (Art. 72)",
-              "mnemonic_hook": "S-F-E-N: Sinalização, Fiscalização, Equipamentos e Normas",
+              "icon": "file-check",
+              "title": "Autorização e retirada",
+              "mnemonic_hook": "Aprova antes, retira depois, e quem colocou paga",
               "leaves": [
-                "Sinalização, fiscalização e implantação de equipamentos de segurança",
-                "Sugestão de alterações em normas, legislação e assuntos do CTB"
+                "Publicidade ao longo da via exige prévia aprovação",
+                "Retirada com ônus para quem colocou"
               ]
             },
             {
               "color": "emerald",
-              "icon": "clock",
-              "title": "Dever do Órgão (Art. 73)",
-              "mnemonic_hook": "Analisa e responde por escrito em prazos mínimos, com justificativa",
+              "icon": "check",
+              "title": "Travessias e vagas",
+              "mnemonic_hook": "Faixa pintada para o pedestre, placa dupla na vaga reservada",
               "leaves": [
-                "Analisar e responder por escrito dentro de prazos mínimos",
-                "Justificar impossibilidade ou informar quando o evento ocorrerá"
+                "Travessia com faixas pintadas ou demarcadas",
+                "Vaga reservada: placa de destinação e placa com os dados da infração"
+              ]
+            }
+          ]
+        }
+      ],
+      "is_complete": true
+    },
+    {
+      "day_number": 8,
+      "roman_numeral": "VIII",
+      "title": "Da Engenharia de Tráfego, da Operação, da Fiscalização e do Policiamento Ostensivo de Trânsito",
+      "article_range": "Arts. 91 a 95",
+      "alerta_banca": "Capítulo pequeno, mas com **prazos e valores literais** que o Cebraspe adora trocar: **48 horas** de antecedência para avisar a interdição da via, **multa diária** de **50% do dia de vencimento** para o servidor omisso e a regra de que **lombadas e sonorizadores são proibidos, salvo casos especiais**.\n\n**Atenção:**\n- O **art. 92** foi **vetado**: não existe regra vigente nele.\n- O § 3º do art. 95 teve os valores atualizados pela **Lei nº 13.281/2016** (de **81,35 a 488,10 reais**).",
+      "base_legal_destacada": "**Art. 91.** O **CONTRAN** estabelecerá as normas e regulamentos de **Engenharia de Tráfego** e os padrões a serem praticados por todos os órgãos do SNT.\n\n**Art. 92.** **(VETADO)**\n\n**Art. 93.** Nenhum projeto de edificação que possa transformar-se em **polo atrativo de trânsito** será aprovado sem **prévia anuência** do órgão com circunscrição sobre a via **e** sem área para **estacionamento** e indicação das vias de acesso.\n\n**Art. 94.** Qualquer obstáculo à livre circulação, **na via ou na calçada**, que não possa ser retirado, deve ser **devida e imediatamente sinalizado**.\n- **Parágrafo único.** É **proibida** a utilização de **ondulações transversais** e **sonorizadores** como redutores de velocidade, **salvo em casos especiais** definidos pelo órgão competente, nos padrões do **CONTRAN**.\n\n**Art. 95.** Nenhuma **obra ou evento** que possa perturbar a circulação será iniciado **sem permissão prévia** do órgão com circunscrição sobre a via.\n- **§ 1º** A obrigação de **sinalizar** é do **responsável pela execução ou manutenção** da obra ou do evento.\n- **§ 2º** **Salvo emergência**, a autoridade avisará a comunidade, pelos meios de comunicação, com **48 horas de antecedência**, indicando **caminhos alternativos**.\n- **§ 3º** Descumprimento: multa de **81,35 a 488,10 reais**, sem prejuízo das cominações cíveis e penais, **mais multa diária** no mesmo valor até a regularização.\n- **§ 4º** Ao **servidor público** responsável pela inobservância dos arts. 93, 94 e 95: **multa diária de 50% do dia de vencimento ou remuneração** enquanto durar a irregularidade.",
+      "explicacao_esquematizada": "### 1. O que o capítulo regula\nO capítulo trata da **engenharia de tráfego** (projetos, obstáculos e redutores), da **operação** (obras e eventos na via) e da **fiscalização** dessas regras. O policiamento ostensivo aparece no título, mas as competências do policiamento estão no capítulo do SNT (art. 20 para a PRF).\n\n### 2. Polo atrativo de trânsito (art. 93)\nShoppings, estádios, hospitais e grandes condomínios só têm o projeto aprovado com **dois requisitos cumulativos**:\n\n| Requisito | Detalhe |\n|---|---|\n| Prévia anuência | Do órgão ou entidade **com circunscrição sobre a via** |\n| Estacionamento e acessos | O projeto deve prever **área para estacionamento** e **vias de acesso adequadas** |\n\n### 3. Obstáculos e redutores (art. 94)\n\n| Situação | Regra |\n|---|---|\n| Obstáculo que **não pode ser retirado** | Sinalização **devida e imediata**, na via ou na calçada |\n| Lombada (ondulação transversal) ou sonorizador | **Proibido**, **salvo casos especiais** definidos pelo órgão competente, nos padrões do CONTRAN |\n\n### 4. Obras e eventos (art. 95)\n\n| Ponto | Regra |\n|---|---|\n| Início | Só com **permissão prévia** do órgão com circunscrição |\n| Quem sinaliza | O **responsável pela execução ou manutenção** da obra ou do evento |\n| Aviso à comunidade | **48 horas** de antecedência, com caminhos alternativos, **salvo emergência** |\n| Multa pelo descumprimento | **81,35 a 488,10 reais**, mais **multa diária** até regularizar, considerando o porte da obra e o prejuízo ao trânsito |\n| Servidor omisso (arts. 93 a 95) | **Multa diária de 50%** do dia de vencimento ou remuneração |\n\n### 5. Dispositivo vetado\n- **Art. 92:** **vetado**.\n\n### 6. Integração com a PRF\nNas rodovias federais, o órgão com circunscrição sobre a via é o **órgão executivo rodoviário da União (DNIT)** ou a concessionária autorizada, que concede a permissão para obras e eventos. A **PRF** fiscaliza o trânsito e, no patrulhamento, verifica se a obra ou o evento tem permissão e sinalização adequadas, acionando o órgão responsável.",
+      "cena_operacional": "Durante patrulhamento na **BR-040**, a PRF encontra uma **corrida de rua** ocupando uma das faixas da rodovia, sem sinalização e sem aviso prévio aos usuários. Os organizadores alegam que \"avisaram na véspera\" em uma rede social. Mais adiante, há uma **lombada** recém-construída por moradores, sem padrão e sem sinalização.\n\n**Desfecho técnico:**\n1. Pelo **art. 95**, o evento exige **permissão prévia** do órgão com circunscrição sobre a via; a sinalização cabe ao **organizador** (§ 1º), e o aviso à comunidade deve ocorrer com **48 horas de antecedência** (§ 2º). A equipe garante a segurança do local e comunica o órgão com circunscrição, que pode aplicar a multa do § 3º e a multa diária.\n2. A lombada irregular viola o **art. 94, parágrafo único**: ondulações transversais são proibidas, salvo casos especiais nos padrões do CONTRAN. Enquanto o obstáculo não for retirado, deve ser **imediatamente sinalizado** (art. 94, *caput*).",
+      "radar_pegadinhas": [
+        "**Prazo do aviso:** a banca troca 48 horas por 24 ou 72 horas. Guarde: **48 horas**, **salvo emergência** (art. 95, § 2º).",
+        "**Quem sinaliza a obra:** a banca atribui ao órgão de trânsito. ERRADO: é o **responsável pela execução ou manutenção** da obra ou do evento (art. 95, § 1º).",
+        "**Lombadas:** a banca diz que são livremente permitidas ou totalmente proibidas. As duas versões estão erradas: são **proibidas, salvo casos especiais**, nos padrões do CONTRAN (art. 94, parágrafo único).",
+        "**Polo atrativo:** a banca exige só a anuência do órgão. ERRADO: exige anuência **e** área de estacionamento com vias de acesso (art. 93).",
+        "**Servidor omisso:** a multa diária é de **50% do dia de vencimento**, e não um valor fixo em reais (art. 95, § 4º)."
+      ],
+      "sintese_relampago": [
+        "CONTRAN fixa as normas de engenharia de tráfego; o art. 92 é vetado.",
+        "Polo atrativo de trânsito exige anuência do órgão com circunscrição e área de estacionamento com acessos.",
+        "Lombadas e sonorizadores são proibidos, salvo casos especiais nos padrões do CONTRAN; obstáculo fixo deve ser sinalizado na hora.",
+        "Obra ou evento: permissão prévia, sinalização pelo responsável, aviso com 48 horas e multa diária até regularizar."
+      ],
+      "roteiro_audio": "[PROF]: Fala, futuro PRF! Hoje o episódio é sobre o Capítulo Oito do CTB, que trata da engenharia de tráfego, da operação, da fiscalização e do policiamento ostensivo, do artigo noventa e um ao noventa e cinco.\n[ALUNO]: Professor, o nome é enorme, mas o capítulo é pequeno, né?\n[PROF]: Pequeno e cheio de número literal. Começa pelo artigo noventa e um: quem estabelece as normas de engenharia de tráfego para todo o país é o CONTRAN. E o artigo noventa e dois foi vetado.\n[ALUNO]: E aquela história do shopping que precisa de autorização?\n[PROF]: É o artigo noventa e três, o polo atrativo de trânsito. O projeto só é aprovado com a anuência prévia do órgão com circunscrição sobre a via e com área de estacionamento e vias de acesso adequadas. São dois requisitos juntos.\n[ALUNO]: Agora a dúvida que todo mundo tem: lombada é proibida ou não?\n[PROF]: É proibida, salvo em casos especiais definidos pelo órgão competente, nos padrões do CONTRAN. A banca adora dizer que é sempre permitida ou que é totalmente proibida. As duas versões estão erradas.\n[ALUNO]: E se tiver um obstáculo na pista que não dá para tirar?\n[PROF]: Aí o artigo noventa e quatro manda sinalizar de forma devida e imediata, seja na via ou na calçada.\n[ALUNO]: Me dá uma cena na rodovia, professor.\n[PROF]: A PRF patrulha a BR quarenta e encontra uma corrida de rua ocupando uma faixa, sem sinalização. O organizador diz que avisou na véspera pela internet. Pelo artigo noventa e cinco, o evento precisa de permissão prévia do órgão com circunscrição sobre a via, e quem sinaliza é o próprio organizador.\n[ALUNO]: E aviso na véspera vale?\n[PROF]: Não vale. A comunidade deve ser avisada com quarenta e oito horas de antecedência, com os caminhos alternativos, salvo em caso de emergência. A banca troca por vinte e quatro ou setenta e duas horas.\n[ALUNO]: E qual é a punição?\n[PROF]: Multa de oitenta e um reais e trinta e cinco centavos a quatrocentos e oitenta e oito reais e dez centavos, mais multa diária no mesmo valor até a regularização. E o servidor público que deixar a irregularidade acontecer paga multa diária de cinquenta por cento do seu dia de vencimento.\n[ALUNO]: Fechando: CONTRAN na engenharia, lombada proibida salvo exceção, quarenta e oito horas de aviso e quem faz a obra sinaliza.\n[PROF]: Perfeito! E na rodovia federal, a PRF fiscaliza e aciona o órgão com circunscrição sobre a via quando encontra obra ou evento irregular. Revise esses números com calma e até o próximo episódio!",
+      "diagrams": [
+        {
+          "title": "Obra ou evento na via (art. 95)",
+          "nodes": [
+            "Pedido de permissão prévia ao órgão com circunscrição sobre a via",
+            "Aviso à comunidade com 48 horas de antecedência, salvo emergência",
+            "Sinalização pelo responsável pela obra ou pelo evento",
+            "Descumprimento: multa de 81,35 a 488,10 reais e multa diária até regularizar"
+          ]
+        },
+        {
+          "title": "Projeto de polo atrativo de trânsito (art. 93)",
+          "nodes": [
+            "Projeto de edificação que atrai grande fluxo",
+            "Anuência prévia do órgão com circunscrição sobre a via",
+            "Área de estacionamento e vias de acesso adequadas",
+            "Aprovação do projeto"
+          ]
+        }
+      ],
+      "mindmaps": [
+        {
+          "title": "Engenharia, Operação e Fiscalização — Arts. 91 a 95",
+          "article_ids": [
+            "91",
+            "93",
+            "94",
+            "95"
+          ],
+          "central_node": {
+            "label": "Engenharia de tráfego e operação da via",
+            "icon_name": "git-branch",
+            "subtitle": "Projetos, obstáculos, redutores, obras e eventos sob controle do órgão com circunscrição"
+          },
+          "branches": [
+            {
+              "color": "navy",
+              "icon": "file-check",
+              "title": "Normas e projetos",
+              "mnemonic_hook": "CONTRAN normatiza; polo atrativo pede anuência e estacionamento",
+              "leaves": [
+                "CONTRAN fixa as normas de engenharia de tráfego",
+                "Art. 92 vetado",
+                "Polo atrativo: anuência prévia e área de estacionamento"
               ]
             },
             {
               "color": "crimson",
               "icon": "alert-triangle",
-              "title": "Pegadinhas Cebraspe",
-              "mnemonic_hook": "Sem prazo fixo de 15/30 dias e sem obrigação de atender tudo",
+              "title": "Obstáculos e lombadas",
+              "mnemonic_hook": "Não saiu? Sinaliza já. Lombada? Só no caso especial",
               "leaves": [
-                "CTB não fixa 15 ou 30 dias; fala em 'prazos mínimos'",
-                "Implantação física depende de estudo técnico (Res. CONTRAN 973/2022)"
+                "Obstáculo fixo: sinalização devida e imediata",
+                "Lombada e sonorizador proibidos, salvo casos especiais",
+                "Padrões do CONTRAN para os casos especiais"
+              ]
+            },
+            {
+              "color": "gold",
+              "icon": "clock",
+              "title": "Obras e eventos",
+              "mnemonic_hook": "P-S-48: Permissão prévia, Sinaliza quem executa, aviso em 48 horas",
+              "leaves": [
+                "Permissão prévia do órgão com circunscrição",
+                "Sinalização a cargo do responsável pela obra ou evento",
+                "Aviso com 48 horas e caminhos alternativos, salvo emergência"
+              ]
+            },
+            {
+              "color": "emerald",
+              "icon": "scale",
+              "title": "Punições",
+              "mnemonic_hook": "Multa mais multa diária; servidor paga metade do dia",
+              "leaves": [
+                "Multa de 81,35 a 488,10 reais",
+                "Multa diária no mesmo valor até regularizar",
+                "Servidor omisso: multa diária de 50% do dia de vencimento"
+              ]
+            }
+          ]
+        }
+      ],
+      "is_complete": true
+    },
+    {
+      "day_number": 9,
+      "roman_numeral": "IX",
+      "title": "Dos Veículos",
+      "article_range": "Arts. 96 a 117",
+      "alerta_banca": "Capítulo **longo e técnico**, base direta da fiscalização da PRF: classificação de veículos, **peso e dimensões**, **autorização especial de trânsito**, **inspeção veicular**, **equipamentos obrigatórios**, **películas** e **identificação do veículo** (chassi e placas).\n\n**Alterações recentes que mudam o gabarito:**\n- **Lei nº 14.599/2023:** revogou a alínea **\"b\" (elétrico)** da classificação quanto à tração, reorganizou a espécie **\"especial\"** (incluindo o **motor-casa**) e fixou a isenção de inspeção em **3 anos** (particular até 7 passageiros) e **2 anos** (demais veículos novos).\n- **Lei nº 14.229/2021:** só há autuação por excesso de peso quando o veículo **ultrapassa o limite somado à tolerância** (art. 99, § 4º).\n- **Lei nº 14.071/2020:** incluiu as **luzes de rodagem diurna (DRL)** entre os equipamentos obrigatórios e dispensou outros documentos para registrar veículo **blindado**.\n- O **art. 112** está **revogado** (Lei nº 9.792/1999) e há incisos e parágrafos **vetados** nos arts. 104, 105 e 111.",
+      "base_legal_destacada": "**Art. 96.** Classificação **quanto à tração** (automotor, propulsão humana, tração animal, reboque ou semirreboque; a alínea do elétrico foi **revogada**), **quanto à espécie** (passageiros, carga, misto, competição, tração, especial e coleção) e **quanto à categoria** (**oficial; de representação diplomática; particular; de aluguel; de aprendizagem**).\n\n**Art. 98.** **Nenhuma modificação** das características de fábrica sem **prévia autorização da autoridade competente**. O utilitário com carroçaria **jipe** pode alterar o diâmetro do conjunto roda e pneu, observadas as restrições do fabricante e do Contran (§ 2º).\n\n**Art. 99.** Só transita o veículo cujo **peso e dimensões** atenderem aos limites do **CONTRAN**. O excesso é aferido por **balança ou documento fiscal**; há **tolerância** quando aferido por equipamento; e **só há autuação** quando o veículo **ultrapassa o limite somado à tolerância** (§ 4º).\n\n**Art. 101.** Veículo de carga fora dos limites pode receber **Autorização Especial de Trânsito (AET)** da **autoridade com circunscrição sobre a via**, **com prazo certo**, para **cada viagem ou por período**. A autorização **não exime** o beneficiário da responsabilidade por danos. **Guindastes** autopropelidos: AET com prazo de **seis meses**.\n\n**Art. 104.** Inspeção obrigatória de **segurança** (forma e periodicidade do **CONTRAN**) e de **emissões e ruído** (**CONAMA**). Veículo reprovado: **medida administrativa de retenção** (§ 5º). Isenção de **3 anos** para novos **particulares até 7 passageiros** e de **2 anos** para os demais novos, desde que mantidas as características originais e sem sinistro de média ou grande monta.\n\n**Art. 105.** Equipamentos obrigatórios, entre outros fixados pelo **CONTRAN**: **cinto de segurança**; **registrador instantâneo inalterável de velocidade e tempo** (tacógrafo) para veículos escolares, de passageiros com **mais de dez lugares** e de carga com **PBT acima de 4.536 kg**; **encosto de cabeça**; controle de emissões; para **bicicletas**, campainha, sinalização noturna e **retrovisor do lado esquerdo**; **air bag frontal**; **luzes de rodagem diurna**.\n\n**Art. 108.** Onde **não houver linha regular de ônibus**, a autoridade com circunscrição pode autorizar, **a título precário**, o transporte de passageiros em veículo de **carga ou misto**, por **até doze meses**.\n\n**Art. 111.** É **vedado** nas áreas envidraçadas: **cortinas ou persianas fechadas** com o veículo em movimento, **salvo** se houver retrovisores **em ambos os lados**; e **películas, inscrições ou pinturas** que comprometam a segurança, na forma do **CONTRAN**.\n\n**Arts. 114 e 115.** Identificação obrigatória por **caracteres gravados no chassi ou monobloco**; **regravação** só com **prévia autorização da autoridade executiva de trânsito**, mantida a identificação anterior. **Placas dianteira e traseira**, esta **lacrada**; veículos de **duas ou três rodas** dispensam a **placa dianteira**; placas **verde e amarela** só para as autoridades listadas no § 2º.\n\n**Art. 116.** Veículos públicos usados **estritamente em serviço reservado de caráter policial** podem usar **placas particulares**, concedidas pelos órgãos executivos de trânsito dos **Estados e do DF**.",
+      "explicacao_esquematizada": "### 1. Classificação dos veículos (art. 96)\n\n| Critério | Classes |\n|---|---|\n| Tração | Automotor; propulsão humana; tração animal; reboque ou semirreboque (a alínea do **elétrico** foi **revogada** pela Lei nº 14.599/2023) |\n| Espécie | Passageiros; carga; misto; competição; tração; especial (inclui **motor-casa**); coleção |\n| Categoria | Oficial; representação diplomática, consular ou de organismo internacional; particular; aluguel; aprendizagem |\n\nO **art. 97** deixa ao **CONTRAN** as características, especificações e condições para registro, licenciamento e circulação.\n\n### 2. Modificações e peso (arts. 98 a 102)\n\n| Tema | Regra |\n|---|---|\n| Modificação de fábrica | Só com **prévia autorização da autoridade competente** e respeitando limites de emissões e ruído (art. 98) |\n| Jipe | Pode alterar o diâmetro de roda e pneu, com restrições do fabricante e do Contran (art. 98, § 2º) |\n| Peso e dimensões | Limites do **CONTRAN**; aferição por balança ou nota fiscal (art. 99) |\n| Autuação por excesso de peso | Só quando ultrapassar o limite **somado à tolerância** (art. 99, § 4º) |\n| Limite do fabricante | Lotação, PBT, PBTC e capacidade máxima de tração não podem ser excedidos (art. 100) |\n| Carga fora do limite | **AET** da autoridade com circunscrição, com **prazo certo**, por viagem ou período (art. 101) |\n| Guindaste autopropelido | AET com prazo de **seis meses** (art. 101, § 3º) |\n| Carga a granel | Veículo equipado para **evitar derramamento** na via (art. 102) |\n\n### 3. Segurança e inspeção (arts. 103 e 104)\n- **Certificado de segurança** emitido por fabricante, importador, montador ou encarroçador é indispensável ao cadastro no **RENAVAM** (art. 103, § 1º).\n- **Inspeção obrigatória**: segurança pelo **CONTRAN**; emissões e ruído pelo **CONAMA**.\n\n| Veículo novo | Isenção de inspeção |\n|---|---|\n| Particular com até 7 passageiros | **3 anos** a partir do primeiro licenciamento |\n| Demais veículos novos | **2 anos** |\n| Condição para ambos | Manter as características originais e não se envolver em sinistro de **média ou grande monta** |\n\nReprovado na inspeção: **retenção** (medida administrativa, art. 104, § 5º). Os §§ 1º a 4º do art. 104 são **vetados**.\n\n### 4. Equipamentos obrigatórios (art. 105)\n\n| Equipamento | Para quem |\n|---|---|\n| Cinto de segurança | Todos, **exceto** veículos de passageiros em percursos onde é permitido viajar em pé |\n| Tacógrafo (registrador de velocidade e tempo) | Escolares, passageiros com **mais de 10 lugares** e carga com **PBT acima de 4.536 kg** |\n| Encosto de cabeça | Todos os veículos automotores |\n| Controle de emissões e ruído | Conforme normas do CONTRAN |\n| Bicicleta | Campainha, sinalização noturna dianteira, traseira, lateral e nos pedais, e **retrovisor esquerdo** |\n| Air bag frontal | Condutor e passageiro do banco dianteiro (não se aplica a veículos para exportação) |\n| Luzes de rodagem diurna (DRL) | Incluídas pela Lei nº 14.071/2020 |\n\nO inciso IV do art. 105 é **vetado**. Nenhum veículo pode transitar com equipamento ou acessório **proibido** (§ 2º).\n\n### 5. Certificados, aluguel e transporte especial (arts. 106 a 110)\n- **Fabricação artesanal, modificação ou troca de equipamento de segurança:** certificado de segurança de instituição técnica credenciada. **Blindagem:** nenhum outro documento é exigido para registro ou licenciamento (art. 106, parágrafo único).\n- **Veículos de aluguel:** requisitos de segurança, higiene e conforto do poder concedente (art. 107).\n- **Sem linha regular de ônibus:** passageiros em veículo de carga ou misto, **a título precário**, por **até 12 meses** (art. 108).\n- **Carga em veículo de passageiros:** só nas normas do CONTRAN (art. 109). **Veículo preparado para competição:** só circula com **licença especial**, em itinerário e horário fixados (art. 110).\n\n### 6. Áreas envidraçadas (art. 111)\n\n| Situação | Regra |\n|---|---|\n| Cortinas ou persianas fechadas com o veículo em movimento | **Vedado**, **salvo** com retrovisores em **ambos os lados** |\n| Películas, inscrições, painéis ou pinturas | **Vedado** quando comprometer a segurança, na forma do CONTRAN |\n| Publicidade no para-brisa e na traseira | **Proibida** se desviar a atenção, salvo se não houver risco |\n\nO inciso I é **vetado**. O **art. 112** está **revogado**. Pelo **art. 113**, fabricantes, importadores, montadoras e encarroçadoras respondem **civil e criminalmente** por falhas de projeto e materiais.\n\n### 7. Identificação do veículo (arts. 114 a 117)\n\n| Tema | Regra |\n|---|---|\n| Chassi ou monobloco | Caracteres gravados pelo fabricante; **ano de fabricação inalterável** |\n| Regravação | Só com **prévia autorização da autoridade executiva de trânsito**, em estabelecimento credenciado, mantida a identificação anterior |\n| Placas | Dianteira e traseira, a traseira **lacrada**; caracteres **individualizados e sem reaproveitamento** |\n| Duas ou três rodas | Dispensa da **placa dianteira** |\n| Verde e amarela | Presidente e Vice, Presidentes do Senado, da Câmara e do STF, Ministros do STF, Ministros de Estado, AGU e PGR |\n| Máquinas de construção | Registro, **dispensados** licenciamento e emplacamento |\n| Tratores agrícolas | **Registro único**, sem ônus, no cadastro do **Ministério da Agricultura e Pecuária** |\n| Veículos de uso bélico | Fora das regras do art. 115 |\n| Serviço reservado policial | **Placas particulares** concedidas pelos órgãos executivos dos Estados e do DF (art. 116) |\n| Carga e coletivos | Inscrição visível de **tara, PBT, PBTC ou CMT e lotação** (art. 117) |",
+      "cena_operacional": "Em fiscalização na **BR-381**, a PRF aborda um caminhão com **PBT acima de 4.536 kg** sem o **registrador de velocidade e tempo** (tacógrafo) e com os vidros cobertos por **película escura** fora do padrão. A pesagem em balança móvel indica peso acima do limite, mas **dentro da tolerância**. O agente também nota sinais de **raspagem no número do chassi**.\n\n**Desfecho técnico:**\n1. **Tacógrafo (art. 105, II):** equipamento obrigatório ausente gera autuação, com **retenção** do veículo para regularização (medida administrativa).\n2. **Película (art. 111, III):** película fora do padrão do CONTRAN gera autuação (art. 230, XVI, infração grave), com **retenção para regularização**.\n3. **Peso (art. 99, § 4º):** como o excesso ficou **dentro da tolerância**, **não há autuação** por excesso de peso.\n4. **Chassi adulterado (art. 114):** a equipe apura a identificação do veículo e encaminha o caso à **polícia judiciária**, porque adulterar sinal identificador de veículo é **crime** (art. 311 do Código Penal), além da infração administrativa do CTB.",
+      "radar_pegadinhas": [
+        "**Tolerância de peso:** a banca diz que qualquer excesso gera autuação. ERRADO: só há autuação quando o veículo **ultrapassa o limite somado à tolerância** (art. 99, § 4º, Lei nº 14.229/2021).",
+        "**Isenção de inspeção:** a banca troca os prazos. Particular novo com até 7 passageiros: **3 anos**; demais novos: **2 anos** (art. 104, §§ 6º e 7º).",
+        "**Tacógrafo:** a banca coloca o limite em 3.500 kg ou passageiros com mais de 8 lugares. Guarde: carga com **PBT acima de 4.536 kg** e passageiros com **mais de 10 lugares**, além de todo transporte escolar (art. 105, II).",
+        "**Regravação do chassi:** depende de **prévia autorização da autoridade executiva de trânsito** e mantém a identificação anterior, inclusive o ano de fabricação (art. 114, § 2º). Não pode ser feita livremente pelo dono.",
+        "**Placa dianteira:** a dispensa vale para veículos de **duas ou três rodas**, e não para \"todo veículo de pequeno porte\" (art. 115, § 6º)."
+      ],
+      "sintese_relampago": [
+        "Veículos se classificam por tração, espécie e categoria; o elétrico saiu da classificação por tração (Lei nº 14.599/2023).",
+        "Peso e dimensões seguem o CONTRAN; só há autuação acima do limite somado à tolerância; carga fora do limite precisa de AET.",
+        "Inspeção: segurança pelo CONTRAN, emissões pelo CONAMA; isenção de 3 anos (particular até 7 passageiros) ou 2 anos; reprovado é retido.",
+        "Identificação: chassi gravado, regravação só com autorização, placas com a traseira lacrada e dispensa da dianteira para duas ou três rodas."
+      ],
+      "roteiro_audio": "[PROF]: Fala, futuro PRF! Hoje o episódio é sobre o Capítulo Nove do CTB, Dos Veículos, do artigo noventa e seis ao cento e dezessete. É a base da fiscalização na rodovia.\n[ALUNO]: Professor, esse capítulo é enorme. Por onde eu começo?\n[PROF]: Pela classificação do artigo noventa e seis. O veículo se classifica quanto à tração, quanto à espécie e quanto à categoria. E atenção: a Lei catorze mil quinhentos e noventa e nove, de dois mil e vinte e três, revogou a alínea do veículo elétrico na tração.\n[ALUNO]: E as categorias, quais são?\n[PROF]: Oficial, de representação diplomática, particular, de aluguel e de aprendizagem. Agora vamos ao peso. Pelo artigo noventa e nove, peso e dimensões seguem os limites do CONTRAN. E o parágrafo quarto diz que só há autuação quando o veículo passa do limite somado à tolerância.\n[ALUNO]: Então a pegadinha é dizer que qualquer quilo a mais já gera multa.\n[PROF]: Isso mesmo, item errado. E se a carga não couber nos limites, a autoridade com circunscrição sobre a via pode conceder a autorização especial de trânsito, com prazo certo, para cada viagem ou por período.\n[ALUNO]: E a inspeção veicular?\n[PROF]: É obrigatória. O CONTRAN cuida dos itens de segurança e o CONAMA cuida das emissões e do ruído. O carro novo particular com até sete passageiros fica isento por três anos. Os demais veículos novos ficam isentos por dois anos. Quem for reprovado sofre a medida administrativa de retenção.\n[ALUNO]: E o tacógrafo, quem precisa ter?\n[PROF]: Os veículos de transporte escolar, os de passageiros com mais de dez lugares e os de carga com peso bruto total acima de quatro mil quinhentos e trinta e seis quilos.\n[ALUNO]: Me dá uma cena na BR, professor.\n[PROF]: A equipe aborda um caminhão na BR trezentos e oitenta e um, sem tacógrafo e com película escura fora do padrão. Os dois casos geram autuação e retenção para regularizar. A balança mostra excesso, mas dentro da tolerância, então não há autuação por peso.\n[ALUNO]: E se o número do chassi estiver raspado?\n[PROF]: Aí o caso fica sério. Regravar o chassi exige autorização prévia da autoridade executiva de trânsito. Adulterar o chassi é crime do Código Penal, e a ocorrência vai para a polícia judiciária.\n[ALUNO]: E as placas?\n[PROF]: O veículo tem placa dianteira e traseira, e a traseira é lacrada. Motos e triciclos dispensam a placa dianteira. E o artigo cento e doze está revogado. Revise inspeção, tolerância e placas, e até o próximo episódio!",
+      "diagrams": [
+        {
+          "title": "Fiscalização de peso na rodovia (arts. 99 e 101)",
+          "nodes": [
+            "Aferição por balança ou por documento fiscal",
+            "Compara com o limite do CONTRAN somado à tolerância",
+            "Dentro da tolerância: sem autuação por excesso de peso",
+            "Acima da tolerância: autuação e medidas administrativas",
+            "Carga indivisível fora do limite: exige AET com prazo certo"
+          ]
+        },
+        {
+          "title": "Inspeção veicular (art. 104)",
+          "nodes": [
+            "Segurança pelo CONTRAN; emissões e ruído pelo CONAMA",
+            "Novo particular até 7 passageiros: isenção de 3 anos",
+            "Demais veículos novos: isenção de 2 anos",
+            "Reprovado na inspeção: retenção do veículo"
+          ]
+        },
+        {
+          "title": "Identificação do veículo (arts. 114 e 115)",
+          "nodes": [
+            "Caracteres gravados no chassi ou monobloco pelo fabricante",
+            "Regravação só com autorização da autoridade executiva de trânsito",
+            "Placas dianteira e traseira, com a traseira lacrada",
+            "Duas ou três rodas: dispensa da placa dianteira"
+          ]
+        }
+      ],
+      "mindmaps": [
+        {
+          "title": "Classificação, Peso e Inspeção — Arts. 96 a 104",
+          "article_ids": [
+            "96",
+            "99",
+            "101",
+            "104"
+          ],
+          "central_node": {
+            "label": "Veículo apto a circular",
+            "icon_name": "car",
+            "subtitle": "Classificação, limites de peso, autorização especial e inspeção obrigatória"
+          },
+          "branches": [
+            {
+              "color": "navy",
+              "icon": "car",
+              "title": "Classificação",
+              "mnemonic_hook": "T-E-C: Tração, Espécie e Categoria",
+              "leaves": [
+                "Categorias: oficial, diplomática, particular, aluguel e aprendizagem",
+                "Elétrico saiu da classificação por tração",
+                "Espécie especial inclui o motor-casa"
+              ]
+            },
+            {
+              "color": "gold",
+              "icon": "scale",
+              "title": "Peso e dimensões",
+              "mnemonic_hook": "Limite mais tolerância: só passou disso, autua",
+              "leaves": [
+                "Limites fixados pelo CONTRAN",
+                "Aferição por balança ou documento fiscal",
+                "Autuação só acima do limite somado à tolerância"
+              ]
+            },
+            {
+              "color": "emerald",
+              "icon": "file-check",
+              "title": "Autorização especial",
+              "mnemonic_hook": "AET: prazo certo, por viagem ou por período",
+              "leaves": [
+                "Concedida pela autoridade com circunscrição sobre a via",
+                "Não exime de responder pelos danos",
+                "Guindaste autopropelido: prazo de seis meses"
+              ]
+            },
+            {
+              "color": "crimson",
+              "icon": "alert-triangle",
+              "title": "Inspeção",
+              "mnemonic_hook": "3 anos para o particular até 7 lugares, 2 anos para os demais",
+              "leaves": [
+                "Segurança pelo CONTRAN; emissões e ruído pelo CONAMA",
+                "Reprovado: retenção do veículo",
+                "Isenção exige características originais e nenhum sinistro de média ou grande monta"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Equipamentos e Identificação — Arts. 105 a 115",
+          "article_ids": [
+            "105",
+            "111",
+            "114",
+            "115"
+          ],
+          "central_node": {
+            "label": "Equipamentos e identificação",
+            "icon_name": "shield",
+            "subtitle": "O que o veículo precisa ter e como ele é identificado na fiscalização"
+          },
+          "branches": [
+            {
+              "color": "navy",
+              "icon": "shield",
+              "title": "Equipamentos obrigatórios",
+              "mnemonic_hook": "C-T-E-A-D: Cinto, Tacógrafo, Encosto, Air bag e DRL",
+              "leaves": [
+                "Tacógrafo: escolar, passageiros com mais de 10 lugares e carga acima de 4.536 kg",
+                "Bicicleta: campainha, sinalização noturna e retrovisor esquerdo",
+                "Luzes de rodagem diurna incluídas pela Lei nº 14.071/2020"
+              ]
+            },
+            {
+              "color": "crimson",
+              "icon": "alert-triangle",
+              "title": "Vidros",
+              "mnemonic_hook": "Cortina fechada só com dois retrovisores",
+              "leaves": [
+                "Cortinas fechadas em movimento: vedado, salvo retrovisores dos dois lados",
+                "Película ou pintura que comprometa a segurança: vedada"
+              ]
+            },
+            {
+              "color": "gold",
+              "icon": "file-check",
+              "title": "Chassi",
+              "mnemonic_hook": "Gravou na fábrica, regravar só com autorização",
+              "leaves": [
+                "Ano de fabricação não pode ser alterado",
+                "Regravação com autorização da autoridade executiva de trânsito"
+              ]
+            },
+            {
+              "color": "sky",
+              "icon": "car",
+              "title": "Placas",
+              "mnemonic_hook": "Traseira lacrada; moto e triciclo sem placa na frente",
+              "leaves": [
+                "Caracteres individualizados e sem reaproveitamento",
+                "Verde e amarela só para as autoridades do § 2º",
+                "Serviço reservado policial pode usar placa particular"
+              ]
+            }
+          ]
+        }
+      ],
+      "is_complete": true
+    },
+    {
+      "day_number": 10,
+      "roman_numeral": "X",
+      "title": "Dos Veículos em Circulação Internacional",
+      "article_range": "Arts. 118 e 119",
+      "alerta_banca": "Capítulo de **apenas dois artigos**, mas cobrado em questões de Certo ou Errado sobre **fronteira**: qual norma rege o veículo estrangeiro, quem comunica a entrada e a saída ao **RENAVAM** e o que acontece com o veículo licenciado no exterior que tem **infrações pendentes**.\n\n**Alteração relevante:** a **Lei nº 13.281/2016** transformou o antigo parágrafo único do art. 119 em **§ 1º** e criou o **§ 2º**, que manda **reter** o veículo que saiu do país sem pagar ou depositar os valores devidos e depois foi flagrado tentando voltar ou já circulando no Brasil.",
+      "base_legal_destacada": "**Art. 118.** A circulação de veículo no território nacional, **independentemente de sua origem**, em trânsito entre o Brasil e os países com os quais exista **acordo ou tratado internacional**, reger-se-á pelas **disposições deste Código** e pelas **convenções e acordos internacionais ratificados**.\n\n**Art. 119.** As **repartições aduaneiras** e os **órgãos de controle de fronteira** comunicarão **diretamente ao RENAVAM** a entrada e saída **temporária ou definitiva** de veículos.\n- **§ 1º** Os veículos **licenciados no exterior** **não poderão sair** do território nacional **sem o prévio pagamento ou o depósito, judicial ou administrativo**, dos valores das **infrações de trânsito** e do **ressarcimento de danos** ao patrimônio público ou de particulares, **independentemente da fase do processo** administrativo ou judicial.\n- **§ 2º** O veículo que sair **sem cumprir o § 1º** e for flagrado **tentando ingressar ou já circulando** no Brasil será **retido até a regularização**.",
+      "explicacao_esquematizada": "### 1. Qual norma rege o veículo estrangeiro (art. 118)\nO veículo em trânsito entre o Brasil e países com acordo ou tratado segue **duas fontes ao mesmo tempo**: o **CTB** e as **convenções e acordos internacionais ratificados**. A origem do veículo **não afasta** o CTB. A regra conversa com o **art. 3º**, que aplica o código aos condutores e veículos **nacionais e estrangeiros**.\n\n### 2. Controle de entrada e saída (art. 119, *caput*)\n\n| Quem comunica | A quem | O quê |\n|---|---|---|\n| Repartições aduaneiras e órgãos de controle de fronteira | **Diretamente ao RENAVAM** | Entrada e saída, **temporária ou definitiva**, de veículos |\n\n### 3. Saída com pendências (art. 119, §§ 1º e 2º)\n\n| Situação | Consequência |\n|---|---|\n| Veículo licenciado no exterior com infrações ou danos pendentes quer sair do país | **Só sai** após **pagamento** ou **depósito judicial ou administrativo** dos valores |\n| Processo ainda em andamento | A exigência vale **independentemente da fase** do processo |\n| Saiu sem pagar e foi flagrado tentando voltar ou já circulando no Brasil | **Retenção até a regularização** (medida administrativa) |\n\n### 4. Valores abrangidos\n- Multas por **infrações de trânsito** cometidas no Brasil.\n- **Ressarcimento de danos** causados ao **patrimônio público** (por exemplo, defensas e placas da rodovia) **ou de particulares**.\n\n### 5. Papel da PRF\nNas rodovias federais de fronteira, a PRF fiscaliza o trânsito, autua o veículo estrangeiro como qualquer outro (art. 3º) e aplica a **retenção** prevista no § 2º quando constata que o veículo saiu do país com pendências e voltou a circular sem regularizá-las.",
+      "cena_operacional": "Na **BR-277**, próximo a **Foz do Iguaçu**, a PRF aborda um automóvel **licenciado no Paraguai**. A consulta mostra que, meses antes, o veículo foi autuado por excesso de velocidade e danificou uma defensa metálica da rodovia, e que saiu do Brasil **sem pagar nem depositar** os valores. O condutor alega que o recurso ainda está em análise.\n\n**Desfecho técnico:**\n1. Pelo **art. 119, § 1º**, a saída exigia o **pagamento ou o depósito** dos valores das infrações e do ressarcimento do dano à defensa, **independentemente da fase do processo**. O recurso pendente não afasta a exigência.\n2. Pelo **§ 2º**, flagrado de novo circulando no Brasil, o veículo é **retido até a regularização** (medida administrativa). As infrações seguem o **CTB**, que se aplica ao veículo estrangeiro (arts. 3º e 118).",
+      "radar_pegadinhas": [
+        "**Recurso pendente:** a banca diz que o veículo pode sair enquanto o processo não termina. ERRADO: o pagamento ou depósito é exigido **independentemente da fase do processo** (art. 119, § 1º).",
+        "**Quem comunica ao RENAVAM:** a banca troca por PRF ou DETRAN. ERRADO: são as **repartições aduaneiras e os órgãos de controle de fronteira**, **diretamente** ao RENAVAM (art. 119).",
+        "**Norma aplicável:** a banca diz que o veículo estrangeiro segue só a lei do país de origem ou só o tratado. ERRADO: segue o **CTB** e as **convenções e acordos ratificados** (art. 118).",
+        "**Consequência do § 2º:** a banca fala em apreensão ou remoção. O texto prevê **retenção até a regularização**."
+      ],
+      "sintese_relampago": [
+        "Veículo em trânsito internacional segue o CTB e as convenções e acordos ratificados, qualquer que seja a origem.",
+        "Aduana e controle de fronteira comunicam diretamente ao RENAVAM a entrada e a saída, temporária ou definitiva.",
+        "Veículo licenciado no exterior só sai após pagar ou depositar multas e danos, em qualquer fase do processo.",
+        "Saiu sem pagar e voltou a circular no Brasil: retenção até a regularização."
+      ],
+      "roteiro_audio": "[PROF]: Fala, futuro PRF! Fechando a segunda semana, hoje o episódio é sobre o Capítulo Dez do CTB, Dos Veículos em Circulação Internacional, artigos cento e dezoito e cento e dezenove.\n[ALUNO]: Só dois artigos, professor? Dá para relaxar?\n[PROF]: Nada disso. Capítulo curto é justamente onde a banca cobra a letra da lei. O artigo cento e dezoito diz que o veículo em trânsito entre o Brasil e países com acordo ou tratado segue o CTB e também as convenções e acordos internacionais ratificados, qualquer que seja a origem dele.\n[ALUNO]: Então carro estrangeiro rodando aqui segue o nosso código.\n[PROF]: Segue, e isso conversa com o artigo terceiro, que aplica o CTB aos veículos nacionais e estrangeiros. A pegadinha é dizer que vale só a lei do país de origem ou só o tratado.\n[ALUNO]: E quem controla a entrada e a saída desses veículos?\n[PROF]: O artigo cento e dezenove diz que as repartições aduaneiras e os órgãos de controle de fronteira comunicam diretamente ao RENAVAM a entrada e a saída, temporária ou definitiva. A banca adora trocar por PRF ou por DETRAN.\n[ALUNO]: E se o motorista estrangeiro levou multa aqui?\n[PROF]: Aí entra o parágrafo primeiro. O veículo licenciado no exterior não pode sair do Brasil sem pagar ou depositar os valores das infrações e do ressarcimento de danos ao patrimônio público ou de particulares.\n[ALUNO]: Mas e se ele ainda estiver recorrendo da multa?\n[PROF]: Não importa. A exigência vale independentemente da fase do processo, administrativo ou judicial. Essa é a pegadinha mais cobrada do capítulo.\n[ALUNO]: Me dá uma cena na fronteira, professor.\n[PROF]: BR duzentos e setenta e sete, perto de Foz do Iguaçu. A PRF aborda um carro licenciado no Paraguai. A consulta mostra que meses antes ele foi autuado por excesso de velocidade, bateu numa defensa metálica e saiu do país sem pagar nada. O condutor diz que o recurso ainda está em análise.\n[ALUNO]: E o que acontece com ele agora?\n[PROF]: Pelo parágrafo segundo, o veículo que saiu sem pagar e voltou a circular no Brasil é retido até a regularização. Repare que a lei fala em retenção, e não em apreensão ou remoção.\n[ALUNO]: Fechando: CTB mais tratados, aduana comunica ao RENAVAM, paga antes de sair em qualquer fase do processo e retenção na volta.\n[PROF]: Perfeito! E lembre que o valor cobrado inclui as multas e também o ressarcimento dos danos causados ao patrimônio público ou de particulares, como a defensa da rodovia. Revise esses dois artigos e até o próximo episódio!",
+      "diagrams": [
+        {
+          "title": "Veículo estrangeiro com pendências (art. 119)",
+          "nodes": [
+            "Veículo licenciado no exterior comete infração ou causa dano no Brasil",
+            "Para sair: pagamento ou depósito judicial ou administrativo",
+            "Exigência vale em qualquer fase do processo",
+            "Saiu sem pagar e voltou a circular: retenção até a regularização"
+          ]
+        },
+        {
+          "title": "Controle de fronteira (art. 119, caput)",
+          "nodes": [
+            "Entrada ou saída de veículo, temporária ou definitiva",
+            "Repartição aduaneira ou órgão de controle de fronteira",
+            "Comunicação direta ao RENAVAM"
+          ]
+        }
+      ],
+      "mindmaps": [
+        {
+          "title": "Circulação Internacional — Arts. 118 e 119",
+          "article_ids": [
+            "118",
+            "119"
+          ],
+          "central_node": {
+            "label": "Veículos em circulação internacional",
+            "icon_name": "scale",
+            "subtitle": "CTB e tratados ratificados, controle pelo RENAVAM e pendências quitadas antes da saída"
+          },
+          "branches": [
+            {
+              "color": "navy",
+              "icon": "scale",
+              "title": "Norma aplicável",
+              "mnemonic_hook": "CTB mais Tratado: os dois valem juntos",
+              "leaves": [
+                "CTB e convenções e acordos internacionais ratificados",
+                "Vale independentemente da origem do veículo",
+                "Conversa com o art. 3º do CTB"
+              ]
+            },
+            {
+              "color": "sky",
+              "icon": "file-check",
+              "title": "Controle de fronteira",
+              "mnemonic_hook": "Aduana avisa o RENAVAM direto",
+              "leaves": [
+                "Repartições aduaneiras e órgãos de controle de fronteira comunicam",
+                "Entrada e saída, temporária ou definitiva",
+                "Pegadinha: não é a PRF nem o DETRAN quem comunica"
+              ]
+            },
+            {
+              "color": "crimson",
+              "icon": "alert-triangle",
+              "title": "Pendências e retenção",
+              "mnemonic_hook": "Paga ou deposita antes de sair; voltou devendo, fica retido",
+              "leaves": [
+                "Infrações e danos ao patrimônio público ou de particulares",
+                "Pagamento ou depósito em qualquer fase do processo",
+                "Saiu sem pagar e voltou: retenção até a regularização"
               ]
             }
           ]
