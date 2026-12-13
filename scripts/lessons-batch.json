@@ -1,260 +1,316 @@
 {
   "lessons": [
     {
-      "day_number": 11,
-      "roman_numeral": "XI",
-      "title": "Do Registro de Veículos",
-      "article_range": "Arts. 120 a 129-B",
-      "alerta_banca": "O Cebraspe cobra **quando** se exige novo CRV, **em que prazo** e **quem registra** cada tipo de veículo. Guarde o trio: **30 dias** para a transferência de propriedade, providência **imediata** nos demais casos e **30 dias** para comunicar mudança de endereço no mesmo município.\n\n**Alterações que mudam o gabarito:**\n- **Lei nº 14.071/2020:** CRV em **meio físico e/ou digital**, à escolha do proprietário (art. 121), e registro de contratos de **alienação fiduciária** nos DETRAN (art. 129-B).\n- **Lei nº 14.440/2022:** débitos **não impedem a baixa** do registro (art. 126, § 2º) e veículo de **leilão, apreensão ou confisco judicial** fica dispensado da quitação de débitos (art. 124, parágrafo único).\n- **Lei nº 14.599/2023:** tratores e máquinas agrícolas são registrados, **sem ônus**, pelo **Ministério da Agricultura e Pecuária** (art. 129-A).\n- **Lei nº 15.153/2025:** a **transferência de propriedade** pode ser feita **integralmente por meio eletrônico** (art. 123, § 4º).",
-      "base_legal_destacada": "**Art. 120.** Todo veículo **automotor, articulado, reboque ou semirreboque** deve ser registrado no **órgão executivo de trânsito do Estado ou do DF**, no município de domicílio ou residência do proprietário. Veículo **oficial** só é registrado com o nome, sigla ou logotipo do órgão **pintado nas portas**, salvo os de representação e os do art. 116. Veículo de **uso bélico** fica fora da regra.\n\n**Art. 121.** Registrado o veículo, expede-se o **Certificado de Registro de Veículo (CRV)**, em meio **físico e/ou digital**, à escolha do proprietário, no modelo do **Contran**.\n\n**Art. 123.** É obrigatório **novo CRV** quando: **I** for transferida a propriedade; **II** o proprietário mudar de **município**; **III** for alterada **qualquer característica** do veículo; **IV** houver mudança de **categoria**.\n- **§ 1º** Transferência de propriedade: prazo de **30 dias**; nos demais casos, providências **imediatas**.\n- **§ 2º** Mudança de endereço **no mesmo município**: comunicar em **30 dias** e aguardar o novo licenciamento para alterar o CLA.\n- **§ 4º** A transferência de propriedade pode ser feita **integralmente por meio eletrônico**, com assinatura eletrônica **qualificada ou avançada** (Lei nº 15.153/2025).\n\n**Art. 124.** Documentos para o novo CRV, entre eles o CRV anterior, o CLA, o comprovante de transferência e o **comprovante de quitação de débitos** (tributos, encargos e multas), **independentemente da responsabilidade** pelas infrações. O **inciso IX** está **revogado**.\n\n**Art. 126.** O proprietário de veículo **irrecuperável** ou destinado à **desmontagem** deve requerer a **baixa do registro**, vedada a remontagem sobre o mesmo chassi. **§ 2º** Débitos **não impedem** a baixa.\n\n**Art. 128.** **Não será expedido novo CRV** enquanto houver débitos fiscais e de multas de trânsito e ambientais vinculados ao veículo.\n\n**Art. 129.** Veículos de **propulsão humana** e de **tração animal**: registro e licenciamento pela **legislação municipal**. **Art. 129-A:** tratores e máquinas agrícolas registrados **sem ônus** pelo **Ministério da Agricultura e Pecuária**. **Art. 129-B:** contratos de **alienação fiduciária**, consórcio, arrendamento mercantil, reserva de domínio ou penhor são registrados nos **DETRAN**, por empresas registradoras credenciadas.",
-      "explicacao_esquematizada": "### 1. Quem registra o quê (arts. 120, 129 e 129-A)\n\n| Veículo | Onde registra |\n|---|---|\n| Automotor, articulado, reboque e semirreboque | **Órgão executivo de trânsito do Estado ou do DF** do domicílio do proprietário |\n| Propulsão humana e tração animal | Conforme **legislação municipal** |\n| Tratores e máquinas agrícolas | **Ministério da Agricultura e Pecuária**, sem ônus, diretamente ou por convênio |\n| Uso bélico | **Fora** da regra do art. 120 |\n| Veículo oficial | Registro com nome, sigla ou logotipo **pintado nas portas**, exceto representação e serviço reservado do art. 116 |\n\n### 2. Novo CRV (art. 123)\n\n| Hipótese | Prazo |\n|---|---|\n| Transferência de propriedade | **30 dias** |\n| Mudança de município | **Imediato** |\n| Alteração de característica | **Imediato** |\n| Mudança de categoria | **Imediato** |\n| Mudança de endereço no **mesmo município** | Não exige novo CRV: comunica em **30 dias** |\n\nDeixar de registrar o veículo em 30 dias nas hipóteses do art. 123 é a infração do **art. 233**: **média**, multa e **remoção do veículo** (redação da Lei nº 14.071/2020).\n\n### 3. Documentos e débitos (arts. 122, 124 e 128)\n- Primeiro registro: o órgão consulta o **RENAVAM** e exige a **nota fiscal** (ou documento equivalente) e, no caso de diplomatas, documento do **Ministério das Relações Exteriores** (art. 122).\n- Novo CRV: exige a **quitação de débitos** vinculados ao veículo, **independentemente de quem cometeu a infração** (art. 124, VIII, e art. 128).\n- **Exceção (Lei nº 14.440/2022):** veículo vindo de **apreensão ou confisco judicial, leilão** de depósito ou **doação** ao poder público é dispensado da quitação; os débitos são cobrados do **proprietário anterior**.\n- **Art. 124, IX:** **revogado** (Lei nº 9.602/1998).\n\n### 4. Informações ao RENAVAM (art. 125)\n\n| Veículo | Quem informa chassi, monobloco e características |\n|---|---|\n| Nacional | **Fabricante ou montadora**, antes da comercialização |\n| Importado por pessoa física | **Órgão alfandegário** |\n| Importado por pessoa jurídica | **Importador** |\n\n### 5. Baixa do registro (arts. 126 e 127)\n- Obrigatória para veículo **irrecuperável** ou **desmontado**; a obrigação passa à **seguradora** ou ao **adquirente** quando sucederem o proprietário.\n- **Débitos não impedem a baixa** (§ 2º, Lei nº 14.440/2022).\n- A baixa só ocorre **após consulta ao RENAVAM** e é comunicada **de imediato** a ele.\n\n### 6. Transferência eletrônica (art. 123, § 4º, Lei nº 15.153/2025)\n- Contrato com assinaturas eletrônicas **qualificadas ou avançadas**.\n- Contrato assinado perante o órgão máximo executivo da União vale em **todo o território nacional**.\n- O **inciso IV** foi **vetado**; o inciso III teve o veto **derrubado** pelo Congresso; a **vistoria** pode ser eletrônica a critério do DETRAN.\n\n### 7. Gravames (art. 129-B)\nAlienação fiduciária, consórcio, arrendamento mercantil, reserva de domínio e penhor são registrados nos **DETRAN**, executados por **empresas registradoras credenciadas** (Lei nº 14.599/2023).",
-      "cena_operacional": "Em fiscalização na **BR-153**, a PRF aborda um automóvel comprado há **dois meses**. O CRV ainda está em nome do vendedor, e o condutor, que é o comprador, diz que \"vai transferir quando sobrar dinheiro\". A consulta mostra o licenciamento em dia.\n\n**Desfecho técnico:**\n1. O prazo de **30 dias** para transferir a propriedade (art. 123, § 1º) já passou. O caso configura a infração do **art. 233**: **média**, com multa (penalidade) e **remoção do veículo** (medida administrativa).\n2. O vendedor que **não comunicou a venda** ao DETRAN em até **60 dias** responde **solidariamente** pelas penalidades até a comunicação (art. 134, tema do Dia 12).",
+      "day_number": 16,
+      "roman_numeral": "XVI",
+      "title": "Das Penalidades",
+      "article_range": "Arts. 256 a 268-A",
+      "alerta_banca": "O Cebraspe cobra o **rol de penalidades** do art. 256, a **responsabilidade** de proprietário, condutor, embarcador e transportador (art. 257), os **valores e pontos** (arts. 258 e 259) e os **limites de pontos** para a suspensão (art. 261).\n\n**Alterações que derrubam provas antigas:**\n- **Lei nº 13.281/2016:** **revogou** a penalidade de **apreensão do veículo** (art. 256, IV) e o **art. 262**.\n- **Lei nº 14.071/2020:** suspensão por pontos em **20, 30 ou 40 pontos**, conforme o número de gravíssimas; **advertência por escrito obrigatória** (\"deverá\") para leve ou média sem outra infração em 12 meses; prazo de **30 dias** para indicar o condutor; criação do **RNPC** (art. 268-A).\n- **Lei nº 14.229/2021:** sem identificação do infrator, a **pessoa jurídica** proprietária recebe **nova multa de duas vezes** o valor da original (art. 257, § 8º).\n- **Lei nº 15.428/2026:** quem está no **RNPC** tem a CNH **renovada automaticamente**, salvo o exame de aptidão física e mental (art. 268-A, § 7º).",
+      "base_legal_destacada": "**Art. 256.** Penalidades: **I** advertência por escrito; **II** multa; **III** suspensão do direito de dirigir; **IV** **(revogado)**; **V** cassação da CNH; **VI** cassação da Permissão para Dirigir; **VII** frequência obrigatória em curso de reciclagem. As penalidades **não afastam** as punições penais.\n\n**Art. 257.** As penalidades são impostas ao **condutor**, ao **proprietário**, ao **embarcador** e ao **transportador**.\n- **§ 2º** **Proprietário:** regularização do veículo, conservação das características, **habilitação legal e compatível** do condutor.\n- **§ 3º** **Condutor:** atos praticados **na direção**.\n- **§§ 4º a 6º** **Embarcador:** excesso de peso quando for o **único remetente** e declarar peso **inferior** ao aferido. **Transportador:** excesso **nos eixos** ou carga de **mais de um embarcador**. **Solidários:** excesso de PBT quando o peso declarado for **superior ao limite legal**.\n- **§ 7º** Sem identificação imediata, o principal condutor ou o proprietário tem **30 dias** da notificação da autuação para **indicar o infrator**; senão, responde pela infração.\n- **§ 8º** Proprietário **pessoa jurídica** que não indica: **nova multa** de **duas vezes** o valor da original.\n\n**Art. 258.** Gravíssima **293,47 reais**; grave **195,23 reais**; média **130,16 reais**; leve **88,38 reais**. **Art. 259:** gravíssima **7** pontos; grave **5**; média **4**; leve **3**.\n\n**Art. 261.** Suspensão do direito de dirigir: **I** ao atingir, em **12 meses**, **20 pontos** (com **2 ou mais** gravíssimas), **30 pontos** (com **1** gravíssima) ou **40 pontos** (sem gravíssima); **II** nas infrações que preveem a suspensão **de forma específica**.\n- **§ 1º** Prazos: por pontos, **6 meses a 1 ano** (reincidência em 12 meses: **8 meses a 2 anos**); por infração específica, **2 a 8 meses** (reincidência: **8 a 18 meses**).\n- **§ 5º** Quem exerce **atividade remunerada**: suspensão só aos **40 pontos**, com **curso preventivo** facultativo aos **30 pontos**.\n\n**Art. 263.** **Cassação**: **I** dirigir **qualquer veículo** estando suspenso; **II** **reincidência em 12 meses** nas infrações do art. 162, III, e dos arts. 163, 164, 165, 173, 174 e 175; **III** **condenação judicial** por delito de trânsito. Reabilitação após **2 anos**.\n\n**Art. 267.** **Deverá** ser imposta **advertência por escrito** à infração **leve ou média** se o infrator **não tiver cometido outra infração nos últimos 12 meses**.\n\n**Art. 268.** **Curso de reciclagem**: quando **suspenso**, quando envolvido em **sinistro grave** para o qual contribuiu, quando **condenado** por delito de trânsito ou quando colocar em risco a segurança do trânsito.",
+      "explicacao_esquematizada": "### 1. Rol de penalidades (art. 256)\n\n| Inciso | Penalidade | Observação |\n|---|---|---|\n| I | Advertência por escrito | Leve ou média, sem outra infração em 12 meses (art. 267) |\n| II | Multa | Valor pela natureza, com fator multiplicador quando previsto |\n| III | Suspensão do direito de dirigir | Por pontos ou por infração específica |\n| IV | **Revogado** | Era a apreensão do veículo (Lei nº 13.281/2016) |\n| V e VI | Cassação da CNH e da Permissão | Hipóteses do art. 263 |\n| VII | Curso de reciclagem | Hipóteses do art. 268 |\n\n**Penalidade × medida administrativa:** retenção, remoção e recolhimento de documentos **não estão** no art. 256; são **medidas administrativas** (art. 269, Dia 17).\n\n### 2. Quem responde (art. 257)\n\n| Responsável | Infrações |\n|---|---|\n| Proprietário | Regularização, características do veículo e habilitação de quem dirige |\n| Condutor | Atos praticados na direção |\n| Embarcador | Excesso de peso, quando único remetente e peso declarado **menor** que o aferido |\n| Transportador | Excesso nos eixos ou carga de mais de um embarcador acima do PBT |\n| Ambos, solidários | Excesso de PBT com peso declarado **acima do limite legal** |\n\n**Indicação do condutor:** **30 dias** da notificação da autuação. O proprietário pode cadastrar um **principal condutor** no Renavam (§ 10). Pessoa jurídica que não indica recebe **multa extra de duas vezes** o valor original (§ 8º).\n\n### 3. Valores e pontos (arts. 258 e 259)\n\n| Natureza | Multa | Pontos |\n|---|---|---|\n| Gravíssima | 293,47 reais | 7 |\n| Grave | 195,23 reais | 5 |\n| Média | 130,16 reais | 4 |\n| Leve | 88,38 reais | 3 |\n\n**Sem pontos para o condutor (art. 259, § 4º):** infrações cometidas por **passageiros** de ônibus em viagem de longa distância; as do art. 221, art. 230, VII e XXI, e arts. 232, 233, 233-A, 240 e 241; e as **punidas de forma específica com suspensão**.\n\nAs multas são impostas e arrecadadas pelo órgão **com circunscrição sobre a via** (art. 260). Veículo **licenciado no exterior** paga a multa **antes de sair do país** (art. 260, § 4º).\n\n### 4. Suspensão do direito de dirigir (art. 261)\n\n| Situação em 12 meses | Limite |\n|---|---|\n| 2 ou mais gravíssimas na contagem | **20 pontos** |\n| 1 gravíssima | **30 pontos** |\n| Nenhuma gravíssima | **40 pontos** |\n| Atividade remunerada | **40 pontos**, qualquer natureza; curso preventivo aos 30 |\n\n| Tipo de suspensão | Prazo | Reincidência em 12 meses |\n|---|---|---|\n| Por pontos | **6 meses a 1 ano** | **8 meses a 2 anos** |\n| Por infração específica | **2 a 8 meses**, salvo prazo próprio do tipo | **8 a 18 meses** |\n\n- A suspensão **zera os pontos** para a contagem seguinte (§ 3º).\n- A CNH é devolvida após cumprir a penalidade **e** o curso de reciclagem (§ 2º).\n- Dirigir após ser **notificado** da suspensão configura o art. 162, II (§ 9º).\n- Na suspensão por **infração específica**, o processo corre **junto com o da multa** e é de competência do **órgão que aplica a multa** (§ 10). A suspensão por pontos e a cassação ficam com o **órgão executivo de trânsito do Estado ou do DF**.\n- Vetados: **inciso III**, **§ 1º, III**, **§ 4º**, **§§ 12 e 13**. O **art. 262** está **revogado**.\n\n### 5. Cassação (art. 263)\n- Dirigir **qualquer veículo** com o direito suspenso.\n- **Reincidência em 12 meses** em: categoria diferente (162, III), entregar ou permitir a direção (163 e 164), álcool (165), racha (173), competição (174) e manobra perigosa (175).\n- **Condenação judicial** por delito de trânsito.\n- Reabilitação após **2 anos**, com **todos os exames** de habilitação. Irregularidade na expedição do documento leva ao **cancelamento** (§ 1º). O **art. 264** é **vetado**.\n\n### 6. Regras de aplicação (arts. 265 a 268)\n- Suspensão e cassação exigem **decisão fundamentada** em processo administrativo, com **ampla defesa** (art. 265).\n- Infrações **simultâneas**: penalidades **cumulativas** (art. 266).\n- **Advertência por escrito obrigatória** para leve ou média sem outra infração em 12 meses (art. 267); §§ 1º e 2º **revogados**.\n- **Reciclagem** (art. 268): incisos I e VI **revogados**; nos incisos III, IV e V, também **avaliação psicológica**.\n\n### 7. Registro Nacional Positivo de Condutores (art. 268-A)\nCadastro **voluntário** de quem **não cometeu infração com pontos em 12 meses**, administrado pelo órgão máximo executivo da União e atualizado **mensalmente**. Sai do RNPC quem recebe pontos, tem a CNH suspensa, cassada ou **vencida há mais de 30 dias** ou cumpre pena privativa de liberdade. Desde a **Lei nº 15.428/2026**, o cadastrado tem **renovação automática** da CNH, salvo o exame médico.",
+      "cena_operacional": "Uma transportadora recebe notificação de autuação por **excesso de velocidade** registrado por radar na **BR-262** com um caminhão da frota. A empresa **não indica o condutor** em 30 dias. Dias depois, a PRF aborda outro motorista da mesma empresa que já soma **35 pontos** no ano, todos de infrações médias e graves, e que exerce **atividade remunerada**.\n\n**Desfecho técnico:**\n1. **Transportadora:** passado o prazo de **30 dias** (art. 257, § 7º), o proprietário responde pela infração e, por ser **pessoa jurídica**, recebe **nova multa de duas vezes** o valor da original (§ 8º), com direito de defesa prévia e recurso.\n2. **Motorista profissional:** com atividade remunerada, a suspensão só ocorre aos **40 pontos** (art. 261, § 5º). Aos 30 pontos ele pode fazer o **curso preventivo de reciclagem**, que **zera** os pontos (§ 6º), mas só pode repetir essa opção após **12 meses** (§ 7º).",
       "radar_pegadinhas": [
-        "**Prazo de transferência:** a banca troca 30 por 60 dias. Para o **comprador** transferir, são **30 dias** (art. 123, § 1º). Os 60 dias são do **vendedor** para comunicar a venda (art. 134).",
-        "**Mudança de endereço no mesmo município:** a banca diz que exige novo CRV. ERRADO: basta **comunicar em 30 dias** (art. 123, § 2º).",
-        "**Baixa com débitos:** a banca diz que multas impedem a baixa do registro. ERRADO: desde a Lei nº 14.440/2022, débitos **não impedem** a baixa (art. 126, § 2º).",
-        "**Trator agrícola:** a banca atribui o registro ao DETRAN. ERRADO: é o **Ministério da Agricultura e Pecuária**, **sem ônus** (art. 129-A).",
-        "**Quitação de débitos:** a banca diz que o comprador só paga as multas que cometeu. ERRADO: a quitação é exigida **independentemente da responsabilidade** pelas infrações (arts. 124 e 128)."
+        "**Apreensão do veículo:** a banca a lista entre as penalidades do art. 256. ERRADO: o **inciso IV** foi **revogado** pela Lei nº 13.281/2016.",
+        "**Limite de pontos:** a banca diz que a suspensão é sempre aos 20 pontos. ERRADO: **20** com 2 ou mais gravíssimas, **30** com 1 e **40** sem nenhuma (art. 261, I).",
+        "**Advertência por escrito:** a banca diz que a autoridade \"poderá\" aplicá-la. Desde a Lei nº 14.071/2020, **deverá** ser imposta para **leve ou média** sem outra infração em 12 meses (art. 267).",
+        "**Cassação:** a banca diz que dirigir suspenso gera nova suspensão. ERRADO: gera **cassação** (art. 263, I); a reabilitação só ocorre após **2 anos**.",
+        "**Embarcador × transportador:** excesso **nos eixos** é do **transportador**; peso declarado **menor** que o aferido, sendo **único remetente**, é do **embarcador** (art. 257, §§ 4º e 5º)."
       ],
       "sintese_relampago": [
-        "Automotor, articulado, reboque e semirreboque são registrados no DETRAN do domicílio; bélico fica fora e trator agrícola vai ao Ministério da Agricultura.",
-        "Novo CRV: transferência em 30 dias; mudança de município, de característica ou de categoria de imediato.",
-        "Novo CRV exige quitação de débitos, salvo veículo de leilão, apreensão ou confisco; débitos não impedem a baixa.",
-        "CRV físico ou digital, transferência eletrônica permitida e gravames registrados no DETRAN por empresas credenciadas."
+        "Penalidades: advertência, multa, suspensão, cassação da CNH e da Permissão e reciclagem; a apreensão foi revogada.",
+        "Proprietário responde pela regularização e pela habilitação de quem dirige; condutor, pelos atos na direção; indicação do infrator em 30 dias.",
+        "Suspensão por pontos em 12 meses: 20, 30 ou 40, conforme as gravíssimas; profissional só aos 40, com curso preventivo aos 30.",
+        "Cassação: dirigir suspenso, reincidência nas infrações do art. 263, II, ou condenação por delito de trânsito; reabilitação após 2 anos."
       ],
-      "roteiro_audio": "[PROF]: Fala, futuro PRF! Começando a terceira semana, hoje o episódio é sobre o Capítulo Onze do CTB, Do Registro de Veículos, do artigo cento e vinte ao cento e vinte e nove B.\n[ALUNO]: Professor, registro parece assunto de despachante. Isso cai na prova da PRF?\n[PROF]: Cai, e muito, porque é a base da abordagem. O artigo cento e vinte diz que todo veículo automotor, articulado, reboque ou semirreboque é registrado no órgão executivo de trânsito do Estado ou do Distrito Federal, no município de domicílio do proprietário.\n[ALUNO]: E quando eu preciso tirar um novo certificado de registro?\n[PROF]: O artigo cento e vinte e três lista quatro casos: transferência de propriedade, mudança de município, alteração de característica e mudança de categoria. Na transferência, o prazo é de trinta dias. Nos outros três casos, a providência é imediata.\n[ALUNO]: E se eu só mudar de bairro, na mesma cidade?\n[PROF]: Aí não precisa de novo certificado. Você comunica o novo endereço em trinta dias e espera o próximo licenciamento. A banca adora dizer que exige novo documento, e o item fica errado.\n[ALUNO]: E as multas do dono anterior? O comprador paga?\n[PROF]: Para expedir o novo certificado, os débitos do veículo precisam estar quitados, independentemente de quem cometeu as infrações. Mas existe uma exceção da Lei catorze mil quatrocentos e quarenta: veículo de leilão, de apreensão ou de confisco judicial fica dispensado, e a cobrança vai para o proprietário anterior.\n[ALUNO]: E dar baixa em carro que deu perda total, com multa pendente, pode?\n[PROF]: Pode. Desde a mesma lei, débitos não impedem a baixa do registro. E é proibido remontar o veículo sobre o mesmo chassi para manter o registro antigo.\n[ALUNO]: E o trator do agricultor, quem registra?\n[PROF]: O Ministério da Agricultura e Pecuária, sem custo, pelo artigo cento e vinte e nove A. Já bicicleta e carroça seguem a lei municipal. Veículo de uso bélico fica fora do registro.\n[ALUNO]: Me dá uma cena na BR, professor.\n[PROF]: A equipe aborda um carro comprado há dois meses, ainda em nome do vendedor. O prazo de trinta dias passou, então temos a infração do artigo duzentos e trinta e três: média, com multa e remoção do veículo, que é medida administrativa.\n[ALUNO]: E tem novidade recente nesse capítulo?\n[PROF]: Tem duas. O certificado pode ser físico ou digital, à escolha do dono. E a Lei quinze mil cento e cinquenta e três, de dois mil e vinte e cinco, permitiu a transferência totalmente eletrônica, com assinatura qualificada ou avançada. Revise os prazos e até o próximo episódio!",
+      "roteiro_audio": "[PROF]: Fala, futuro PRF! Começando a última semana, hoje o episódio é sobre o Capítulo Dezesseis do CTB, Das Penalidades, do artigo duzentos e cinquenta e seis ao duzentos e sessenta e oito A.\n[ALUNO]: Professor, quais são as penalidades do código?\n[PROF]: O artigo duzentos e cinquenta e seis lista: advertência por escrito, multa, suspensão do direito de dirigir, cassação da CNH, cassação da Permissão para Dirigir e curso de reciclagem. O inciso quatro, que era a apreensão do veículo, foi revogado em dois mil e dezesseis.\n[ALUNO]: Então retenção e remoção não são penalidades?\n[PROF]: Não. São medidas administrativas, do artigo duzentos e sessenta e nove. Essa diferença é das mais cobradas.\n[ALUNO]: E quem responde pela infração, o dono ou o motorista?\n[PROF]: Depende. O proprietário responde pela regularização do veículo e pela habilitação de quem dirige. O condutor responde pelos atos na direção. Se o infrator não for identificado na hora, o dono tem trinta dias para indicar quem dirigia. Se for empresa e não indicar, leva uma nova multa de duas vezes o valor da original.\n[ALUNO]: Agora os pontos. Quando a carteira é suspensa?\n[PROF]: Em doze meses, com vinte pontos se houver duas ou mais gravíssimas, trinta pontos se houver uma gravíssima e quarenta pontos se não houver nenhuma. Para quem exerce atividade remunerada, o limite é quarenta pontos, e aos trinta ele pode fazer um curso preventivo que zera a contagem.\n[ALUNO]: E quanto tempo dura a suspensão?\n[PROF]: Por pontos, de seis meses a um ano. Por infração que já prevê a suspensão, como o álcool, de dois a oito meses, salvo prazo próprio do tipo. Na reincidência, os prazos sobem.\n[ALUNO]: E a cassação?\n[PROF]: Três casos: dirigir suspenso, reincidir em doze meses em infrações como álcool, racha e entregar a direção, ou ser condenado por crime de trânsito. Só depois de dois anos dá para pedir a reabilitação, refazendo todos os exames.\n[ALUNO]: Me dá uma cena, professor.\n[PROF]: Um radar flagra o caminhão de uma transportadora na BR duzentos e sessenta e dois. A empresa não indica o motorista em trinta dias. Resultado: responde pela infração e recebe a multa extra de duas vezes, com direito de defesa.\n[ALUNO]: E a advertência por escrito, quando entra?\n[PROF]: Desde a Lei catorze mil e setenta e um, ela deverá ser aplicada para infração leve ou média, se o condutor não cometeu outra infração nos últimos doze meses. E quem fica um ano sem pontos pode entrar no Registro Nacional Positivo de Condutores, que hoje garante renovação automática da CNH, exceto o exame médico. Revise os limites de pontos e até o próximo episódio!",
       "diagrams": [
         {
-          "title": "Quando o veículo precisa de novo CRV (art. 123)",
+          "title": "Suspensão por pontos (art. 261, I)",
           "nodes": [
-            "Transferência de propriedade: prazo de 30 dias",
-            "Mudança de município: providência imediata",
-            "Alteração de característica ou de categoria: providência imediata",
-            "Mesmo município: só comunicar o endereço em 30 dias",
-            "Descumprimento do prazo: art. 233, média, multa e remoção"
+            "Somar os pontos das infrações dos últimos 12 meses",
+            "Duas ou mais gravíssimas: limite de 20 pontos",
+            "Uma gravíssima: limite de 30 pontos",
+            "Nenhuma gravíssima: limite de 40 pontos",
+            "Atingiu o limite: suspensão de 6 meses a 1 ano e curso de reciclagem"
           ]
         },
         {
-          "title": "Baixa do registro (arts. 126 e 127)",
+          "title": "Infrator não identificado (art. 257, §§ 7º e 8º)",
           "nodes": [
-            "Veículo irrecuperável ou destinado à desmontagem",
-            "Proprietário, seguradora ou adquirente requer a baixa",
-            "DETRAN consulta o RENAVAM; débitos não impedem a baixa",
-            "Baixa comunicada de imediato ao RENAVAM"
+            "Notificação da autuação ao proprietário",
+            "Prazo de 30 dias para indicar o condutor",
+            "Sem indicação: principal condutor ou proprietário responde",
+            "Proprietário pessoa jurídica: nova multa de duas vezes o valor original"
+          ]
+        },
+        {
+          "title": "Do suspenso à cassação (arts. 261 e 263)",
+          "nodes": [
+            "Condutor notificado da suspensão",
+            "Dirige qualquer veículo durante a suspensão",
+            "Cassação do documento de habilitação",
+            "Reabilitação só após 2 anos, com todos os exames"
           ]
         }
       ],
       "mindmaps": [
         {
-          "title": "Registro de Veículos — Arts. 120 a 124",
+          "title": "Penalidades e Responsabilidade — Arts. 256 a 259",
           "article_ids": [
-            "120",
-            "121",
-            "123",
-            "124"
+            "256",
+            "257",
+            "258",
+            "259"
           ],
           "central_node": {
-            "label": "Registro e Certificado de Registro",
-            "icon_name": "file-check",
-            "subtitle": "Quem registra, quando se exige novo CRV e o que precisa estar quitado"
+            "label": "Penalidades e responsáveis",
+            "icon_name": "scale",
+            "subtitle": "O rol do art. 256, quem responde e o valor e os pontos de cada natureza"
           },
           "branches": [
             {
               "color": "navy",
-              "icon": "car",
-              "title": "Quem registra",
-              "mnemonic_hook": "A-A-R-S: Automotor, Articulado, Reboque e Semirreboque no DETRAN",
+              "icon": "scale",
+              "title": "Rol do art. 256",
+              "mnemonic_hook": "A-M-S-C-C-R: Advertência, Multa, Suspensão, Cassação, Cassação e Reciclagem",
               "leaves": [
-                "DETRAN do domicílio ou residência do proprietário",
-                "Veículo oficial com identificação pintada nas portas",
-                "Uso bélico fora da regra"
+                "Inciso IV revogado: apreensão do veículo",
+                "Retenção e remoção são medidas, não penalidades",
+                "Penalidade não afasta a punição penal"
               ]
             },
             {
               "color": "gold",
-              "icon": "clock",
-              "title": "Novo CRV",
-              "mnemonic_hook": "T-M-C-C: Transferência, Município, Característica e Categoria",
+              "icon": "git-branch",
+              "title": "Quem responde",
+              "mnemonic_hook": "Dono regulariza, condutor dirige, embarcador declara, transportador carrega",
               "leaves": [
-                "Transferência: 30 dias",
-                "Demais casos: imediato",
-                "Mesmo município: comunica endereço em 30 dias"
+                "Indicação do condutor em 30 dias",
+                "Pessoa jurídica sem indicação: nova multa de duas vezes",
+                "Excesso nos eixos: transportador"
               ]
             },
             {
               "color": "crimson",
-              "icon": "scale",
-              "title": "Débitos",
-              "mnemonic_hook": "Deve? Não sai CRV novo, salvo leilão ou confisco",
+              "icon": "alert-triangle",
+              "title": "Valores e pontos",
+              "mnemonic_hook": "7-5-4-3: gravíssima, grave, média e leve",
               "leaves": [
-                "Quitação independe de quem cometeu a infração",
-                "Leilão, apreensão, confisco ou doação: dispensa da quitação",
-                "Inciso IX do art. 124 revogado"
-              ]
-            },
-            {
-              "color": "emerald",
-              "icon": "check",
-              "title": "Documento digital",
-              "mnemonic_hook": "CRV físico ou digital, transferência eletrônica",
-              "leaves": [
-                "CRV físico e/ou digital à escolha do proprietário",
-                "Transferência eletrônica com assinatura qualificada ou avançada (Lei nº 15.153/2025)"
+                "Gravíssima 293,47 reais",
+                "Grave 195,23 reais",
+                "Média 130,16 reais e leve 88,38 reais"
               ]
             }
           ]
         },
         {
-          "title": "Baixa e Registros Especiais — Arts. 126 a 129-B",
+          "title": "Suspensão, Cassação e RNPC — Arts. 261 a 268-A",
           "article_ids": [
-            "126",
-            "128",
-            "129",
-            "129-A",
-            "129-B"
+            "261",
+            "263",
+            "267",
+            "268",
+            "268-A"
           ],
           "central_node": {
-            "label": "Baixa e registros especiais",
-            "icon_name": "shield",
-            "subtitle": "Baixa de veículo irrecuperável, veículos fora do DETRAN e registro de gravames"
+            "label": "Suspensão, cassação e reciclagem",
+            "icon_name": "clock",
+            "subtitle": "Limites de pontos, prazos, hipóteses de cassação, advertência obrigatória e cadastro positivo"
           },
           "branches": [
             {
               "color": "crimson",
-              "icon": "alert-triangle",
-              "title": "Baixa do registro",
-              "mnemonic_hook": "Perdeu o carro, dá baixa; multa não segura a baixa",
+              "icon": "clock",
+              "title": "Suspensão",
+              "mnemonic_hook": "20-30-40 pontos conforme as gravíssimas em 12 meses",
               "leaves": [
-                "Irrecuperável ou desmontado",
-                "Vedada a remontagem no mesmo chassi",
-                "Débitos não impedem a baixa (Lei nº 14.440/2022)"
+                "Por pontos: 6 meses a 1 ano",
+                "Por infração específica: 2 a 8 meses",
+                "Profissional: 40 pontos, curso preventivo aos 30"
+              ]
+            },
+            {
+              "color": "navy",
+              "icon": "alert-triangle",
+              "title": "Cassação",
+              "mnemonic_hook": "Dirigiu suspenso, reincidiu ou foi condenado: cassa",
+              "leaves": [
+                "Reincidência em 12 meses nos arts. 162, III, 163, 164, 165, 173, 174 e 175",
+                "Reabilitação após 2 anos"
               ]
             },
             {
               "color": "emerald",
-              "icon": "git-branch",
-              "title": "Fora do DETRAN",
-              "mnemonic_hook": "Bicicleta e carroça no município; trator no Ministério da Agricultura",
+              "icon": "check",
+              "title": "Advertência e reciclagem",
+              "mnemonic_hook": "Leve ou média sem histórico: deverá advertir",
               "leaves": [
-                "Propulsão humana e tração animal: legislação municipal",
-                "Tratores agrícolas: Ministério da Agricultura e Pecuária, sem ônus"
+                "Advertência por escrito obrigatória sem infração em 12 meses",
+                "Reciclagem: suspenso, sinistro grave, condenado ou risco ao trânsito"
               ]
             },
+            {
+              "color": "sky",
+              "icon": "shield",
+              "title": "Cadastro positivo",
+              "mnemonic_hook": "Um ano sem pontos, renovação automática",
+              "leaves": [
+                "Cadastro voluntário, atualizado mensalmente",
+                "Renovação automática da CNH, salvo exame médico (Lei nº 15.428/2026)"
+              ]
+            }
+          ]
+        }
+      ],
+      "is_complete": true
+    },
+    {
+      "day_number": 17,
+      "roman_numeral": "XVII",
+      "title": "Das Medidas Administrativas",
+      "article_range": "Arts. 269 a 279-A",
+      "alerta_banca": "O Cebraspe cobra a **distinção entre penalidade e medida administrativa** e os **prazos de regularização**: **30 dias** na retenção com recolhimento do CLA (art. 270) e **15 dias** quando a irregularidade levaria à remoção (art. 271, § 9º-A). Também caem a **estada limitada a 6 meses** e o **leilão** após **60 dias** sem reclamação (art. 328).\n\n**Alterações recentes:**\n- **Lei nº 14.071/2020:** documentos digitais têm o **recolhimento feito por registro no Renach ou Renavam**; **não cabe remoção** quando a irregularidade é sanada no local.\n- **Lei nº 14.229/2021:** liberação do veículo que seria removido, com **prazo de até 15 dias** para regularizar (§ 9º-A), salvo nas infrações dos arts. 230, V, e 231, VIII.\n- **Lei nº 14.599/2023:** a **Autorização para Conduzir Ciclomotor** passou a ser documento de habilitação (art. 269, § 3º); teste de álcool e substâncias para condutor **envolvido em sinistro ou alvo de fiscalização** (art. 277).\n- **Lei nº 14.440/2022:** **art. 279-A**, remoção de veículo **abandonado ou sinistrado** mesmo sem infração.",
+      "base_legal_destacada": "**Art. 269.** Medidas administrativas: **I** retenção do veículo; **II** remoção do veículo; **III** recolhimento da CNH; **IV** recolhimento da Permissão para Dirigir; **V** recolhimento do CRV; **VI** recolhimento do CLA; **VII** **(VETADO)**; **VIII** **transbordo do excesso de carga**; **IX** **teste de alcoolemia** ou perícia de substância entorpecente; **X** **recolhimento de animais** soltos nas vias e na faixa de domínio; **XI** realização de **exames** de aptidão, legislação, primeiros socorros e direção.\n- **§ 1º** Objetivo prioritário: **proteção à vida e à incolumidade física**.\n- **§ 2º** As medidas **não elidem** as penalidades: têm **caráter complementar**.\n\n**Art. 270.** **Retenção:** sanada a falha no local, o veículo é **liberado**. Não sendo possível, e havendo segurança, o veículo é entregue a condutor habilitado com **recolhimento do CLA**, e prazo de **até 30 dias** para regularizar. Sem condutor habilitado, **remoção**. O agente pode **deixar de reter** de imediato **transporte coletivo com passageiros** ou veículo com **produto perigoso ou perecível**.\n\n**Art. 271.** **Remoção** para depósito. Restituição só com **pagamento** de multas, taxas e despesas. **§ 9º** Não cabe remoção se a irregularidade for **sanada no local**. **§ 9º-A** Não sendo possível sanar, e havendo segurança, liberação a condutor habilitado com **recolhimento do CLA** e prazo de **até 15 dias**. **§ 10** Estada cobrada por **no máximo 6 meses**.\n\n**Art. 275.** **Transbordo** do excesso de carga é **condição para prosseguir viagem**, às expensas do proprietário, **sem prejuízo da multa**.\n\n**Art. 276.** **Qualquer concentração de álcool** por litro de sangue ou de ar alveolar sujeita às penalidades do art. 165; o **Contran** define as margens de tolerância do aparelho.\n\n**Art. 277.** O condutor **envolvido em sinistro** ou **alvo de fiscalização** pode ser submetido a teste, exame clínico, perícia ou outro procedimento. A infração pode ser provada por **imagem, vídeo** ou **sinais de alteração da capacidade psicomotora**. A **recusa** atrai o **art. 165-A**.\n\n**Art. 278-A.** Condenado em definitivo por **receptação, descaminho ou contrabando** com uso de veículo: **cassação** ou **proibição de obter** a habilitação por **5 anos**.\n\n**Art. 279.** Em sinistro com vítima, **só o perito oficial** pode retirar o disco ou a unidade de armazenamento do **tacógrafo**.",
+      "explicacao_esquematizada": "### 1. Penalidade × medida administrativa\n\n| Critério | Penalidade (art. 256) | Medida administrativa (art. 269) |\n|---|---|---|\n| Finalidade | **Punir** o infrator | **Fazer cessar** a irregularidade e proteger a vida |\n| Quem aplica | **Autoridade** de trânsito, após processo | **Autoridade ou agente**, no ato da fiscalização |\n| Exemplos | Multa, suspensão, cassação | Retenção, remoção, recolhimento, transbordo, teste de alcoolemia |\n| Relação | — | **Complementar**: não substitui a penalidade |\n\n### 2. Rol do art. 269\n\n| Inciso | Medida |\n|---|---|\n| I e II | Retenção e remoção do veículo |\n| III a VI | Recolhimento da CNH, da Permissão, do CRV e do CLA |\n| VII | **Vetado** |\n| VIII | Transbordo do excesso de carga |\n| IX | Teste de alcoolemia ou perícia de substância psicoativa |\n| X | Recolhimento de animais soltos na via e na faixa de domínio |\n| XI | Realização de exames de habilitação |\n\nSão **documentos de habilitação** a CNH, a Permissão para Dirigir e a **ACC** (§ 3º). Documento **digital** é recolhido por **registro no sistema** (§ 5º).\n\n### 3. Retenção × remoção: prazos\n\n| Situação | Regra | Prazo |\n|---|---|---|\n| Falha sanada no local | Liberação imediata; **não cabe remoção** | — |\n| Retenção sem conserto no local, veículo seguro | Entrega a condutor habilitado e **recolhimento do CLA** | **Até 30 dias** (art. 270, § 2º) |\n| Caso de remoção sem conserto no local, veículo seguro | Entrega a condutor habilitado e **recolhimento do CLA** | **Até 15 dias** (art. 271, § 9º-A) |\n| Exceções do § 9º-A | Veículo não licenciado (230, V) e transporte remunerado irregular (231, VIII) | Remoção |\n| Prazo descumprido | **Restrição no Renavam** e recolhimento ao depósito | — |\n| Sem condutor habilitado | **Remoção** ao depósito | — |\n| Coletivo com passageiros ou carga perigosa ou perecível | Agente pode **não reter de imediato** | — |\n\n### 4. Depósito, estada e leilão (art. 271)\n- Restituição só com **multas, taxas e despesas pagas** e **equipamentos obrigatórios reparados**.\n- Notificação do proprietário em **10 dias** se ele não estava presente; veículo estrangeiro, por **edital**.\n- Estada cobrada por **no máximo 6 meses**; recolhimento indevido gera **devolução** dos valores.\n- Não reclamado em **60 dias**: avaliação e **leilão** (art. 328, Dia 20).\n\n### 5. Recolhimento de documentos (arts. 272 a 274)\n\n| Documento | Hipóteses além das do Código |\n|---|---|\n| CNH e Permissão | Suspeita de **inautenticidade ou adulteração** |\n| CRV | Suspeita de fraude ou veículo alienado **sem transferência em 30 dias** |\n| CLA | Suspeita de fraude, **licenciamento vencido** ou retenção sem conserto no local |\n\n### 6. Peso, álcool e evasão (arts. 275 a 278)\n- **Transbordo:** condição para seguir viagem; sem condições, **recolhimento ao depósito**.\n- **Álcool:** **qualquer concentração** já caracteriza a infração do art. 165 (tolerância do aparelho pelo Contran). O **§ 1º do art. 277** está **revogado**.\n- **Evasão da balança:** penalidade do art. 209 e **retorno obrigatório** ao ponto de pesagem; **fuga à ação policial:** apreensão do veículo quando localizado e penalidades do art. 210.\n\n### 7. Veículo e crime (arts. 278-A e 279)\n- Condenação **transitada em julgado** por receptação, descaminho ou contrabando com uso do veículo: **cassação ou proibição por 5 anos**. Na prisão em flagrante, o juiz pode suspender a habilitação como **medida cautelar**.\n- Tacógrafo em sinistro com vítima: só o **perito oficial** retira o registro.\n\n### 8. Veículo abandonado ou sinistrado (art. 279-A)\nPode ser **removido mesmo sem infração**; o sinistrado, quando **não houver responsável** no local.",
+      "cena_operacional": "Na **BR-364**, a PRF aborda um caminhão com **excesso de peso** acima da tolerância e um farol queimado. O motorista é habilitado e o veículo é seguro para rodar, mas a troca da lâmpada não pode ser feita na hora. No mesmo posto, um condutor de automóvel **sopra o etilômetro**, e o aparelho acusa **0,15 mg/L**, abaixo do patamar criminal.\n\n**Desfecho técnico:**\n1. **Peso:** o **transbordo** do excesso é **condição para seguir viagem**, por conta do proprietário, **sem prejuízo da multa** (art. 275).\n2. **Farol:** como a falha não pode ser sanada no local, o veículo é liberado ao condutor habilitado, com **recolhimento do CLA** e prazo de **até 30 dias** para regularizar (art. 270, § 2º).\n3. **Álcool:** pelo **art. 276**, **qualquer concentração** sujeita às penalidades do art. 165 (descontada a tolerância do aparelho): multa, suspensão, **recolhimento do documento** e **retenção** até que se apresente condutor habilitado. Como ficou abaixo de 0,3 mg/L e sem sinais de alteração, não há o crime do art. 306.",
+      "radar_pegadinhas": [
+        "**Natureza da retenção:** a banca a chama de penalidade. ERRADO: retenção, remoção e recolhimento são **medidas administrativas** (art. 269), de **caráter complementar**.",
+        "**Prazo de regularização:** a banca troca 30 por 15 dias. Na **retenção** com recolhimento do CLA, **até 30 dias** (art. 270); quando seria caso de **remoção**, **até 15 dias** (art. 271, § 9º-A).",
+        "**Álcool:** a banca diz que a infração administrativa exige 0,3 mg/L. ERRADO: **qualquer concentração** caracteriza o art. 165 (art. 276); 0,3 mg/L é o patamar do **crime** do art. 306.",
+        "**Estada no depósito:** a banca diz que é cobrada por todo o período. ERRADO: o limite é de **6 meses** (art. 271, § 10).",
+        "**Coletivo com passageiros:** a banca diz que deve ser retido sempre de imediato. ERRADO: o agente **pode deixar de reter** de imediato, se houver segurança (art. 270, § 5º)."
+      ],
+      "sintese_relampago": [
+        "Medidas administrativas fazem cessar a irregularidade e protegem a vida; são complementares e não substituem a penalidade.",
+        "Rol do art. 269: retenção, remoção, recolhimento de documentos e animais, transbordo, teste de alcoolemia e exames; o inciso VII é vetado.",
+        "Sem conserto no local: até 30 dias na retenção e até 15 dias quando seria caso de remoção; estada limitada a 6 meses.",
+        "Qualquer concentração de álcool gera a infração; recusa ao teste atrai o art. 165-A; transbordo é condição para seguir viagem."
+      ],
+      "roteiro_audio": "[PROF]: Fala, futuro PRF! Hoje o episódio é sobre o Capítulo Dezessete do CTB, Das Medidas Administrativas, do artigo duzentos e sessenta e nove ao duzentos e setenta e nove A.\n[ALUNO]: Professor, qual é a diferença entre penalidade e medida administrativa? Essa eu sempre erro.\n[PROF]: A penalidade pune o infrator e é aplicada pela autoridade depois do processo. A medida administrativa serve para fazer cessar a irregularidade e proteger a vida, e é adotada pelo agente na hora da fiscalização. Ela é complementar e não substitui a penalidade.\n[ALUNO]: E quais são as medidas?\n[PROF]: Retenção e remoção do veículo, recolhimento da CNH, da Permissão, do CRV e do CLA, transbordo do excesso de carga, teste de alcoolemia, recolhimento de animais soltos na via e realização de exames. O inciso sete foi vetado.\n[ALUNO]: E quando o problema não dá para resolver na hora?\n[PROF]: Na retenção, se o veículo é seguro, ele vai com um condutor habilitado, o agente recolhe o CLA e dá até trinta dias para regularizar. Quando o caso seria de remoção, o prazo é de até quinze dias. E se a falha for resolvida no local, não cabe remoção.\n[ALUNO]: E se não tiver ninguém habilitado para levar o carro?\n[PROF]: Aí o veículo é removido ao depósito. Para sair de lá, precisa pagar multas e despesas, e a estada só pode ser cobrada por até seis meses. Se ninguém reclamar em sessenta dias, vai a leilão.\n[ALUNO]: Me dá uma cena na BR, professor.\n[PROF]: Caminhão com excesso de peso na BR trezentos e sessenta e quatro. O transbordo do excesso é condição para seguir viagem, por conta do proprietário, e a multa continua valendo. Se também estiver com farol queimado e não der para trocar ali, o agente recolhe o CLA e dá até trinta dias.\n[ALUNO]: E o bafômetro? Quanto precisa dar para ter infração?\n[PROF]: Qualquer concentração de álcool já caracteriza a infração do artigo cento e sessenta e cinco, descontada a tolerância do aparelho. O patamar de zero vírgula três miligrama por litro de ar é para o crime do artigo trezentos e seis. E quem se recusa ao teste responde pelo artigo cento e sessenta e cinco A.\n[ALUNO]: E ônibus cheio de passageiros, o agente retém na hora?\n[PROF]: Pode deixar de reter de imediato, se o ônibus estiver seguro. Vale também para carga perigosa ou perecível. E guarde: em sinistro com vítima, só o perito oficial pode retirar o registro do tacógrafo. Revise os prazos de trinta e quinze dias e até o próximo episódio!",
+      "diagrams": [
+        {
+          "title": "Retenção do veículo (art. 270)",
+          "nodes": [
+            "Agente constata irregularidade com previsão de retenção",
+            "Dá para sanar no local? Sim: regulariza e libera",
+            "Não, mas o veículo é seguro: condutor habilitado, recolhimento do CLA e até 30 dias",
+            "Sem condutor habilitado: remoção ao depósito",
+            "Prazo descumprido: restrição no Renavam e recolhimento ao depósito"
+          ]
+        },
+        {
+          "title": "Veículo removido ao depósito (arts. 271 e 328)",
+          "nodes": [
+            "Remoção com notificação ao proprietário",
+            "Restituição após pagar multas, taxas e despesas e reparar equipamentos",
+            "Estada cobrada por no máximo 6 meses",
+            "Não reclamado em 60 dias: avaliação e leilão"
+          ]
+        }
+      ],
+      "mindmaps": [
+        {
+          "title": "Medidas Administrativas — Arts. 269 a 271",
+          "article_ids": [
+            "269",
+            "270",
+            "271"
+          ],
+          "central_node": {
+            "label": "Medidas administrativas",
+            "icon_name": "shield",
+            "subtitle": "Providências do agente para cessar a irregularidade, complementares às penalidades"
+          },
+          "branches": [
+            {
+              "color": "navy",
+              "icon": "shield",
+              "title": "Rol do art. 269",
+              "mnemonic_hook": "Retém, remove, recolhe, transborda, testa e examina",
+              "leaves": [
+                "Inciso VII vetado",
+                "Documentos de habilitação: CNH, Permissão e ACC",
+                "Documento digital: recolhimento por registro no sistema"
+              ]
+            },
+            {
+              "color": "gold",
+              "icon": "clock",
+              "title": "Retenção",
+              "mnemonic_hook": "Sanou no local, libera; não sanou, CLA recolhido e 30 dias",
+              "leaves": [
+                "Sem condutor habilitado: remoção",
+                "Coletivo com passageiros ou carga perigosa: pode não reter de imediato"
+              ]
+            },
+            {
+              "color": "crimson",
+              "icon": "car",
+              "title": "Remoção",
+              "mnemonic_hook": "15 dias para regularizar, 6 meses de estada, 60 dias para o leilão",
+              "leaves": [
+                "Não cabe remoção se sanado no local",
+                "Até 15 dias, salvo arts. 230, V, e 231, VIII",
+                "Restituição com débitos pagos e equipamentos reparados"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Documentos, Peso e Álcool — Arts. 272 a 279-A",
+          "article_ids": [
+            "274",
+            "275",
+            "276",
+            "277",
+            "279-A"
+          ],
+          "central_node": {
+            "label": "Recolhimentos, transbordo e alcoolemia",
+            "icon_name": "alert-triangle",
+            "subtitle": "Quando recolher documentos, como tratar o excesso de carga e o teste de álcool"
+          },
+          "branches": [
             {
               "color": "sky",
               "icon": "file-check",
-              "title": "Gravames",
-              "mnemonic_hook": "Financiou? O contrato é registrado no DETRAN",
+              "title": "Recolhimento de documentos",
+              "mnemonic_hook": "Fraude recolhe tudo; vencido recolhe o CLA",
               "leaves": [
-                "Alienação fiduciária, consórcio, arrendamento, reserva de domínio e penhor",
-                "Executado por empresas registradoras credenciadas"
+                "CNH e Permissão: suspeita de fraude",
+                "CRV: venda sem transferência em 30 dias",
+                "CLA: licenciamento vencido ou retenção sem conserto"
               ]
-            }
-          ]
-        }
-      ],
-      "is_complete": true
-    },
-    {
-      "day_number": 12,
-      "roman_numeral": "XII",
-      "title": "Do Licenciamento",
-      "article_range": "Arts. 130 a 135",
-      "alerta_banca": "Capítulo curto e **muito cobrado na abordagem**: licenciamento **anual**, **porte do CLA** (dispensado se houver consulta ao sistema), **quitação de débitos** como condição e a **comunicação de venda** pelo antigo proprietário em **60 dias**.\n\n**Alterações que mudam o gabarito:**\n- **Lei nº 14.071/2020:** CLA em **meio físico e/ou digital**; **recall** não atendido em **1 ano** passa a constar do CLA e impede o licenciamento; comunicação de venda por **documento eletrônico**; **art. 134-A** (bicicletas motorizadas).\n- **Lei nº 14.229/2021** e **Lei nº 14.599/2023:** ajustes no recall, com possibilidade de **prorrogação pelo Contran** por falta de peças (§ 7º).\n- **Lei nº 13.281/2016:** **dispensa do porte** do CLA quando a fiscalização acessa o sistema.",
-      "base_legal_destacada": "**Art. 130.** Todo veículo **automotor, articulado, reboque ou semirreboque**, para transitar na via, deve ser **licenciado anualmente** pelo órgão executivo de trânsito do Estado ou do DF onde estiver registrado. Não se aplica a veículo de **uso bélico**. Na mudança de domicílio, vale **durante o exercício** o licenciamento de origem.\n\n**Art. 131.** O **Certificado de Licenciamento Anual (CLA)** é expedido em meio **físico e/ou digital**, vinculado ao CRV.\n- **§ 1º** O primeiro licenciamento é feito **simultaneamente ao registro**.\n- **§ 2º** O veículo só é considerado licenciado com **débitos quitados** (tributos, encargos, multas de trânsito e ambientais), **independentemente da responsabilidade** pelas infrações.\n- **§ 3º** Exige **aprovação nas inspeções** de segurança e de emissões (art. 104).\n- **§§ 4º a 7º** Campanha de **recall** não atendida em **1 ano** consta do CLA, e o veículo só é licenciado com a comprovação do atendimento; o Contran pode **prorrogar** a exigência por falta de peças.\n\n**Art. 132.** Veículos **novos** **não estão sujeitos ao licenciamento** no trajeto entre a **fábrica** (ou a alfândega, se importados) e o **município de destino**, com circulação regulada pelo **CONTRAN**. O § 2º está **revogado**.\n\n**Art. 133.** É **obrigatório o porte do CLA**. **Parágrafo único:** o porte é **dispensado** quando, na fiscalização, for possível **acessar o sistema informatizado** para verificar o licenciamento.\n\n**Art. 134.** Expirado o prazo de 30 dias do art. 123 sem que o comprador transfira o veículo, o **antigo proprietário** deve encaminhar ao DETRAN, em **60 dias**, cópia autenticada do comprovante de transferência, **sob pena de responder solidariamente** pelas penalidades até a data da comunicação. O comprovante pode ser **documento eletrônico** com assinatura válida.\n\n**Art. 134-A.** O **Contran** especifica as **bicicletas motorizadas** e equiparados **não sujeitos** a registro, licenciamento e emplacamento.\n\n**Art. 135.** Veículos de **aluguel** para transporte de passageiros ou serviço remunerado precisam de **autorização do poder público concedente** para registro, licenciamento e emplacamento comercial.",
-      "explicacao_esquematizada": "### 1. Licenciar é condição para circular (art. 130)\nO registro identifica o veículo uma vez; o **licenciamento** é **anual** e autoriza a circulação naquele exercício.\n\n| Ponto | Regra |\n|---|---|\n| Quem licencia | Órgão executivo de trânsito do Estado ou do DF **onde o veículo está registrado** |\n| Periodicidade | **Anual** |\n| Uso bélico | Não se aplica |\n| Mudança de domicílio | Vale o licenciamento de **origem** até o fim do exercício |\n| Primeiro licenciamento | **Junto com o registro** |\n\n### 2. Condições para licenciar (art. 131)\n\n| Condição | Detalhe |\n|---|---|\n| Débitos quitados | Tributos, encargos e multas de trânsito e ambientais, **independentemente de quem cometeu** a infração |\n| Inspeções aprovadas | Segurança veicular e emissões (art. 104) |\n| Recall atendido | Campanha não atendida em **1 ano** consta do CLA e **trava** o licenciamento; o Contran pode prorrogar por falta de peças |\n\n### 3. Veículo novo em trânsito (art. 132)\nDo **fabricante** (ou da **alfândega**, no importado) até o **município de destino**, o veículo novo não está sujeito ao licenciamento; o **CONTRAN** regula essa circulação. O **§ 2º** foi **revogado** (Lei nº 13.154/2015).\n\n### 4. Porte do documento (art. 133)\n- **Regra:** porte **obrigatório** do CLA.\n- **Exceção:** dispensado se o agente puder **consultar o sistema** no momento da fiscalização.\n- Conduzir sem documento de porte obrigatório é a infração do **art. 232**: **leve**, multa e **retenção** do veículo até a apresentação do documento.\n\n### 5. Comunicação de venda (art. 134)\n\n| Quem | Prazo | Consequência |\n|---|---|---|\n| Comprador transfere | **30 dias** (art. 123, § 1º) | Art. 233 (média, multa e remoção) |\n| Vendedor comunica a venda | **60 dias** após o prazo do comprador | Sem comunicação, responde **solidariamente** pelas penalidades até a data da comunicação |\n\n### 6. Casos especiais (arts. 134-A e 135)\n- **Bicicletas motorizadas e equiparados:** o **Contran** define quais ficam fora de registro, licenciamento e emplacamento.\n- **Veículos de aluguel:** exigem **autorização do poder concedente** para o emplacamento comercial.\n\n### 7. Na fiscalização da PRF\nVeículo **não licenciado** circulando configura a infração do **art. 230, V** (gravíssima). O agente verifica o licenciamento pelo sistema, e a falta de **porte** do CLA só é infração quando a consulta não é possível.",
-      "cena_operacional": "Na **BR-116**, a PRF aborda uma caminhonete. O condutor apresenta a CNH, mas **não porta o CLA**. A consulta ao sistema mostra que o veículo está **licenciado** no exercício. Na mesma operação, outro automóvel aparece com o licenciamento **vencido** porque o dono não pagou as multas do ano anterior.\n\n**Desfecho técnico:**\n1. **Caminhonete:** como o agente acessou o sistema e confirmou o licenciamento, o **porte é dispensado** (art. 133, parágrafo único). Não há infração do art. 232.\n2. **Automóvel:** sem quitar os débitos, o veículo não é considerado licenciado (art. 131, § 2º). Circular assim configura o **art. 230, V** (gravíssima), com a medida administrativa prevista no tipo.",
-      "radar_pegadinhas": [
-        "**Porte do CLA:** a banca diz que a falta do documento sempre gera autuação. ERRADO: o porte é **dispensado** se houver **acesso ao sistema** na fiscalização (art. 133, parágrafo único).",
-        "**Comunicação de venda:** a banca troca 60 por 30 dias. O **vendedor** tem **60 dias**, contados após o prazo de 30 dias do comprador (art. 134).",
-        "**Veículo novo:** a banca diz que precisa de licenciamento para sair da fábrica. ERRADO: no trajeto até o município de destino **não está sujeito** ao licenciamento (art. 132).",
-        "**Mudança de domicílio:** a banca exige novo licenciamento imediato. ERRADO: vale o licenciamento de **origem** durante o exercício (art. 130, § 2º).",
-        "**Recall:** a campanha não atendida trava o licenciamento após **1 ano** da comunicação, e o **Contran** pode prorrogar por falta de peças (art. 131, §§ 4º a 7º)."
-      ],
-      "sintese_relampago": [
-        "Licenciamento é anual, feito pelo DETRAN do registro, e o primeiro acontece junto com o registro.",
-        "Só está licenciado o veículo com débitos quitados, inspeções aprovadas e recall atendido.",
-        "O porte do CLA é obrigatório, mas dispensado quando o agente consulta o sistema.",
-        "Vendedor comunica a venda em 60 dias ou responde solidariamente pelas penalidades até a comunicação."
-      ],
-      "roteiro_audio": "[PROF]: Fala, futuro PRF! Hoje o episódio é sobre o Capítulo Doze do CTB, Do Licenciamento, do artigo cento e trinta ao cento e trinta e cinco.\n[ALUNO]: Professor, qual é a diferença entre registro e licenciamento? Eu sempre misturo os dois.\n[PROF]: O registro identifica o veículo e o dono, e é feito uma vez. O licenciamento é anual e autoriza o veículo a circular naquele ano. O artigo cento e trinta manda licenciar todo ano no órgão do Estado onde o veículo está registrado.\n[ALUNO]: E o que precisa para licenciar?\n[PROF]: Débitos quitados, inspeções aprovadas e, desde a Lei catorze mil e setenta e um, recall atendido. Se a campanha de recall não for atendida em um ano, ela aparece no documento e trava o licenciamento. O Contran pode prorrogar essa exigência quando faltam peças.\n[ALUNO]: E multa de outra pessoa também trava?\n[PROF]: Trava. O veículo só é considerado licenciado com os débitos quitados, independentemente de quem cometeu a infração.\n[ALUNO]: E o carro zero que sai da fábrica? Ele já sai licenciado?\n[PROF]: Não precisa. Pelo artigo cento e trinta e dois, o veículo novo não está sujeito ao licenciamento no trajeto entre a fábrica e o município de destino. O CONTRAN regula essa circulação. E o primeiro licenciamento é feito junto com o registro.\n[ALUNO]: Me dá uma cena na BR, professor.\n[PROF]: A PRF aborda uma caminhonete na BR cento e dezesseis. O motorista esqueceu o documento do veículo em casa. O agente consulta o sistema e vê que o licenciamento está em dia. Pelo artigo cento e trinta e três, o porte fica dispensado, e não tem autuação.\n[ALUNO]: E se o sistema estiver fora do ar?\n[PROF]: Aí vale a regra do porte obrigatório. Conduzir sem documento de porte obrigatório é infração leve do artigo duzentos e trinta e dois, com retenção do veículo até apresentar o documento.\n[ALUNO]: Agora a pegadinha da venda. Quem tem que avisar o DETRAN?\n[PROF]: O comprador tem trinta dias para transferir. Se ele não fizer isso, o vendedor tem mais sessenta dias para comunicar a venda. Se o vendedor não comunicar, responde solidariamente pelas penalidades até a data da comunicação. Hoje dá para fazer isso por documento eletrônico.\n[ALUNO]: Fechando: licenciamento anual, débitos quitados, porte dispensado com sistema e sessenta dias para o vendedor.\n[PROF]: Perfeito! E lembre que veículo de aluguel precisa de autorização do poder concedente para o emplacamento comercial. Revise os prazos com calma e até o próximo episódio!",
-      "diagrams": [
-        {
-          "title": "Venda do veículo (arts. 123 e 134)",
-          "nodes": [
-            "Venda do veículo",
-            "Comprador transfere em até 30 dias",
-            "Sem transferência: vendedor comunica a venda em até 60 dias",
-            "Sem comunicação: vendedor responde solidariamente até comunicar"
-          ]
-        },
-        {
-          "title": "Documento do veículo na abordagem (art. 133)",
-          "nodes": [
-            "Condutor sem o CLA",
-            "Agente consegue consultar o sistema?",
-            "Sim: porte dispensado, sem infração",
-            "Não: art. 232, leve, multa e retenção até apresentar o documento"
-          ]
-        }
-      ],
-      "mindmaps": [
-        {
-          "title": "Licenciamento — Arts. 130 a 135",
-          "article_ids": [
-            "130",
-            "131",
-            "132",
-            "133",
-            "134"
-          ],
-          "central_node": {
-            "label": "Licenciamento Anual",
-            "icon_name": "file-check",
-            "subtitle": "Autorização anual para circular, com débitos quitados, inspeções e recall em dia"
-          },
-          "branches": [
+            },
             {
-              "color": "navy",
-              "icon": "clock",
-              "title": "Regra geral",
-              "mnemonic_hook": "Todo ano, no Estado do registro",
+              "color": "gold",
+              "icon": "scale",
+              "title": "Transbordo",
+              "mnemonic_hook": "Tira o excesso para seguir viagem, e a multa fica",
               "leaves": [
-                "Automotor, articulado, reboque e semirreboque",
-                "Primeiro licenciamento junto com o registro",
-                "Mudança de domicílio: vale o licenciamento de origem no exercício"
+                "Às expensas do proprietário",
+                "Sem condições: recolhimento ao depósito"
               ]
             },
             {
               "color": "crimson",
-              "icon": "scale",
-              "title": "Condições",
-              "mnemonic_hook": "D-I-R: Débitos quitados, Inspeções aprovadas e Recall atendido",
+              "icon": "alert-triangle",
+              "title": "Álcool",
+              "mnemonic_hook": "Qualquer concentração é infração; recusa é 165-A",
               "leaves": [
-                "Débitos independem de quem cometeu a infração",
-                "Recall não atendido em 1 ano trava o licenciamento",
-                "Contran pode prorrogar por falta de peças"
+                "Tolerância do aparelho definida pelo Contran",
+                "Prova por imagem, vídeo ou sinais de alteração",
+                "Condutor em sinistro ou fiscalização pode ser testado"
               ]
             },
             {
               "color": "emerald",
               "icon": "check",
-              "title": "Porte e veículo novo",
-              "mnemonic_hook": "Sistema no ar dispensa o papel; carro zero vai sem licença até o destino",
+              "title": "Casos especiais",
+              "mnemonic_hook": "Tacógrafo só com perito; abandonado pode ser removido",
               "leaves": [
-                "Porte do CLA obrigatório, dispensado com consulta ao sistema",
-                "Veículo novo sem licenciamento até o município de destino"
-              ]
-            },
-            {
-              "color": "gold",
-              "icon": "alert-triangle",
-              "title": "Comunicação de venda",
-              "mnemonic_hook": "30 para o comprador, mais 60 para o vendedor",
-              "leaves": [
-                "Vendedor comunica em 60 dias",
-                "Sem comunicação: responsabilidade solidária pelas penalidades",
-                "Comprovante pode ser documento eletrônico"
+                "Perito oficial retira o registro do tacógrafo",
+                "Veículo abandonado ou sinistrado removido sem infração"
               ]
             }
           ]
@@ -263,278 +319,151 @@
       "is_complete": true
     },
     {
-      "day_number": 13,
-      "roman_numeral": "XIII",
-      "title": "Da Condução de Escolares e da Condução de Moto-Frete",
-      "article_range": "Arts. 136 a 139-B",
-      "alerta_banca": "Dois capítulos curtos e **cheios de detalhe numérico**: a **faixa amarela de 40 cm** do escolar (a da autoescola tem **20 cm**), a **inspeção semestral**, o condutor **maior de 21 anos** e **categoria D**, e os equipamentos do **moto-frete** (mata-cachorro e antena corta-pipas).\n\n**Atenção:**\n- **Lei nº 14.071/2020:** o condutor de escolares **não pode ter mais de uma infração gravíssima nos últimos 12 meses** (art. 138, IV). O texto antigo falava em infração grave ou gravíssima ou reincidência em média.\n- O **art. 138, III** está **vetado**.\n- O **Capítulo XIII-A** (moto-frete) foi acrescido pela **Lei nº 12.009/2009**.",
-      "base_legal_destacada": "**Art. 136.** Veículos de **condução coletiva de escolares** só circulam com **autorização do órgão executivo de trânsito do Estado ou do DF**, exigindo-se:\n- **I** registro como veículo de **passageiros**;\n- **II** **inspeção semestral** dos equipamentos obrigatórios e de segurança;\n- **III** **faixa horizontal amarela de 40 cm**, à meia altura, nas laterais e na traseira, com o dístico **ESCOLAR em preto** (cores invertidas se a carroceria for amarela);\n- **IV** **registrador instantâneo inalterável de velocidade e tempo**;\n- **V** lanternas de luz **branca, fosca ou amarela** em cima na frente e **vermelha** em cima atrás;\n- **VI** **cintos de segurança em número igual à lotação**;\n- **VII** outros requisitos do **CONTRAN**.\n\n**Art. 137.** A autorização fica **afixada na parte interna**, em local visível, com a **lotação permitida**, vedada a condução de escolares acima da capacidade do fabricante.\n\n**Art. 138.** O condutor de escolares deve: **I** ter **mais de 21 anos**; **II** ser habilitado na **categoria D**; **III** **(VETADO)**; **IV** **não ter cometido mais de uma infração gravíssima nos últimos 12 meses**; **V** ser aprovado em **curso especializado** (CONTRAN).\n\n**Art. 139.** O capítulo **não exclui a competência municipal** de fazer exigências próprias para o transporte de escolares.\n\n**Art. 139-A.** **Motocicletas e motonetas** de transporte remunerado de mercadorias (**moto-frete**) só circulam com **autorização do órgão executivo de trânsito do Estado ou do DF**, exigindo-se: **I** registro na categoria **aluguel**; **II** **protetor de motor mata-cachorro** fixado no chassi; **III** **aparador de linha antena corta-pipas**; **IV** **inspeção semestral**.\n- **§ 2º** É **proibido** transportar **combustíveis, inflamáveis, tóxicos e galões**, **exceto gás de cozinha e galões de água mineral**, com o auxílio de **side-car**.\n\n**Art. 139-B.** O capítulo **não exclui a competência municipal ou estadual** para regulamentar o moto-frete.",
-      "explicacao_esquematizada": "### 1. Escolar x moto-frete: requisitos do veículo\n\n| Requisito | Escolar (art. 136) | Moto-frete (art. 139-A) |\n|---|---|---|\n| Autorização | Órgão executivo do **Estado ou DF** | Órgão executivo do **Estado ou DF** |\n| Registro | Veículo de **passageiros** | Categoria **aluguel** |\n| Inspeção | **Semestral** | **Semestral** |\n| Equipamento típico | Tacógrafo, cintos para toda a lotação, lanternas especiais | **Mata-cachorro** e **antena corta-pipas** |\n| Identificação | Faixa **amarela de 40 cm** com **ESCOLAR** em preto | Conforme regulamentação do Contran |\n| Competência complementar | **Municipal** (art. 139) | **Municipal ou estadual** (art. 139-B) |\n\n### 2. Condutor de escolares (arts. 138 e 145)\n\n| Requisito | Regra |\n|---|---|\n| Idade | **Mais de 21 anos** |\n| Categoria | **D** |\n| Histórico | No máximo **uma infração gravíssima** nos últimos **12 meses** (Lei nº 14.071/2020) |\n| Formação | **Curso especializado** (CONTRAN) |\n| Inciso III | **Vetado** |\n| Certidão criminal | Negativa para **homicídio, roubo, estupro e corrupção de menores**, renovável a cada **5 anos** (art. 329) |\n\n### 3. Comparação que a banca adora\n\n| Faixa | Largura | Inscrição |\n|---|---|---|\n| Escolar (art. 136, III) | **40 cm**, amarela | ESCOLAR em preto |\n| Autoescola (art. 154) | **20 cm**, amarela | AUTO-ESCOLA em preto |\n| Veículo eventual de aprendizagem (art. 154, § 1º) | **20 cm**, branca removível | AUTO-ESCOLA em preto |\n\n### 4. Lotação (art. 137)\nA autorização fica **dentro do veículo**, visível, com a **lotação permitida**. Transportar escolares acima da capacidade do fabricante é **vedado**.\n\n### 5. Carga proibida no moto-frete (art. 139-A, § 2º)\n- **Proibido:** combustíveis, produtos inflamáveis ou tóxicos e galões.\n- **Exceção:** **gás de cozinha** e **galões de água mineral**, **com side-car**, nos termos do Contran.\n- Transporte de carga incompatível ou em desacordo com o § 2º: infração do **art. 244, VIII**. Moto-frete em desacordo com o art. 139-A: **art. 244, IX** (grave).",
-      "cena_operacional": "Em operação na **BR-230**, perto de uma escola, a PRF aborda uma van escolar com **18 crianças**, mas a autorização afixada indica lotação de **15**. O condutor tem **22 anos**, CNH categoria **D** e **duas infrações gravíssimas** no último ano. Minutos depois, passa uma motocicleta de entregas levando um **galão de gasolina** amarrado na garupa.\n\n**Desfecho técnico:**\n1. **Van:** a lotação acima da autorizada viola o **art. 137**, e o condutor não cumpre o **art. 138, IV** (mais de uma gravíssima em 12 meses). A equipe autua conforme os tipos infracionais do Capítulo XV, aplica a **retenção** até que se apresente condutor que cumpra os requisitos e providencia o transporte seguro das crianças.\n2. **Motocicleta:** transportar combustível no moto-frete é **proibido** (art. 139-A, § 2º); a exceção vale só para gás de cozinha e água mineral com side-car. A conduta se enquadra no **art. 244, VIII**.",
+      "day_number": 18,
+      "roman_numeral": "XVIII",
+      "title": "Do Processo Administrativo",
+      "article_range": "Arts. 280 a 290-A",
+      "alerta_banca": "Capítulo de **prazos**, e o Cebraspe troca todos eles: **30 dias** para expedir a **notificação da autuação** (senão o auto é arquivado), **defesa prévia** com prazo **não inferior a 30 dias**, **180 ou 360 dias** para notificar a **penalidade**, **recurso à JARI** com **efeito suspensivo** e **24 meses** para julgar cada recurso.\n\n**Alterações que derrubam provas antigas:**\n- **Lei nº 14.071/2020:** prazo mínimo de **30 dias** para a defesa prévia (art. 281-A); 2ª instância da União julgada por **colegiado especial** (o CONTRAN deixou de julgar recursos).\n- **Lei nº 14.229/2021:** **decadência** se a penalidade não for notificada em **180 dias** (ou **360** com defesa prévia); **prescrição** se o recurso não for julgado em **24 meses** (art. 289-A); **prazos processuais não se suspendem** (art. 290-A).\n- **Lei nº 14.599/2023:** **desconto de 40%** (paga 60%) para quem adere à notificação eletrônica e abre mão de defesa e recurso; **não há infração** de circulação, parada ou estacionamento para veículos de **polícia, socorro, fiscalização e ambulâncias**, mesmo **descaracterizados** (art. 280, § 6º).",
+      "base_legal_destacada": "**Art. 280.** O **auto de infração** traz a tipificação, local, data e hora, placa e identificação do veículo, prontuário do condutor (sempre que possível), identificação do órgão e do agente ou equipamento e a **assinatura do infrator**, que **vale como notificação da autuação**. A infração é comprovada por **declaração do agente**, aparelho eletrônico, equipamento audiovisual ou outro meio regulamentado. O § 1º e o § 5º são **vetados**.\n- **§ 6º** **Não há infração** de **circulação, parada ou estacionamento** para veículos de **socorro de incêndio e salvamento, polícia, fiscalização e operação de trânsito e ambulâncias**, ainda que **não identificados ostensivamente**.\n\n**Art. 281.** A autoridade julga a **consistência** do auto. O auto é **arquivado** se **inconsistente ou irregular** ou se a **notificação da autuação** não for expedida em **30 dias**.\n\n**Art. 281-A.** Prazo da **defesa prévia**: **não inferior a 30 dias** da expedição da notificação.\n\n**Art. 282.** Indeferida ou não apresentada a defesa prévia, aplica-se a penalidade e expede-se a **notificação da penalidade**. Notificação devolvida por **endereço desatualizado ou recusa** é **válida**. Prazo para recurso: **não inferior a 30 dias**. **§ 6º** A notificação da penalidade deve ser expedida em **180 dias**, ou **360 dias** se houver defesa prévia; descumprido o prazo, há **decadência** (§ 7º).\n\n**Art. 284.** Pagamento até o vencimento por **80%** do valor. Quem adere ao **sistema de notificação eletrônica** e **renuncia à defesa e ao recurso** paga **60%**. Não há cobrança moratória nem **restrição ao licenciamento** enquanto não termina a instância administrativa.\n\n**Art. 285.** **Recurso** contra a penalidade, interposto perante a autoridade que a impôs, com **efeito suspensivo**; a autoridade o remete à **JARI** em **10 dias**; julgamento em **24 meses**. Recurso **intempestivo** ou por **parte ilegítima** não tem efeito suspensivo e é **arquivado**.\n\n**Arts. 288 e 289.** Da decisão da JARI cabe recurso em **30 dias**. Julgam a 2ª instância: penalidade de órgão da **União**, um **colegiado especial** (Coordenador-Geral da JARI, presidente da junta que julgou e mais um presidente de junta); de órgão **estadual ou municipal**, o **CETRAN**; do **DF**, o **CONTRANDIFE**. Prazo de **24 meses**.\n\n**Art. 289-A.** Recurso não julgado nos prazos: **prescrição da pretensão punitiva**. **Art. 290-A:** prazos processuais **não se suspendem**, salvo força maior.",
+      "explicacao_esquematizada": "### 1. Linha do tempo do processo\n\n| Etapa | Prazo | Consequência do descumprimento |\n|---|---|---|\n| Expedição da notificação da autuação | **30 dias** da infração | Auto **arquivado** (art. 281, § 1º, II) |\n| Defesa prévia | **Não inferior a 30 dias** da expedição | Sem defesa, aplica-se a penalidade |\n| Notificação da penalidade | **180 dias** ou **360 dias** com defesa prévia | **Decadência** (art. 282, § 7º) |\n| Recurso à JARI | **Não inferior a 30 dias** da notificação | Intempestivo é **arquivado** |\n| Remessa à JARI | **10 dias** da interposição | — |\n| Julgamento na JARI | **24 meses** | **Prescrição** (art. 289-A) |\n| Recurso de 2ª instância | **30 dias** da decisão da JARI | — |\n| Julgamento em 2ª instância | **24 meses** | **Prescrição** |\n\nNa suspensão e na cassação, o prazo da notificação da autuação conta da **instauração do processo** dessas penalidades (art. 281, § 2º). Nas autuações **não feitas em flagrante**, o prazo de 180 dias conta do **conhecimento da infração** pelo órgão (art. 282, § 6º-A).\n\n### 2. Notificação da autuação × notificação da penalidade\n\n| | Notificação da autuação | Notificação da penalidade |\n|---|---|---|\n| Momento | Logo após a infração | Após julgar a consistência e a defesa prévia |\n| Abre prazo para | **Defesa prévia** e indicação do condutor | **Recurso** à JARI e pagamento |\n| Pode ser dispensada? | A **assinatura do infrator** no auto vale como notificação | Não |\n\n### 3. Quem julga\n\n| Instância | Órgão |\n|---|---|\n| Defesa prévia | **Autoridade de trânsito** que lavrou o auto |\n| 1ª instância (recurso) | **JARI** |\n| 2ª instância, penalidade da União (PRF, DNIT) | **Colegiado especial** da JARI |\n| 2ª instância, penalidade estadual ou municipal | **CETRAN** |\n| 2ª instância, penalidade do DF | **CONTRANDIFE** |\n\nRecorre da decisão da JARI o **infrator**, se o recurso for negado, ou a **autoridade que impôs a penalidade**, se for provido (art. 288, § 1º).\n\n### 4. Pagamento e descontos (art. 284)\n\n| Situação | Paga |\n|---|---|\n| Até o vencimento | **80%** do valor |\n| Adesão ao sistema eletrônico, renúncia à defesa e ao recurso, antes da notificação da autuação | **60%** do valor, em qualquer fase até o vencimento |\n| Após encerrada a instância administrativa | Valor integral com **juros Selic** e 1% no mês do pagamento |\n\nPagar a multa **não implica renúncia** ao questionamento administrativo, salvo a opção do desconto de 40%. Enquanto não termina a instância administrativa, **não há restrição** ao licenciamento ou à transferência (§ 3º).\n\n### 5. Efeito suspensivo\n- O recurso **tempestivo** tem **efeito suspensivo** (art. 285).\n- Não tem efeito suspensivo o recurso **intempestivo** ou de **parte ilegítima**.\n- O recurso contra multa pode ser feito **sem recolher o valor** (art. 286); se pagou e venceu, recebe a devolução **corrigida**.\n\n### 6. Outras regras\n- **Notificação eletrônica:** considera-se notificado **30 dias** após a inclusão no sistema (art. 282-A, § 2º).\n- **Infração em outro estado:** o recurso pode ser apresentado no órgão do **domicílio do infrator** (art. 287).\n- **Defesa e recurso:** não se exigem documentos emitidos pelo próprio órgão autuador (art. 285, § 4º).\n- **Encerramento da instância (art. 290):** julgamento do recurso de 2ª instância, **não interposição** de recurso no prazo ou **pagamento com reconhecimento** da infração. Esgotados os recursos, a penalidade vai ao **RENACH**.\n- **Vetados ou revogados:** art. 280, §§ 1º e 5º; **art. 283**; art. 282, § 8º; art. 285, § 3º (revogado); art. 288, § 2º (revogado); alíneas do art. 289, I (revogadas).",
+      "cena_operacional": "Um policial rodoviário federal flagra, na **BR-020**, um automóvel ultrapassando em **faixa contínua**. O condutor se recusa a **assinar o auto**. Na mesma semana, uma viatura **descaracterizada** da PRF estaciona em local proibido durante uma ação policial, e um morador fotografa a cena e pede a autuação.\n\n**Desfecho técnico:**\n1. **Auto sem assinatura:** a recusa não invalida o auto. Como a assinatura não ocorreu, o órgão deve **expedir a notificação da autuação em até 30 dias** (art. 281, § 1º, II), abrindo prazo de **pelo menos 30 dias** para defesa prévia. Depois vem a **notificação da penalidade**, em até **180 dias** (ou **360** se houver defesa), e o **recurso à JARI**, com **efeito suspensivo**. Como a PRF é órgão da **União**, a 2ª instância é o **colegiado especial** da JARI, não o CETRAN.\n2. **Viatura descaracterizada:** **não há infração** de estacionamento para veículo de **polícia**, ainda que **não identificado ostensivamente** (art. 280, § 6º, Lei nº 14.599/2023).",
       "radar_pegadinhas": [
-        "**Largura da faixa:** a banca troca 40 por 20 cm. Escolar: **40 cm**; autoescola: **20 cm** (arts. 136, III, e 154).",
-        "**Histórico do condutor:** questões antigas falam em \"infração grave ou gravíssima ou reincidência em média\". Hoje é **não ter mais de uma gravíssima nos últimos 12 meses** (art. 138, IV, Lei nº 14.071/2020).",
-        "**Idade:** a banca diz \"21 anos completos\" ou \"18 anos\". O texto exige **idade superior a 21 anos** (art. 138, I).",
-        "**Gás de cozinha no moto-frete:** a banca diz que é totalmente proibido. ERRADO: é permitido gás de cozinha e água mineral **com side-car** (art. 139-A, § 2º).",
-        "**Inspeção:** a banca diz que é anual. ERRADO: é **semestral** para escolar e para moto-frete (arts. 136, II, e 139-A, IV)."
+        "**Notificação da autuação:** a banca diz que o prazo é de 60 dias. ERRADO: são **30 dias**; descumprido, o auto é **arquivado** (art. 281, § 1º, II).",
+        "**2ª instância da PRF:** a banca diz que o recurso vai ao CETRAN ou ao CONTRAN. ERRADO: penalidade de órgão da **União** vai ao **colegiado especial** da JARI (art. 289, I). O CONTRAN deixou de julgar recursos.",
+        "**Efeito suspensivo:** a banca diz que o recurso à JARI não tem efeito suspensivo. ERRADO: o recurso **tempestivo tem efeito suspensivo** (art. 285); só o intempestivo ou de parte ilegítima não tem.",
+        "**Desconto:** a banca diz que o desconto máximo é de 20%. ERRADO: quem adere ao sistema eletrônico e renuncia à defesa e ao recurso paga **60%** (art. 284, § 1º).",
+        "**Prazos:** a banca diz que os prazos processuais se suspendem nas férias. ERRADO: **não se suspendem**, salvo força maior comprovada (art. 290-A)."
       ],
       "sintese_relampago": [
-        "Escolar circula com autorização do DETRAN, inspeção semestral, faixa amarela de 40 cm, tacógrafo e cintos para toda a lotação.",
-        "Condutor de escolar: mais de 21 anos, categoria D, curso especializado e no máximo uma gravíssima em 12 meses.",
-        "Moto-frete: categoria aluguel, mata-cachorro, antena corta-pipas e inspeção semestral, com autorização do DETRAN.",
-        "No moto-frete é proibido levar combustível ou inflamável, salvo gás de cozinha e água mineral com side-car."
+        "Auto de infração com notificação da autuação em 30 dias, senão é arquivado; a assinatura do infrator vale como notificação.",
+        "Defesa prévia em prazo não inferior a 30 dias; notificação da penalidade em 180 dias, ou 360 com defesa, sob pena de decadência.",
+        "Recurso à JARI com efeito suspensivo; 2ª instância no colegiado especial (União), CETRAN (Estados e municípios) ou CONTRANDIFE (DF).",
+        "Cada recurso é julgado em 24 meses, sob pena de prescrição; pagamento por 80%, ou 60% com notificação eletrônica e renúncia."
       ],
-      "roteiro_audio": "[PROF]: Fala, futuro PRF! Hoje o episódio junta dois capítulos curtos: o Treze, Da Condução de Escolares, e o Treze A, Da Condução de Moto-Frete, do artigo cento e trinta e seis ao cento e trinta e nove B.\n[ALUNO]: Professor, van escolar tem muito detalhe. O que mais cai?\n[PROF]: Os números. O veículo escolar só circula com autorização do órgão executivo de trânsito do Estado. Precisa de registro como veículo de passageiros, inspeção semestral, tacógrafo, cinto para toda a lotação e a faixa amarela de quarenta centímetros com a palavra ESCOLAR em preto.\n[ALUNO]: Quarenta? Eu achava que era vinte.\n[PROF]: Vinte centímetros é a faixa da autoescola, no artigo cento e cinquenta e quatro. Essa troca é pegadinha clássica. E se a carroceria já for amarela, as cores se invertem.\n[ALUNO]: E o motorista da van, quais são os requisitos?\n[PROF]: Idade superior a vinte e um anos, categoria D, curso especializado e não ter cometido mais de uma infração gravíssima nos últimos doze meses. Essa última regra veio com a Lei catorze mil e setenta e um. Questão antiga fala em infração grave ou reincidência em média, e está desatualizada. O inciso três foi vetado.\n[ALUNO]: E onde fica a autorização da van?\n[PROF]: Afixada na parte interna, em local visível, com a lotação permitida. É vedado levar mais alunos do que a capacidade do fabricante.\n[ALUNO]: Agora o moto-frete. O que a moto precisa ter?\n[PROF]: Também precisa de autorização do órgão do Estado. Registro na categoria aluguel, protetor de motor mata-cachorro, antena corta-pipas e inspeção semestral.\n[ALUNO]: E pode levar botijão de gás na moto?\n[PROF]: Pode, com side-car. A regra proíbe combustível, inflamável, produto tóxico e galões, mas abre exceção para gás de cozinha e galão de água mineral, desde que com side-car.\n[ALUNO]: Me dá uma cena na BR, professor.\n[PROF]: A PRF aborda uma van com dezoito crianças, mas a autorização diz quinze lugares. O motorista tem duas gravíssimas no último ano. São duas irregularidades: lotação acima do permitido e condutor fora do requisito. A equipe autua, retém o veículo e garante o transporte seguro das crianças.\n[ALUNO]: E se passar um motoboy com galão de gasolina na garupa?\n[PROF]: Transporte proibido pelo parágrafo segundo do artigo cento e trinta e nove A, com autuação no artigo duzentos e quarenta e quatro. E lembre: os dois capítulos não excluem as regras municipais, e o condutor de escolar ainda apresenta certidão criminal negativa renovada a cada cinco anos. Revise os números e até o próximo episódio!",
+      "roteiro_audio": "[PROF]: Fala, futuro PRF! Hoje o episódio é sobre o Capítulo Dezoito do CTB, Do Processo Administrativo, do artigo duzentos e oitenta ao duzentos e noventa A. É o capítulo dos prazos.\n[ALUNO]: Professor, começa pelo auto de infração. O que precisa constar nele?\n[PROF]: Tipificação, local, data e hora, placa e identificação do veículo, prontuário do condutor sempre que possível, identificação do agente ou do equipamento e a assinatura do infrator. Essa assinatura já vale como notificação da autuação.\n[ALUNO]: E se o motorista se recusar a assinar?\n[PROF]: O auto continua válido. Aí o órgão precisa expedir a notificação da autuação em até trinta dias. Se não expedir, o auto é arquivado. A banca troca por sessenta dias.\n[ALUNO]: E depois da notificação da autuação?\n[PROF]: Abre a defesa prévia, com prazo não inferior a trinta dias. Se a defesa for negada ou não vier, a autoridade aplica a penalidade e expede a notificação da penalidade. Isso tem que acontecer em cento e oitenta dias, ou trezentos e sessenta se houve defesa prévia. Passou disso, há decadência.\n[ALUNO]: E o recurso, para onde vai?\n[PROF]: Primeiro para a JARI, com efeito suspensivo. A autoridade tem dez dias para remeter, e a JARI tem vinte e quatro meses para julgar. Se não julgar, prescreve.\n[ALUNO]: E a segunda instância?\n[PROF]: Depende de quem aplicou a multa. Se foi órgão da União, como a PRF, julga um colegiado especial da própria JARI. Se foi órgão estadual ou municipal, o CETRAN. No Distrito Federal, o CONTRANDIFE. O CONTRAN não julga mais recurso.\n[ALUNO]: Me dá uma cena na BR, professor.\n[PROF]: Uma viatura descaracterizada da PRF estaciona em local proibido durante uma operação, e um morador quer que ela seja multada. Pela Lei catorze mil quinhentos e noventa e nove, não há infração de circulação, parada ou estacionamento para veículo de polícia, mesmo sem identificação ostensiva.\n[ALUNO]: E o desconto para pagar a multa?\n[PROF]: Até o vencimento, paga oitenta por cento. Quem adere à notificação eletrônica e abre mão de defesa e recurso paga sessenta por cento. E enquanto o processo não termina, não pode haver restrição ao licenciamento.\n[ALUNO]: Resumindo: trinta dias para notificar a autuação, cento e oitenta ou trezentos e sessenta para a penalidade e vinte e quatro meses para julgar.\n[PROF]: Perfeito! E lembre que os prazos processuais não se suspendem, salvo força maior comprovada, e que pagar a multa não impede o recurso. Revise a linha do tempo e até o próximo episódio!",
       "diagrams": [
         {
-          "title": "Van escolar apta a circular (arts. 136 a 138)",
+          "title": "Linha do tempo do processo administrativo",
           "nodes": [
-            "Autorização do órgão executivo de trânsito do Estado ou do DF",
-            "Registro como passageiros e inspeção semestral",
-            "Faixa amarela de 40 cm, tacógrafo, lanternas e cintos para toda a lotação",
-            "Condutor com mais de 21 anos, categoria D e curso especializado",
-            "No máximo uma gravíssima nos últimos 12 meses"
+            "Auto de infração lavrado pelo agente",
+            "Notificação da autuação em até 30 dias",
+            "Defesa prévia em prazo não inferior a 30 dias",
+            "Notificação da penalidade em 180 dias, ou 360 com defesa",
+            "Recurso à JARI com efeito suspensivo, julgado em 24 meses",
+            "Recurso de 2ª instância em 30 dias, julgado em 24 meses"
           ]
         },
         {
-          "title": "Moto-frete regular (art. 139-A)",
+          "title": "Quem julga a 2ª instância (art. 289)",
           "nodes": [
-            "Autorização do órgão executivo de trânsito do Estado ou do DF",
-            "Registro na categoria aluguel",
-            "Mata-cachorro e antena corta-pipas",
-            "Inspeção semestral",
-            "Sem combustível ou inflamável, salvo gás de cozinha e água com side-car"
+            "Decisão da JARI",
+            "Penalidade de órgão da União: colegiado especial da JARI",
+            "Penalidade de órgão estadual ou municipal: CETRAN",
+            "Penalidade de órgão do DF: CONTRANDIFE"
           ]
         }
       ],
       "mindmaps": [
         {
-          "title": "Escolares e Moto-Frete — Arts. 136 a 139-A",
+          "title": "Autuação e Notificações — Arts. 280 a 282",
           "article_ids": [
-            "136",
-            "137",
-            "138",
-            "139-A"
+            "280",
+            "281",
+            "281-A",
+            "282"
           ],
           "central_node": {
-            "label": "Transporte de escolares e moto-frete",
-            "icon_name": "shield",
-            "subtitle": "Autorização estadual, inspeção semestral e requisitos próprios para o veículo e o condutor"
+            "label": "Autuação e notificações",
+            "icon_name": "file-check",
+            "subtitle": "Do auto de infração à notificação da penalidade, com os prazos de arquivamento e decadência"
           },
           "branches": [
             {
-              "color": "gold",
-              "icon": "car",
-              "title": "Veículo escolar",
-              "mnemonic_hook": "Faixa 40, ESCOLAR em preto, tacógrafo e cinto para todos",
+              "color": "navy",
+              "icon": "file-check",
+              "title": "Auto de infração",
+              "mnemonic_hook": "Assinou, está notificado da autuação",
               "leaves": [
-                "Registro como veículo de passageiros",
-                "Inspeção semestral",
-                "Lanternas brancas ou amarelas na frente e vermelhas atrás",
-                "Autorização afixada com a lotação"
+                "Prova por declaração do agente, aparelho ou vídeo",
+                "Veículo de polícia, socorro e ambulância: sem infração de circulação e estacionamento"
+              ]
+            },
+            {
+              "color": "crimson",
+              "icon": "clock",
+              "title": "Notificação da autuação",
+              "mnemonic_hook": "30 para notificar, 30 para defender",
+              "leaves": [
+                "Expedição em 30 dias, senão o auto é arquivado",
+                "Defesa prévia em prazo não inferior a 30 dias"
+              ]
+            },
+            {
+              "color": "gold",
+              "icon": "scale",
+              "title": "Notificação da penalidade",
+              "mnemonic_hook": "180 sem defesa, 360 com defesa, senão decai",
+              "leaves": [
+                "Endereço desatualizado ou recusa: notificação válida",
+                "Prazo de recurso não inferior a 30 dias"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Recursos e Pagamento — Arts. 284 a 290-A",
+          "article_ids": [
+            "284",
+            "285",
+            "288",
+            "289",
+            "289-A"
+          ],
+          "central_node": {
+            "label": "Recursos, julgamento e pagamento",
+            "icon_name": "scale",
+            "subtitle": "JARI, segunda instância, efeito suspensivo, descontos e prescrição"
+          },
+          "branches": [
+            {
+              "color": "emerald",
+              "icon": "check",
+              "title": "Pagamento",
+              "mnemonic_hook": "80 no vencimento, 60 com sistema eletrônico e renúncia",
+              "leaves": [
+                "Pagar não renuncia ao recurso, salvo o desconto de 40%",
+                "Sem restrição ao licenciamento durante o processo"
               ]
             },
             {
               "color": "navy",
               "icon": "shield",
-              "title": "Condutor de escolares",
-              "mnemonic_hook": "21-D-1: mais de 21 anos, categoria D, no máximo 1 gravíssima",
+              "title": "Recurso à JARI",
+              "mnemonic_hook": "Tempestivo suspende; intempestivo arquiva",
               "leaves": [
-                "Curso especializado",
-                "Inciso III vetado",
-                "Certidão criminal negativa renovada a cada 5 anos (art. 329)"
-              ]
-            },
-            {
-              "color": "crimson",
-              "icon": "alert-triangle",
-              "title": "Moto-frete",
-              "mnemonic_hook": "A-M-A-S: Aluguel, Mata-cachorro, Antena e Semestral",
-              "leaves": [
-                "Autorização do órgão executivo do Estado ou DF",
-                "Proibido combustível, inflamável, tóxico e galões",
-                "Exceção: gás de cozinha e água mineral com side-car"
-              ]
-            },
-            {
-              "color": "emerald",
-              "icon": "check",
-              "title": "Pegadinhas",
-              "mnemonic_hook": "Escolar 40, autoescola 20",
-              "leaves": [
-                "Faixa da autoescola tem 20 cm",
-                "Inspeção é semestral, não anual",
-                "Município e Estado podem fazer exigências próprias"
-              ]
-            }
-          ]
-        }
-      ],
-      "is_complete": true
-    },
-    {
-      "day_number": 14,
-      "roman_numeral": "XIV",
-      "title": "Da Habilitação",
-      "article_range": "Arts. 140 a 160",
-      "alerta_banca": "Capítulo **campeão de questões**: **requisitos** para habilitar, **categorias A a E**, **Permissão para Dirigir** (1 ano), **validade do exame médico** (10, 5 e 3 anos), **exame toxicológico** e requisitos para **D e E**.\n\n**Alterações que derrubam provas antigas:**\n- **Lei nº 14.071/2020:** validade do exame de aptidão física e mental em **10 anos** (menos de 50), **5 anos** (50 a 69) e **3 anos** (70 ou mais); toxicológico a cada **2 anos e 6 meses** para C, D e E com menos de 70 anos; **art. 151 revogado**.\n- **Lei nº 14.440/2022:** nova redação das categorias C e D e do requisito para a **categoria C** (1 ano na B e no máximo uma gravíssima em 12 meses).\n- **Lei nº 14.599/2023:** toxicológico positivo no exame periódico gera **suspensão de 3 meses**.\n- **Lei nº 15.153/2025:** toxicológico também para a **primeira habilitação nas categorias A e B** (veto derrubado, publicado em 10/12/2025).\n- **Lei nº 15.428/2026 (conversão da MP nº 1.327/2025):** CNH **física ou digital**, com **fé pública** e valor de **documento de identidade**.\n- **Lei nº 15.503/2026:** categoria **B** pode conduzir veículo **elétrico ou híbrido predominantemente elétrico** de até **4.250 kg** de PBT.",
-      "base_legal_destacada": "**Art. 140.** Requisitos para habilitar-se: **I** ser **penalmente imputável**; **II** **saber ler e escrever**; **III** possuir **Carteira de Identidade** ou equivalente. Dados cadastrados no **RENACH**.\n\n**Art. 143.** Categorias:\n- **A:** veículo motorizado de **duas ou três rodas**, com ou sem carro lateral;\n- **B:** veículo não abrangido pela A, com PBT até **3.500 kg** e lotação até **8 lugares**, excluído o motorista;\n- **C:** veículos da B e **transporte de carga** com PBT acima de **3.500 kg**;\n- **D:** veículos da B e C e **transporte de passageiros** com mais de **8 lugares**;\n- **E:** combinação de veículos cuja unidade acoplada tenha **6.000 kg ou mais** de PBT ou lotação acima de **8 lugares**.\n- **§ 1º** Para a **C:** habilitado há **1 ano na B** e **no máximo uma gravíssima** nos últimos 12 meses.\n- **§ 2º-A** A **B** conduz veículo **elétrico ou híbrido** predominantemente elétrico de até **4.250 kg** (Lei nº 15.503/2026).\n\n**Art. 145.** Para **D e E** ou para conduzir **transporte coletivo, escolares, emergência ou produto perigoso**: **maior de 21 anos**; para a **D**, **2 anos na B** ou **1 ano na C**; para a **E**, **1 ano na C**; **no máximo uma gravíssima** nos últimos 12 meses; **curso especializado** e de **prática veicular em situação de risco**.\n\n**Art. 147, § 2º.** O exame de **aptidão física e mental** é renovado a cada **10 anos** (menos de 50), **5 anos** (50 a 69) e **3 anos** (70 ou mais).\n\n**Art. 148.** Aprovado, o candidato recebe a **Permissão para Dirigir**, válida por **1 ano**. A **CNH** é conferida ao fim desse ano se o condutor **não cometer infração grave ou gravíssima** nem for **reincidente em média**; do contrário, **reinicia todo o processo**.\n\n**Art. 148-A.** Condutores das categorias **C, D e E** comprovam **toxicológico negativo** para obter e renovar a CNH, com **janela mínima de 90 dias**, e, se tiverem **menos de 70 anos**, repetem o exame a cada **2 anos e 6 meses**. Positivo no periódico: **suspensão de 3 meses**. O § 10 estende a exigência à **primeira habilitação** nas categorias **A e B**.\n\n**Art. 159.** A CNH pode ser **física ou digital**, tem **fé pública** e **equivale a documento de identidade**. O **porte** é obrigatório, mas **dispensado** se houver consulta ao sistema (§ 1º-A); vale **só no original** (§ 5º); a validade segue a do **exame médico** (§ 10).\n\n**Art. 160.** Condenado por **delito de trânsito** faz **novos exames** para voltar a dirigir, **mesmo com prescrição**. Envolvido em **sinistro grave** pode ser submetido a exames, a juízo da autoridade estadual.",
-      "explicacao_esquematizada": "### 1. Requisitos e processo (arts. 140 a 142)\n- Requisitos: **imputável**, **alfabetizado** e com **identidade**. Exames no DETRAN do domicílio ou na sede estadual.\n- O **Contran** regulamenta o processo de habilitação e a autorização para ciclomotores; **propulsão humana e tração animal** ficam com os **municípios** (art. 141). O **§ 2º do art. 141** é **vetado**.\n- Habilitação estrangeira: reconhecida conforme **convenções e acordos** e normas do CONTRAN (art. 142).\n\n### 2. Categorias (arts. 143 e 144)\n\n| Categoria | Conduz | Requisito extra |\n|---|---|---|\n| A | Duas ou três rodas | — |\n| B | Até 3.500 kg e até 8 lugares; motor-casa até 6.000 kg; elétrico até 4.250 kg | — |\n| C | Carga acima de 3.500 kg | 1 ano na B e no máximo 1 gravíssima em 12 meses |\n| D | Passageiros acima de 8 lugares | Mais de 21 anos; 2 anos na B ou 1 ano na C; curso especializado |\n| E | Combinação com unidade acoplada de 6.000 kg ou mais | Mais de 21 anos; 1 ano na C; curso especializado |\n\n- Trator e máquinas de construção e pavimentação: categorias **C, D ou E**; trator de roda e máquina **agrícola** também com **B** (art. 144).\n- **Ambulância:** além do art. 145, treinamento especializado e **reciclagem a cada 5 anos** (art. 145-A).\n\n### 3. Exames (art. 147)\nOrdem: **aptidão física e mental**, **escrito sobre legislação**, **primeiros socorros** e **direção veicular**. O inciso **II** é **vetado**. Avaliação psicológica: na **primeira habilitação** e, para quem exerce **atividade remunerada**, também nas renovações.\n\n| Idade do condutor | Renovação do exame médico |\n|---|---|\n| Menos de 50 anos | **10 anos** |\n| 50 a 69 anos | **5 anos** |\n| 70 anos ou mais | **3 anos** |\n\nOs prazos podem ser **reduzidos** pelo perito se houver indício de doença progressiva. Os §§ 6º e 7º do art. 147 foram **revogados** (Lei nº 15.428/2026), e os peritos passaram a ser **autorizados pelo órgão máximo executivo da União** (art. 148, § 6º).\n\n### 4. Exame toxicológico (art. 148-A)\n\n| Ponto | Regra |\n|---|---|\n| Quem | Categorias **C, D e E** na obtenção e renovação; desde a Lei nº 15.153/2025, também a **primeira habilitação A e B** |\n| Janela de detecção | Mínimo de **90 dias** |\n| Periódico | A cada **2 anos e 6 meses**, para menos de **70 anos** |\n| Positivo no periódico | **Suspensão por 3 meses**, liberada com novo exame negativo |\n| Contraprova e recurso | Garantidos, **sem efeito suspensivo** |\n| Aviso | **30 dias** antes do vencimento, pelo sistema de notificação eletrônica |\n| Infrações ligadas | Arts. **165-B**, **165-C** e **165-D** |\n\n### 5. Permissão para Dirigir (art. 148)\n- Validade de **1 ano**.\n- Vira CNH se o condutor **não cometer grave ou gravíssima** nem **reincidir em média**.\n- Sem isso, **reinicia todo o processo** de habilitação.\n\n### 6. Formação, aprendizagem e examinadores (arts. 150 a 158)\n- **Art. 150:** quem renova sem curso de direção defensiva e primeiros socorros deve fazê-lo; empresa com frota deve oferecer esses cursos.\n- **Art. 151:** **revogado** (Lei nº 14.071/2020). **Arts. 149 e 157:** **vetados**.\n- **Art. 152:** exame de direção perante comissão de **3 membros**, um deles com categoria igual ou superior; militares, policiais e bombeiros com curso de formação na corporação podem ser **dispensados** dos exames já feitos.\n- **Art. 153:** instrutores e examinadores sujeitos a **advertência, suspensão e cancelamento**.\n- **Art. 154:** veículo de autoescola com faixa **amarela de 20 cm** e AUTO-ESCOLA em preto; idade máxima do veículo: **8 anos (A)**, **12 anos (B)** e **20 anos (C, D e E)** (Lei nº 14.921/2024).\n- **Arts. 155, 156 e 158:** instrutor autorizado pelo DETRAN; credenciamento de autoescolas pelo CONTRAN; aprendizagem com instrutor e, no máximo, **mais um acompanhante**.\n\n### 7. CNH (art. 159)\n- **Física ou digital**, com **fé pública** e valor de **identidade** (Lei nº 15.428/2026).\n- **Porte obrigatório**, dispensado com consulta ao sistema; vale **só no original**.\n- **Um único registro** no RENACH por condutor; renovação só com **débitos do prontuário quitados**.\n- O DETRAN avisa o vencimento com **30 dias** de antecedência.\n\n### 8. Novos exames (art. 160)\nCondenado por **delito de trânsito**: novos exames, **mesmo com prescrição**. **Sinistro grave**: exames a juízo da autoridade estadual, com ampla defesa e possível **apreensão do documento** até a aprovação.",
-      "cena_operacional": "Em fiscalização na **BR-101**, a PRF aborda um caminhão **trucado** (carga acima de 3.500 kg). O condutor apresenta **CNH categoria B** e diz que \"vai tirar a C mês que vem\". Na mesma barreira, um motorista de ônibus categoria D, com **45 anos**, está com o **exame toxicológico periódico** vencido há **mais de 30 dias**.\n\n**Desfecho técnico:**\n1. **Caminhão:** conduzir com CNH de **categoria diferente** configura o **art. 162, III** (gravíssima, multa duas vezes), com **retenção do veículo** até a apresentação de condutor habilitado (medida administrativa).\n2. **Ônibus:** com o toxicológico periódico vencido há mais de 30 dias, quem **dirige** comete o **art. 165-B** (gravíssima, multa cinco vezes). A falta do exame também configura o **art. 165-D**, cuja penalidade é aplicada pelo **órgão de registro da CNH**.",
-      "radar_pegadinhas": [
-        "**Validade do exame médico:** a banca usa os prazos antigos (5 e 3 anos). Hoje: **10 anos** (menos de 50), **5 anos** (50 a 69) e **3 anos** (70 ou mais) (art. 147, § 2º).",
-        "**Permissão para Dirigir:** a banca diz que **qualquer** infração impede a CNH. ERRADO: impedem a **grave**, a **gravíssima** e a **reincidência em média**; uma única leve ou média não impede (art. 148, § 3º).",
-        "**Categoria D:** a banca exige 1 ano na B. ERRADO: são **2 anos na B** ou **1 ano na C**, além de **mais de 21 anos** (art. 145).",
-        "**Toxicológico periódico:** a banca diz que vale para todas as idades. ERRADO: o exame de 2 anos e 6 meses é para C, D e E com **menos de 70 anos** (art. 148-A, § 2º).",
-        "**CNH digital:** a banca diz que só a física tem valor de identidade. ERRADO: a CNH, **física ou digital**, tem **fé pública** e **equivale a documento de identidade** (art. 159, Lei nº 15.428/2026)."
-      ],
-      "sintese_relampago": [
-        "Habilitar exige ser imputável, alfabetizado e ter identidade; a Permissão vale 1 ano e só vira CNH sem grave, gravíssima ou reincidência em média.",
-        "Categorias: A duas ou três rodas; B até 3.500 kg e 8 lugares; C carga; D passageiros; E combinação com 6.000 kg ou mais.",
-        "Exame médico a cada 10, 5 ou 3 anos conforme a idade; toxicológico para C, D e E a cada 2 anos e 6 meses abaixo de 70 anos.",
-        "CNH física ou digital tem fé pública e vale como identidade; porte dispensado com consulta ao sistema."
-      ],
-      "roteiro_audio": "[PROF]: Fala, futuro PRF! Hoje o episódio é sobre o capítulo que mais cai: o Catorze do CTB, Da Habilitação, do artigo cento e quarenta ao cento e sessenta.\n[ALUNO]: Professor, começa pelos requisitos. O que precisa para tirar a carteira?\n[PROF]: Três coisas, no artigo cento e quarenta: ser penalmente imputável, saber ler e escrever e ter carteira de identidade. Aprovado nos exames, o candidato recebe a Permissão para Dirigir, que vale um ano.\n[ALUNO]: E quando a permissão vira CNH definitiva?\n[PROF]: Ao fim do ano, se o condutor não cometeu infração grave ou gravíssima nem foi reincidente em infração média. Se cometeu, recomeça todo o processo. A banca adora dizer que qualquer infração impede, e isso está errado.\n[ALUNO]: Agora as categorias, que sempre me confundem.\n[PROF]: A é duas ou três rodas. B vai até três mil e quinhentos quilos e oito lugares. C é carga acima disso. D é passageiro com mais de oito lugares. E é combinação com unidade acoplada de seis mil quilos ou mais. E uma novidade de dois mil e vinte e seis: a categoria B pode conduzir veículo elétrico de até quatro mil duzentos e cinquenta quilos.\n[ALUNO]: E para tirar a D, quanto tempo de carteira precisa?\n[PROF]: Mais de vinte e um anos, dois anos na B ou um ano na C, no máximo uma gravíssima nos últimos doze meses e curso especializado. Para a E, um ano na C.\n[ALUNO]: E a validade do exame médico?\n[PROF]: Dez anos para quem tem menos de cinquenta, cinco anos de cinquenta a sessenta e nove, e três anos a partir dos setenta. Prova antiga usa outros prazos, cuidado.\n[ALUNO]: E o exame toxicológico?\n[PROF]: Obrigatório para as categorias C, D e E, na obtenção e na renovação, com janela de noventa dias. Quem tem menos de setenta anos repete a cada dois anos e seis meses. Positivo no exame periódico gera suspensão de três meses. E a Lei quinze mil cento e cinquenta e três estendeu o exame para a primeira habilitação nas categorias A e B.\n[ALUNO]: Me dá uma cena na BR, professor.\n[PROF]: A PRF aborda um caminhão de carga pesada com motorista de categoria B. É o artigo cento e sessenta e dois, inciso três: gravíssima, multa duas vezes e retenção até chegar um condutor habilitado na categoria certa.\n[ALUNO]: E a CNH digital vale na abordagem?\n[PROF]: Vale. Hoje a CNH física ou digital tem fé pública e equivale a documento de identidade. E se o agente consegue consultar o sistema, o porte fica dispensado. Revise categorias e prazos, e até o próximo episódio!",
-      "diagrams": [
-        {
-          "title": "Da Permissão para Dirigir à CNH (art. 148)",
-          "nodes": [
-            "Aprovação nos exames do art. 147",
-            "Permissão para Dirigir válida por 1 ano",
-            "Cometeu grave, gravíssima ou reincidiu em média?",
-            "Não: recebe a CNH definitiva",
-            "Sim: reinicia todo o processo de habilitação"
-          ]
-        },
-        {
-          "title": "Exame toxicológico periódico (arts. 148-A, 165-B e 165-D)",
-          "nodes": [
-            "Condutor C, D ou E com menos de 70 anos",
-            "Novo exame a cada 2 anos e 6 meses",
-            "Aviso eletrônico 30 dias antes do vencimento",
-            "Positivo: suspensão de 3 meses até novo exame negativo",
-            "Não fez após 30 dias do vencimento: art. 165-D; se dirigir, art. 165-B"
-          ]
-        }
-      ],
-      "mindmaps": [
-        {
-          "title": "Habilitação: requisitos e categorias — Arts. 140 a 145",
-          "article_ids": [
-            "140",
-            "143",
-            "144",
-            "145",
-            "145-A"
-          ],
-          "central_node": {
-            "label": "Requisitos e categorias de habilitação",
-            "icon_name": "car",
-            "subtitle": "Quem pode se habilitar e o que cada categoria permite conduzir"
-          },
-          "branches": [
-            {
-              "color": "navy",
-              "icon": "check",
-              "title": "Requisitos básicos",
-              "mnemonic_hook": "I-L-I: Imputável, Lê e escreve, Identidade",
-              "leaves": [
-                "Penalmente imputável",
-                "Saber ler e escrever",
-                "Carteira de Identidade ou equivalente"
+                "Remessa à JARI em 10 dias",
+                "Julgamento em 24 meses",
+                "Pode recorrer sem pagar a multa"
               ]
             },
             {
               "color": "gold",
-              "icon": "car",
-              "title": "Categorias A, B e C",
-              "mnemonic_hook": "A rodas, B até 3.500 kg, C carga pesada",
-              "leaves": [
-                "A: duas ou três rodas",
-                "B: até 3.500 kg e 8 lugares; motor-casa até 6.000 kg; elétrico até 4.250 kg",
-                "C: carga acima de 3.500 kg, com 1 ano na B"
-              ]
-            },
-            {
-              "color": "crimson",
-              "icon": "alert-triangle",
-              "title": "Categorias D e E",
-              "mnemonic_hook": "21 anos, curso especializado e no máximo 1 gravíssima",
-              "leaves": [
-                "D: 2 anos na B ou 1 ano na C",
-                "E: 1 ano na C",
-                "Também para coletivo, escolar, emergência e produto perigoso"
-              ]
-            },
-            {
-              "color": "emerald",
               "icon": "git-branch",
-              "title": "Máquinas e ambulâncias",
-              "mnemonic_hook": "Trator de obra pede C, D ou E; trator agrícola aceita B",
+              "title": "Segunda instância",
+              "mnemonic_hook": "União no colegiado, Estado no CETRAN, DF no CONTRANDIFE",
               "leaves": [
-                "Máquinas de construção e pavimentação: C, D ou E",
-                "Trator de roda e máquina agrícola: também B",
-                "Ambulância: reciclagem a cada 5 anos"
-              ]
-            }
-          ]
-        },
-        {
-          "title": "Exames, Permissão e CNH — Arts. 147 a 160",
-          "article_ids": [
-            "147",
-            "148",
-            "148-A",
-            "159",
-            "160"
-          ],
-          "central_node": {
-            "label": "Exames, Permissão para Dirigir e CNH",
-            "icon_name": "file-check",
-            "subtitle": "Validade dos exames, toxicológico, conversão da Permissão e regras do documento"
-          },
-          "branches": [
-            {
-              "color": "sky",
-              "icon": "clock",
-              "title": "Exame médico",
-              "mnemonic_hook": "10-5-3: menos de 50, de 50 a 69, 70 ou mais",
-              "leaves": [
-                "Validade da CNH segue o exame médico",
-                "Perito pode reduzir o prazo",
-                "Psicológico na primeira habilitação e na atividade remunerada"
+                "Recurso em 30 dias da decisão da JARI",
+                "CONTRAN não julga recursos"
               ]
             },
             {
               "color": "crimson",
               "icon": "alert-triangle",
-              "title": "Toxicológico",
-              "mnemonic_hook": "C-D-E a cada 2 anos e meio, positivo suspende 3 meses",
+              "title": "Prescrição e prazos",
+              "mnemonic_hook": "24 meses sem julgar, prescreve",
               "leaves": [
-                "Janela mínima de 90 dias",
-                "Periódico só para menos de 70 anos",
-                "Primeira habilitação A e B também (Lei nº 15.153/2025)"
-              ]
-            },
-            {
-              "color": "gold",
-              "icon": "scale",
-              "title": "Permissão para Dirigir",
-              "mnemonic_hook": "1 ano sem grave, gravíssima ou média repetida",
-              "leaves": [
-                "Validade de 1 ano",
-                "Falhou: reinicia todo o processo"
-              ]
-            },
-            {
-              "color": "emerald",
-              "icon": "shield",
-              "title": "Documento de habilitação",
-              "mnemonic_hook": "Física ou digital, fé pública e vale como identidade",
-              "leaves": [
-                "Porte dispensado com consulta ao sistema",
-                "Válida só no original",
-                "Condenado por delito de trânsito refaz os exames"
+                "Prazos processuais não se suspendem",
+                "Exceção: força maior comprovada"
               ]
             }
           ]
@@ -543,164 +472,330 @@
       "is_complete": true
     },
     {
-      "day_number": 15,
-      "roman_numeral": "XV",
-      "title": "Das Infrações",
-      "article_range": "Arts. 161 a 255",
-      "alerta_banca": "Capítulo **mais extenso** do CTB e **núcleo da fiscalização da PRF**. Em vez de decorar os 95 artigos, a banca cobra a **lógica do tipo infracional**: cada artigo traz **natureza** (leve, média, grave ou gravíssima), **penalidade** (multa, com ou sem fator multiplicador, e às vezes suspensão) e **medida administrativa** (retenção, remoção, recolhimento).\n\n**Pontos quentes:**\n- **Álcool:** dirigir sob influência (art. 165) e **recusar o teste** (art. 165-A) têm a **mesma punição**: multa **dez vezes** e **suspensão por 12 meses**.\n- **Celular na mão:** infração **gravíssima** (art. 252, parágrafo único); só com fone ou falando sem segurar, **média**.\n- **Velocidade:** até 20% acima é **média**; de 20% a 50%, **grave**; acima de 50%, **gravíssima** com multa **três vezes** e **suspensão** (art. 218).\n- **Lei nº 14.599/2023:** \"acidente\" virou **\"sinistro\"** nos tipos; criou o **art. 165-C** (dirigir com toxicológico positivo).\n- **Lei nº 14.157/2021:** **art. 209-A** (evasão de pedágio, inclusive no **livre fluxo**).\n- Vetados e revogados no capítulo: **art. 161, parágrafo único** (revogado), **162, IV**, **233-A**, **242-A** e **244, XII** (vetados), **187, II** e **244, IV** (revogados), entre outros incisos.",
-      "base_legal_destacada": "**Art. 161.** Constitui infração a **inobservância de qualquer preceito** do CTB ou da legislação complementar, e o infrator sujeita-se às **penalidades e medidas administrativas** indicadas em cada artigo e às punições do **Capítulo XIX** (crimes). O **parágrafo único** foi **revogado** (Lei nº 14.071/2020).\n\n**Art. 162.** Dirigir veículo: **I** sem CNH, Permissão ou ACC: gravíssima, multa **três vezes**, retenção; **II** com habilitação **cassada ou suspensa**: gravíssima, multa **três vezes**, recolhimento e retenção; **III** com **categoria diferente**: gravíssima, multa **duas vezes**, retenção; **V** com CNH **vencida há mais de 30 dias**: gravíssima, multa, retenção. O **inciso IV** é **vetado**.\n\n**Arts. 163 e 164.** **Entregar** a direção ou **permitir** que pessoa nas condições do art. 162 tome posse do veículo: **mesma infração e penalidade** do art. 162.\n\n**Art. 165.** Dirigir sob influência de **álcool** ou substância psicoativa: **gravíssima**, multa **dez vezes** e **suspensão por 12 meses**; recolhimento do documento e retenção. Reincidência em 12 meses: multa **em dobro**.\n\n**Art. 165-A.** **Recusar** teste, exame ou perícia do art. 277: **mesma punição** do art. 165.\n\n**Arts. 165-B a 165-D.** Dirigir **sem** o toxicológico (165-B), dirigir com **resultado positivo** (165-C) e **deixar de fazer** o periódico após 30 dias do vencimento (165-D): **gravíssimas**, multa **cinco vezes**.\n\n**Art. 176.** Condutor envolvido em **sinistro com vítima** que deixa de prestar socorro, de sinalizar, de preservar o local, de remover o veículo quando determinado ou de se identificar: **gravíssima**, multa **cinco vezes** e **suspensão**.\n\n**Art. 218.** Velocidade acima da máxima: **até 20%**, média; **de 20% a 50%**, grave; **mais de 50%**, gravíssima, multa **três vezes** e **suspensão**.\n\n**Art. 252.** Dirigir com fone ou celular: **média**; **segurando ou manuseando** o celular: **gravíssima** (parágrafo único).\n\n**Art. 253-A.** Usar veículo para **interromper ou restringir a via** deliberadamente: gravíssima, multa **vinte vezes**, suspensão por 12 meses; **organizadores**, multa **sessenta vezes**.",
-      "explicacao_esquematizada": "### 1. Como ler um tipo infracional\n\n| Elemento | Exemplo no art. 165 | Natureza jurídica |\n|---|---|---|\n| Conduta | Dirigir sob influência de álcool | — |\n| Infração | Gravíssima | Define valor base e pontos |\n| Penalidade | Multa dez vezes e suspensão por 12 meses | **Penalidade** (art. 256) |\n| Medida administrativa | Recolhimento do documento e retenção | **Medida administrativa** (art. 269) |\n\n### 2. Natureza, valor e pontos (arts. 258 e 259)\n\n| Natureza | Multa | Pontos |\n|---|---|---|\n| Gravíssima | **293,47 reais** | **7** |\n| Grave | **195,23 reais** | **5** |\n| Média | **130,16 reais** | **4** |\n| Leve | **88,38 reais** | **3** |\n\nO **fator multiplicador** (duas, três, cinco, dez, vinte ou sessenta vezes) incide sobre o valor da gravíssima e está previsto no próprio tipo.\n\n### 3. Responsabilidade (art. 257, tema do Dia 16)\n- **Proprietário:** infrações ligadas à **regularização** do veículo, à conservação de suas características e à **habilitação compatível** de quem dirige (por isso os arts. 163 e 164 alcançam quem entrega ou permite a direção).\n- **Condutor:** infrações decorrentes de **atos praticados na direção**.\n- **Embarcador e transportador:** excesso de peso, conforme o caso.\n\n### 4. Mapa do capítulo por temas\n\n| Artigos | Tema |\n|---|---|\n| 161 | Conceito de infração |\n| 162 a 166 | Habilitação, entrega da direção, álcool, recusa e toxicológico |\n| 167 e 168 | Cinto de segurança e transporte de crianças |\n| 169 a 175 | Direção perigosa: sem atenção, ameaça a pedestres, arremesso de água ou objetos, racha, competição e manobra perigosa |\n| 176 a 180 | Sinistros (com e sem vítima), reparo na via e pane seca |\n| 181 a 183 | Estacionamento e parada |\n| 184 a 194 | Circulação: faixas, contramão, horários, prioridade de urgência, distância de segurança e calçadas |\n| 195 a 207 | Desobediência ao agente, sinalização de manobra, ultrapassagem e retorno |\n| 208 a 217 | Semáforo, bloqueios, pedágio (209-A), linha férrea e preferência de pedestres |\n| 218 a 220 | Velocidade |\n| 221 a 229 | Placas, luzes, buzina e som |\n| 230 e 231 | Condições do veículo e da carga: licenciamento, equipamentos, películas, peso e transporte remunerado irregular |\n| 232 a 243 | Documentos, registro, falsificação, transporte externo, reboque e cadastro |\n| 244 | Motocicleta, motoneta, ciclomotor e ciclos |\n| 245 a 253-A | Obstáculos, luzes, condução de veículos, bloqueio da via |\n| 254 e 255 | Pedestres e ciclistas |\n\n### 5. Infrações de maior incidência na PRF\n\n| Conduta | Artigo | Natureza e punição |\n|---|---|---|\n| Sem habilitação | 162, I | Gravíssima, multa três vezes, retenção |\n| Categoria diferente | 162, III | Gravíssima, multa duas vezes, retenção |\n| Álcool ou recusa ao teste | 165 e 165-A | Gravíssima, multa dez vezes, suspensão por 12 meses |\n| Sem cinto | 167 | Grave, multa, retenção até colocar o cinto |\n| Ultrapassagem proibida pela contramão | 203 | Gravíssima, multa cinco vezes |\n| Velocidade acima de 50% | 218, III | Gravíssima, multa três vezes, suspensão |\n| Transpor bloqueio policial | 210 | Gravíssima, multa, suspensão, remoção |\n| Excesso de peso | 231, V | Média, multa acrescida por faixa de excesso |\n| Celular na mão | 252, parágrafo único | Gravíssima, multa |\n| Moto sem capacete | 244, I | Gravíssima, multa, suspensão, retenção |\n\n### 6. Atenção à \"apreensão do veículo\"\nAlguns tipos ainda mencionam **apreensão do veículo** como penalidade (arts. 173, 210, 253), mas o **inciso IV do art. 256** que a previa foi **revogado** pela **Lei nº 13.281/2016**. Na prática, aplica-se a **medida administrativa de remoção** indicada no tipo.\n\n### 7. Pedágio e bloqueio (arts. 209-A e 253-A)\n- **Evasão de pedágio**, inclusive no sistema de **livre passagem**: **grave**, multa (Lei nº 14.157/2021).\n- **Bloqueio deliberado da via** sem autorização: multa **vinte vezes** para quem participa e **sessenta vezes** para os **organizadores**.",
-      "cena_operacional": "Em operação noturna na **BR-040**, a PRF aborda um automóvel. O condutor **se recusa** a fazer o teste do etilômetro e não apresenta sinais claros de embriaguez. O carro é do pai dele, que viaja no banco do passageiro. Na consulta, o agente descobre que a **CNH do condutor está suspensa**.\n\n**Desfecho técnico:**\n1. **Recusa:** o **art. 165-A** se aplica pela simples recusa, sem necessidade de provar embriaguez: gravíssima, multa **dez vezes**, suspensão por **12 meses**, **recolhimento** do documento e **retenção** do veículo.\n2. **CNH suspensa:** **art. 162, II** (gravíssima, multa **três vezes**). Dirigir com o direito suspenso também leva à **cassação** (art. 263, I) e pode configurar o crime do **art. 307**.\n3. **Proprietário:** o pai que **entregou a direção** a pessoa com habilitação suspensa responde pelo **art. 163**, com a **mesma infração e penalidade** do art. 162. O veículo só é liberado para condutor habilitado e em condições.",
+      "day_number": 19,
+      "roman_numeral": "XIX",
+      "title": "Dos Crimes de Trânsito",
+      "article_range": "Arts. 291 a 312-B",
+      "alerta_banca": "O Cebraspe cobra **penas**, **causas de aumento** e as regras processuais: quando cabe a **Lei nº 9.099/1995**, quando **não se impõe prisão em flagrante** (socorro à vítima, art. 301) e quais crimes exigem **perigo de dano** concreto.\n\n**Pontos de vigência:**\n- **Lei nº 13.546/2017:** **homicídio culposo** com **álcool** passou a **reclusão de 5 a 8 anos** (art. 302, § 3º); lesão culposa grave ou gravíssima com álcool, **reclusão de 2 a 5 anos** (art. 303, § 2º).\n- **Lei nº 14.071/2020:** **art. 312-B**, que **proíbe a substituição** da prisão por pena restritiva de direitos nesses dois crimes com álcool.\n- **Lei nº 14.599/2023:** \"acidente\" virou **\"sinistro\"** nos arts. 301, 302, 304, 305 e 312.\n- **Vetados:** arts. **299**, **300**, **310-A**, além do art. 291, § 3º, e do art. 298, parágrafo único. **Revogados:** art. 302, § 1º, V, e § 2º.",
+      "base_legal_destacada": "**Art. 291.** Aos crimes de trânsito aplicam-se o **Código Penal**, o **CPP** e a **Lei nº 9.099/1995**, no que couber. **§ 1º** Na **lesão corporal culposa**, aplicam-se a **composição civil**, a **transação penal** e a **representação** (arts. 74, 76 e 88 da Lei nº 9.099), **exceto** se o agente estiver **sob influência de álcool**, participando de **racha** ou a **mais de 50 km/h acima** do limite. **§ 2º** Nesses casos, instaura-se **inquérito policial**.\n\n**Art. 293.** A suspensão ou proibição de obter a habilitação dura de **2 meses a 5 anos**; transitada em julgado a sentença, o réu entrega o documento em **48 horas**.\n\n**Art. 294.** O juiz pode decretar a suspensão da habilitação como **medida cautelar**, em qualquer fase; cabe **recurso em sentido estrito, sem efeito suspensivo**.\n\n**Art. 298.** **Agravantes:** dano potencial a duas ou mais pessoas; veículo **sem placa ou com placa falsa**; **sem habilitação**; **categoria diferente**; profissão que exige cuidado com passageiros ou carga; veículo **adulterado**; **sobre a faixa de pedestres**.\n\n**Art. 301.** Ao condutor que prestar **pronto e integral socorro** à vítima **não se imporá prisão em flagrante** nem se exigirá **fiança**.\n\n**Art. 302.** **Homicídio culposo** na direção: **detenção de 2 a 4 anos** e suspensão ou proibição. **§ 1º** Aumento de **1/3 à metade** se o agente **não tem habilitação**, pratica o crime **na faixa de pedestres ou na calçada**, **deixa de socorrer** a vítima ou conduz **transporte de passageiros** no exercício da profissão. **§ 3º** Sob influência de **álcool**: **reclusão de 5 a 8 anos**.\n\n**Art. 303.** **Lesão corporal culposa:** **detenção de 6 meses a 2 anos**; aumento de 1/3 à metade nas hipóteses do art. 302, § 1º. **§ 2º** Com **álcool** e lesão **grave ou gravíssima**: **reclusão de 2 a 5 anos**.\n\n**Art. 304.** **Omissão de socorro:** detenção de 6 meses a 1 ano, ou multa, **ainda que a omissão seja suprida por terceiros** ou a vítima tenha **morte instantânea ou ferimentos leves**. **Art. 305.** **Fuga do local** do sinistro para fugir à responsabilidade: detenção de 6 meses a 1 ano, ou multa.\n\n**Art. 306.** **Embriaguez ao volante:** conduzir com **capacidade psicomotora alterada** por álcool ou substância psicoativa: **detenção de 6 meses a 3 anos**, multa e suspensão ou proibição. Constatação por **6 dg/L de sangue** ou **0,3 mg/L de ar alveolar**, ou por **sinais** de alteração; prova por teste, exame clínico, perícia, **vídeo, testemunha** ou outros meios.\n\n**Art. 308.** **Racha**, competição ou exibição não autorizada **gerando situação de risco**: detenção de **6 meses a 3 anos**; com **lesão grave**, reclusão de **3 a 6 anos**; com **morte**, reclusão de **5 a 10 anos**.\n\n**Arts. 309 e 310.** **Dirigir sem habilitação** ou com o direito cassado **gerando perigo de dano**; **entregar a direção** a não habilitado, suspenso, cassado ou sem condições: detenção de 6 meses a 1 ano, ou multa.",
+      "explicacao_esquematizada": "### 1. Disposições gerais (arts. 291 a 301)\n\n| Regra | Artigo |\n|---|---|\n| CP, CPP e Lei nº 9.099/1995 aplicam-se no que couber | 291 |\n| Lesão culposa: composição civil, transação e representação, salvo álcool, racha ou mais de 50 km/h acima do limite | 291, § 1º |\n| Pena-base com atenção à culpabilidade e às consequências | 291, § 4º |\n| Suspensão ou proibição: isolada ou cumulativa, de 2 meses a 5 anos | 292 e 293 |\n| Entrega da CNH em 48 horas após o trânsito em julgado | 293, § 1º |\n| Suspensão cautelar pelo juiz, com recurso em sentido estrito sem efeito suspensivo | 294 |\n| Comunicação ao CONTRAN e ao DETRAN do domicílio | 295 |\n| Reincidente em crime de trânsito: suspensão obrigatória | 296 |\n| Multa reparatória à vítima, limitada ao prejuízo, descontada da indenização civil | 297 |\n| Sem flagrante e sem fiança para quem socorre a vítima | 301 |\n\n**Juizados Especiais e acordo:** crimes com pena máxima **até 2 anos** são de **menor potencial ofensivo** (art. 61 da Lei nº 9.099/1995), o que alcança, por exemplo, os arts. 303 (forma simples), 304, 305, 307, 309, 310, 311 e 312. O **acordo de não persecução penal** (art. 28-A do CPP) é regra do processo penal, não do CTB: pode ser cabível em crimes sem violência ou grave ameaça com pena mínima **inferior a 4 anos**, conforme os requisitos legais e a análise do caso.\n\n### 2. Crimes em espécie\n\n| Crime | Artigo | Pena |\n|---|---|---|\n| Homicídio culposo | 302 | Detenção **2 a 4 anos** |\n| Homicídio culposo com álcool | 302, § 3º | Reclusão **5 a 8 anos** |\n| Lesão corporal culposa | 303 | Detenção **6 meses a 2 anos** |\n| Lesão grave ou gravíssima com álcool | 303, § 2º | Reclusão **2 a 5 anos** |\n| Omissão de socorro | 304 | Detenção 6 meses a 1 ano, ou multa |\n| Fuga do local do sinistro | 305 | Detenção 6 meses a 1 ano, ou multa |\n| Embriaguez ao volante | 306 | Detenção **6 meses a 3 anos**, multa e suspensão |\n| Violar a suspensão ou não entregar a CNH | 307 | Detenção 6 meses a 1 ano e multa, com nova suspensão |\n| Racha | 308 | Detenção **6 meses a 3 anos**; lesão grave 3 a 6; morte 5 a 10 (reclusão) |\n| Dirigir sem habilitação gerando perigo | 309 | Detenção 6 meses a 1 ano, ou multa |\n| Entregar a direção a quem não pode | 310 | Detenção 6 meses a 1 ano, ou multa |\n| Velocidade incompatível perto de escolas e hospitais gerando perigo | 311 | Detenção 6 meses a 1 ano, ou multa |\n| Inovar artificiosamente o local do sinistro | 312 | Detenção 6 meses a 1 ano, ou multa |\n\n### 3. Aumento de pena (art. 302, § 1º, e art. 303, § 1º)\n**De 1/3 à metade** quando o agente: não tem habilitação; pratica o crime **na faixa de pedestres ou na calçada**; **deixa de socorrer** a vítima, podendo fazê-lo sem risco pessoal; ou conduz **veículo de transporte de passageiros** na profissão. O inciso V (álcool) foi **revogado** e virou a qualificadora do § 3º.\n\n### 4. Perigo abstrato × perigo concreto\n\n| Crime | Exige perigo de dano concreto? |\n|---|---|\n| 306 (embriaguez) | Não: basta a capacidade psicomotora alterada |\n| 308 (racha) | Exige **situação de risco** à incolumidade pública ou privada |\n| 309 (sem habilitação) | **Sim**: \"gerando perigo de dano\" |\n| 310 (entregar a direção) | Não: crime de perigo abstrato (Súmula 575 do STJ) |\n| 311 (velocidade perto de escolas) | **Sim**: \"gerando perigo de dano\" |\n\n### 5. Penas restritivas (arts. 312-A e 312-B)\n- Na substituição da prisão por restritiva de direitos nos arts. 302 a 312, a pena é de **prestação de serviço** em resgate, pronto-socorro, clínicas de recuperação ou atividades ligadas a vítimas de trânsito.\n- **Não cabe substituição** no **homicídio culposo com álcool** (302, § 3º) e na **lesão grave ou gravíssima com álcool** (303, § 2º).\n\n### 6. Dispositivos vetados e revogados\nArts. **299, 300 e 310-A** vetados; art. 291, § 3º, e art. 298, parágrafo único, vetados; art. 302, § 1º, V, e § 2º revogados.",
+      "cena_operacional": "Na **BR-101**, um automóvel atropela um ciclista no acostamento. O condutor **para, chama o socorro e presta assistência** até a chegada da ambulância. O etilômetro acusa **0,42 mg/L**, e o ciclista sofre **lesão grave**. Pouco antes, outro motorista havia atingido uma moto e **fugido** sem prestar socorro; a vítima foi atendida por terceiros.\n\n**Desfecho técnico:**\n1. **Primeiro condutor:** o resultado acima de **0,3 mg/L** constata o **art. 306**. Como houve lesão **grave** com álcool, incide o **art. 303, § 2º** (reclusão de 2 a 5 anos), sem os benefícios do art. 291, § 1º, e sem substituição por restritiva (art. 312-B). O socorro afasta a imposição de **prisão em flagrante e fiança** pelo **art. 301**, mas não afasta o crime. Na esfera administrativa, aplicam-se o art. 165 e as medidas de recolhimento e retenção.\n2. **Segundo condutor:** responde por **fuga do local** (art. 305) e, se não houver crime mais grave, por **omissão de socorro** (art. 304), que se configura **mesmo que terceiros tenham socorrido** a vítima. Se houver lesão culposa, a omissão funciona como **causa de aumento** do art. 303.",
       "radar_pegadinhas": [
-        "**Recusa ao bafômetro:** a banca diz que, sem sinais de embriaguez, a recusa não gera punição. ERRADO: o **art. 165-A** pune a **recusa** com a **mesma penalidade** do art. 165.",
-        "**Celular:** a banca diz que usar celular ao volante é sempre média. ERRADO: **segurando ou manuseando**, é **gravíssima** (art. 252, parágrafo único).",
-        "**Velocidade:** a banca troca as faixas. Até **20%**: média; **mais de 20% até 50%**: grave; **mais de 50%**: gravíssima com multa três vezes e suspensão (art. 218).",
-        "**Apreensão do veículo:** a banca a trata como penalidade vigente. ERRADO: o **art. 256, IV**, foi **revogado** pela Lei nº 13.281/2016; aplica-se a **remoção**.",
-        "**CNH vencida:** a banca diz que qualquer atraso é infração. ERRADO: só é infração do art. 162, V, quando vencida há **mais de 30 dias**."
+        "**Socorro à vítima:** a banca diz que prestar socorro extingue o crime. ERRADO: o socorro só impede a **prisão em flagrante** e a **fiança** (art. 301); o crime permanece.",
+        "**Omissão suprida por terceiros:** a banca diz que, se outro socorreu, não há crime. ERRADO: o art. 304 se aplica **ainda que a omissão seja suprida por terceiros** ou a vítima tenha **morte instantânea**.",
+        "**Embriaguez:** a banca diz que o crime exige exame de sangue. ERRADO: a prova pode ser por **etilômetro, exame clínico, perícia, vídeo, testemunha** ou outros meios (art. 306, § 2º).",
+        "**Homicídio com álcool:** a banca diz que a pena é de detenção de 2 a 4 anos aumentada. ERRADO: é **reclusão de 5 a 8 anos** (art. 302, § 3º), sem substituição por restritiva (art. 312-B).",
+        "**Sem habilitação:** a banca diz que dirigir sem CNH é sempre crime. ERRADO: o **art. 309** exige **perigo de dano**; sem isso, há apenas a infração do art. 162, I."
       ],
       "sintese_relampago": [
-        "Infração é a inobservância de qualquer preceito do CTB; cada tipo traz natureza, penalidade e medida administrativa.",
-        "Gravíssima 293,47 reais e 7 pontos; grave 195,23 e 5; média 130,16 e 4; leve 88,38 e 3; fatores multiplicam a gravíssima.",
-        "Álcool e recusa ao teste: multa dez vezes e suspensão por 12 meses; celular na mão é gravíssima.",
-        "Proprietário responde pela regularização do veículo e pela habilitação de quem dirige; condutor, pelos atos na direção."
+        "Aplicam-se CP, CPP e Lei nº 9.099; na lesão culposa há composição, transação e representação, salvo álcool, racha ou mais de 50 km/h acima.",
+        "Homicídio culposo: 2 a 4 anos; com álcool, reclusão de 5 a 8; aumento de 1/3 à metade sem CNH, na faixa, sem socorro ou no transporte de passageiros.",
+        "Embriaguez: 6 dg/L de sangue, 0,3 mg/L de ar ou sinais de alteração; racha com morte chega a reclusão de 5 a 10 anos.",
+        "Quem socorre não sofre flagrante nem paga fiança; a omissão é crime mesmo se terceiros socorrerem."
       ],
-      "roteiro_audio": "[PROF]: Fala, futuro PRF! Hoje o episódio é sobre o maior capítulo do CTB: o Quinze, Das Infrações, do artigo cento e sessenta e um ao duzentos e cinquenta e cinco.\n[ALUNO]: Professor, são quase cem artigos. Como eu estudo isso sem enlouquecer?\n[PROF]: Entendendo a estrutura. Todo tipo infracional tem a conduta, a natureza, a penalidade e a medida administrativa. A natureza pode ser leve, média, grave ou gravíssima, e define o valor e os pontos.\n[ALUNO]: E quanto vale cada uma?\n[PROF]: Gravíssima, duzentos e noventa e três reais e quarenta e sete centavos e sete pontos. Grave, cento e noventa e cinco reais e vinte e três centavos e cinco pontos. Média, cento e trinta reais e dezesseis centavos e quatro pontos. Leve, oitenta e oito reais e trinta e oito centavos e três pontos.\n[ALUNO]: E aquele multa vezes dez?\n[PROF]: É o fator multiplicador, que aparece no próprio tipo. O caso clássico é o artigo cento e sessenta e cinco: dirigir sob influência de álcool é gravíssima, multa dez vezes e suspensão do direito de dirigir por doze meses.\n[ALUNO]: E se o motorista se recusar a soprar o bafômetro?\n[PROF]: Artigo cento e sessenta e cinco A: mesma punição. Não precisa provar embriaguez, a recusa basta. A banca adora dizer o contrário.\n[ALUNO]: E o celular?\n[PROF]: Usar fone ou celular dirigindo é média. Mas segurando ou manuseando o aparelho vira gravíssima, pelo parágrafo único do artigo duzentos e cinquenta e dois.\n[ALUNO]: E velocidade, como é a escala?\n[PROF]: Até vinte por cento acima do limite, média. De vinte a cinquenta por cento, grave. Acima de cinquenta por cento, gravíssima, multa três vezes e suspensão.\n[ALUNO]: Me dá uma cena na BR, professor.\n[PROF]: Abordagem noturna na BR quarenta. O condutor recusa o etilômetro e, na consulta, está com a CNH suspensa. O carro é do pai, que está no banco do lado. O filho responde pela recusa, com multa dez vezes, e por dirigir suspenso, com multa três vezes. O pai responde pelo artigo cento e sessenta e três, por entregar a direção a quem não podia dirigir, com a mesma punição.\n[ALUNO]: Então o dono do carro também é punido.\n[PROF]: Exatamente. O proprietário responde pela regularização do veículo e pela habilitação de quem dirige. O condutor responde pelos atos na direção. E cuidado: apreensão do veículo deixou de ser penalidade em dois mil e dezesseis, e hoje o que se aplica é a remoção. Revise a tabela de valores e até o próximo episódio!",
+      "roteiro_audio": "[PROF]: Fala, futuro PRF! Hoje o episódio é sobre o Capítulo Dezenove do CTB, Dos Crimes de Trânsito, do artigo duzentos e noventa e um ao trezentos e doze B.\n[ALUNO]: Professor, crime de trânsito segue o Código Penal?\n[PROF]: Segue o Código Penal, o Código de Processo Penal e a Lei nove mil e noventa e nove, no que couber. Na lesão corporal culposa, cabem composição civil, transação penal e representação, exceto se o motorista estava sob influência de álcool, participando de racha ou a mais de cinquenta quilômetros por hora acima do limite. Nesses casos, abre inquérito policial.\n[ALUNO]: E o homicídio culposo no trânsito, qual é a pena?\n[PROF]: Detenção de dois a quatro anos e suspensão ou proibição da habilitação. Aumenta de um terço à metade se o motorista não tem habilitação, se foi na faixa de pedestres ou na calçada, se deixou de socorrer ou se dirigia transporte de passageiros na profissão.\n[ALUNO]: E com álcool?\n[PROF]: Aí vira reclusão de cinco a oito anos. Na lesão grave ou gravíssima com álcool, reclusão de dois a cinco anos. E nesses dois casos não cabe trocar a prisão por pena restritiva de direitos.\n[ALUNO]: E o crime de embriaguez ao volante, como se prova?\n[PROF]: O artigo trezentos e seis pune quem dirige com a capacidade psicomotora alterada. A constatação pode ser por seis decigramas por litro de sangue, zero vírgula três miligrama por litro de ar ou por sinais de alteração. Vale etilômetro, exame clínico, vídeo e até testemunha.\n[ALUNO]: Me dá uma cena na BR, professor.\n[PROF]: Um carro atropela um ciclista no acostamento. O motorista para, chama a ambulância e socorre. O etilômetro marca zero vírgula quarenta e dois. Ele responde pelo crime, mas, por ter socorrido, não se impõe prisão em flagrante nem se exige fiança. É o artigo trezentos e um.\n[ALUNO]: E se ele tivesse fugido, mas outra pessoa socorresse a vítima?\n[PROF]: Responderia pela fuga do local e pela omissão de socorro. A omissão é crime mesmo que terceiros socorram ou que a vítima tenha morte instantânea. Essa é pegadinha clássica.\n[ALUNO]: E dirigir sem carteira é crime?\n[PROF]: Só se gerar perigo de dano, pelo artigo trezentos e nove. Sem perigo, é infração administrativa. Já entregar a direção a quem não é habilitado é crime de perigo abstrato, pela Súmula quinhentos e setenta e cinco do STJ.\n[ALUNO]: E o racha?\n[PROF]: Detenção de seis meses a três anos. Se resultar lesão grave, reclusão de três a seis. Se resultar morte, reclusão de cinco a dez anos. Revise as penas e até o próximo episódio!",
       "diagrams": [
         {
-          "title": "Leitura de um tipo infracional",
+          "title": "Sinistro com vítima: socorro e flagrante (arts. 301, 304 e 305)",
           "nodes": [
-            "Conduta descrita no artigo",
-            "Natureza: leve, média, grave ou gravíssima",
-            "Penalidade: multa, com ou sem fator, e eventual suspensão",
-            "Medida administrativa: retenção, remoção ou recolhimento"
+            "Sinistro de trânsito com vítima",
+            "Condutor presta pronto e integral socorro?",
+            "Sim: sem prisão em flagrante e sem fiança; o crime continua",
+            "Não socorre: omissão de socorro, mesmo se terceiros socorrerem",
+            "Foge do local: art. 305"
           ]
         },
         {
-          "title": "Excesso de velocidade (art. 218)",
+          "title": "Lesão corporal culposa e a Lei nº 9.099 (art. 291, § 1º)",
           "nodes": [
-            "Velocidade medida acima da máxima da via",
-            "Até 20% acima: média, multa",
-            "Mais de 20% até 50%: grave, multa",
-            "Mais de 50%: gravíssima, multa três vezes e suspensão"
-          ]
-        },
-        {
-          "title": "Abordagem com suspeita de álcool (arts. 165, 165-A e 277)",
-          "nodes": [
-            "Condutor abordado na fiscalização",
-            "Oferta do teste, exame ou perícia",
-            "Aceita e há influência de álcool: art. 165",
-            "Recusa: art. 165-A, mesma punição",
-            "Recolhimento do documento e retenção do veículo"
+            "Lesão corporal culposa na direção",
+            "Álcool, racha ou mais de 50 km/h acima do limite?",
+            "Não: composição civil, transação penal e representação",
+            "Sim: inquérito policial, sem os benefícios"
           ]
         }
       ],
       "mindmaps": [
         {
-          "title": "Habilitação, Álcool e Toxicológico — Arts. 162 a 165-A",
+          "title": "Disposições Gerais — Arts. 291 a 301",
           "article_ids": [
-            "162",
-            "163",
-            "164",
-            "165",
-            "165-A"
+            "291",
+            "293",
+            "294",
+            "298",
+            "301"
           ],
           "central_node": {
-            "label": "Infrações de habilitação e álcool",
-            "icon_name": "alert-triangle",
-            "subtitle": "Dirigir sem habilitação, entregar a direção, álcool e recusa ao teste"
+            "label": "Regras gerais dos crimes de trânsito",
+            "icon_name": "scale",
+            "subtitle": "Leis aplicáveis, suspensão judicial, agravantes e socorro à vítima"
           },
           "branches": [
-            {
-              "color": "crimson",
-              "icon": "alert-triangle",
-              "title": "Dirigir irregular (art. 162)",
-              "mnemonic_hook": "Sem CNH ou suspensa: vezes três; categoria errada: vezes dois",
-              "leaves": [
-                "Sem habilitação: gravíssima, multa três vezes",
-                "Cassada ou suspensa: gravíssima, multa três vezes",
-                "Categoria diferente: gravíssima, multa duas vezes",
-                "CNH vencida há mais de 30 dias: gravíssima"
-              ]
-            },
-            {
-              "color": "gold",
-              "icon": "scale",
-              "title": "Entregar ou permitir",
-              "mnemonic_hook": "Quem entrega a chave leva a mesma multa",
-              "leaves": [
-                "Art. 163: entregar a direção",
-                "Art. 164: permitir que tome posse do veículo",
-                "Mesma infração e penalidade do art. 162"
-              ]
-            },
             {
               "color": "navy",
-              "icon": "shield",
-              "title": "Álcool e recusa",
-              "mnemonic_hook": "10-12: multa dez vezes e suspensão de 12 meses",
+              "icon": "scale",
+              "title": "Leis aplicáveis",
+              "mnemonic_hook": "CP, CPP e Lei nº 9.099, no que couber",
               "leaves": [
-                "Art. 165: dirigir sob influência",
-                "Art. 165-A: recusar o teste tem a mesma punição",
-                "Reincidência em 12 meses: multa em dobro"
-              ]
-            }
-          ]
-        },
-        {
-          "title": "Velocidade, Celular e Bloqueio — Arts. 176 a 253-A",
-          "article_ids": [
-            "176",
-            "218",
-            "244",
-            "252",
-            "253-A"
-          ],
-          "central_node": {
-            "label": "Infrações de maior incidência na rodovia",
-            "icon_name": "car",
-            "subtitle": "Sinistro com vítima, velocidade, motocicleta, celular e bloqueio da via"
-          },
-          "branches": [
-            {
-              "color": "crimson",
-              "icon": "alert-triangle",
-              "title": "Sinistro com vítima",
-              "mnemonic_hook": "Não socorreu ou não se identificou: vezes cinco e suspensão",
-              "leaves": [
-                "Art. 176: gravíssima, multa cinco vezes e suspensão",
-                "Art. 177: não socorrer quando o agente pede é grave"
+                "Lesão culposa: composição, transação e representação",
+                "Exceções: álcool, racha ou mais de 50 km/h acima",
+                "Nas exceções, inquérito policial"
               ]
             },
             {
               "color": "gold",
               "icon": "clock",
-              "title": "Velocidade",
-              "mnemonic_hook": "20-50: média até 20, grave até 50, gravíssima acima",
+              "title": "Suspensão judicial",
+              "mnemonic_hook": "2 meses a 5 anos, entrega em 48 horas",
               "leaves": [
-                "Acima de 50%: multa três vezes e suspensão",
-                "Abaixo da metade da máxima retardando o trânsito: art. 219"
+                "Cautelar em qualquer fase",
+                "Recurso em sentido estrito sem efeito suspensivo",
+                "Reincidente: suspensão obrigatória"
+              ]
+            },
+            {
+              "color": "crimson",
+              "icon": "alert-triangle",
+              "title": "Agravantes",
+              "mnemonic_hook": "Sem placa, sem CNH, categoria errada, na faixa ou com veículo adulterado",
+              "leaves": [
+                "Dano potencial a duas ou mais pessoas",
+                "Profissão com cuidado especial com passageiros ou carga"
+              ]
+            },
+            {
+              "color": "emerald",
+              "icon": "shield",
+              "title": "Socorro",
+              "mnemonic_hook": "Socorreu: sem flagrante e sem fiança",
+              "leaves": [
+                "Socorro pronto e integral",
+                "O crime não se extingue"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Crimes em Espécie — Arts. 302 a 310",
+          "article_ids": [
+            "302",
+            "303",
+            "304",
+            "306",
+            "308"
+          ],
+          "central_node": {
+            "label": "Crimes em espécie",
+            "icon_name": "alert-triangle",
+            "subtitle": "Homicídio e lesão culposos, omissão de socorro, embriaguez e racha"
+          },
+          "branches": [
+            {
+              "color": "crimson",
+              "icon": "alert-triangle",
+              "title": "Homicídio e lesão",
+              "mnemonic_hook": "2 a 4 e 6 meses a 2 anos; com álcool, 5 a 8 e 2 a 5",
+              "leaves": [
+                "Aumento de 1/3 à metade: sem CNH, na faixa, sem socorro, transporte de passageiros",
+                "Com álcool: sem substituição por restritiva"
+              ]
+            },
+            {
+              "color": "gold",
+              "icon": "shield",
+              "title": "Omissão e fuga",
+              "mnemonic_hook": "Omissão vale mesmo com socorro de terceiros",
+              "leaves": [
+                "Omissão de socorro: 6 meses a 1 ano, ou multa",
+                "Fuga do local: 6 meses a 1 ano, ou multa"
               ]
             },
             {
               "color": "navy",
-              "icon": "shield",
-              "title": "Motocicleta",
-              "mnemonic_hook": "Sem capacete, criança menor de 10 ou uma roda só: gravíssima",
+              "icon": "scale",
+              "title": "Embriaguez",
+              "mnemonic_hook": "6 decigramas no sangue ou 0,3 no ar",
               "leaves": [
-                "Sem capacete ou vestuário: gravíssima com suspensão",
-                "Capacete sem viseira ou óculos: média"
+                "Detenção de 6 meses a 3 anos",
+                "Prova por etilômetro, exame, vídeo ou testemunha"
               ]
             },
             {
               "color": "sky",
-              "icon": "alert-triangle",
-              "title": "Celular e bloqueio",
-              "mnemonic_hook": "Celular na mão gravíssima; bloqueio vezes vinte, organizador vezes sessenta",
+              "icon": "car",
+              "title": "Racha e habilitação",
+              "mnemonic_hook": "Racha com morte, 5 a 10; sem CNH, só com perigo",
               "leaves": [
-                "Fone ou celular sem segurar: média",
-                "Segurando ou manuseando o celular: gravíssima",
-                "Bloqueio deliberado: multa vinte vezes e suspensão por 12 meses"
+                "Racha com lesão grave: reclusão de 3 a 6 anos",
+                "Dirigir sem CNH exige perigo de dano",
+                "Entregar a direção: perigo abstrato"
+              ]
+            }
+          ]
+        }
+      ],
+      "is_complete": true
+    },
+    {
+      "day_number": 20,
+      "roman_numeral": "XX",
+      "title": "Disposições Finais e Transitórias",
+      "article_range": "Arts. 313 a 341",
+      "alerta_banca": "O último capítulo mistura **prazos de transição** (muitos já esgotados) com regras **permanentes** que o Cebraspe cobra: a **destinação da receita das multas** (art. 320), os **5%** para o fundo nacional de segurança e educação de trânsito, a **Semana Nacional de Trânsito** (18 a 25 de setembro), o **leilão** após **60 dias** (art. 328) e a **guarda de documentos** por **5 anos** (art. 325).\n\n**Alterações recentes:**\n- **Lei nº 15.153/2025:** a receita das multas pode custear o **processo de habilitação de condutores de baixa renda**, identificados pelo **CadÚnico** (art. 320, §§ 4º e 5º).\n- **Lei nº 14.599/2023:** meta do **Pnatrans** de **reduzir à metade**, até o fim de **2030**, o índice de mortes por habitantes em relação a **2020** (art. 326-A).\n- **Lei nº 15.006/2024:** **Semana Nacional de Prevenção a Acidentes com Motociclistas**, na semana do **27 de julho** (art. 326-B).\n- **Lei nº 15.452/2026:** **terceiro domingo de novembro** como **Dia Mundial em Memória das Vítimas do Trânsito** (art. 326-C).",
+      "base_legal_destacada": "**Art. 319-A.** O **Contran** pode **corrigir** os valores das multas, limitado à variação do **IPCA** do exercício anterior, divulgando os novos valores com **90 dias** de antecedência.\n\n**Art. 320.** A receita das multas é aplicada **exclusivamente** em **sinalização, engenharia de tráfego, engenharia de campo, policiamento, fiscalização, renovação de frota circulante, educação de trânsito** e **custeio da habilitação de condutores de baixa renda**.\n- **§ 1º** **5%** do valor arrecadado vai, mensalmente, ao **fundo nacional de segurança e educação de trânsito** (Funset).\n- **§ 2º** Os dados de arrecadação e destinação são publicados **anualmente na internet**.\n- **§ 3º** A recomposição das perdas de concessionárias com evasão de pedágio **não pode superar** o arrecadado com as multas do **art. 209-A**.\n\n**Art. 320-A.** Órgãos do SNT podem se integrar para ampliar a fiscalização, inclusive **compartilhando a receita** das multas.\n\n**Art. 325.** As repartições de trânsito conservam por **no mínimo 5 anos** os documentos de habilitação, registro, licenciamento e autos de infração, admitido o **meio digital**.\n\n**Art. 326.** A **Semana Nacional de Trânsito** é comemorada de **18 a 25 de setembro**.\n\n**Art. 328.** Veículo **apreendido ou removido** e **não reclamado em 60 dias** é **avaliado e levado a leilão**, preferencialmente **eletrônico**, como **conservado** ou **sucata**. Sem lance igual à avaliação, vai ao leilão seguinte por no mínimo **50%** do valor; conservado que não é arrematado em **dois** leilões vira sucata; sucata **não volta a circular**; estada cobrada por **no máximo 6 meses**.\n\n**Art. 329.** Condutores de **aluguel** (art. 135) e de **escolares** (art. 136) apresentam **certidão negativa criminal** para **homicídio, roubo, estupro e corrupção de menores**, renovável a cada **5 anos**.\n\n**Art. 340.** O CTB entrou em vigor **120 dias após a publicação**. **Art. 341:** revogou o antigo Código Nacional de Trânsito e legislação correlata.",
+      "explicacao_esquematizada": "### 1. Prazos de transição (arts. 313 a 319 e 323)\n\n| Artigo | Regra |\n|---|---|\n| 313 | Nomeação dos membros do CONTRAN em **60 dias** |\n| 314 | CONTRAN expede e revisa resoluções em **240 dias** |\n| 315 | MEC estabelece o currículo de educação para o trânsito em **240 dias**, mediante proposta do Contran |\n| 316 | Prazo de notificação do art. 281 entra em vigor após **240 dias** |\n| 317 | Até **1 ano** para adaptar veículos escolares e de aprendizagem |\n| 318 | **Vetado** |\n| 319 | Continua em vigor o art. 92 do antigo Regulamento até novas normas do CONTRAN |\n| 323 | CONTRAN fixa em **180 dias** a metodologia de aferição de peso e as tolerâncias |\n\n### 2. Multas: valor e destino (arts. 319-A, 320 e 320-A)\n\n| Ponto | Regra |\n|---|---|\n| Correção dos valores | **Contran**, limitada ao **IPCA** do ano anterior, com **90 dias** de antecedência |\n| Destino da receita | **Exclusivamente**: sinalização, engenharia de tráfego e de campo, policiamento, fiscalização, renovação de frota, educação e habilitação de baixa renda |\n| Fundo nacional | **5%** do arrecadado, mensalmente (Funset) |\n| Transparência | Publicação **anual** na internet |\n| Pedágio | Recomposição às concessionárias limitada ao arrecadado com o art. 209-A |\n| Integração | Órgãos do SNT podem **compartilhar** a receita para ampliar a fiscalização |\n| Baixa renda | Candidato inscrito no **CadÚnico** (Lei nº 15.153/2025) |\n\nOs **arts. 321, 322 e 324** são **vetados**.\n\n### 3. Datas e metas (arts. 326 a 326-C)\n\n| Data ou meta | Artigo |\n|---|---|\n| Semana Nacional de Trânsito: **18 a 25 de setembro** | 326 |\n| Pnatrans: reduzir à **metade** o índice de mortes até o fim de **2030**, em relação a **2020** | 326-A |\n| Semana de Prevenção a Acidentes com Motociclistas: semana do **27 de julho** (Dia Nacional do Motociclista) | 326-B |\n| Dia Mundial em Memória das Vítimas do Trânsito: **terceiro domingo de novembro** | 326-C |\n\n### 4. Leilão de veículos (art. 328)\n\n| Etapa | Regra |\n|---|---|\n| Prazo | **60 dias** sem reclamação, contados do recolhimento |\n| Preparação | Pode começar **30 dias** após o recolhimento, publicado o edital |\n| Classificação | **Conservado** (apto a trafegar) ou **sucata** |\n| Sem lance | Próximo leilão, por no mínimo **50%** da avaliação |\n| Dois leilões sem arremate | Conservado vira **sucata** |\n| Sucata | **Proibido** voltar a circular |\n| Estada | No máximo **6 meses** |\n\n### 5. Outras regras permanentes\n- **Art. 325:** documentos guardados por **5 anos**, admitido o meio digital com certificação ICP-Brasil.\n- **Art. 327:** só se fabricam e licenciam veículos dentro dos limites de peso e dimensões.\n- **Art. 329:** certidão negativa criminal a cada **5 anos** para taxistas, motoristas de aluguel e de escolares.\n- **Art. 330:** oficinas, desmanches e revendas mantêm **livros de registro** de entrada e saída de veículos.\n- **Arts. 331 a 334:** transição dos julgamentos de recursos, apoio aos conselheiros, normas dos arts. 91 e 92 e **homologação das lombadas** existentes em **1 ano**.\n- **Arts. 336 a 338-A:** sinais do Anexo II, suporte dos CETRAN pelos Estados e do CONTRANDIFE pelo DF, **manual de normas** entregue na venda do veículo e competências com vigência a partir de **2024**. O **art. 335** é **vetado**.\n- **Arts. 339 a 341:** crédito especial, vigência **120 dias** após a publicação e revogação da legislação anterior.\n\n### 6. Revisão geral: os números do CTB\n\n| Tema | Número | Dia |\n|---|---|---|\n| Transferência de propriedade | 30 dias | 11 |\n| Comunicação de venda pelo vendedor | 60 dias | 12 |\n| Faixa do escolar / da autoescola | 40 cm / 20 cm | 13 |\n| Exame médico | 10, 5 e 3 anos | 14 |\n| Toxicológico periódico | 2 anos e 6 meses | 14 |\n| Pontos por natureza | 7, 5, 4 e 3 | 16 |\n| Suspensão por pontos | 20, 30 ou 40 pontos | 16 |\n| Regularização após retenção / remoção | 30 / 15 dias | 17 |\n| Notificação da autuação | 30 dias | 18 |\n| Notificação da penalidade | 180 ou 360 dias | 18 |\n| Julgamento de recurso | 24 meses | 18 |\n| Embriaguez (crime) | 0,3 mg/L de ar ou 6 dg/L de sangue | 19 |\n| Leilão | 60 dias | 20 |",
+      "cena_operacional": "Durante uma operação na **BR-116**, a PRF remove ao depósito um veículo **sem licenciamento** cujo proprietário não aparece. Meses depois, um jornal local questiona se a superintendência pode usar o dinheiro das multas para comprar viaturas e pagar diárias de servidores. Na mesma semana, a equipe organiza ações educativas para a **Semana Nacional de Trânsito**.\n\n**Desfecho técnico:**\n1. **Veículo removido:** não reclamado em **60 dias** contados do recolhimento, é **avaliado e levado a leilão** (art. 328). A estada cobrada fica limitada a **6 meses**, e, se for leiloado como **sucata**, não volta a circular.\n2. **Receita das multas:** a aplicação é **exclusiva** nas finalidades do **art. 320**, entre elas **policiamento e fiscalização**, o que alcança meios para a fiscalização, e **5%** vão ao fundo nacional. Gastos fora dessas finalidades **não** podem ser custeados com essa receita, e os dados são publicados **anualmente**.\n3. **Ações educativas:** a **Semana Nacional de Trânsito** ocorre de **18 a 25 de setembro** (art. 326).",
+      "radar_pegadinhas": [
+        "**Receita das multas:** a banca diz que pode ir para qualquer despesa do órgão. ERRADO: a aplicação é **exclusiva** nas finalidades do art. 320.",
+        "**Percentual do fundo:** a banca troca 5% por 10%. Guarde: **5%** do valor das multas vai mensalmente ao fundo nacional de segurança e educação de trânsito (art. 320, § 1º).",
+        "**Semana Nacional de Trânsito:** a banca troca as datas. É de **18 a 25 de setembro** (art. 326). A semana dos motociclistas é a do **27 de julho** (art. 326-B).",
+        "**Leilão:** a banca diz que o prazo é de 90 dias. ERRADO: são **60 dias** sem reclamação (art. 328).",
+        "**Guarda de documentos:** a banca diz 10 anos. ERRADO: **no mínimo 5 anos**, admitido o meio digital (art. 325)."
+      ],
+      "sintese_relampago": [
+        "Receita das multas só vai para sinalização, engenharia, policiamento, fiscalização, frota, educação e habilitação de baixa renda; 5% ao fundo nacional.",
+        "Contran corrige as multas pelo IPCA, com 90 dias de antecedência; dados de arrecadação publicados anualmente.",
+        "Semana Nacional de Trânsito de 18 a 25 de setembro; meta do Pnatrans de reduzir à metade as mortes até 2030.",
+        "Veículo não reclamado em 60 dias vai a leilão; sucata não volta a circular; documentos guardados por 5 anos."
+      ],
+      "roteiro_audio": "[PROF]: Fala, futuro PRF! Chegamos ao último episódio: o Capítulo Vinte do CTB, Disposições Finais e Transitórias, do artigo trezentos e treze ao trezentos e quarenta e um. E depois a gente faz uma revisão geral.\n[ALUNO]: Professor, disposição transitória cai mesmo? Parece coisa velha.\n[PROF]: Muitos prazos já se esgotaram, mas algumas regras são permanentes e caem bastante. A primeira é o artigo trezentos e vinte: a receita das multas só pode ser aplicada em sinalização, engenharia de tráfego e de campo, policiamento, fiscalização, renovação de frota, educação de trânsito e, desde dois mil e vinte e cinco, no custeio da habilitação de condutores de baixa renda.\n[ALUNO]: E aquele fundo nacional?\n[PROF]: Cinco por cento do valor das multas vai, todo mês, para o fundo nacional de segurança e educação de trânsito. A banca troca por dez por cento. E os dados de arrecadação são publicados todo ano na internet.\n[ALUNO]: E quem pode reajustar o valor das multas?\n[PROF]: O Contran, limitado à inflação medida pelo IPCA do ano anterior, avisando com noventa dias de antecedência.\n[ALUNO]: Me dá uma cena na BR, professor.\n[PROF]: A PRF remove ao depósito um carro sem licenciamento, e o dono some. Se ninguém reclamar em sessenta dias, o veículo é avaliado e vai a leilão, de preferência eletrônico. A estada só pode ser cobrada por seis meses, e o que for vendido como sucata não volta a circular.\n[ALUNO]: E as datas que a banca gosta de cobrar?\n[PROF]: Semana Nacional de Trânsito, de dezoito a vinte e cinco de setembro. Semana de prevenção com motociclistas, na semana do dia vinte e sete de julho. E a meta do plano nacional é reduzir à metade as mortes no trânsito até o fim de dois mil e trinta.\n[ALUNO]: Agora a revisão geral, professor. Me dá os números principais.\n[PROF]: Vamos lá. Transferência de propriedade em trinta dias e comunicação de venda em sessenta. Exame médico a cada dez, cinco ou três anos. Pontos: sete, cinco, quatro e três. Suspensão aos vinte, trinta ou quarenta pontos.\n[ALUNO]: E os prazos do processo?\n[PROF]: Notificação da autuação em trinta dias, da penalidade em cento e oitenta ou trezentos e sessenta, e vinte e quatro meses para julgar cada recurso. No crime de embriaguez, zero vírgula três miligrama por litro de ar.\n[ALUNO]: Professor, foram vinte dias de CTB. Valeu demais!\n[PROF]: Parabéns pela constância! Agora é revisar os mapas mentais, refazer as questões e confirmar sempre a lei vigente. Nos vemos na aprovação!",
+      "diagrams": [
+        {
+          "title": "Do depósito ao leilão (art. 328)",
+          "nodes": [
+            "Veículo removido ou apreendido ao depósito",
+            "Sem reclamação em 60 dias: avaliação",
+            "Classificação como conservado ou sucata",
+            "Leilão, preferencialmente eletrônico",
+            "Sucata nunca volta a circular"
+          ]
+        },
+        {
+          "title": "Destino da receita das multas (art. 320)",
+          "nodes": [
+            "Arrecadação das multas de trânsito",
+            "5% ao fundo nacional de segurança e educação de trânsito",
+            "Restante: sinalização, engenharia, policiamento, fiscalização, frota e educação",
+            "Custeio da habilitação de condutores de baixa renda (CadÚnico)",
+            "Publicação anual dos dados na internet"
+          ]
+        }
+      ],
+      "mindmaps": [
+        {
+          "title": "Disposições Finais — Arts. 319-A a 329",
+          "article_ids": [
+            "319-A",
+            "320",
+            "326",
+            "328",
+            "329"
+          ],
+          "central_node": {
+            "label": "Disposições finais do CTB",
+            "icon_name": "file-check",
+            "subtitle": "Multas e sua destinação, datas nacionais, leilão e exigências finais"
+          },
+          "branches": [
+            {
+              "color": "gold",
+              "icon": "scale",
+              "title": "Receita das multas",
+              "mnemonic_hook": "S-E-P-F-R-E-H: Sinalização, Engenharia, Policiamento, Fiscalização, Renovação, Educação e Habilitação",
+              "leaves": [
+                "Aplicação exclusiva",
+                "5% ao fundo nacional",
+                "Correção pelo IPCA, com 90 dias de antecedência"
+              ]
+            },
+            {
+              "color": "navy",
+              "icon": "clock",
+              "title": "Datas e metas",
+              "mnemonic_hook": "18 a 25 de setembro; motociclistas em 27 de julho",
+              "leaves": [
+                "Semana Nacional de Trânsito de 18 a 25 de setembro",
+                "Pnatrans: mortes pela metade até 2030",
+                "Terceiro domingo de novembro: memória das vítimas"
+              ]
+            },
+            {
+              "color": "crimson",
+              "icon": "car",
+              "title": "Leilão",
+              "mnemonic_hook": "60 dias, conservado ou sucata, e sucata não volta",
+              "leaves": [
+                "Lance mínimo de 50% no segundo leilão",
+                "Estada limitada a 6 meses"
+              ]
+            },
+            {
+              "color": "emerald",
+              "icon": "check",
+              "title": "Exigências finais",
+              "mnemonic_hook": "5 anos para guardar documentos e renovar a certidão",
+              "leaves": [
+                "Documentos guardados por no mínimo 5 anos",
+                "Certidão criminal de taxista e escolar a cada 5 anos"
+              ]
+            }
+          ]
+        },
+        {
+          "title": "Revisão Geral do CTB — números-chave",
+          "article_ids": [
+            "123",
+            "147",
+            "261",
+            "281",
+            "306"
+          ],
+          "central_node": {
+            "label": "Revisão geral do CTB",
+            "icon_name": "git-branch",
+            "subtitle": "Os números mais cobrados pelo Cebraspe ao longo dos 20 dias"
+          },
+          "branches": [
+            {
+              "color": "navy",
+              "icon": "file-check",
+              "title": "Veículo",
+              "mnemonic_hook": "30 para transferir, 60 para comunicar a venda",
+              "leaves": [
+                "Transferência de propriedade: 30 dias",
+                "Comunicação de venda: 60 dias"
+              ]
+            },
+            {
+              "color": "gold",
+              "icon": "shield",
+              "title": "Condutor",
+              "mnemonic_hook": "10-5-3 no exame, 20-30-40 nos pontos",
+              "leaves": [
+                "Exame médico a cada 10, 5 ou 3 anos",
+                "Suspensão aos 20, 30 ou 40 pontos",
+                "Pontos: 7, 5, 4 e 3"
+              ]
+            },
+            {
+              "color": "sky",
+              "icon": "clock",
+              "title": "Processo",
+              "mnemonic_hook": "30, 180 ou 360, e 24 meses",
+              "leaves": [
+                "Notificação da autuação: 30 dias",
+                "Notificação da penalidade: 180 ou 360 dias",
+                "Julgamento de recurso: 24 meses"
+              ]
+            },
+            {
+              "color": "crimson",
+              "icon": "alert-triangle",
+              "title": "Crime",
+              "mnemonic_hook": "0,3 no ar, 6 decigramas no sangue",
+              "leaves": [
+                "Embriaguez: 0,3 mg/L de ar ou 6 dg/L de sangue",
+                "Homicídio com álcool: reclusão de 5 a 8 anos"
               ]
             }
           ]
