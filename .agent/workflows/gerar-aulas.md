@@ -1,10 +1,10 @@
 ---
-description: Gerar aulas offline do PRF AulaGen (CTB + Resoluções CONTRAN vigentes) em scripts/lessons-batch.json e importar para public.lessons no Supabase sem gastar cota da API web.
+description: Gerar aulas offline do SEREI-PRF (CTB + Resoluções CONTRAN vigentes) em scripts/lessons-batch.json e importar para public.lessons no Supabase sem gastar cota da API web.
 ---
 
-# Workflow: Gerar Aulas Offline — PRF AulaGen (CTB + CONTRAN)
+# Workflow: Gerar Aulas Offline — SEREI-PRF (CTB + CONTRAN)
 
-Este workflow orienta a geração offline das aulas do **PRF AulaGen**, com foco exclusivo em **Legislação de Trânsito**: Código de Trânsito Brasileiro (Lei nº 9.503/1997) e **Resoluções do CONTRAN vigentes**, no estilo da banca **Cebraspe/CESPE**, salvando diretamente no Supabase via `scripts/import-lessons.mjs`.
+Este workflow orienta a geração offline das aulas do **SEREI-PRF**, com foco exclusivo em **Legislação de Trânsito**: Código de Trânsito Brasileiro (Lei nº 9.503/1997) e **Resoluções do CONTRAN vigentes**, no estilo da banca **Cebraspe/CESPE**, salvando diretamente no Supabase via `scripts/import-lessons.mjs`.
 
 ## 1. Escopo e Regras Normativas
 
@@ -160,4 +160,4 @@ node scripts/generate-podcast-audio.mjs --days 6-10
 
    Use `--dry-run --out <pasta>` para gerar só os arquivos locais. Se um `roteiro_audio` mudar numa reimportação, o import desvincula o MP3 antigo (`[AVISO]`) e este passo deve ser repetido para o dia.
 
-7. Valide a aula diretamente na rota `/aula/<dia>` do PRF AulaGen.
+7. Valide a aula diretamente na rota `/aula/<dia>` do SEREI-PRF.

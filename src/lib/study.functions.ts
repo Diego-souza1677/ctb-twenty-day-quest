@@ -4,7 +4,7 @@ import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import type { Database } from "@/integrations/supabase/types";
 import { sameLegalEdition } from "./quest";
-import { CTB_URL, splitChapters, articleBatches } from "./study";
+import { CTB_URL, splitChapters, articleBatches, lessonUpdate } from "./study";
 import { serializeMindMaps } from "./mindmap";
 
 export const getCatalog = createServerFn({ method: "GET" }).handler(async () => {
@@ -311,12 +311,14 @@ export const generateBatch = createServerFn({ method: "POST" })
       if (qerror) throw new Error();
       const { error } = await context.supabase
         .from("lessons")
-        .update({
-          is_complete: true,
-          diagrams: result.diagrams ?? [],
-          roteiro_audio: result.roteiro_audio ?? "",
-          generated_at: new Date().toISOString(),
-        })
+        .update(
+          lessonUpdate({
+            is_complete: true,
+            diagrams: result.diagrams ?? [],
+            roteiro_audio: result.roteiro_audio ?? "",
+            generated_at: new Date().toISOString(),
+          }),
+        )
         .eq("id", lesson.id);
       if (error) throw new Error();
       return { error: null, done: true, completed: batches.length + 1, total: batches.length + 1 };
@@ -417,7 +419,7 @@ export const regenerateLessonAudioScript = createServerFn({ method: "POST" })
       const roteiro = result.roteiro_audio ?? "";
       const { error } = await context.supabase
         .from("lessons")
-        .update({ roteiro_audio: roteiro, audio_url: null })
+        .update(lessonUpdate({ roteiro_audio: roteiro, audio_url: null }))
         .eq("id", lesson.id);
       if (error) throw new Error();
       return { error: null, roteiro_audio: roteiro };

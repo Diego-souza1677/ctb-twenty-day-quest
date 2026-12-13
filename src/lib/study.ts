@@ -16,6 +16,17 @@ export type LessonRow = {
 export type Lesson = Database["public"]["Tables"] extends { lessons: { Row: infer R } }
   ? R & { roteiro_audio?: string | null; audio_url?: string | null }
   : LessonRow;
+/**
+ * lessons.roteiro_audio and lessons.audio_url exist in the database but not yet in the
+ * generated src/integrations/supabase/types.ts. Use this for updates that write them; drop it
+ * once Lovable regenerates the types.
+ */
+export type LessonUpdate = Database["public"]["Tables"]["lessons"]["Update"];
+export function lessonUpdate(
+  values: LessonUpdate & { roteiro_audio?: string; audio_url?: string | null },
+) {
+  return values as LessonUpdate;
+}
 export type Question = Database["public"]["Tables"]["cespe_questions"]["Row"];
 export const CTB_URL =
   "https://raw.githubusercontent.com/ctresb/leis/main/federal/leis-ordinarias/1997/lei-9503-1997-09-23.md";

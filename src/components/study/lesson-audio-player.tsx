@@ -26,8 +26,8 @@ const MAX_SEGMENT_CHARS = 220;
 type LessonAudioPlayerProps = {
   chapterTitle: string;
   dayNumber: number;
-  roteiroAudio?: string | null;
-  audioUrl?: string | null;
+  roteiroAudio?: string | null | undefined;
+  audioUrl?: string | null | undefined;
   onRegenerate: () => Promise<void>;
   regenerating?: boolean;
 };

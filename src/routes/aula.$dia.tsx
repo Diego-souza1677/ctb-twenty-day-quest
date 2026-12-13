@@ -476,7 +476,7 @@ function LessonPage() {
         </>
       )}
       <div className="print-handout">
-        <div className="print-brand">PRF AulaGen · O caminho da aprovação</div>
+        <div className="print-brand">SEREI-PRF · O caminho da aprovação</div>
         <h1>
           Capítulo {chapter.roman_numeral} — {chapter.title}
         </h1>
@@ -540,7 +540,7 @@ function LessonPage() {
           ))}
         </section>
         <div className="print-footer">
-          PRF AulaGen · Questões oficiais identificadas por prova; questões inéditas e comentários
+          SEREI-PRF · Questões oficiais identificadas por prova; questões inéditas e comentários
           gerados por IA.
         </div>
       </div>

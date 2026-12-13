@@ -1,9 +1,9 @@
 ---
 name: matt-prf-lessons
-description: Metodologia Matt Pocock aplicada à estruturação pedagógica, schemas e geração determinística de aulas do CTB e Resoluções do CONTRAN para o concurso da PRF (banca Cebraspe). Use sempre que criar, revisar, estruturar ou importar lotes de aulas (Dias 1 a 20) no PRF AulaGen.
+description: Metodologia Matt Pocock aplicada à estruturação pedagógica, schemas e geração determinística de aulas do CTB e Resoluções do CONTRAN para o concurso da PRF (banca Cebraspe). Use sempre que criar, revisar, estruturar ou importar lotes de aulas (Dias 1 a 20) no SEREI-PRF.
 ---
 
-# Aulas PRF AulaGen: Plan → Validate → Import → Audio
+# Aulas SEREI-PRF: Plan → Validate → Import → Audio
 
 Uma **aula** é a unidade de estudo de um dia (cerca de 5 h, 5 dias por semana, 20 dias). Um **lote** é o conjunto de aulas gravado de uma vez em `scripts/lessons-batch.json` e importado para `public.lessons`.
 

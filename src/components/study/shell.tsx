@@ -39,7 +39,7 @@ export function Brand() {
         <Shield size={21} strokeWidth={1.9} />
       </div>
       <span>
-        PRF <strong>AulaGen</strong>
+        SEREI-<strong>PRF</strong>
         <small>O CAMINHO DA APROVAÇÃO</small>
       </span>
     </div>
@@ -204,7 +204,7 @@ export function StudyShell({ children }: { children: ReactNode }) {
         <footer className="footer">
           <span>Feito para quem tem a aprovação como destino.</span>
           <span>
-            PRF AulaGen <span className="footer-dot">•</span> CTB · Lei nº 9.503/1997
+            SEREI-PRF <span className="footer-dot">•</span> CTB · Lei nº 9.503/1997
           </span>
         </footer>
       </div>

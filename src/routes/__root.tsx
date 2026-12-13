@@ -84,10 +84,10 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "PRF AulaGen" },
+      { title: "SEREI-PRF" },
       { name: "description", content: "Sua preparação completa para a PRF, artigo por artigo." },
-      { name: "author", content: "PRF AulaGen" },
-      { property: "og:title", content: "PRF AulaGen" },
+      { name: "author", content: "SEREI-PRF" },
+      { property: "og:title", content: "SEREI-PRF" },
       {
         property: "og:description",
         content: "Sua preparação completa para a PRF, artigo por artigo.",

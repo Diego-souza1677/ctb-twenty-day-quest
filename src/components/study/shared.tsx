@@ -178,9 +178,9 @@ export function RouteError() {
 }
 export const pageMeta = (title: string, description: string) => ({
   meta: [
-    { title: `${title} | PRF AulaGen` },
+    { title: `${title} | SEREI-PRF` },
     { name: "description", content: description },
-    { property: "og:title", content: `${title} | PRF AulaGen` },
+    { property: "og:title", content: `${title} | SEREI-PRF` },
     { property: "og:description", content: description },
     { property: "og:type", content: "website" },
     { name: "twitter:card", content: "summary_large_image" },
