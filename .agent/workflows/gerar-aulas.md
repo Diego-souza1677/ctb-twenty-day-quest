@@ -41,11 +41,23 @@ Cada objeto de aula em `scripts/lessons-batch.json` deve conter os metadados do 
 6. **`sintese_relampago`**:
    - Exatamente **4 tópicos curtos** de alta densidade para revisão rápida pré-prova.
 
-7. **`roteiro_audio`**:
-   - Texto corrido em português falado natural, em tom de professor especialista na PRF conversando diretamente com o aluno.
-   - **Proibido:** Markdown, asteriscos (`*`), hashtags (`#`), tabelas (`|`), listas com marcadores, blocos de código ou cifrões (`$`).
-   - **Extensão:** 2 a 3 minutos em voz alta (**aproximadamente 320 a 450 palavras**).
-   - **Conteúdo:** Deve resumir (1) a regra principal vigente (CTB + CONTRAN), (2) a cena prática de abordagem na rodovia, e (3) as principais pegadinhas do Cebraspe no tema.
+7. **`roteiro_audio`** — **bate-papo descontraído estilo podcast, com dois apresentadores**:
+   - **`[PROF]`**: professor especialista na PRF, didático e bem-humorado, que explica a regra e fecha cada dúvida.
+   - **`[ALUNO]`**: co-host concurseiro que faz perguntas práticas, pede exemplos de rodovia e aponta as pegadinhas da banca Cebraspe/CESPE.
+   - **Formato estrito:** cada fala em **uma linha própria** (no JSON, separe as falas com `\n`), iniciada **exatamente** por `[PROF]:` ou `[ALUNO]:`. Nenhum outro rótulo, nome ou narrador. Alterne as falas (12 a 20 no total), começando e terminando com `[PROF]:`.
+   - **Proibido:** Markdown, asteriscos (`*`), hashtags (`#`), tabelas (`|`), listas com marcadores, emojis, blocos de código ou cifrões (`$`). Prefira números e artigos por extenso ("artigo vinte e nove") para a leitura em voz alta.
+   - **Extensão:** cerca de **3 minutos** em voz alta (**400 a 550 palavras**, sem contar os prefixos).
+   - **Conteúdo:** o diálogo deve cobrir (1) a regra principal vigente (CTB + CONTRAN), (2) uma cena prática de abordagem/fiscalização da PRF na rodovia, e (3) as principais pegadinhas do Cebraspe no tema, levantadas pelo `[ALUNO]` e desmontadas pelo `[PROF]`.
+   - **Player:** o app lê `[PROF]` e `[ALUNO]` com duas vozes `pt-BR` distintas (Web Speech API), remove os prefixos da fala e da legenda e mostra quem está falando. Roteiros antigos em texto corrido continuam funcionando (lidos só pela voz do professor). Se `audio_url` tiver um MP3, ele tem prioridade.
+   - **Exemplo:**
+
+```text
+[PROF]: Fala, futuro PRF! Hoje o papo é sobre as disposições preliminares do CTB.
+[ALUNO]: Professor, a primeira dúvida: estacionamento de shopping é via terrestre?
+[PROF]: É sim! O artigo segundo equipara as áreas privadas de uso coletivo às vias terrestres.
+[ALUNO]: Então a pegadinha é a banca dizer que o CTB não vale ali, certo?
+[PROF]: Exatamente. Item errado na certa.
+```
 
 8. **`diagrams` (Obrigatório: 1 a 3 fluxogramas ricos)** e **`mindmaps` (Obrigatório: 1 a 2 mapas mentais visuais)**:
    - **`diagrams`**: array de `{ "title": "...", "nodes": ["etapa 1", "etapa 2", ...] }` (2 a 6 nós por fluxograma), gravado na coluna `diagrams` (`jsonb`) e exibido na aba *Esquemas visuais* e na apostila PDF. Deve organizar hierarquias do CTB, competências do SNT, classificações, penalidades e prazos.
@@ -71,7 +83,7 @@ Cada objeto de aula em `scripts/lessons-batch.json` deve conter os metadados do 
       "cena_operacional": "...",
       "radar_pegadinhas": ["...", "...", "..."],
       "sintese_relampago": ["...", "...", "...", "..."],
-      "roteiro_audio": "Texto corrido sem markdown...",
+      "roteiro_audio": "[PROF]: Fala, futuro PRF!...\n[ALUNO]: Professor, e a pegadinha da banca?...\n[PROF]: ...",
       "diagrams": [
         {
           "title": "Abrangência do CTB",

@@ -9,6 +9,9 @@ import {
   normalizeLessonMarkdown,
   sanitizeAudioScript,
   estimateAudioDurationSeconds,
+  parsePodcastScript,
+  normalizeAudioScript,
+  stripPodcastTags,
 } from "@/lib/study";
 describe("CTB study rules", () => {
   it("restores comparison-table rows without changing ordinary legal text", () => {
@@ -80,5 +83,27 @@ describe("CTB study rules", () => {
     expect(sanitizeAudioScript(raw)).toBe("Resumo\nAtenção futuro PRF!\nRegra principal do artigo primeiro.");
     expect(estimateAudioDurationSeconds("")).toBe(0);
     expect(estimateAudioDurationSeconds(Array(280).fill("palavra").join(" "))).toBe(120);
+  });
+  it("splits podcast scripts into speaker turns without reading the tags", () => {
+    const script =
+      "[PROF]: Fala, futuro PRF!\n[ALUNO]: E a pegadinha? [PROF]: Responsabilidade objetiva.";
+    expect(parsePodcastScript(script)).toEqual([
+      { speaker: "prof", text: "Fala, futuro PRF!" },
+      { speaker: "aluno", text: "E a pegadinha?" },
+      { speaker: "prof", text: "Responsabilidade objetiva." },
+    ]);
+    expect(normalizeAudioScript(script)).toBe(
+      "[PROF]: Fala, futuro PRF!\n[ALUNO]: E a pegadinha?\n[PROF]: Responsabilidade objetiva.",
+    );
+    expect(stripPodcastTags(script)).not.toMatch(/\[|\]/);
+    expect(
+      estimateAudioDurationSeconds("[PROF]: " + Array(280).fill("palavra").join(" ")),
+    ).toBe(120);
+  });
+  it("keeps legacy narrated scripts as a single professor turn", () => {
+    expect(parsePodcastScript("Texto corrido.\nSem tags.")).toEqual([
+      { speaker: "prof", text: "Texto corrido. Sem tags." },
+    ]);
+    expect(normalizeAudioScript("Texto corrido.")).toBe("Texto corrido.");
   });
 });

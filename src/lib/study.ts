@@ -108,14 +108,74 @@ export function sanitizeAudioScript(text: string) {
     .replace(/^#{1,6}\s+/gm, "")
     .replace(/[*_`~>$]/g, "")
     .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+    .replace(/^[ \t]+$\n?/gm, "")
     .replace(/\r?\n{3,}/g, "\n\n")
     .replace(/[ \t]{2,}/g, " ")
     .trim();
 }
 
+export type PodcastSpeaker = "prof" | "aluno";
+
+export type PodcastTurn = {
+  speaker: PodcastSpeaker;
+  text: string;
+};
+
+const PODCAST_TAG_PATTERN = /\[\s*(PROF|ALUNO)\s*\]\s*:?/gi;
+
+/** Remove [PROF]: / [ALUNO]: speaker tags so they are never read aloud or shown as captions. */
+export function stripPodcastTags(text: string) {
+  return text.replace(PODCAST_TAG_PATTERN, " ").replace(/[ \t]{2,}/g, " ").trim();
+}
+
+/**
+ * Split a podcast-style audio script into speaker turns.
+ * Accepts tags at line start or inline ("... [ALUNO]: ..."); text before the first tag
+ * and legacy scripts without any tag are attributed to the professor.
+ */
+export function parsePodcastScript(text: string): PodcastTurn[] {
+  const clean = sanitizeAudioScript(text);
+  if (!clean) return [];
+  const turns: PodcastTurn[] = [];
+  const push = (speaker: PodcastSpeaker, raw: string) => {
+    const body = raw.replace(/\s+/g, " ").trim();
+    if (!body) return;
+    const last = turns[turns.length - 1];
+    if (last && last.speaker === speaker) last.text = `${last.text} ${body}`;
+    else turns.push({ speaker, text: body });
+  };
+
+  let speaker: PodcastSpeaker = "prof";
+  let cursor = 0;
+  for (const match of clean.matchAll(PODCAST_TAG_PATTERN)) {
+    push(speaker, clean.slice(cursor, match.index));
+    speaker = match[1]!.toUpperCase() === "ALUNO" ? "aluno" : "prof";
+    cursor = (match.index ?? 0) + match[0].length;
+  }
+  push(speaker, clean.slice(cursor));
+  return turns;
+}
+
+/**
+ * Sanitize an audio script and, when it is a podcast, rewrite it as one
+ * "[PROF]: ..." / "[ALUNO]: ..." line per fala. Legacy scripts are returned sanitized.
+ */
+export function normalizeAudioScript(text: string) {
+  const clean = sanitizeAudioScript(text);
+  if (!isPodcastScript(clean)) return clean;
+  return parsePodcastScript(clean)
+    .map((t) => `[${t.speaker === "prof" ? "PROF" : "ALUNO"}]: ${t.text}`)
+    .join("\n");
+}
+
+/** Whether a script uses the two-host podcast format. */
+export function isPodcastScript(text: string) {
+  return /\[\s*(PROF|ALUNO)\s*\]\s*:?/i.test(text);
+}
+
 /** Estimate spoken duration in seconds for Brazilian Portuguese (~140 wpm at 1x). */
 export function estimateAudioDurationSeconds(text: string) {
-  const words = sanitizeAudioScript(text).split(/\s+/).filter(Boolean).length;
+  const words = stripPodcastTags(sanitizeAudioScript(text)).split(/\s+/).filter(Boolean).length;
   if (!words) return 0;
   return Math.max(15, Math.round((words / 140) * 60));
 }

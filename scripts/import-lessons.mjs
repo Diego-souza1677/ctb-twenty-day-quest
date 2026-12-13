@@ -56,9 +56,39 @@ function sanitizeAudioScript(text) {
     .replace(/^#{1,6}\s+/gm, "")
     .replace(/[*_`~>$]/g, "")
     .replace(/\[([^\]]+)\]\([^)]+\)/g, "$1")
+    .replace(/^[ \t]+$\n?/gm, "")
     .replace(/\r?\n{3,}/g, "\n\n")
     .replace(/[ \t]{2,}/g, " ")
     .trim();
+}
+
+const PODCAST_TAG = /\[\s*(PROF|ALUNO)\s*\]\s*:?/gi;
+
+/** Mirror of normalizeAudioScript in src/lib/study.ts: one "[PROF]:"/"[ALUNO]:" fala per line. */
+function normalizeAudioScript(text) {
+  const clean = sanitizeAudioScript(text);
+  if (!/\[\s*(PROF|ALUNO)\s*\]\s*:?/i.test(clean)) return clean;
+  const turns = [];
+  let speaker = "PROF";
+  let cursor = 0;
+  const push = (who, raw) => {
+    const body = raw.replace(/\s+/g, " ").trim();
+    if (!body) return;
+    const last = turns[turns.length - 1];
+    if (last && last.speaker === who) last.text += ` ${body}`;
+    else turns.push({ speaker: who, text: body });
+  };
+  for (const match of clean.matchAll(PODCAST_TAG)) {
+    push(speaker, clean.slice(cursor, match.index));
+    speaker = match[1].toUpperCase();
+    cursor = match.index + match[0].length;
+  }
+  push(speaker, clean.slice(cursor));
+  return turns.map((t) => `[${t.speaker}]: ${t.text}`).join("\n");
+}
+
+function countSpokenWords(script) {
+  return script.replace(PODCAST_TAG, " ").split(/\s+/).filter(Boolean).length;
 }
 
 function assembleContentMarkdown(item) {
@@ -319,7 +349,7 @@ async function main() {
     const userId = await resolveTargetUserId(client, authUserId, item);
     const chapterId = await resolveChapterId(client, userId, item);
     const contentMarkdown = assembleContentMarkdown(item);
-    const roteiroAudio = sanitizeAudioScript(item.roteiro_audio ?? "");
+    const roteiroAudio = normalizeAudioScript(item.roteiro_audio ?? "");
 
     if (!contentMarkdown) {
       throw new Error(`Aula do dia ${item.day_number ?? "?"} está sem content_markdown.`);
@@ -374,7 +404,7 @@ async function main() {
 
     successCount += 1;
     console.log(
-      `[OK] Dia ${item.day_number ?? "-"} (${item.title ?? chapterId}) -> lesson_id=${saved.id} | roteiro_audio=${roteiroAudio.split(/\s+/).length} palavras`,
+      `[OK] Dia ${item.day_number ?? "-"} (${item.title ?? chapterId}) -> lesson_id=${saved.id} | roteiro_audio=${countSpokenWords(roteiroAudio)} palavras`,
     );
   }
 

@@ -1,9 +1,32 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import { Download, Headphones, LoaderCircle, Pause, Play, RefreshCw, Volume2 } from "lucide-react";
-import { estimateAudioDurationSeconds, sanitizeAudioScript } from "@/lib/study";
+import {
+  Download,
+  Headphones,
+  LoaderCircle,
+  Pause,
+  Play,
+  RefreshCw,
+  Square,
+  Volume2,
+} from "lucide-react";
+import {
+  estimateAudioDurationSeconds,
+  isPodcastScript,
+  parsePodcastScript,
+  sanitizeAudioScript,
+  type PodcastSpeaker,
+} from "@/lib/study";
 
-const SPEEDS = [1, 1.25, 1.5, 2] as const;
+const SPEEDS = [1, 1.25, 1.5, 1.75, 2] as const;
 type PlaybackSpeed = (typeof SPEEDS)[number];
+
+/** Keep each utterance short: Chrome silently stops utterances longer than ~15 s. */
+const MAX_SEGMENT_CHARS = 220;
+
+const SPEAKER_LABEL: Record<PodcastSpeaker, string> = {
+  prof: "🚔 Prof. PRF",
+  aluno: "🎙️ Co-host (Dúvidas & Pegadinhas)",
+};
 
 type LessonAudioPlayerProps = {
   chapterTitle: string;
@@ -14,36 +37,74 @@ type LessonAudioPlayerProps = {
   regenerating?: boolean;
 };
 
-type ScriptChunk = {
+type SpeechSegment = {
+  speaker: PodcastSpeaker;
   text: string;
   startChar: number;
   endChar: number;
 };
 
-function splitScriptIntoChunks(script: string): ScriptChunk[] {
-  const sentences = script
-    .split(/(?<=[.!?])\s+|\n+/)
+type VoicePair = {
+  prof: SpeechSynthesisVoice | null;
+  aluno: SpeechSynthesisVoice | null;
+  distinct: boolean;
+};
+
+function splitTurnIntoPieces(text: string): string[] {
+  const sentences = text
+    .split(/(?<=[.!?…])\s+/)
     .map((s) => s.trim())
     .filter(Boolean);
-  const chunks: ScriptChunk[] = [];
+  const pieces: string[] = [];
   let buffer = "";
-  let offset = 0;
-
   for (const sentence of sentences) {
-    if (buffer && buffer.length + sentence.length + 1 > 220) {
-      const startChar = offset;
-      const endChar = startChar + buffer.length;
-      chunks.push({ text: buffer, startChar, endChar });
-      offset = endChar + 1;
+    if (buffer && buffer.length + sentence.length + 1 > MAX_SEGMENT_CHARS) {
+      pieces.push(buffer);
       buffer = sentence;
     } else {
       buffer = buffer ? `${buffer} ${sentence}` : sentence;
     }
   }
-  if (buffer) {
-    chunks.push({ text: buffer, startChar: offset, endChar: offset + buffer.length });
+  if (buffer) pieces.push(buffer);
+  return pieces;
+}
+
+function buildSegments(script: string): SpeechSegment[] {
+  const segments: SpeechSegment[] = [];
+  let offset = 0;
+  for (const turn of parsePodcastScript(script)) {
+    for (const piece of splitTurnIntoPieces(turn.text)) {
+      segments.push({
+        speaker: turn.speaker,
+        text: piece,
+        startChar: offset,
+        endChar: offset + piece.length,
+      });
+      offset += piece.length + 1;
+    }
   }
-  return chunks;
+  return segments;
+}
+
+const MALE_HINTS =
+  /\b(daniel|antonio|antônio|felipe|ricardo|fabio|fábio|humberto|julio|júlio|nicolau|valerio|valério|donato|macerio|male|masculin)/i;
+const FEMALE_HINTS =
+  /\b(maria|francisca|luciana|helena|thalita|leila|brenda|elza|giovanna|leticia|letícia|manuela|yara|fernanda|raquel|joana|catarina|camila|vitoria|vitória|female|feminin)/i;
+
+function pickVoicePair(): VoicePair {
+  if (typeof window === "undefined" || !("speechSynthesis" in window)) {
+    return { prof: null, aluno: null, distinct: false };
+  }
+  const all = window.speechSynthesis.getVoices();
+  const ptBr = all.filter((v) => v.lang.toLowerCase().replace("_", "-").startsWith("pt-br"));
+  const pool = ptBr.length ? ptBr : all.filter((v) => v.lang.toLowerCase().startsWith("pt"));
+  if (!pool.length) return { prof: null, aluno: null, distinct: false };
+
+  const male = pool.find((v) => MALE_HINTS.test(v.name));
+  const female = pool.find((v) => FEMALE_HINTS.test(v.name) && v !== male);
+  const prof = male ?? pool.find((v) => v !== female) ?? pool[0]!;
+  const aluno = female ?? pool.find((v) => v !== prof) ?? prof;
+  return { prof, aluno, distinct: aluno !== prof };
 }
 
 function formatTime(seconds: number) {
@@ -62,10 +123,11 @@ export function LessonAudioPlayer({
   regenerating = false,
 }: LessonAudioPlayerProps) {
   const cleanScript = useMemo(() => sanitizeAudioScript(roteiroAudio ?? ""), [roteiroAudio]);
-  const chunks = useMemo(() => splitScriptIntoChunks(cleanScript), [cleanScript]);
+  const podcastMode = useMemo(() => isPodcastScript(cleanScript), [cleanScript]);
+  const segments = useMemo(() => buildSegments(cleanScript), [cleanScript]);
   const totalChars = useMemo(
-    () => (chunks.length ? chunks[chunks.length - 1]!.endChar : 0),
-    [chunks],
+    () => (segments.length ? segments[segments.length - 1]!.endChar : 0),
+    [segments],
   );
   const estimatedDuration = useMemo(
     () => estimateAudioDurationSeconds(cleanScript),
@@ -78,25 +140,36 @@ export function LessonAudioPlayer({
   const [speed, setSpeed] = useState<PlaybackSpeed>(1);
   const [progressRatio, setProgressRatio] = useState(0);
   const [audioDuration, setAudioDuration] = useState(0);
-  const [currentChunkIndex, setCurrentChunkIndex] = useState(0);
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [started, setStarted] = useState(false);
+  const [voices, setVoices] = useState<VoicePair>({ prof: null, aluno: null, distinct: false });
 
   const audioRef = useRef<HTMLAudioElement | null>(null);
   const playingRef = useRef(false);
   const speedRef = useRef<PlaybackSpeed>(1);
+  const indexRef = useRef(0);
   const sessionTokenRef = useRef(0);
+  const voicesRef = useRef<VoicePair>(voices);
 
   useEffect(() => {
-    setSpeechSupported(typeof window !== "undefined" && "speechSynthesis" in window);
+    if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
+    setSpeechSupported(true);
+    const refresh = () => {
+      const pair = pickVoicePair();
+      voicesRef.current = pair;
+      setVoices(pair);
+    };
+    refresh();
+    window.speechSynthesis.addEventListener("voiceschanged", refresh);
+    return () => window.speechSynthesis.removeEventListener("voiceschanged", refresh);
   }, []);
 
   useEffect(() => {
     speedRef.current = speed;
-    if (audioRef.current) {
-      audioRef.current.playbackRate = speed;
-    }
+    if (audioRef.current) audioRef.current.playbackRate = speed;
   }, [speed]);
 
-  function stopSpeech() {
+  function cancelSpeech() {
     sessionTokenRef.current += 1;
     playingRef.current = false;
     setPlaying(false);
@@ -105,35 +178,29 @@ export function LessonAudioPlayer({
     }
   }
 
+  function goToIndex(index: number) {
+    indexRef.current = index;
+    setCurrentIndex(index);
+  }
+
   useEffect(() => {
-    stopSpeech();
-    setCurrentChunkIndex(0);
+    cancelSpeech();
+    goToIndex(0);
+    setStarted(false);
     setProgressRatio(0);
     if (audioRef.current) {
       audioRef.current.pause();
       audioRef.current.currentTime = 0;
     }
-    return () => {
-      stopSpeech();
-    };
+    return () => cancelSpeech();
   }, [dayNumber, cleanScript, audioUrl]);
 
-  function pickPortugueseVoice() {
-    if (typeof window === "undefined" || !("speechSynthesis" in window)) return null;
-    const voices = window.speechSynthesis.getVoices();
-    return (
-      voices.find((v) => v.lang.toLowerCase().startsWith("pt-br")) ??
-      voices.find((v) => v.lang.toLowerCase().startsWith("pt")) ??
-      null
-    );
-  }
-
-  function speakFromChunk(index: number, rate: PlaybackSpeed) {
+  function speakFrom(index: number, rate: PlaybackSpeed) {
     if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
-    if (index >= chunks.length) {
-      playingRef.current = false;
-      setPlaying(false);
-      setCurrentChunkIndex(0);
+    if (index >= segments.length) {
+      cancelSpeech();
+      goToIndex(0);
+      setStarted(false);
       setProgressRatio(1);
       return;
     }
@@ -141,31 +208,39 @@ export function LessonAudioPlayer({
     const token = ++sessionTokenRef.current;
     window.speechSynthesis.cancel();
 
-    const chunk = chunks[index]!;
-    const utterance = new SpeechSynthesisUtterance(chunk.text);
+    const segment = segments[index]!;
+    const pair = voicesRef.current;
+    const utterance = new SpeechSynthesisUtterance(segment.text);
     utterance.lang = "pt-BR";
     utterance.rate = rate;
-    const voice = pickPortugueseVoice();
+    const voice = segment.speaker === "aluno" ? pair.aluno : pair.prof;
     if (voice) utterance.voice = voice;
-
-    setCurrentChunkIndex(index);
-    if (totalChars > 0) {
-      setProgressRatio(chunk.startChar / totalChars);
+    if (segment.speaker === "aluno") {
+      utterance.pitch = pair.distinct ? 1.02 : 1.15;
+    } else {
+      utterance.pitch = 0.96;
     }
+
+    goToIndex(index);
+    setStarted(true);
+    if (totalChars > 0) setProgressRatio(segment.startChar / totalChars);
 
     utterance.onboundary = (event) => {
       if (sessionTokenRef.current !== token || totalChars <= 0) return;
-      const currentChar = Math.min(totalChars, chunk.startChar + (event.charIndex ?? 0));
+      const currentChar = Math.min(totalChars, segment.startChar + (event.charIndex ?? 0));
       setProgressRatio(currentChar / totalChars);
     };
-
     utterance.onend = () => {
       if (sessionTokenRef.current !== token || !playingRef.current) return;
-      speakFromChunk(index + 1, speedRef.current);
+      speakFrom(index + 1, speedRef.current);
     };
-
-    utterance.onerror = () => {
+    utterance.onerror = (event) => {
       if (sessionTokenRef.current !== token) return;
+      // A dropped utterance should not freeze the queue: skip to the next one.
+      if (playingRef.current && event.error !== "interrupted" && event.error !== "canceled") {
+        speakFrom(index + 1, speedRef.current);
+        return;
+      }
       playingRef.current = false;
       setPlaying(false);
     };
@@ -188,13 +263,29 @@ export function LessonAudioPlayer({
       return;
     }
 
-    if (!speechSupported || !chunks.length) return;
+    if (!speechSupported || !segments.length) return;
     if (playing) {
-      stopSpeech();
+      // Pause keeps the current fala; resuming restarts it from its beginning,
+      // which is reliable across browsers (speechSynthesis.pause is not).
+      cancelSpeech();
     } else {
-      const startIndex = progressRatio >= 0.99 ? 0 : currentChunkIndex;
-      speakFromChunk(startIndex, speed);
+      const startIndex = progressRatio >= 0.999 ? 0 : indexRef.current;
+      speakFrom(startIndex, speed);
     }
+  }
+
+  function handleStop() {
+    if (hasAudioFile && audioRef.current) {
+      audioRef.current.pause();
+      audioRef.current.currentTime = 0;
+      setPlaying(false);
+      setProgressRatio(0);
+      return;
+    }
+    cancelSpeech();
+    goToIndex(0);
+    setStarted(false);
+    setProgressRatio(0);
   }
 
   function handleSpeedChange(nextSpeed: PlaybackSpeed) {
@@ -204,9 +295,7 @@ export function LessonAudioPlayer({
       audioRef.current.playbackRate = nextSpeed;
       return;
     }
-    if (playingRef.current) {
-      speakFromChunk(currentChunkIndex, nextSpeed);
-    }
+    if (playingRef.current) speakFrom(indexRef.current, nextSpeed);
   }
 
   function handleSeek(nextRatio: number) {
@@ -218,17 +307,13 @@ export function LessonAudioPlayer({
       return;
     }
 
-    if (!chunks.length || totalChars <= 0) return;
+    if (!segments.length || totalChars <= 0) return;
     const targetChar = clamped * totalChars;
-    const targetIndex = Math.max(
-      0,
-      chunks.findIndex((c) => c.endChar >= targetChar),
-    );
-    const resolvedIndex = targetIndex === -1 ? chunks.length - 1 : targetIndex;
-    setCurrentChunkIndex(resolvedIndex);
-    if (playingRef.current) {
-      speakFromChunk(resolvedIndex, speedRef.current);
-    }
+    const found = segments.findIndex((s) => s.endChar >= targetChar);
+    const resolvedIndex = found === -1 ? segments.length - 1 : found;
+    goToIndex(resolvedIndex);
+    setStarted(true);
+    if (playingRef.current) speakFrom(resolvedIndex, speedRef.current);
   }
 
   function handleDownload() {
@@ -243,9 +328,12 @@ export function LessonAudioPlayer({
     }
 
     if (!cleanScript) return;
-    const blob = new Blob([`${chapterTitle}\n\n${cleanScript}`], {
-      type: "text/plain;charset=utf-8",
-    });
+    const body = podcastMode
+      ? parsePodcastScript(cleanScript)
+          .map((t) => `${t.speaker === "prof" ? "Prof. PRF" : "Co-host"}: ${t.text}`)
+          .join("\n\n")
+      : cleanScript;
+    const blob = new Blob([`${chapterTitle}\n\n${body}`], { type: "text/plain;charset=utf-8" });
     const url = URL.createObjectURL(blob);
     const link = document.createElement("a");
     link.href = url;
@@ -255,16 +343,22 @@ export function LessonAudioPlayer({
   }
 
   async function handleRegenerateClick() {
-    stopSpeech();
-    if (audioRef.current) {
-      audioRef.current.pause();
-    }
+    cancelSpeech();
+    if (audioRef.current) audioRef.current.pause();
     await onRegenerate();
   }
 
   const totalSeconds = hasAudioFile && audioDuration > 0 ? audioDuration : estimatedDuration;
   const effectiveTotal = totalSeconds > 0 ? totalSeconds / speed : 0;
   const elapsedSeconds = effectiveTotal * progressRatio;
+  const currentSegment = segments[currentIndex];
+  const showLiveCaption = !hasAudioFile && speechSupported && segments.length > 0;
+  const voiceHint =
+    podcastMode && speechSupported && voices.prof
+      ? voices.distinct
+        ? `Vozes: ${voices.prof.name} · ${voices.aluno?.name ?? ""}`
+        : "Apenas uma voz pt-BR instalada: o co-host usa tom mais agudo"
+      : null;
 
   if (!cleanScript && !hasAudioFile) {
     return (
@@ -319,7 +413,7 @@ export function LessonAudioPlayer({
           </div>
           <div>
             <div className="lesson-audio-eyebrow">
-              PODCAST PRF · {hasAudioFile ? "ÁUDIO HD" : "VOZ PT-BR"} · ~2–3 MIN
+              PODCAST PRF · {hasAudioFile ? "ÁUDIO HD" : podcastMode ? "BATE-PAPO · 2 VOZES PT-BR" : "VOZ PT-BR"} · ~3 MIN
             </div>
             <h2 className="lesson-audio-title">Resumo Tático: {chapterTitle}</h2>
           </div>
@@ -332,6 +426,7 @@ export function LessonAudioPlayer({
                 key={option}
                 type="button"
                 className={speed === option ? "active" : ""}
+                aria-pressed={speed === option}
                 onClick={() => handleSpeedChange(option)}
               >
                 {option}x
@@ -343,9 +438,7 @@ export function LessonAudioPlayer({
             type="button"
             className="lesson-audio-icon-btn"
             onClick={handleDownload}
-            title={
-              hasAudioFile ? "Baixar áudio MP3" : "Baixar roteiro em texto (.txt)"
-            }
+            title={hasAudioFile ? "Baixar áudio MP3" : "Baixar roteiro em texto (.txt)"}
             aria-label={hasAudioFile ? "Baixar áudio" : "Baixar roteiro"}
           >
             <Download size={14} />
@@ -360,11 +453,7 @@ export function LessonAudioPlayer({
             title="Regenerar roteiro em áudio com IA"
             aria-label="Regenerar áudio"
           >
-            {regenerating ? (
-              <LoaderCircle className="spinner" size={14} />
-            ) : (
-              <RefreshCw size={14} />
-            )}
+            {regenerating ? <LoaderCircle className="spinner" size={14} /> : <RefreshCw size={14} />}
             <span>{regenerating ? "Gerando..." : "Regenerar"}</span>
           </button>
         </div>
@@ -379,6 +468,17 @@ export function LessonAudioPlayer({
           aria-label={playing ? "Pausar áudio" : "Reproduzir áudio"}
         >
           {playing ? <Pause size={17} /> : <Play size={17} />}
+        </button>
+
+        <button
+          type="button"
+          className="lesson-audio-stop"
+          disabled={regenerating || (!playing && progressRatio === 0)}
+          onClick={handleStop}
+          aria-label="Parar áudio"
+          title="Parar e voltar ao início"
+        >
+          <Square size={13} />
         </button>
 
         <div className="lesson-audio-progress-wrap">
@@ -399,6 +499,38 @@ export function LessonAudioPlayer({
           </div>
         </div>
       </div>
+
+      {showLiveCaption && currentSegment && (
+        <div
+          className={`lesson-audio-stage speaker-${currentSegment.speaker}${playing ? " is-live" : ""}`}
+        >
+          {podcastMode && (
+            <div className="lesson-audio-speakers" aria-label="Quem está falando">
+              {(["prof", "aluno"] as const).map((who) => (
+                <span
+                  key={who}
+                  className={`lesson-audio-speaker ${who}${
+                    started && currentSegment.speaker === who ? " active" : ""
+                  }`}
+                >
+                  {started && playing && currentSegment.speaker === who && (
+                    <span className="lesson-audio-eq" aria-hidden="true">
+                      <i />
+                      <i />
+                      <i />
+                    </span>
+                  )}
+                  {SPEAKER_LABEL[who]}
+                </span>
+              ))}
+            </div>
+          )}
+          <p className="lesson-audio-caption" aria-live="polite">
+            {started ? currentSegment.text : "Aperte o play para ouvir o bate-papo da aula."}
+          </p>
+          {voiceHint && <p className="lesson-audio-voice-hint">{voiceHint}</p>}
+        </div>
+      )}
 
       {!hasAudioFile && !speechSupported && (
         <p className="lesson-audio-fallback">
