@@ -5,3 +5,9 @@
 - [ ] Preserve previous maps on failure and expose controlled preparation messages.
 - [ ] Improve navigation, category labels and readable multi-part A4 maps.
 - [ ] Test rules and live generation for three lesson complexities; verify desktop/mobile/print.
+
+# SEREI-PRF tactical identity
+
+- [ ] Apply Black Ops One and Barlow Condensed with Inter preserved for reading.
+- [ ] Apply matte black, PRF blue, tactical gold and cream to navigation and audio surfaces.
+- [ ] Update sidebar motto and verify desktop/mobile, TypeScript and commit.

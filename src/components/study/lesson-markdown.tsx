@@ -55,10 +55,10 @@ export function LessonMarkdown({
   return (
     <>
       {parseLesson(text).map((part, index) => {
-        if (part.kind === "invalid")
-          return mapsOnly ? null : (
+        if (part.kind === "invalid" || (part.kind === "mindmap" && part.map.version === 2 && !part.map.quality))
+          return (
             <p key={index} className="source-notice">
-              Este mapa não pôde ser exibido. Consulte a explicação e a base legal deste trecho.
+              Conteúdo em preparação. Este mapa ainda não passou na conferência de conteúdo e referências. Consulte a explicação da aula.
             </p>
           );
         if (part.kind === "markdown")

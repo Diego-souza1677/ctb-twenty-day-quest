@@ -100,13 +100,10 @@ export function StudyShell({ children }: { children: ReactNode }) {
               <span className="tiny-dot" />
             </div>
             <h3>
-              Um capítulo por dia.
-              <br />
-              Uma conquista por vez.
+              SONHAR · ESTUDAR · PERTENCER
             </h3>
             <p>
-              Seu futuro começa com a<br />
-              constância de hoje.
+              Se a vida não ficar mais fácil, trate de ficar mais forte.
             </p>
             <div className="sidebar-progress">
               <span>Progresso do Edital CTB</span>

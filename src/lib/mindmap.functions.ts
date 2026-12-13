@@ -2,7 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { articleBatches } from "./study";
-import { lessonMaps, serializeMindMaps } from "./mindmap";
+import { lessonMaps, serializeMindMaps, lessonArticleContext, lessonTextOnly } from "./mindmap";
 import { sameLegalEdition } from "./quest";
 
 /** Add missing maps to old lessons, one batch per call, preserving text and quiz progress. */
@@ -34,12 +34,13 @@ export const prepareLessonMaps = createServerFn({ method: "POST" })
           done: false,
         };
       const covered = new Set(
-        lessonMaps(lesson.content_markdown).flatMap((m) => m.article_ids ?? []),
+        lessonMaps(lesson.content_markdown).filter((m) => m.version === 2 && m.quality).flatMap((m) => m.article_ids ?? []),
       );
       const batch = articleBatches(source)
         .map((b) => b.filter((a) => !covered.has(a.id)))
         .find((b) => b.length > 0);
       if (!batch) return { error: null, done: true };
+      const explanation = lessonArticleContext(lesson.content_markdown, batch.map((a) => a.id)) || lessonTextOnly(lesson.content_markdown);
       const { generateGemini } = await import("./gemini.server");
       const result = await generateGemini({
         kind: "mindmaps",
@@ -47,6 +48,7 @@ export const prepareLessonMaps = createServerFn({ method: "POST" })
         articles: batch,
         references: "",
         first: false,
+        lesson: explanation,
       });
       const { data: saved, error } = await context.supabase
         .from("lessons")
@@ -62,7 +64,7 @@ export const prepareLessonMaps = createServerFn({ method: "POST" })
       return { error: null, done: false };
     } catch {
       return {
-        error: "Não foi possível preparar os mapas agora. Os mapas já salvos foram preservados.",
+        error: "O mapa não passou na conferência de conteúdo, português ou referências. Os materiais anteriores foram preservados.",
         done: false,
       };
     }
