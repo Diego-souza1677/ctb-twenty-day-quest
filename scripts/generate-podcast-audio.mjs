@@ -4,8 +4,8 @@
 //   node scripts/generate-podcast-audio.mjs --days 1-5           generate, upload, update audio_url
 //   node scripts/generate-podcast-audio.mjs --days 1,3 --dry-run  only write MP3s to --out (default: OS temp)
 //
-// Besides dia-N.mp3 it uploads dia-N.cues.json ([{speaker,start,end}] in seconds), which the
-// player uses to show who is speaking while the MP3 plays.
+// Besides dia-N.mp3 it uploads dia-N.cues.json ([{speaker,start,end}] in seconds). The
+// player does not read it today; it is a timing map (who speaks when) kept for future use.
 import fs from "node:fs";
 import os from "node:os";
 import path from "node:path";

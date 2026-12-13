@@ -152,7 +152,7 @@ node scripts/import-lessons.mjs
 
 5. Confira a saída no terminal (`[OK] Dia X ... -> lesson_id=...`).
 
-6. Gere e publique o podcast em MP3 com vozes neurais (`[PROF]` = `pt-BR-AntonioNeural`, `[ALUNO]` = `pt-BR-FranciscaNeural`). O script sobe `dia-N.mp3` e `dia-N.cues.json` (tempo de cada fala, usado pelo indicador de locutor) no bucket público `lesson-audios` e grava `audio_url`. Leva alguns minutos por dia:
+6. Gere e publique o podcast em MP3 com vozes neurais (`[PROF]` = `pt-BR-AntonioNeural`, `[ALUNO]` = `pt-BR-FranciscaNeural`). O script sobe `dia-N.mp3` e `dia-N.cues.json` (tempo de cada fala; o player não usa hoje) no bucket público `lesson-audios` e grava `audio_url`. Leva alguns minutos por dia:
 
 ```powershell
 node scripts/generate-podcast-audio.mjs --days 6-10
