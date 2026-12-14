@@ -33,7 +33,7 @@ CREATE POLICY own_questions ON public.cespe_questions FOR ALL TO authenticated U
 CREATE POLICY own_answers ON public.question_answers FOR ALL TO authenticated USING(user_id=(select auth.uid())) WITH CHECK(user_id=(select auth.uid()) AND EXISTS(SELECT 1 FROM public.cespe_questions q WHERE q.id=question_id AND q.user_id=(select auth.uid())));
 INSERT INTO public.ctb_chapters(day_number,roman_numeral,title,article_range) VALUES
 (1,'I','Disposições preliminares','Arts. 1º a 4º'),
-(2,'II','Do Sistema Nacional de Trânsito','Arts. 5º a 25'),
+(2,'II','Do Sistema Nacional de Trânsito','Arts. 5º a 25-A'),
 (3,'III','Das normas gerais de circulação e conduta','Arts. 26 a 67-E'),
 (4,'IV','Dos pedestres e condutores de veículos não motorizados','Arts. 68 a 71'),
 (5,'V','Do cidadão','Arts. 72 e 73'),
