@@ -1137,37 +1137,6 @@ svg {
 .method-footer svg {
   color: var(--info);
 }
-.materials-promo {
-  display: block;
-  margin-top: 15px;
-  padding: 20px;
-  border: 1px solid var(--border);
-  border-radius: 8px;
-  background: var(--card);
-}
-.materials-promo-icon {
-  color: var(--muted-foreground);
-}
-.materials-promo h3 {
-  font-size: 14px;
-  font-weight: 500;
-  line-height: 1.6;
-  margin-top: 12px;
-  letter-spacing: -0.3px;
-}
-.materials-promo p {
-  font-size: 9px;
-  color: var(--muted-foreground);
-  line-height: 1.9;
-  margin-top: 8px;
-}
-.materials-promo > span:last-child {
-  display: flex;
-  justify-content: space-between;
-  font-size: 9px;
-  margin-top: 19px;
-  color: var(--secondary-foreground);
-}
 .quote-card {
   position: relative;
   text-align: center;
@@ -1579,16 +1548,6 @@ svg {
   color: var(--muted-foreground);
   margin-top: 24px;
 }
-.form-field {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  margin-bottom: 18px;
-  font-size: 11px;
-}
-.form-field input,
-.form-field textarea,
-.form-field select,
 .text-input {
   background: var(--background);
   border: 1px solid var(--border);
@@ -1598,136 +1557,11 @@ svg {
   font-size: 12px;
   width: 100%;
 }
-.form-field textarea {
-  min-height: 180px;
-  resize: vertical;
-}
-.form-actions {
-  display: flex;
-  justify-content: flex-end;
-  gap: 8px;
-}
 .error-message {
   color: var(--destructive);
   font-size: 11px;
   line-height: 1.8;
   padding: 12px 0;
-}
-.material-intro {
-  display: grid;
-  grid-template-columns: 1.5fr 1fr;
-  gap: 20px;
-  margin-bottom: 28px;
-}
-.upload-zone {
-  border: 1px dashed color-mix(in oklch, var(--primary) 30%, var(--border));
-  background: color-mix(in oklch, var(--primary) 3%, var(--card));
-  border-radius: 8px;
-  padding: 30px;
-  text-align: center;
-}
-.upload-zone > svg {
-  margin: 0 auto 16px;
-  color: var(--primary);
-}
-.upload-zone h2 {
-  font-size: 17px;
-  font-weight: 500;
-}
-.upload-zone p {
-  color: var(--muted-foreground);
-  font-size: 10px;
-  margin-top: 8px;
-  line-height: 1.8;
-}
-.upload-zone .button {
-  margin-top: 19px;
-}
-.material-help {
-  padding: 25px;
-}
-.material-help h3 {
-  font-size: 14px;
-  font-weight: 500;
-  margin-bottom: 16px;
-}
-.material-help ul {
-  list-style: none;
-  padding: 0;
-  margin: 0;
-}
-.material-help li {
-  display: flex;
-  gap: 8px;
-  align-items: center;
-  color: var(--muted-foreground);
-  font-size: 10px;
-  margin-bottom: 15px;
-}
-.material-help svg {
-  color: var(--info);
-}
-.material-help > p {
-  font-size: 9px;
-  line-height: 1.8;
-  color: var(--subtle);
-  border-top: 1px solid var(--border);
-  padding-top: 16px;
-}
-.material-list {
-  padding: 23px;
-}
-.material-row {
-  display: flex;
-  align-items: center;
-  gap: 14px;
-  padding: 17px 0;
-  border-top: 1px solid var(--border);
-}
-.material-row > svg {
-  color: var(--info);
-}
-.material-row > div {
-  flex: 1;
-  min-width: 0;
-}
-.material-row h3 {
-  font-size: 12px;
-  font-weight: 500;
-  word-break: break-word;
-}
-.material-row p {
-  font-size: 9px;
-  color: var(--muted-foreground);
-  margin-top: 5px;
-}
-.ctb-import-card {
-  padding: 24px;
-  margin-top: 26px;
-  display: flex;
-  gap: 17px;
-  align-items: center;
-}
-.ctb-import-card > svg {
-  color: var(--primary);
-}
-.ctb-import-card > div {
-  flex: 1;
-}
-.ctb-import-card h3 {
-  font-size: 14px;
-  font-weight: 500;
-}
-.ctb-import-card p {
-  font-size: 10px;
-  color: var(--muted-foreground);
-  margin-top: 6px;
-  line-height: 1.8;
-}
-.ctb-actions {
-  display: flex;
-  gap: 9px;
-  flex-wrap: wrap;
 }
 .lesson-breadcrumb {
   display: flex;
@@ -2225,13 +2059,6 @@ svg {
   .schedule-chapters {
     grid-template-columns: repeat(3, 1fr);
   }
-  .ctb-import-card {
-    flex-wrap: wrap;
-  }
-  .ctb-actions {
-    width: 100%;
-    padding-left: 40px;
-  }
 }
 @media (max-width: 900px) {
   .sidebar {
@@ -2272,9 +2099,6 @@ svg {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 15px;
-  }
-  .materials-promo {
-    margin: 0;
   }
   .quote-card {
     display: none;
@@ -2328,9 +2152,6 @@ svg {
   }
   .bottom-banner > a {
     font-size: 8px;
-  }
-  .material-intro {
-    grid-template-columns: 1fr;
   }
   .lesson-header {
     align-items: flex-start;
@@ -2573,18 +2394,6 @@ svg {
   .method-footer {
     font-size: 6px;
   }
-  .materials-promo {
-    padding: 18px 15px;
-  }
-  .materials-promo h3 {
-    font-size: 13px;
-  }
-  .materials-promo p {
-    font-size: 8px;
-  }
-  .materials-promo > span:last-child {
-    font-size: 8px;
-  }
   .bottom-banner {
     padding: 16px 14px;
     gap: 10px;
@@ -2667,24 +2476,6 @@ svg {
     font-size: 20px;
   }
   .empty-state p {
-    font-size: 10px;
-  }
-  .material-intro {
-    gap: 14px;
-  }
-  .upload-zone {
-    padding: 26px 17px;
-  }
-  .ctb-import-card {
-    padding: 19px;
-  }
-  .ctb-import-card p {
-    font-size: 9px;
-  }
-  .ctb-actions {
-    padding-left: 0;
-  }
-  .ctb-actions .button {
     font-size: 10px;
   }
   .lesson-header {
@@ -3138,7 +2929,6 @@ svg {
   .chapter-card,
   .weekly-section,
   .method-card,
-  .materials-promo,
   .bottom-banner,
   .schedule-summary {
     box-shadow: var(--shadow-card);
@@ -3286,8 +3076,7 @@ svg {
   .method-card {
     background: var(--info-soft);
   }
-  .method-heading h3,
-  .materials-promo h3 {
+  .method-heading h3 {
     font-size: 15px;
     color: var(--primary);
     font-weight: 600;
@@ -3297,9 +3086,7 @@ svg {
     font-size: 12px;
   }
   .method-item p,
-  .method-footer,
-  .materials-promo p,
-  .materials-promo > span:last-child {
+  .method-footer {
     font-size: 11px;
   }
   .quote-card p {
@@ -3354,26 +3141,6 @@ svg {
   .journey-segments a {
     font-size: 10px;
   }
-  .upload-zone p,
-  .material-help li,
-  .ctb-import-card p,
-  .material-row p,
-  .material-help > p {
-    font-size: 12px;
-  }
-  .material-help h3,
-  .ctb-import-card h3 {
-    font-size: 16px;
-    color: var(--primary);
-  }
-  .material-row h3 {
-    font-size: 14px;
-  }
-  .form-field {
-    font-size: 13px;
-  }
-  .form-field input,
-  .form-field textarea,
   .text-input {
     font-size: 14px;
     background: var(--card);
@@ -3674,9 +3441,6 @@ svg {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 18px;
-  }
-  .materials-promo {
-    margin-top: 0;
   }
   .quote-card {
     display: none;
@@ -4058,7 +3822,6 @@ svg {
   .chapter-card,
   .weekly-section,
   .method-card,
-  .materials-promo,
   .schedule-summary,
   .question-card {
     background: var(--card);

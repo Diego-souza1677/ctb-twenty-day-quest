@@ -3,7 +3,6 @@ import {
   LayoutDashboard,
   CalendarDays,
   BookOpen,
-  FolderOpen,
   ChartNoAxesCombined,
   ChevronRight,
   ChevronDown,
@@ -33,7 +32,6 @@ const navigation = [
   { to: "/resolucoes", label: "Resoluções CONTRAN", icon: Scale },
   { to: "/questoes", label: "Questões", icon: ListChecks },
   { to: "/revisoes", label: "Revisões", icon: Repeat },
-  { to: "/materiais", label: "Materiais de apoio", icon: FolderOpen },
   { to: "/desempenho", label: "Desempenho", icon: ChartNoAxesCombined },
 ] as const;
 export function Brand() {
@@ -148,7 +146,7 @@ export function StudyShell({ children }: { children: ReactNode }) {
           <button
             onClick={() =>
               toast.info(
-                "Comece pelo capítulo I: estude a apostila, ouça o resumo em áudio e pratique as questões. Em Materiais de apoio, guarde suas provas e anotações.",
+                "Comece pelo capítulo I: estude a apostila, ouça o resumo em áudio e pratique as questões.",
               )
             }
           >

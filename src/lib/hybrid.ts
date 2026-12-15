@@ -35,7 +35,7 @@ export function checkedChapterSource(source: string, officialSource: string) {
       .filter((line) => line && !line.startsWith("#"));
     if (paragraphs.some((line) => !reference.includes(line)))
       throw new Error(
-        "O CTB salvo diverge da fonte oficial. Confira a edição em Materiais de apoio antes de gerar inéditas; suas aulas e respostas foram preservadas.",
+        "O CTB salvo diverge da fonte oficial, por isso nenhuma questão inédita foi gerada. Suas aulas e respostas foram preservadas.",
       );
     return official.text;
   });

@@ -205,7 +205,9 @@ export async function assembleHybrid(
     .eq("day_number", input.day)
     .maybeSingle();
   if (chapterError || !chapter?.raw_markdown_text)
-    throw new Error("Prepare o CTB em Materiais de apoio antes de abrir o banco.");
+    throw new Error(
+      "O texto do CTB deste capítulo ainda não está disponível na sua conta. Tente novamente mais tarde.",
+    );
   const subjects = z.object({ data: z.object({ items: z.array(z.string()) }) }).parse(
     await questRequest("/filtros/assuntos", {
       materia: QUEST_MATERIA,

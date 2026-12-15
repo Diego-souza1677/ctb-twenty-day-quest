@@ -10,7 +10,6 @@ import {
   Clock3,
   ChevronRight,
   Flag,
-  FolderPlus,
 } from "lucide-react";
 import { catalogOptions } from "@/lib/study.queries";
 import { useStudy } from "@/components/study/study-provider";
@@ -257,20 +256,6 @@ function Dashboard() {
         </div>
         <div className="dashboard-right">
           <StudyMethod />
-          <Link to="/materiais" className="materials-promo">
-            <span className="materials-promo-icon">
-              <FolderPlus size={19} />
-            </span>
-            <h3>
-              Sua preparação,
-              <br />
-              ainda mais completa.
-            </h3>
-            <p>Organize provas anteriores, resumos e anotações na sua biblioteca de estudo.</p>
-            <span>
-              Adicionar materiais <ArrowUpRight size={14} />
-            </span>
-          </Link>
           <div className="quote-card">
             <span className="quote-mark">“</span>
             <p>

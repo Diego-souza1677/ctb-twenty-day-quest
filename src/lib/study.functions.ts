@@ -4,7 +4,7 @@ import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import type { Database } from "@/integrations/supabase/types";
 import { sameLegalEdition } from "./quest";
-import { CTB_URL, splitChapters, articleBatches, lessonUpdate } from "./study";
+import { articleBatches, lessonUpdate } from "./study";
 import { serializeMindMaps } from "./mindmap";
 
 export const getCatalog = createServerFn({ method: "GET" }).handler(async () => {
@@ -34,7 +34,7 @@ export const getStudy = createServerFn({ method: "GET" })
     const { supabaseAdmin: admin } = await import("@/integrations/supabase/client.server");
     const { lockedQuestionIds } = await import("./hybrid.server");
     const locked = await lockedQuestionIds(context.userId);
-    const [chapters, lessons, materials, questions, answers, officialQuestions, officialAnswers] =
+    const [chapters, lessons, questions, answers, officialQuestions, officialAnswers] =
       await Promise.all([
         context.supabase
           .from("ctb_chapters")
@@ -46,11 +46,6 @@ export const getStudy = createServerFn({ method: "GET" })
           .select("id,chapter_id,is_complete,completed_batches,total_batches,generated_at")
           .order("generated_at", { ascending: false })
           .limit(20),
-        context.supabase
-          .from("reference_materials")
-          .select("id,title,category,created_at")
-          .order("created_at", { ascending: false })
-          .limit(100),
         context.supabase.from("cespe_questions").select("id,is_correct").limit(300),
         context.supabase.from("question_answers").select("question_id,answer").limit(300),
         admin
@@ -64,7 +59,7 @@ export const getStudy = createServerFn({ method: "GET" })
         context.supabase.from("official_question_answers").select("question_id,answer").limit(500),
       ]);
     if (
-      [chapters, lessons, materials, questions, answers, officialQuestions, officialAnswers].some(
+      [chapters, lessons, questions, answers, officialQuestions, officialAnswers].some(
         (r) => r.error,
       )
     )
@@ -72,7 +67,6 @@ export const getStudy = createServerFn({ method: "GET" })
     return {
       chapters: chapters.data ?? [],
       lessons: lessons.data ?? [],
-      materials: materials.data ?? [],
       questions: [
         ...(questions.data ?? []),
         ...(officialQuestions.data ?? [])
@@ -84,87 +78,6 @@ export const getStudy = createServerFn({ method: "GET" })
       ],
       answers: [...(answers.data ?? []), ...(officialAnswers.data ?? [])],
     };
-  });
-export const syncCTB = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth])
-  .inputValidator(z.object({ markdown: z.string().max(2000000).optional() }))
-  .handler(async ({ data, context }) => {
-    try {
-      let text = data.markdown;
-      if (!text) {
-        const response = await fetch(CTB_URL, { signal: AbortSignal.timeout(20000) });
-        if (!response.ok) throw new Error();
-        text = await response.text();
-      }
-      const sections = splitChapters(text);
-      const { data: catalog, error } = await context.supabase
-        .from("ctb_chapters")
-        .select("*")
-        .is("user_id", null)
-        .order("day_number");
-      if (error || !catalog) throw new Error();
-      const { data: existing } = await context.supabase
-        .from("ctb_chapters")
-        .select("day_number,raw_markdown_text,status")
-        .eq("user_id", context.userId);
-      if (
-        existing?.some(
-          (c) =>
-            c.raw_markdown_text &&
-            c.raw_markdown_text !== sections.find((s) => s.day_number === c.day_number)?.text,
-        )
-      )
-        return {
-          error:
-            "Você já tem uma edição do CTB salva. Para preservar suas aulas e respostas, use essa edição nos estudos.",
-        };
-      const rows = catalog.map((c) => ({
-        user_id: context.userId,
-        day_number: c.day_number,
-        roman_numeral: c.roman_numeral,
-        title: c.title,
-        article_range: c.article_range,
-        raw_markdown_text: sections.find((s) => s.day_number === c.day_number)?.text ?? "",
-        status: existing?.find((e) => e.day_number === c.day_number)?.status ?? "pending",
-      }));
-      const { error: saveError } = await context.supabase
-        .from("ctb_chapters")
-        .upsert(rows, { onConflict: "user_id,day_number" });
-      if (saveError) throw new Error();
-      return { error: null };
-    } catch (e) {
-      return {
-        error:
-          e instanceof Error && e.message.startsWith("O texto")
-            ? e.message
-            : "Não foi possível atualizar o CTB. Você pode importar o texto manualmente.",
-      };
-    }
-  });
-export const saveMaterial = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth])
-  .inputValidator(
-    z.object({
-      title: z.string().min(1).max(200),
-      category: z.string().min(1).max(80),
-      text: z.string().min(50).max(500000),
-    }),
-  )
-  .handler(async ({ data, context }) => {
-    const { error } = await context.supabase.from("reference_materials").insert({
-      user_id: context.userId,
-      title: data.title,
-      category: data.category,
-      extracted_text: data.text,
-    });
-    return { error: error ? "Não foi possível salvar o material. Tente novamente." : null };
-  });
-export const deleteMaterial = createServerFn({ method: "POST" })
-  .middleware([requireSupabaseAuth])
-  .inputValidator(z.object({ id: z.string().uuid() }))
-  .handler(async ({ data, context }) => {
-    const { error } = await context.supabase.from("reference_materials").delete().eq("id", data.id);
-    return { error: error ? "Não foi possível excluir o material." : null };
   });
 export const getLesson = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
