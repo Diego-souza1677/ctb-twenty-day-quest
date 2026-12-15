@@ -10,6 +10,7 @@ import {
   useStats,
   pageMeta,
   RouteError,
+  ValueSkeleton,
 } from "@/components/study/shared";
 export const Route = createFileRoute("/cronograma")({
   loader: ({ context }) => context.queryClient.ensureQueryData(catalogOptions),
@@ -35,7 +36,7 @@ function Schedule() {
         </div>
         <span>
           <CheckCheck size={17} />
-          {stats.complete} de 20 concluídos
+          {stats.loading ? <ValueSkeleton /> : `${stats.complete} de 20 concluídos`}
         </span>
       </div>
       {[1, 2, 3, 4].map((week) => (
@@ -48,11 +49,11 @@ function Schedule() {
               </p>
             </div>
             <span className="week-tag">
-              {
-                chapters.slice((week - 1) * 5, week * 5).filter((c) => c.status === "completed")
-                  .length
-              }
-              /5 CONCLUÍDOS
+              {stats.loading ? (
+                <ValueSkeleton />
+              ) : (
+                `${chapters.slice((week - 1) * 5, week * 5).filter((c) => c.status === "completed").length}/5 CONCLUÍDOS`
+              )}
             </span>
           </div>
           <WeeklyPlan week={week} />

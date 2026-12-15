@@ -3,17 +3,32 @@ import { ArrowRight, BookOpen, Check, Circle, Clock3, Sparkles } from "lucide-re
 import { useSuspenseQuery } from "@tanstack/react-query";
 import { catalogOptions } from "@/lib/study.queries";
 import { useStudy } from "./study-provider";
-import { scoreAnswers, studyDay, type Chapter } from "@/lib/study";
+import {
+  scoreAnswers,
+  studyDay,
+  chapterStatus,
+  CHAPTER_STATUS_LABEL,
+  type Chapter,
+} from "@/lib/study";
 export function useChapters() {
   const { data: catalog } = useSuspenseQuery(catalogOptions);
   const { study } = useStudy();
   return catalog.map((c) => study?.chapters.find((p) => p.day_number === c.day_number) ?? c);
 }
 export function useStats() {
-  const { study } = useStudy();
+  const { study, loading } = useStudy();
   const complete = study?.chapters.filter((c) => c.status === "completed").length ?? 0;
   const score = scoreAnswers(study?.questions ?? [], study?.answers ?? []);
-  return { complete, lessons: study?.lessons.filter((l) => l.is_complete).length ?? 0, ...score };
+  return {
+    loading,
+    complete,
+    lessons: study?.lessons.filter((l) => l.is_complete).length ?? 0,
+    ...score,
+  };
+}
+/** Shown in place of a number while the student's progress is still loading. */
+export function ValueSkeleton({ wide = false }: { wide?: boolean }) {
+  return <span className={`value-skeleton ${wide ? "wide" : ""}`} aria-label="Carregando" />;
 }
 export function PageHeading({
   eyebrow,
@@ -46,8 +61,10 @@ export function ChapterCard({
   compact?: boolean;
   current?: boolean;
 }) {
-  const done = chapter.status === "completed";
-  const started = chapter.status === "in_progress";
+  const { loading } = useStudy();
+  const status = chapterStatus(chapter);
+  const done = !loading && status === "completed";
+  const started = !loading && status === "in_progress";
   return (
     <Link
       to="/aula/$dia"
@@ -59,20 +76,14 @@ export function ChapterCard({
         <span
           className={`status ${done ? "done" : started ? "started" : current ? "available" : ""}`}
         >
-          {done ? (
-            <>
-              <Check size={11} />
-              Concluído
-            </>
-          ) : started ? (
-            <>
-              <Clock3 size={11} />
-              Em estudo
-            </>
-          ) : current ? (
-            "Comece aqui"
+          {loading ? (
+            <ValueSkeleton />
           ) : (
-            "A estudar"
+            <>
+              {done && <Check size={11} />}
+              {started && <Clock3 size={11} />}
+              {CHAPTER_STATUS_LABEL[status]}
+            </>
           )}
         </span>
       </div>
@@ -99,8 +110,9 @@ export function WeeklyPlan({ week = 1 }: { week?: number }) {
   return (
     <div className="weekly-days">
       {chapters.map((c, i) => {
-        const done = c.status === "completed";
-        const active = c.day_number === stats.complete + 1;
+        const status = chapterStatus(c);
+        const done = !stats.loading && status === "completed";
+        const active = !stats.loading && c.day_number === stats.complete + 1;
         return (
           <Link
             to="/aula/$dia"
@@ -113,7 +125,7 @@ export function WeeklyPlan({ week = 1 }: { week?: number }) {
               {done ? <Check size={17} /> : active ? <BookOpen size={17} /> : <Circle size={15} />}
             </div>
             <strong>Cap. {c.roman_numeral}</strong>
-            <small>{done ? "Concluído" : active ? "Próximo estudo" : "A estudar"}</small>
+            <small>{stats.loading ? <ValueSkeleton /> : CHAPTER_STATUS_LABEL[status]}</small>
           </Link>
         );
       })}

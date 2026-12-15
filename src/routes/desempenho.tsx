@@ -7,7 +7,9 @@ import {
   useChapters,
   pageMeta,
   RouteError,
+  ValueSkeleton,
 } from "@/components/study/shared";
+import { chapterStatus, nextChapter } from "@/lib/study";
 import { Diagnosis } from "@/components/study/diagnosis";
 export const Route = createFileRoute("/desempenho")({
   loader: ({ context }) => context.queryClient.ensureQueryData(catalogOptions),
@@ -18,6 +20,8 @@ export const Route = createFileRoute("/desempenho")({
 function Performance() {
   const stats = useStats();
   const chapters = useChapters();
+  const loading = stats.loading;
+  const next = nextChapter(chapters);
   return (
     <>
       <PageHeading
@@ -29,20 +33,20 @@ function Performance() {
         <div className="panel performance-stat">
           <CheckCheck size={22} />
           <strong>
-            {stats.complete}
+            {loading ? <ValueSkeleton /> : stats.complete}
             <small>/20</small>
           </strong>
           <p>Capítulos concluídos</p>
         </div>
         <div className="panel performance-stat">
           <Target size={22} />
-          <strong>{stats.answered}</strong>
+          <strong>{loading ? <ValueSkeleton /> : stats.answered}</strong>
           <p>Questões respondidas</p>
         </div>
         <div className="panel performance-stat">
           <TrendingUp size={22} />
           <strong>
-            {stats.answered ? stats.accuracy : "—"}
+            {loading ? <ValueSkeleton /> : stats.answered ? stats.accuracy : "—"}
             <small>%</small>
           </strong>
           <p>Taxa de acerto</p>
@@ -51,7 +55,9 @@ function Performance() {
       <div className="panel progress-panel">
         <div className="section-heading">
           <h2>Seu caminho até o CTB completo</h2>
-          <span className="status available">{stats.complete * 5}% CONCLUÍDO</span>
+          <span className="status available">
+            {loading ? <ValueSkeleton /> : `${stats.complete * 5}% CONCLUÍDO`}
+          </span>
         </div>
         <div className="journey-segments">
           {chapters.map((c) => (
@@ -61,7 +67,13 @@ function Performance() {
               key={c.id}
               aria-label={`Capítulo ${c.roman_numeral}`}
               className={
-                c.status === "completed" ? "done" : c.status === "in_progress" ? "active" : ""
+                loading
+                  ? ""
+                  : chapterStatus(c) === "completed"
+                    ? "done"
+                    : chapterStatus(c) === "in_progress"
+                      ? "active"
+                      : ""
               }
             >
               <span>{String(c.day_number).padStart(2, "0")}</span>
@@ -83,7 +95,11 @@ function Performance() {
           </span>
         </div>
       </div>
-      {stats.answered === 0 ? (
+      {loading ? (
+        <div className="empty-state panel" role="status">
+          <ValueSkeleton wide />
+        </div>
+      ) : stats.answered === 0 ? (
         <div className="empty-state panel">
           <Target size={35} />
           <h2>Seu primeiro resultado começa com uma questão.</h2>
@@ -92,8 +108,15 @@ function Performance() {
             <br />
             Seu desempenho aparece aqui, a cada resposta.
           </p>
-          <Link to="/aula/$dia" params={{ dia: "1" }} className="button primary">
-            Começar pelo capítulo I <ArrowRight size={15} />
+          <Link
+            to="/aula/$dia"
+            params={{ dia: String(next?.day_number ?? 1) }}
+            className="button primary"
+          >
+            {(next?.day_number ?? 1) === 1
+              ? "Começar pelo capítulo I"
+              : `Continuar pelo capítulo ${next?.roman_numeral}`}{" "}
+            <ArrowRight size={15} />
           </Link>
         </div>
       ) : (

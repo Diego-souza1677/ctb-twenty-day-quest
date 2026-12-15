@@ -22,6 +22,8 @@ import { useState, type ReactNode } from "react";
 import { useSuspenseQuery, useQueryClient } from "@tanstack/react-query";
 import { catalogOptions } from "@/lib/study.queries";
 import { useStudy } from "./study-provider";
+import { ValueSkeleton } from "./shared";
+import { chapterStatus, CHAPTER_STATUS_LABEL } from "@/lib/study";
 import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 const navigation = [
@@ -49,7 +51,7 @@ export function Brand() {
 }
 export function StudyShell({ children }: { children: ReactNode }) {
   const { pathname } = useLocation();
-  const { session, signIn, study } = useStudy();
+  const { session, signIn, study, loading } = useStudy();
   const [mobile, setMobile] = useState(false);
   const client = useQueryClient();
   const { data: catalog } = useSuspenseQuery(catalogOptions);
@@ -101,15 +103,11 @@ export function StudyShell({ children }: { children: ReactNode }) {
               <span>MISSÃO PRF</span>
               <span className="tiny-dot" />
             </div>
-            <h3>
-              SONHAR · ESTUDAR · PERTENCER
-            </h3>
-            <p>
-              Se a vida não ficar mais fácil, trate de ficar mais forte.
-            </p>
+            <h3>SONHAR · ESTUDAR · PERTENCER</h3>
+            <p>Se a vida não ficar mais fácil, trate de ficar mais forte.</p>
             <div className="sidebar-progress">
               <span>Progresso do Edital CTB</span>
-              <strong>{completed}/20</strong>
+              <strong>{loading ? <ValueSkeleton /> : `${completed}/20`}</strong>
             </div>
             <div className="progress-track">
               <i style={{ width: `${completed * 5}%` }} />
@@ -133,15 +131,15 @@ export function StudyShell({ children }: { children: ReactNode }) {
                   Dia {String(chapter.day_number).padStart(2, "0")}{" "}
                   <span>• Capítulo {chapter.roman_numeral}</span>
                 </span>
-                <span
-                  className={`status ${chapter.status === "completed" ? "done" : chapter.status === "in_progress" ? "started" : ""}`}
-                >
-                  {chapter.status === "completed"
-                    ? "Concluído"
-                    : chapter.status === "in_progress"
-                      ? "Em estudo"
-                      : "Pendente"}
-                </span>
+                {loading ? (
+                  <ValueSkeleton />
+                ) : (
+                  <span
+                    className={`status ${chapterStatus(chapter) === "completed" ? "done" : chapterStatus(chapter) === "in_progress" ? "started" : ""}`}
+                  >
+                    {CHAPTER_STATUS_LABEL[chapterStatus(chapter)]}
+                  </span>
+                )}
               </Link>
             ))}
           </nav>
@@ -186,8 +184,10 @@ export function StudyShell({ children }: { children: ReactNode }) {
             </button>
             <span>Área de estudos</span>
             <ChevronRight size={13} />
-            <strong>{navigation.find((n) => n.to === pathname)?.label ||
-              (pathname.startsWith("/resolucoes") ? "Resoluções CONTRAN" : "Minha aula")}</strong>
+            <strong>
+              {navigation.find((n) => n.to === pathname)?.label ||
+                (pathname.startsWith("/resolucoes") ? "Resoluções CONTRAN" : "Minha aula")}
+            </strong>
           </div>
           <div className="topbar-right">
             <span className="exam-label">

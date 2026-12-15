@@ -136,21 +136,16 @@ function MapSvg({
         const hookHeight = wrapMapText(branch.mnemonic_hook, 32).length * 17 + 18;
         let leafY = hookY + hookHeight + 26;
         const hidden = !print && collapsed.has(i);
+        // A collapsed card ends below its hook, with room for its own toggle button.
+        const cardHeight = hidden ? hookY + hookHeight - y + 14 + 34 : h;
         return (
           <g key={i} className={`mindmap-branch mindmap-${branch.color}`}>
-            <rect
-              x={x}
-              y={y}
-              width="330"
-              height={hidden ? hookY + hookHeight - y + 14 : h}
-              rx="18"
-              className="mindmap-card-bg"
-            />
+            <rect x={x} y={y} width="330" height={cardHeight} rx="18" className="mindmap-card-bg" />
             <rect
               x={x}
               y={y + 16}
               width="4"
-              height={hidden ? 65 : h - 32}
+              height={cardHeight - 32}
               rx="2"
               className="mindmap-color-bar"
             />
@@ -224,8 +219,8 @@ function MapSvg({
                 }}
                 className="mindmap-branch-toggle"
               >
-                <rect x={x + 18} y={y + h - 28} width="294" height="22" rx="6" />
-                <text x={x + 165} y={y + h - 12}>
+                <rect x={x + 18} y={y + cardHeight - 28} width="294" height="22" rx="6" />
+                <text x={x + 165} y={y + cardHeight - 12}>
                   {hidden ? "+ Expandir detalhes" : "− Recolher detalhes"}
                 </text>
               </g>
@@ -266,7 +261,9 @@ export function VisualMindMap({
       initialScale={1}
       wheel={{ step: 0.04 }}
       doubleClick={{ disabled: true }}
-      panning={{ disabled: true }}
+      // Drag to see the parts of a zoomed map that are out of view.
+      panning={{ disabled: false, velocityDisabled: true }}
+      centerZoomedOut
     >
       {({ zoomIn, zoomOut, resetTransform }) => (
         <>
@@ -280,7 +277,7 @@ export function VisualMindMap({
             <button type="button" aria-label="Restaurar mapa" onClick={() => resetTransform()}>
               <RotateCcw size={16} />
             </button>
-            <span>Use a roda ou o gesto de pinça para ampliar.</span>
+            <span>Use a roda ou o gesto de pinça para ampliar e arraste para mover.</span>
           </div>
           <TransformComponent
             wrapperClass="mindmap-transform"

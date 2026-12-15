@@ -86,6 +86,7 @@ function ContranLessonPage() {
       ) : (
         <>
           <LessonAudioPlayer
+            key={module.number}
             chapterTitle={lesson.title}
             dayNumber={module.number}
             fileLabel="modulo"

@@ -17,10 +17,19 @@ import { toast } from "sonner";
 const Context = createContext<{
   session: Session | null;
   ready: boolean;
+  /** True until the session is checked and, when signed in, the student's progress is loaded. */
+  loading: boolean;
   signIn: () => void;
   study: Awaited<ReturnType<typeof getStudy>> | undefined;
   refresh: () => void;
-}>({ session: null, ready: false, signIn: () => {}, study: undefined, refresh: () => {} });
+}>({
+  session: null,
+  ready: false,
+  loading: true,
+  signIn: () => {},
+  study: undefined,
+  refresh: () => {},
+});
 export const useStudy = () => useContext(Context);
 export function StudyProvider({ children }: { children: ReactNode }) {
   const [session, setSession] = useState<Session | null>(null);
@@ -96,6 +105,7 @@ export function StudyProvider({ children }: { children: ReactNode }) {
       value={{
         session,
         ready,
+        loading: !ready || (!!session && query.isPending),
         signIn: () => setOpen(true),
         study: query.data,
         refresh: () => {

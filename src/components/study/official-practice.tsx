@@ -9,6 +9,7 @@ import {
   answerOfficialQuestion,
 } from "@/lib/quest.functions";
 import { QUEST_MATERIA, reviewLabel } from "@/lib/quest";
+import { sortSubjects, subjectLabel } from "@/lib/study";
 import { useStudy } from "./study-provider";
 export function useOfficialPractice(day: number) {
   const { session, ready } = useStudy();
@@ -38,7 +39,7 @@ export function OfficialContent({ question }: { question: Official }) {
         {question.legislative_status_note && <p>{question.legislative_status_note}</p>}
       </div>
       <p>
-        {question.prova_cargo} · {question.materia} · {question.assunto}
+        {question.prova_cargo} · {question.materia} · {subjectLabel(question.assunto)}
       </p>
       {question.textos_associados.map((text, i) => (
         <div className="markdown" key={i} dangerouslySetInnerHTML={{ __html: text }} />
@@ -123,10 +124,10 @@ export function OfficialPractice({ day, roman }: { day: number; roman: string })
       <div className="panel question-card">
         <h2>Questões oficiais Cebraspe</h2>
         <p>
-          Selecione o assunto deste capítulo. “Todo o CTB” amplia a prática para outros capítulos.
-          O gabarito aparece depois que você responde ou abre o comentário. São exibidas somente
-          provas de 2026, 2025 e 2024, nessa ordem. Os comentários não garantem a vigência da
-          norma; confira o texto oficial.
+          Selecione o assunto deste capítulo. “Todo o CTB” amplia a prática para outros capítulos. O
+          gabarito aparece depois que você responde ou abre o comentário. São exibidas somente
+          provas de 2026, 2025 e 2024, nessa ordem. Os comentários não garantem a vigência da norma;
+          confira o texto oficial.
         </p>
         <div className="quest-filters">
           <label>
@@ -151,8 +152,10 @@ export function OfficialPractice({ day, roman }: { day: number; roman: string })
               onChange={(e) => setAssunto(e.target.value)}
             >
               <option value="">Todo o CTB</option>
-              {subjects.data?.items.map((s) => (
-                <option key={s}>{s}</option>
+              {sortSubjects(subjects.data?.items ?? []).map((s) => (
+                <option key={s} value={s}>
+                  {subjectLabel(s)}
+                </option>
               ))}
             </select>
           </label>

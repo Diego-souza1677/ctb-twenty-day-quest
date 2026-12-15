@@ -42,7 +42,10 @@ function Lessons() {
         <div className="filter-tabs">
           {[
             { value: "all", label: "Todos os capítulos" },
-            { value: "ready", label: `Aulas disponíveis (${stats.lessons})` },
+            {
+              value: "ready",
+              label: stats.loading ? "Aulas disponíveis" : `Aulas disponíveis (${stats.lessons})`,
+            },
             { value: "completed", label: "Concluídos" },
           ].map((f) => (
             <button
@@ -69,7 +72,7 @@ function Lessons() {
           <ChapterCard key={c.id} chapter={c} current={c.day_number === stats.complete + 1} />
         ))}
       </div>
-      {visible.length === 0 && (
+      {visible.length === 0 && !stats.loading && (
         <div className="empty-state">
           <BookOpen size={32} />
           <h2>{q ? "Nenhum capítulo encontrado." : "Suas próximas aulas estão esperando."}</h2>

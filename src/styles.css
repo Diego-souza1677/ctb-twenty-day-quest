@@ -1876,6 +1876,24 @@ svg {
     transform: rotate(360deg);
   }
 }
+/* Placeholder for a value that is still loading (never show a default such as 0/20). */
+.value-skeleton {
+  display: inline-block;
+  width: 2.4em;
+  height: 0.75em;
+  border-radius: 6px;
+  background: var(--border);
+  vertical-align: middle;
+  animation: value-pulse 1.2s ease-in-out infinite;
+}
+.value-skeleton.wide {
+  width: 70%;
+}
+@keyframes value-pulse {
+  50% {
+    opacity: 0.45;
+  }
+}
 .lesson-content {
   padding: 32px;
 }
@@ -4519,10 +4537,17 @@ svg {
   color: var(--muted-foreground);
 }
 .mindmap-dialog {
-  width: min(1400px, 96vw);
-  max-height: 95vh;
-  border: 1px solid var(--border);
-  border-radius: 18px;
+  /* Wide view covers the whole viewport: nothing of the page shows behind it. */
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  overflow: auto;
+  border: 0;
+  border-radius: 0;
   padding: 20px;
   background: var(--map-paper);
   color: var(--map-ink);
@@ -4707,7 +4732,9 @@ svg {
     padding: 4px 8px;
     border-radius: 4px;
     cursor: pointer;
-    transition: background 0.15s ease, color 0.15s ease;
+    transition:
+      background 0.15s ease,
+      color 0.15s ease;
   }
   .lesson-audio-speeds button:hover {
     color: var(--navy-ink);
@@ -4728,7 +4755,9 @@ svg {
     font-size: 11px;
     font-weight: 500;
     cursor: pointer;
-    transition: border-color 0.15s ease, background 0.15s ease;
+    transition:
+      border-color 0.15s ease,
+      background 0.15s ease;
   }
   .lesson-audio-icon-btn:hover:not(:disabled) {
     border-color: var(--prf-gold);
@@ -4755,7 +4784,9 @@ svg {
     flex-shrink: 0;
     cursor: pointer;
     box-shadow: 0 4px 12px color-mix(in oklch, var(--prf-gold) 28%, transparent);
-    transition: transform 0.15s ease, background 0.15s ease;
+    transition:
+      transform 0.15s ease,
+      background 0.15s ease;
   }
   .lesson-audio-play:hover:not(:disabled) {
     background: var(--prf-gold-deep);
@@ -4825,7 +4856,9 @@ svg {
     place-items: center;
     flex-shrink: 0;
     cursor: pointer;
-    transition: border-color 0.15s ease, background 0.15s ease;
+    transition:
+      border-color 0.15s ease,
+      background 0.15s ease;
   }
   .lesson-audio-stop:hover:not(:disabled) {
     border-color: var(--prf-gold);
@@ -4837,10 +4870,33 @@ svg {
   }
 }
 
-.auth-form { display: grid; gap: 0.75rem; margin-top: 1rem; text-align: left; }
-.auth-form label { display: grid; gap: 0.3rem; font-size: 0.875rem; font-weight: 600; }
-.auth-form input { border: 1px solid #cbd5e1; border-radius: 0.5rem; padding: 0.6rem 0.75rem; font: inherit; background: #fff; }
-.auth-switch { background: none; border: 0; color: #1e3a8a; font-size: 0.875rem; cursor: pointer; text-decoration: underline; }
+.auth-form {
+  display: grid;
+  gap: 0.75rem;
+  margin-top: 1rem;
+  text-align: left;
+}
+.auth-form label {
+  display: grid;
+  gap: 0.3rem;
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+.auth-form input {
+  border: 1px solid #cbd5e1;
+  border-radius: 0.5rem;
+  padding: 0.6rem 0.75rem;
+  font: inherit;
+  background: #fff;
+}
+.auth-switch {
+  background: none;
+  border: 0;
+  color: #1e3a8a;
+  font-size: 0.875rem;
+  cursor: pointer;
+  text-decoration: underline;
+}
 
 /* SEREI-PRF tactical typography: Black Ops One for the logo and badges, Barlow Condensed
    for section titles and lesson headers. Reading text stays in Inter. Screen only. */

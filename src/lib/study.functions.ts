@@ -170,31 +170,36 @@ export const getLesson = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
   .inputValidator(z.object({ day: z.number().int().min(1).max(20) }))
   .handler(async ({ data, context }) => {
-    const { data: chapter } = await context.supabase
+    const { data: chapter, error: chapterError } = await context.supabase
       .from("ctb_chapters")
       .select("*")
       .eq("user_id", context.userId)
       .eq("day_number", data.day)
       .maybeSingle();
+    if (chapterError) throw new Error("Não foi possível carregar sua aula.");
     if (!chapter) return { chapter: null, lesson: null, questions: [], answers: [] };
-    const { data: lesson } = await context.supabase
+    // A failed read must surface as an error (with "Tentar novamente"), never as an empty quiz.
+    const { data: lesson, error: lessonError } = await context.supabase
       .from("lessons")
       .select("*")
       .eq("chapter_id", chapter.id)
       .maybeSingle();
+    if (lessonError) throw new Error("Não foi possível carregar sua aula.");
     if (!lesson) return { chapter, lesson: null, questions: [], answers: [] };
-    const { data: questions } = await context.supabase
+    const { data: questions, error: questionsError } = await context.supabase
       .from("cespe_questions")
       .select("*")
       .eq("lesson_id", lesson.id)
       .order("item_number");
-    const { data: answers } = await context.supabase
+    if (questionsError) throw new Error("Não foi possível carregar o simulado.");
+    const { data: answers, error: answersError } = await context.supabase
       .from("question_answers")
       .select("question_id,answer")
       .in(
         "question_id",
         (questions ?? []).map((q) => q.id),
       );
+    if (answersError) throw new Error("Não foi possível carregar suas respostas.");
     return { chapter, lesson, questions: questions ?? [], answers: answers ?? [] };
   });
 export const generateBatch = createServerFn({ method: "POST" })
@@ -331,6 +336,23 @@ export const generateBatch = createServerFn({ method: "POST" })
       };
     }
   });
+/** Opening a lesson moves its chapter from "A estudar" to "Em estudo" (never back from completed). */
+export const openChapter = createServerFn({ method: "POST" })
+  .middleware([requireSupabaseAuth])
+  .inputValidator(z.object({ day: z.number().int().min(1).max(20) }))
+  .handler(async ({ data, context }) => {
+    const { data: updated, error } = await context.supabase
+      .from("ctb_chapters")
+      .update({ status: "in_progress" })
+      .eq("user_id", context.userId)
+      .eq("day_number", data.day)
+      .eq("status", "pending")
+      .select("id");
+    return {
+      error: error ? "Não foi possível salvar seu progresso." : null,
+      changed: !!updated?.length,
+    };
+  });
 export const saveAnswer = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator(z.object({ question_id: z.string().uuid(), answer: z.boolean() }))
@@ -365,7 +387,9 @@ export const completeChapter = createServerFn({ method: "POST" })
       .eq("chapter_id", chapter.id)
       .maybeSingle();
     if (!lesson?.is_complete)
-      return { error: "Esta aula ainda está em preparação. Tente novamente quando ela estiver disponível." };
+      return {
+        error: "Esta aula ainda está em preparação. Tente novamente quando ela estiver disponível.",
+      };
     const { error } = await context.supabase
       .from("ctb_chapters")
       .update({ status: "completed" })

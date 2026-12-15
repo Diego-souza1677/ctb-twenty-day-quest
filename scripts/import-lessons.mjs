@@ -404,7 +404,8 @@ async function resolveChapterId(client, userId, item) {
     title: item.title ?? catalogChapter?.title ?? `Capítulo ${item.day_number}`,
     article_range: item.article_range ?? catalogChapter?.article_range ?? "",
     raw_markdown_text: item.raw_markdown_text ?? catalogChapter?.raw_markdown_text ?? "",
-    status: "in_progress",
+    // A chapter only becomes "Em estudo" when the student opens it (openChapter).
+    status: "pending",
   };
 
   const { data: createdChapter, error: createError } = await client

@@ -22,7 +22,9 @@ import {
   useStats,
   pageMeta,
   RouteError,
+  ValueSkeleton,
 } from "@/components/study/shared";
+import { chapterStatus, nextChapter } from "@/lib/study";
 export const Route = createFileRoute("/")({
   loader: ({ context }) => context.queryClient.ensureQueryData(catalogOptions),
   head: () =>
@@ -37,7 +39,8 @@ function Dashboard() {
   const { session } = useStudy();
   const chapters = useChapters();
   const stats = useStats();
-  const next = chapters.find((c) => c.status !== "completed") ?? chapters[0];
+  const next = nextChapter(chapters);
+  const loading = stats.loading;
   const name = (session?.user.user_metadata["full_name"] as string | undefined)?.split(" ")[0];
   return (
     <>
@@ -65,14 +68,14 @@ function Dashboard() {
             </span>
           </div>
           <div className="stat-number">
-            {stats.complete}
+            {loading ? <ValueSkeleton /> : stats.complete}
             <span>/ 20</span>
           </div>
           <div className="stat-bottom">
             <span className="stat-mini-track">
-              <i style={{ width: `${stats.complete * 5}%` }} />
+              <i style={{ width: `${loading ? 0 : stats.complete * 5}%` }} />
             </span>
-            <span>{stats.complete * 5}% do CTB</span>
+            <span>{loading ? <ValueSkeleton /> : `${stats.complete * 5}% do CTB`}</span>
           </div>
         </div>
         <div className="stat-card">
@@ -83,7 +86,7 @@ function Dashboard() {
             </span>
           </div>
           <div className="stat-number">
-            {stats.answered}
+            {loading ? <ValueSkeleton /> : stats.answered}
             <span>questões</span>
           </div>
           <div className="stat-bottom">Cada questão é um passo à frente</div>
@@ -96,11 +99,17 @@ function Dashboard() {
             </span>
           </div>
           <div className="stat-number">
-            {stats.answered ? stats.accuracy : "—"}
+            {loading ? <ValueSkeleton /> : stats.answered ? stats.accuracy : "—"}
             <span>%</span>
           </div>
           <div className="stat-bottom">
-            {stats.answered ? "Seu resultado nos simulados" : "Seu desempenho começa na prática"}
+            {loading ? (
+              <ValueSkeleton wide />
+            ) : stats.answered ? (
+              "Seu resultado nos simulados"
+            ) : (
+              "Seu desempenho começa na prática"
+            )}
           </div>
         </div>
         <div className="stat-card">
@@ -123,20 +132,38 @@ function Dashboard() {
           <div className="next-content">
             <div className="next-eyebrow">
               <span className="pulse-dot" /> SEU PRÓXIMO PASSO{" "}
-              <span className="next-day">DIA {String(next.day_number).padStart(2, "0")} DE 20</span>
+              <span className="next-day">
+                {loading ? (
+                  <ValueSkeleton />
+                ) : (
+                  `DIA ${String(next.day_number).padStart(2, "0")} DE 20`
+                )}
+              </span>
             </div>
-            <h2>{next.title}</h2>
+            <h2>{loading ? <ValueSkeleton wide /> : next.title}</h2>
             <p>
-              Comece pela base. Construa uma preparação sólida,
-              <br className="desktop-break" /> artigo por artigo, sem deixar nenhum detalhe para
-              trás.
+              {loading ? (
+                <ValueSkeleton wide />
+              ) : next.day_number === 1 ? (
+                <>
+                  Comece pela base. Construa uma preparação sólida,
+                  <br className="desktop-break" /> artigo por artigo, sem deixar nenhum detalhe para
+                  trás.
+                </>
+              ) : (
+                <>
+                  Continue de onde parou. Mais um capítulo rumo à aprovação,
+                  <br className="desktop-break" /> artigo por artigo, sem deixar nenhum detalhe para
+                  trás.
+                </>
+              )}
             </p>
             <div className="lesson-details">
               <span>
                 <BookOpen size={14} /> Capítulo {next.roman_numeral}
               </span>
               <i />
-              <span>{next.article_range}</span>
+              <span>{loading ? <ValueSkeleton /> : next.article_range}</span>
               <i />
               <span>
                 <Target size={14} /> 15 questões comentadas
@@ -147,7 +174,9 @@ function Dashboard() {
               params={{ dia: String(next.day_number) }}
               className="button primary"
             >
-              {next.status === "in_progress" ? "Continuar meus estudos" : "Começar a estudar"}{" "}
+              {chapterStatus(next) === "in_progress" || next.day_number > 1
+                ? "Continuar meus estudos"
+                : "Começar a estudar"}{" "}
               <ArrowRight size={16} />
             </Link>
             <span className="next-note">

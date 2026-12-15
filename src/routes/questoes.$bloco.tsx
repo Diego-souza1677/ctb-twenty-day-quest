@@ -11,6 +11,7 @@ import { getBlock, answerBlockItem, finishBlock } from "@/lib/learning.functions
 import { answerOfficialQuestion } from "@/lib/quest.functions";
 import { originLabel } from "@/lib/hybrid";
 import { LEVEL_LABEL, type Level } from "@/lib/learning";
+import { subjectLabel } from "@/lib/study";
 export const Route = createFileRoute("/questoes/$bloco")({
   head: () =>
     pageMeta(
@@ -68,6 +69,19 @@ function Runner() {
       </div>
     );
   const { block, items } = query.data;
+  if (block.status === "failed")
+    return (
+      <div className="panel empty-state">
+        <h1>A montagem deste bloco falhou.</h1>
+        <p>
+          {block.total} de 20 questões foram salvas. Volte ao banco e toque em “Tentar de novo” para
+          retomar a montagem de onde parou.
+        </p>
+        <Link to="/questoes" className="button primary">
+          Voltar ao banco
+        </Link>
+      </div>
+    );
   if (block.status === "assembling")
     return (
       <div className="panel empty-state">
@@ -256,8 +270,8 @@ function BankContent({
         <span className="origin-badge generated">{originLabel("generated")}</span>
       </div>
       <p className="muted">
-        {question.assunto} · {LEVEL_LABEL[question.nivel as Level]} · Questão inédita no padrão
-        Cebraspe, não aplicada em prova oficial.
+        {subjectLabel(question.assunto)} · {LEVEL_LABEL[question.nivel as Level]} · Questão inédita
+        no padrão Cebraspe, não aplicada em prova oficial.
       </p>
       <p className="question-statement">{question.enunciado_html}</p>
     </>

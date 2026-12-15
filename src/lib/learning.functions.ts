@@ -41,7 +41,8 @@ export const startBlock = createServerFn({ method: "POST" })
       const { assembleHybrid } = await import("./hybrid.server");
       return await assembleHybrid(context.userId, data);
     } catch (e) {
-      if (e instanceof z.ZodError) console.error("Hybrid validation failed", JSON.stringify(e.issues));
+      if (e instanceof z.ZodError)
+        console.error("Hybrid validation failed", JSON.stringify(e.issues));
       return {
         id: null,
         pending: false,
@@ -82,7 +83,7 @@ export const getBlock = createServerFn({ method: "GET" })
       );
     if (itemsError || questionsError)
       throw new Error("Não foi possível carregar as questões do bloco.");
-    if (block.status === "assembling") return { block, items: [] };
+    if (block.status === "assembling" || block.status === "failed") return { block, items: [] };
     const { officialDto } = await import("./quest.server");
     const finished = block.status === "finished";
     return {

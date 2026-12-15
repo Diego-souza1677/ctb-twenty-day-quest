@@ -1,6 +1,6 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { z } from "zod";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { LessonMarkdown } from "@/components/study/lesson-markdown";
@@ -23,7 +23,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import { catalogOptions } from "@/lib/study.queries";
-import { getLesson, completeChapter, saveAnswer } from "@/lib/study.functions";
+import { getLesson, completeChapter, saveAnswer, openChapter } from "@/lib/study.functions";
 import { scoreAnswers, type Question } from "@/lib/study";
 import {
   OfficialPractice,
@@ -66,7 +66,23 @@ function LessonPage() {
   const chapter = catalog.find((c) => c.day_number === day);
   const { session, ready, signIn, refresh } = useStudy();
   const get = useServerFn(getLesson),
-    complete = useServerFn(completeChapter);
+    complete = useServerFn(completeChapter),
+    open = useServerFn(openChapter);
+  const userId = session?.user.id;
+  // Opening the lesson marks the chapter "Em estudo" (only from "A estudar").
+  useEffect(() => {
+    if (!ready || !userId) return;
+    let active = true;
+    void open({ data: { day } })
+      .then((r) => {
+        if (active && r.changed) refresh();
+      })
+      .catch(() => {});
+    return () => {
+      active = false;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [day, ready, userId]);
   const query = useQuery({
     queryKey: ["lesson", session?.user.id, day],
     queryFn: () => get({ data: { day } }),
@@ -131,7 +147,11 @@ function LessonPage() {
     { value: "diagrams", label: "Mapas Mentais", icon: GitBranch },
     {
       value: "quiz",
-      label: `Simulado · ${practiceCount(officialQuestions.length, questions.length || 15)} questões`,
+      label: query.isPending
+        ? "Simulado"
+        : practiceCount(officialQuestions.length, questions.length)
+          ? `Simulado · ${practiceCount(officialQuestions.length, questions.length)} questões`
+          : "Simulado",
       icon: Target,
     },
   ];
@@ -167,8 +187,8 @@ function LessonPage() {
           q.legislative_audit_status === "pending",
       ) && (
         <p className="legal-note">
-          Ao exportar, o gabarito comentado das questões oficiais é montado na apostila. Isso
-          pode levar alguns minutos.
+          Ao exportar, o gabarito comentado das questões oficiais é montado na apostila. Isso pode
+          levar alguns minutos.
         </p>
       )}
       <div className="lesson-tabs">
@@ -186,8 +206,8 @@ function LessonPage() {
       {tab === "quiz" && session && query.data?.chapter && (
         <OfficialPractice day={day} roman={chapter.roman_numeral} />
       )}
-      {query.isLoading ? (
-        <div className="empty-state">
+      {!ready || (!!session && query.isPending) ? (
+        <div className="empty-state" role="status">
           <LoaderCircle className="spinner" size={26} />
           <h2>Preparando seu espaço de estudos...</h2>
         </div>
@@ -237,6 +257,7 @@ function LessonPage() {
           {tab === "lesson" && (
             <>
               <LessonAudioPlayer
+                key={day}
                 chapterTitle={chapter.title}
                 dayNumber={day}
                 roteiroAudio={(lesson as { roteiro_audio?: string | null }).roteiro_audio}
@@ -248,8 +269,8 @@ function LessonPage() {
                 </div>
               </div>
               <div className="source-notice">
-                <strong>Atenção à legislação vigente.</strong> Esta aula segue o texto do CTB adotado
-                na plataforma. Confira eventuais alterações legais antes da prova.
+                <strong>Atenção à legislação vigente.</strong> Esta aula segue o texto do CTB
+                adotado na plataforma. Confira eventuais alterações legais antes da prova.
               </div>
               <div className="panel lesson-complete-row">
                 <p>
@@ -301,7 +322,7 @@ function LessonPage() {
           )}
           {tab === "quiz" && (
             <>
-              <Quiz questions={questions} answers={answers} day={day} />
+              <Quiz key={day} questions={questions} answers={answers} day={day} />
               <p className="legal-note">
                 <ShieldCheck size={14} /> Questões inéditas no padrão Cebraspe, elaboradas para
                 estudo. Não são itens de provas oficiais.
@@ -406,6 +427,17 @@ function Quiz({
     onError: () => toast.error("Não foi possível salvar a resposta. Tente novamente."),
   });
   const score = scoreAnswers(questions, answers);
+  if (!questions.length)
+    return (
+      <div className="panel empty-state" role="status">
+        <Target size={28} />
+        <h2>Questões inéditas em preparação</h2>
+        <p>
+          As questões inéditas deste capítulo ainda não estão disponíveis. Enquanto isso, pratique
+          com as questões oficiais acima e revise a apostila.
+        </p>
+      </div>
+    );
   return (
     <>
       <div className="panel quiz-summary">
@@ -417,7 +449,8 @@ function Quiz({
           {score.correct}
           <span>
             {" "}
-            / {score.answered} acertos · {score.answered}/15 respondidas
+            {score.correct === 1 ? "acerto" : "acertos"} · {score.answered}/{questions.length}{" "}
+            respondidas
           </span>
         </div>
       </div>

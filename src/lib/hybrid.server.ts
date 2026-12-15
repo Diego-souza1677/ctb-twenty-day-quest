@@ -216,10 +216,15 @@ export async function assembleHybrid(
   const chapterSubjects = subjects.data.items.filter((s) =>
     s.toLowerCase().startsWith(`capítulo ${chapter.roman_numeral.toLowerCase()} -`),
   );
-  if (input.subject && !chapterSubjects.includes(input.subject))
+  const fallbackSubject = `Capítulo ${chapter.roman_numeral} - ${chapter.title}`;
+  // A failed block is retried with its saved subject, which may be the fallback.
+  if (
+    input.subject &&
+    !chapterSubjects.includes(input.subject) &&
+    input.subject !== fallbackSubject
+  )
     throw new Error("Selecione um assunto disponível para este capítulo.");
-  const subject =
-    input.subject || chapterSubjects[0] || `Capítulo ${chapter.roman_numeral} - ${chapter.title}`;
+  const subject = input.subject || chapterSubjects[0] || fallbackSubject;
   let { data: block, error: openError } = await admin
     .from("question_blocks")
     .select("*")
@@ -233,6 +238,34 @@ export async function assembleHybrid(
   if (openError) throw new Error("Não foi possível recuperar seu bloco.");
   if (block?.status === "in_progress")
     return { id: block.id, pending: false, count: block.total, error: null };
+  if (!block) {
+    // Resume the latest failed block (its saved items are kept) instead of starting over.
+    const { data: failed, error: failedError } = await admin
+      .from("question_blocks")
+      .select("*")
+      .eq("user_id", userId)
+      .eq("chapter_id", chapter.id)
+      .eq("level", input.level)
+      .eq("subject", subject)
+      .eq("hybrid", true)
+      .eq("status", "failed")
+      .order("created_at", { ascending: false })
+      .limit(1)
+      .maybeSingle();
+    if (failedError) throw new Error("Não foi possível recuperar seu bloco.");
+    if (failed) {
+      const { data: resumed, error: resumeError } = await admin
+        .from("question_blocks")
+        .update({ status: "assembling", assembly_locked_at: null })
+        .eq("id", failed.id)
+        .eq("user_id", userId)
+        .eq("status", "failed")
+        .select("*")
+        .maybeSingle();
+      if (resumeError) throw new Error("Não foi possível retomar seu bloco.");
+      block = resumed;
+    }
+  }
   if (!block) {
     const created = await admin
       .from("question_blocks")
@@ -541,6 +574,15 @@ export async function assembleHybrid(
       .eq("user_id", userId);
     if (updated.error) throw new Error("Não foi possível concluir a montagem.");
     return { id: ready ? blockId : null, pending: !ready, count: ids.length, error: null };
+  } catch (e) {
+    // Never leave a block "Em preparação" after a failure: mark it failed so it can be retried.
+    await admin
+      .from("question_blocks")
+      .update({ status: "failed" })
+      .eq("id", blockId)
+      .eq("user_id", userId)
+      .eq("status", "assembling");
+    throw e;
   } finally {
     await admin
       .from("question_blocks")

@@ -11,6 +11,7 @@ import { getBank, startBlock } from "@/lib/learning.functions";
 import { getQuestSubjects } from "@/lib/quest.functions";
 import { QUEST_MATERIA } from "@/lib/quest";
 import { LEVELS, LEVEL_LABEL, type Level } from "@/lib/learning";
+import { subjectLabel } from "@/lib/study";
 export const Route = createFileRoute("/questoes/")({
   loader: ({ context }) => context.queryClient.ensureQueryData(catalogOptions),
   head: () =>
@@ -47,9 +48,7 @@ function Bank() {
       for (let step = 0; step < 40; step++) {
         const result = await startFn(input);
         if (!result.pending) return result;
-        setMessage(
-          `${result.count} de 20 questões prontas. Montando seu bloco…`,
-        );
+        setMessage(`${result.count} de 20 questões prontas. Montando seu bloco…`);
       }
       return {
         id: null,
@@ -103,7 +102,7 @@ function Bank() {
                     )
                     .map((subject) => (
                       <option key={subject} value={subject}>
-                        {subject}
+                        {subjectLabel(subject)}
                       </option>
                     ))}
                 </select>
@@ -116,7 +115,9 @@ function Bank() {
                   ).length;
                   const open = blocks.some(
                     (b) =>
-                      b.day_number === c.day_number && b.level === l && b.status !== "finished",
+                      b.day_number === c.day_number &&
+                      b.level === l &&
+                      (b.status === "assembling" || b.status === "in_progress"),
                   );
                   return (
                     <button
@@ -158,15 +159,39 @@ function Bank() {
             <ul className="block-list">
               {blocks.map((b) => (
                 <li key={b.id}>
-                  <Link to="/questoes/$bloco" params={{ bloco: b.id }}>
-                    Capítulo {chapters.find((c) => c.day_number === b.day_number)?.roman_numeral} ·{" "}
-                    {LEVEL_LABEL[b.level as Level]} ·{" "}
-                    {b.status === "finished"
-                      ? `${b.correct}/${b.total} acertos`
-                      : b.status === "assembling"
-                        ? `Em preparação · ${b.total}/20`
-                        : "Em andamento"}
-                  </Link>
+                  {b.status === "failed" ? (
+                    <span>
+                      Capítulo {chapters.find((c) => c.day_number === b.day_number)?.roman_numeral}{" "}
+                      · {LEVEL_LABEL[b.level as Level]} · Falha na montagem · {b.total}/20{" "}
+                      <button
+                        type="button"
+                        className="text-link"
+                        disabled={start.isPending}
+                        onClick={() => {
+                          setMessage("");
+                          start.mutate({
+                            data: {
+                              day: b.day_number,
+                              level: b.level as Level,
+                              subject: b.subject,
+                            },
+                          });
+                        }}
+                      >
+                        Tentar de novo
+                      </button>
+                    </span>
+                  ) : (
+                    <Link to="/questoes/$bloco" params={{ bloco: b.id }}>
+                      Capítulo {chapters.find((c) => c.day_number === b.day_number)?.roman_numeral}{" "}
+                      · {LEVEL_LABEL[b.level as Level]} ·{" "}
+                      {b.status === "finished"
+                        ? `${b.correct}/${b.total} acertos`
+                        : b.status === "assembling"
+                          ? `Em preparação · ${b.total}/20`
+                          : "Em andamento"}
+                    </Link>
+                  )}
                   <span className="muted">
                     {new Date(b.created_at).toLocaleDateString("pt-BR")}
                   </span>

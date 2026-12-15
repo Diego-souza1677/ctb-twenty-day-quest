@@ -1,12 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from "react";
-import {
-  Download,
-  Headphones,
-  Pause,
-  Play,
-  Square,
-  Volume2,
-} from "lucide-react";
+import { Download, Headphones, Pause, Play, Square, Volume2 } from "lucide-react";
 import {
   estimateAudioDurationSeconds,
   isPodcastScript,
@@ -136,10 +129,7 @@ export function LessonAudioPlayer({
     () => (segments.length ? segments[segments.length - 1]!.endChar : 0),
     [segments],
   );
-  const estimatedDuration = useMemo(
-    () => estimateAudioDurationSeconds(cleanScript),
-    [cleanScript],
-  );
+  const estimatedDuration = useMemo(() => estimateAudioDurationSeconds(cleanScript), [cleanScript]);
 
   const hasAudioFile = Boolean(audioUrl?.trim());
   const [speechSupported, setSpeechSupported] = useState(false);
@@ -185,6 +175,7 @@ export function LessonAudioPlayer({
     cancelSpeech();
     indexRef.current = 0;
     setProgressRatio(0);
+    setAudioDuration(0);
     if (audioRef.current) {
       audioRef.current.pause();
       audioRef.current.currentTime = 0;
@@ -335,9 +326,10 @@ export function LessonAudioPlayer({
     URL.revokeObjectURL(url);
   }
 
-
   const totalSeconds = hasAudioFile && audioDuration > 0 ? audioDuration : estimatedDuration;
   const effectiveTotal = totalSeconds > 0 ? totalSeconds / speed : 0;
+  // With an MP3, label the real file length (audio.duration), never the script estimate.
+  const labelSeconds = hasAudioFile ? audioDuration : estimatedDuration;
   const elapsedSeconds = effectiveTotal * progressRatio;
   if (!cleanScript && !hasAudioFile) {
     return (
@@ -382,7 +374,10 @@ export function LessonAudioPlayer({
             <Volume2 size={17} />
           </div>
           <div>
-            <div className="lesson-audio-eyebrow">PODCAST PRF · ~3 MIN</div>
+            <div className="lesson-audio-eyebrow">
+              PODCAST PRF
+              {labelSeconds > 0 ? ` · ~${Math.max(1, Math.round(labelSeconds / 60))} MIN` : ""}
+            </div>
             <h2 className="lesson-audio-title">Resumo em Áudio: {chapterTitle}</h2>
           </div>
         </div>
@@ -412,7 +407,6 @@ export function LessonAudioPlayer({
             <Download size={14} />
             <span>Baixar</span>
           </button>
-
         </div>
       </div>
 

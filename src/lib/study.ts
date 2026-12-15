@@ -136,7 +136,10 @@ const PODCAST_TAG_PATTERN = /\[\s*(PROF|ALUNO)\s*\]\s*:?/gi;
 
 /** Remove [PROF]: / [ALUNO]: speaker tags so they are never read aloud or shown as captions. */
 export function stripPodcastTags(text: string) {
-  return text.replace(PODCAST_TAG_PATTERN, " ").replace(/[ \t]{2,}/g, " ").trim();
+  return text
+    .replace(PODCAST_TAG_PATTERN, " ")
+    .replace(/[ \t]{2,}/g, " ")
+    .trim();
 }
 
 /**
@@ -189,4 +192,51 @@ export function estimateAudioDurationSeconds(text: string) {
   const words = stripPodcastTags(sanitizeAudioScript(text)).split(/\s+/).filter(Boolean).length;
   if (!words) return 0;
   return Math.max(15, Math.round((words / 140) * 60));
+}
+
+/** One status for a chapter everywhere (overview, schedule, lesson list, sidebar). */
+export type ChapterStatus = "completed" | "in_progress" | "pending";
+export const CHAPTER_STATUS_LABEL: Record<ChapterStatus, string> = {
+  completed: "Concluído",
+  in_progress: "Em estudo",
+  pending: "A estudar",
+};
+export function chapterStatus(chapter: Pick<Chapter, "status">): ChapterStatus {
+  return chapter.status === "completed" || chapter.status === "in_progress"
+    ? chapter.status
+    : "pending";
+}
+/** The first chapter not yet completed (the student's next step). */
+export function nextChapter<T extends Pick<Chapter, "status">>(chapters: T[]): T | undefined {
+  return chapters.find((c) => chapterStatus(c) !== "completed") ?? chapters[0];
+}
+
+function romanToNumber(roman: string) {
+  const values: Record<string, number> = { I: 1, V: 5, X: 10, L: 50 };
+  let total = 0;
+  for (let i = 0; i < roman.length; i++) {
+    const current = values[roman[i]!] ?? 0;
+    const next = values[roman[i + 1] ?? ""] ?? 0;
+    total += current < next ? -current : current;
+  }
+  return total;
+}
+/** Display label for a Quest subject; the exact value is still what is sent to the API. */
+export function subjectLabel(subject: string) {
+  return subject.replace(/\bDos Registro\b/g, "Do Registro");
+}
+/** Chapter subjects in CTB order (I, II, III, III-A, IV…), other subjects (e.g. Anexo I) last. */
+export function sortSubjects(subjects: string[]) {
+  const key = (subject: string) => {
+    const m = /^cap[íi]tulo\s+([IVXL]+)(?:-([A-Z]))?\s*-/i.exec(subject);
+    return m ? ([romanToNumber(m[1]!.toUpperCase()), (m[2] ?? "").toUpperCase()] as const) : null;
+  };
+  return [...subjects].sort((a, b) => {
+    const ka = key(a),
+      kb = key(b);
+    if (ka && kb) return ka[0] - kb[0] || ka[1].localeCompare(kb[1]);
+    if (ka) return -1;
+    if (kb) return 1;
+    return a.localeCompare(b, "pt-BR");
+  });
 }
