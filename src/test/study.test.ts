@@ -12,6 +12,7 @@ import {
   parsePodcastScript,
   normalizeAudioScript,
   stripPodcastTags,
+  extractBankFocus,
 } from "@/lib/study";
 describe("CTB study rules", () => {
   it("restores comparison-table rows without changing ordinary legal text", () => {
@@ -80,7 +81,9 @@ describe("CTB study rules", () => {
   it("strips markdown, tables and asterisks from audio scripts and estimates duration", () => {
     const raw =
       "## Resumo\n**Atenção** futuro PRF!\n| Col | Val |\n|---|---|\nRegra principal do artigo primeiro.";
-    expect(sanitizeAudioScript(raw)).toBe("Resumo\nAtenção futuro PRF!\nRegra principal do artigo primeiro.");
+    expect(sanitizeAudioScript(raw)).toBe(
+      "Resumo\nAtenção futuro PRF!\nRegra principal do artigo primeiro.",
+    );
     expect(estimateAudioDurationSeconds("")).toBe(0);
     expect(estimateAudioDurationSeconds(Array(280).fill("palavra").join(" "))).toBe(120);
   });
@@ -96,14 +99,48 @@ describe("CTB study rules", () => {
       "[PROF]: Fala, futuro PRF!\n[ALUNO]: E a pegadinha?\n[PROF]: Responsabilidade objetiva.",
     );
     expect(stripPodcastTags(script)).not.toMatch(/\[|\]/);
-    expect(
-      estimateAudioDurationSeconds("[PROF]: " + Array(280).fill("palavra").join(" ")),
-    ).toBe(120);
+    expect(estimateAudioDurationSeconds("[PROF]: " + Array(280).fill("palavra").join(" "))).toBe(
+      120,
+    );
   });
   it("keeps legacy narrated scripts as a single professor turn", () => {
     expect(parsePodcastScript("Texto corrido.\nSem tags.")).toEqual([
       { speaker: "prof", text: "Texto corrido. Sem tags." },
     ]);
     expect(normalizeAudioScript("Texto corrido.")).toBe("Texto corrido.");
+  });
+  it("extracts the highlighted legal basis without changing its article text", () => {
+    const legalText = "**CTB, Art. 1º:** Regra.\n- **§ 1º** Exceção.";
+    const source = [
+      "# Capítulo I",
+      "## Raio-X Estratégico",
+      "Visão geral.",
+      "## Base Legal Destacada (CTB + Resoluções CONTRAN)",
+      legalText,
+      "## Explicação Esquematizada",
+      "Artigo por artigo.",
+      "## Síntese Relâmpago",
+      "Resumo.",
+      ':::mindmap\n{"map":true}\n:::',
+    ].join("\n\n");
+    const result = extractBankFocus(source);
+    expect(result.bankFocus).toBe(legalText);
+    expect(result.content).not.toContain("Base Legal Destacada");
+    expect(result.content).not.toContain(legalText);
+    expect(result.content.indexOf("Explicação Esquematizada")).toBeLessThan(
+      result.content.indexOf("Síntese Relâmpago"),
+    );
+    expect(result.content.endsWith(':::mindmap\n{"map":true}\n:::')).toBe(true);
+  });
+  it("recognizes an already renamed final section and supports the CONTRAN heading", () => {
+    expect(extractBankFocus("Aula.\n\n## O que a banca mais cobra\n\n**Art. 2º** Regra.")).toEqual({
+      content: "Aula.",
+      bankFocus: "**Art. 2º** Regra.",
+    });
+    expect(
+      extractBankFocus(
+        "Aula.\n\n## Base Legal Destacada (Resoluções CONTRAN + CTB)\n\n**Resolução** Regra.\n\n## Explicação\n\nTexto.",
+      ),
+    ).toEqual({ content: "Aula.\n\n## Explicação\n\nTexto.", bankFocus: "**Resolução** Regra." });
   });
 });

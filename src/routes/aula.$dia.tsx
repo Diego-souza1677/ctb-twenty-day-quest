@@ -265,12 +265,13 @@ function LessonPage() {
               />
               <div className="panel lesson-content">
                 <div className="markdown">
-                  <LessonMarkdown text={lesson.content_markdown} lessonId={lesson.id} />
+                  <LessonMarkdown text={lesson.content_markdown} lessonId={lesson.id}>
+                    <div className="source-notice">
+                      <strong>Atenção à legislação vigente.</strong> Esta aula segue o texto do CTB
+                      adotado na plataforma. Confira eventuais alterações legais antes da prova.
+                    </div>
+                  </LessonMarkdown>
                 </div>
-              </div>
-              <div className="source-notice">
-                <strong>Atenção à legislação vigente.</strong> Esta aula segue o texto do CTB
-                adotado na plataforma. Confira eventuais alterações legais antes da prova.
               </div>
               <div className="panel lesson-complete-row">
                 <p>
@@ -346,9 +347,10 @@ function LessonPage() {
             text={lesson?.content_markdown ?? ""}
             {...(lesson ? { lessonId: lesson.id } : {})}
             printOnly
-          />
+          >
+            <Diagrams diagrams={lesson?.diagrams ?? []} />
+          </LessonMarkdown>
         </div>
-        <Diagrams diagrams={lesson?.diagrams ?? []} />
         <section className="print-questions">
           <h2>Simulado · Certo ou Errado</h2>
           {officialQuestions.map((q, i) => (

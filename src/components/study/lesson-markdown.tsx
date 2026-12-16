@@ -3,7 +3,8 @@ import ReactMarkdown, { type Components } from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { useQuery } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
-import { normalizeLessonMarkdown } from "@/lib/study";
+import { Target } from "lucide-react";
+import { extractBankFocus, normalizeLessonMarkdown } from "@/lib/study";
 import { parseLesson } from "@/lib/mindmap";
 import { getMindMapIllustrations } from "@/lib/mindmap.functions";
 import { VisualMindMap } from "./visual-mind-map";
@@ -37,11 +38,13 @@ export function LessonMarkdown({
   lessonId,
   mapsOnly = false,
   printOnly = false,
+  children,
 }: {
   text: string;
   lessonId?: string;
   mapsOnly?: boolean;
   printOnly?: boolean;
+  children?: ReactNode;
 }) {
   const get = useServerFn(getMindMapIllustrations);
   const images = useQuery({
@@ -51,14 +54,19 @@ export function LessonMarkdown({
     staleTime: 3_000_000,
     retry: false,
   });
+  const { content, bankFocus } = extractBankFocus(text);
   let mapIndex = 0;
   return (
     <>
-      {parseLesson(text).map((part, index) => {
-        if (part.kind === "invalid" || (part.kind === "mindmap" && part.map.version === 2 && !part.map.quality))
+      {parseLesson(content).map((part, index) => {
+        if (
+          part.kind === "invalid" ||
+          (part.kind === "mindmap" && part.map.version === 2 && !part.map.quality)
+        )
           return (
             <p key={index} className="source-notice">
-              Conteúdo em preparação. Este mapa ainda não passou na conferência de conteúdo e referências. Consulte a explicação da aula.
+              Conteúdo em preparação. Este mapa ainda não passou na conferência de conteúdo e
+              referências. Consulte a explicação da aula.
             </p>
           );
         if (part.kind === "markdown")
@@ -78,6 +86,27 @@ export function LessonMarkdown({
           />
         );
       })}
+      {children}
+      {!mapsOnly && bankFocus && (
+        <section className="lesson-bank-focus" aria-label="O que a banca mais cobra">
+          <div className="lesson-bank-focus-heading">
+            <span className="lesson-bank-focus-icon" aria-hidden="true">
+              <Target size={24} strokeWidth={1.8} />
+            </span>
+            <div>
+              <h2>O que a banca mais cobra</h2>
+              <p className="lesson-bank-focus-subtitle">
+                Artigos e resoluções mais cobrados pelo Cebraspe — revise antes do simulado
+              </p>
+            </div>
+          </div>
+          <div className="markdown lesson-bank-focus-content">
+            <ReactMarkdown remarkPlugins={[remarkGfm]} components={components}>
+              {normalizeLessonMarkdown(bankFocus)}
+            </ReactMarkdown>
+          </div>
+        </section>
+      )}
     </>
   );
 }

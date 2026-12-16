@@ -104,6 +104,24 @@ export function studyDay(day: number) {
 }
 export type Diagram = { title: string; nodes: string[] };
 
+/** Separate the highlighted legal basis so every lesson can present it after its maps. */
+export function extractBankFocus(text: string) {
+  const heading =
+    /^##[ \t]+(?:Base Legal Destacada[ \t]*\((?:CTB[ \t]*\+[ \t]*Resoluções CONTRAN|Resoluções CONTRAN[ \t]*\+[ \t]*CTB)\)|O que a banca mais cobra)[ \t]*$/im.exec(
+      text,
+    );
+  if (!heading) return { content: text, bankFocus: null as string | null };
+  const bodyStart = heading.index + heading[0].length;
+  const remaining = text.slice(bodyStart);
+  const nextSection = /^(?:##[ \t]+|[ \t]*:::mindmap\b)/m.exec(remaining);
+  const bodyEnd = nextSection?.index ?? remaining.length;
+  const bankFocus = remaining.slice(0, bodyEnd).trim();
+  return {
+    content: `${text.slice(0, heading.index)}${remaining.slice(bodyEnd)}`.trim(),
+    bankFocus: bankFocus || null,
+  };
+}
+
 /** Restore row breaks when a model flattens a Markdown table into one line. */
 export function normalizeLessonMarkdown(text: string) {
   return text.replace(/^([ \t]*\|[^\n]+)$/gm, (line) =>
