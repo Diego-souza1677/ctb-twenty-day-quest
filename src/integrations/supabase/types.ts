@@ -574,6 +574,55 @@ export type Database = {
           },
         ]
       }
+      track_lessons: {
+        Row: {
+          audio_url: string | null
+          content_markdown: string
+          created_at: string
+          diagrams: NonNullable<Json>
+          generated_at: string | null
+          id: string
+          is_complete: boolean
+          module_number: number
+          resolutions: string
+          roteiro_audio: string | null
+          title: string
+          track: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          audio_url?: string | null
+          content_markdown: string
+          created_at?: string
+          diagrams?: NonNullable<Json>
+          generated_at?: string | null
+          id?: string
+          is_complete?: boolean
+          module_number: number
+          resolutions: string
+          roteiro_audio?: string | null
+          title: string
+          track: string
+          updated_at?: string
+        }
+        Update: {
+          audio_url?: string | null
+          content_markdown?: string
+          created_at?: string
+          diagrams?: NonNullable<Json>
+          generated_at?: string | null
+          id?: string
+          is_complete?: boolean
+          module_number?: number
+          resolutions?: string
+          roteiro_audio?: string | null
+          title?: string
+          track?: string
+          updated_at?: string
+        }
+        Relationships: []
+      }
     }
     Views: {
       [_ in never]: never
