@@ -16,6 +16,8 @@ import { Route as DesempenhoRouteImport } from './routes/desempenho'
 import { Route as MateriaisRouteImport } from './routes/materiais'
 import { Route as QuestoesRouteImport } from './routes/questoes'
 import { Route as RevisoesRouteImport } from './routes/revisoes'
+import { Route as AudiosCtbRouteImport } from './routes/audios.ctb'
+import { Route as AudiosResolucoesRouteImport } from './routes/audios.resolucoes'
 import { Route as AulaDiaRouteImport } from './routes/aula.$dia'
 import { Route as QuestoesIndexRouteImport } from './routes/questoes.index'
 import { Route as QuestoesBlocoRouteImport } from './routes/questoes.$bloco'
@@ -58,6 +60,16 @@ const RevisoesRoute = RevisoesRouteImport.update({
   path: '/revisoes',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AudiosCtbRoute = AudiosCtbRouteImport.update({
+  id: '/audios/ctb',
+  path: '/audios/ctb',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AudiosResolucoesRoute = AudiosResolucoesRouteImport.update({
+  id: '/audios/resolucoes',
+  path: '/audios/resolucoes',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const AulaDiaRoute = AulaDiaRouteImport.update({
   id: '/aula/$dia',
   path: '/aula/$dia',
@@ -97,6 +109,8 @@ export interface FileRoutesByFullPath {
   '/materiais': typeof MateriaisRoute
   '/questoes': typeof QuestoesRouteWithChildren
   '/revisoes': typeof RevisoesRoute
+  '/audios/ctb': typeof AudiosCtbRoute
+  '/audios/resolucoes': typeof AudiosResolucoesRoute
   '/aula/$dia': typeof AulaDiaRoute
   '/questoes/$bloco': typeof QuestoesBlocoRoute
   '/resolucoes/$modulo': typeof ResolucoesModuloRoute
@@ -111,6 +125,8 @@ export interface FileRoutesByTo {
   '/desempenho': typeof DesempenhoRoute
   '/materiais': typeof MateriaisRoute
   '/revisoes': typeof RevisoesRoute
+  '/audios/ctb': typeof AudiosCtbRoute
+  '/audios/resolucoes': typeof AudiosResolucoesRoute
   '/aula/$dia': typeof AulaDiaRoute
   '/questoes/$bloco': typeof QuestoesBlocoRoute
   '/resolucoes/$modulo': typeof ResolucoesModuloRoute
@@ -127,6 +143,8 @@ export interface FileRoutesById {
   '/materiais': typeof MateriaisRoute
   '/questoes': typeof QuestoesRouteWithChildren
   '/revisoes': typeof RevisoesRoute
+  '/audios/ctb': typeof AudiosCtbRoute
+  '/audios/resolucoes': typeof AudiosResolucoesRoute
   '/aula/$dia': typeof AulaDiaRoute
   '/questoes/$bloco': typeof QuestoesBlocoRoute
   '/resolucoes/$modulo': typeof ResolucoesModuloRoute
@@ -144,6 +162,8 @@ export interface FileRouteTypes {
     | '/materiais'
     | '/questoes'
     | '/revisoes'
+    | '/audios/ctb'
+    | '/audios/resolucoes'
     | '/aula/$dia'
     | '/questoes/$bloco'
     | '/resolucoes/$modulo'
@@ -158,6 +178,8 @@ export interface FileRouteTypes {
     | '/desempenho'
     | '/materiais'
     | '/revisoes'
+    | '/audios/ctb'
+    | '/audios/resolucoes'
     | '/aula/$dia'
     | '/questoes/$bloco'
     | '/resolucoes/$modulo'
@@ -173,6 +195,8 @@ export interface FileRouteTypes {
     | '/materiais'
     | '/questoes'
     | '/revisoes'
+    | '/audios/ctb'
+    | '/audios/resolucoes'
     | '/aula/$dia'
     | '/questoes/$bloco'
     | '/resolucoes/$modulo'
@@ -189,6 +213,8 @@ export interface RootRouteChildren {
   MateriaisRoute: typeof MateriaisRoute
   QuestoesRoute: typeof QuestoesRouteWithChildren
   RevisoesRoute: typeof RevisoesRoute
+  AudiosCtbRoute: typeof AudiosCtbRoute
+  AudiosResolucoesRoute: typeof AudiosResolucoesRoute
   AulaDiaRoute: typeof AulaDiaRoute
   ResolucoesModuloRoute: typeof ResolucoesModuloRoute
   RevisaoIdRoute: typeof RevisaoIdRoute
@@ -244,6 +270,20 @@ declare module '@tanstack/react-router' {
       path: '/revisoes'
       fullPath: '/revisoes'
       preLoaderRoute: typeof RevisoesRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/audios/ctb': {
+      id: '/audios/ctb'
+      path: '/audios/ctb'
+      fullPath: '/audios/ctb'
+      preLoaderRoute: typeof AudiosCtbRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/audios/resolucoes': {
+      id: '/audios/resolucoes'
+      path: '/audios/resolucoes'
+      fullPath: '/audios/resolucoes'
+      preLoaderRoute: typeof AudiosResolucoesRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/aula/$dia': {
@@ -313,6 +353,8 @@ const rootRouteChildren: RootRouteChildren = {
   MateriaisRoute: MateriaisRoute,
   QuestoesRoute: QuestoesRouteWithChildren,
   RevisoesRoute: RevisoesRoute,
+  AudiosCtbRoute: AudiosCtbRoute,
+  AudiosResolucoesRoute: AudiosResolucoesRoute,
   AulaDiaRoute: AulaDiaRoute,
   ResolucoesModuloRoute: ResolucoesModuloRoute,
   RevisaoIdRoute: RevisaoIdRoute,

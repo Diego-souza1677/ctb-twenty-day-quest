@@ -16,6 +16,8 @@ import {
   ListChecks,
   Repeat,
   Scale,
+  Headphones,
+  AudioLines,
 } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { useSuspenseQuery, useQueryClient } from "@tanstack/react-query";
@@ -30,6 +32,8 @@ const navigation = [
   { to: "/cronograma", label: "Cronograma", icon: CalendarDays },
   { to: "/aulas", label: "Minhas aulas", icon: BookOpen },
   { to: "/resolucoes", label: "Resoluções CONTRAN", icon: Scale },
+  { to: "/audios/ctb", label: "CTB em Áudio", icon: Headphones },
+  { to: "/audios/resolucoes", label: "Resoluções em Áudio", icon: AudioLines },
   { to: "/questoes", label: "Questões", icon: ListChecks },
   { to: "/revisoes", label: "Revisões", icon: Repeat },
   { to: "/desempenho", label: "Desempenho", icon: ChartNoAxesCombined },
@@ -86,7 +90,7 @@ export function StudyShell({ children }: { children: ReactNode }) {
               key={to}
               to={to}
               onClick={() => setMobile(false)}
-              className={`nav-link ${pathname === to || (to === "/aulas" && pathname.startsWith("/aula/")) || (to === "/questoes" && pathname.startsWith("/questoes/")) || (to === "/revisoes" && pathname.startsWith("/revisao/")) || (to === "/resolucoes" && pathname.startsWith("/resolucoes")) ? "active" : ""}`}
+              className={`nav-link ${pathname === to || (to === "/aulas" && pathname.startsWith("/aula/")) || (to === "/questoes" && pathname.startsWith("/questoes/")) || (to === "/revisoes" && pathname.startsWith("/revisao/")) || (to === "/resolucoes" && pathname.startsWith("/resolucoes")) || pathname === `${to}/` ? "active" : ""}`}
             >
               <Icon size={18} />
               <span>{label}</span>

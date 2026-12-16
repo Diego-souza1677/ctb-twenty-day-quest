@@ -115,6 +115,29 @@ export const getLesson = createServerFn({ method: "GET" })
     if (answersError) throw new Error("Não foi possível carregar suas respostas.");
     return { chapter, lesson, questions: questions ?? [], answers: answers ?? [] };
   });
+/**
+ * The CTB podcast of every day, read from the same lessons.audio_url getLesson serves (with its
+ * ?v= cache version), for the audio-only playlist. Days without a lesson or MP3 come back null.
+ */
+export const getCtbAudios = createServerFn({ method: "GET" })
+  .middleware([requireSupabaseAuth])
+  .handler(async ({ context }) => {
+    const { data: chapters, error: chaptersError } = await context.supabase
+      .from("ctb_chapters")
+      .select("id,day_number")
+      .eq("user_id", context.userId)
+      .order("day_number");
+    if (chaptersError) throw new Error("Não foi possível carregar os áudios.");
+    const ids = (chapters ?? []).map((c) => c.id);
+    const { data: lessons, error: lessonsError } = ids.length
+      ? await context.supabase.from("lessons").select("chapter_id,audio_url").in("chapter_id", ids)
+      : { data: [], error: null };
+    if (lessonsError) throw new Error("Não foi possível carregar os áudios.");
+    return (chapters ?? []).map((c) => ({
+      day: c.day_number,
+      audioUrl: lessons?.find((l) => l.chapter_id === c.id)?.audio_url?.trim() || null,
+    }));
+  });
 export const generateBatch = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
   .inputValidator(z.object({ day: z.number().int().min(1).max(20) }))

@@ -21,6 +21,15 @@ type LessonAudioPlayerProps = {
   fileLabel?: string;
   roteiroAudio?: string | null | undefined;
   audioUrl?: string | null | undefined;
+  /** Start the MP3 as soon as it is mounted (used by the audio playlists). */
+  autoPlay?: boolean;
+  /** Called when the MP3 plays to its end. */
+  onEnded?: () => void;
+  /** Called with the MP3 length in seconds once its metadata loads. */
+  onDuration?: (seconds: number) => void;
+  /** Called whenever playback starts or stops. */
+  onPlayingChange?: (playing: boolean) => void;
+  className?: string;
 };
 
 type SpeechSegment = {
@@ -121,6 +130,11 @@ export function LessonAudioPlayer({
   fileLabel = "dia",
   roteiroAudio,
   audioUrl,
+  autoPlay = false,
+  onEnded,
+  onDuration,
+  onPlayingChange,
+  className,
 }: LessonAudioPlayerProps) {
   const cleanScript = useMemo(() => sanitizeAudioScript(roteiroAudio ?? ""), [roteiroAudio]);
   const podcastMode = useMemo(() => isPodcastScript(cleanScript), [cleanScript]);
@@ -180,8 +194,24 @@ export function LessonAudioPlayer({
       audioRef.current.pause();
       audioRef.current.currentTime = 0;
     }
+    if (autoPlay && audioRef.current) {
+      const audio = audioRef.current;
+      audio.playbackRate = speedRef.current;
+      void audio
+        .play()
+        .then(() => setPlaying(true))
+        .catch(() => setPlaying(false));
+    }
     return () => cancelSpeech();
+    // autoPlay only matters when a new track is mounted.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [dayNumber, cleanScript, audioUrl]);
+
+  const onPlayingChangeRef = useRef(onPlayingChange);
+  onPlayingChangeRef.current = onPlayingChange;
+  useEffect(() => {
+    onPlayingChangeRef.current?.(playing);
+  }, [playing]);
 
   function speakFrom(index: number, rate: PlaybackSpeed) {
     if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
@@ -350,13 +380,23 @@ export function LessonAudioPlayer({
   }
 
   return (
-    <section className="lesson-audio-player" aria-label="Player de áudio da aula">
+    <section
+      className={`lesson-audio-player${className ? ` ${className}` : ""}`}
+      aria-label="Player de áudio da aula"
+    >
       {hasAudioFile && audioUrl && (
         <audio
           ref={audioRef}
           src={audioUrl}
           preload="metadata"
-          onLoadedMetadata={(e) => setAudioDuration(e.currentTarget.duration || 0)}
+          onLoadedMetadata={(e) => {
+            const d = e.currentTarget.duration || 0;
+            setAudioDuration(d);
+            if (d > 0) onDuration?.(d);
+          }}
+          // Keep the button in step with media keys, headsets and the OS player.
+          onPlay={() => setPlaying(true)}
+          onPause={() => setPlaying(false)}
           onTimeUpdate={(e) => {
             const d = e.currentTarget.duration;
             if (d > 0) setProgressRatio(e.currentTarget.currentTime / d);
@@ -364,6 +404,7 @@ export function LessonAudioPlayer({
           onEnded={() => {
             setPlaying(false);
             setProgressRatio(1);
+            onEnded?.();
           }}
         />
       )}

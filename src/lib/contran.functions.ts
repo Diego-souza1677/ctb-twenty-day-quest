@@ -50,3 +50,21 @@ export const getContranLesson = createServerFn({ method: "GET" })
     if (error || !row) return null;
     return row as ContranLesson;
   });
+
+/**
+ * The podcast of every published module, from the same track_lessons.audio_url getContranLesson
+ * serves (with its ?v= cache version), for the audio-only playlist.
+ */
+export const getContranAudios = createServerFn({ method: "GET" }).handler(async () => {
+  const { data, error } = await catalogClient()
+    .from("track_lessons")
+    .select("module_number,audio_url")
+    .eq("track", CONTRAN_TRACK)
+    .eq("is_complete", true);
+  if (error || !Array.isArray(data)) return [] as { module: number; audioUrl: string | null }[];
+  return (data as { module_number: unknown; audio_url: unknown }[]).map((row) => ({
+    module: Number(row.module_number),
+    audioUrl:
+      typeof row.audio_url === "string" && row.audio_url.trim() ? row.audio_url.trim() : null,
+  }));
+});
