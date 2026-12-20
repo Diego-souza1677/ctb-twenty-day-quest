@@ -2,7 +2,7 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { canFinishHybrid, hideBankKey } from "./hybrid";
-import { LEVELS, reviewBucket, type AnswerRecord } from "./learning";
+import { LEVELS, REVIEW_CYCLES, reviewBucket, type AnswerRecord } from "./learning";
 
 const level = z.enum(LEVELS);
 const tz = z.string().min(1).max(64).default("America/Sao_Paulo");
@@ -205,7 +205,10 @@ export const getDiagnosisData = createServerFn({ method: "GET" })
           .select("question_id,is_correct,question_blocks!inner(finished_at)")
           .eq("user_id", uid)
           .not("is_correct", "is", null),
-        s.from("review_answers").select("question_id,is_correct,answered_at").eq("user_id", uid),
+        s
+          .from("review_answers")
+          .select("question_id,cycle_question_id,is_correct,answered_at")
+          .eq("user_id", uid),
       ]);
     if (
       [chapters, lessons, generated, genAnswers, official, offAnswers, items, reviews].some(
@@ -213,6 +216,19 @@ export const getDiagnosisData = createServerFn({ method: "GET" })
       )
     )
       throw new Error("Não foi possível carregar o diagnóstico completo.");
+    const cycleIds = [
+      ...new Set(
+        (reviews.data ?? []).flatMap((a) => (a.cycle_question_id ? [a.cycle_question_id] : [])),
+      ),
+    ];
+    const { data: cycleItems, error: cycleError } = cycleIds.length
+      ? await admin
+          .from("review_cycle_questions")
+          .select("id,day_number,legal_basis")
+          .in("id", cycleIds)
+      : { data: [], error: null };
+    if (cycleError) throw new Error("Não foi possível carregar o diagnóstico completo.");
+    const cycle = new Map((cycleItems ?? []).map((q) => [q.id, q]));
     const dayOf = new Map((chapters.data ?? []).map((c) => [c.id, c.day_number]));
     const lessonDay = new Map(
       (lessons.data ?? []).map((l) => [l.id, dayOf.get(l.chapter_id) ?? 0]),
@@ -236,7 +252,23 @@ export const getDiagnosisData = createServerFn({ method: "GET" })
     };
     for (const a of genAnswers.data ?? [])
       genRecord(a.question_id, a.answer === gen.get(a.question_id)?.is_correct, a.answered_at);
-    for (const a of reviews.data ?? []) genRecord(a.question_id, a.is_correct, a.answered_at);
+    for (const a of reviews.data ?? []) {
+      if (a.question_id) {
+        genRecord(a.question_id, a.is_correct, a.answered_at);
+        continue;
+      }
+      const q = a.cycle_question_id ? cycle.get(a.cycle_question_id) : undefined;
+      if (q)
+        records.push({
+          chapter: q.day_number,
+          origin: "generated",
+          subject: article(q.legal_basis)
+            ? `Cap. ${q.day_number} · ${article(q.legal_basis)}`
+            : `Capítulo ${q.day_number}`,
+          correct: a.is_correct,
+          at: a.answered_at,
+        });
+    }
     const offRecord = (id: string, ok: boolean, at: string) => {
       const q = off.get(id);
       if (q)
@@ -319,6 +351,45 @@ export const getReview = createServerFn({ method: "GET" })
       .select("id,content_markdown")
       .eq("chapter_id", review.chapter_id)
       .maybeSingle();
+    const bucket = reviewBucket(review.due_at, review.completed_at, new Date(), review.time_zone);
+    const { supabaseAdmin: admin } = await import("@/integrations/supabase/client.server");
+    const { data: block, error: blockError } = await admin
+      .from("review_cycle_questions")
+      .select("*")
+      .eq("track", "ctb")
+      .eq("day_number", review.day_number)
+      .eq("stage", review.stage)
+      .order("item_number");
+    // Without its own block (or if it cannot be read), the review falls back to the lesson quiz.
+    if (blockError) console.error("review_cycle_questions:", blockError.message);
+    if (block?.length) {
+      const { data: mine } = await context.supabase
+        .from("review_answers")
+        .select("cycle_question_id,answer,is_correct")
+        .eq("review_id", review.id)
+        .not("cycle_question_id", "is", null);
+      return {
+        review,
+        bucket,
+        chapter,
+        lesson: lesson?.content_markdown ?? "",
+        cycle: REVIEW_CYCLES[review.stage] ?? null,
+        questions: block.map((q) => {
+          const answered = mine?.find((m) => m.cycle_question_id === q.id);
+          return {
+            id: q.id,
+            statement: q.statement,
+            previouslyWrong: false,
+            answer: answered?.answer ?? null,
+            is_correct: answered ? answered.is_correct : null,
+            key: answered ? q.is_correct : null,
+            legal_basis: answered ? q.legal_basis : null,
+            detailed_explanation: answered ? q.detailed_explanation : null,
+            exam_alert: answered ? q.exam_alert : null,
+          };
+        }),
+      };
+    }
     const { data: questions } = lesson
       ? await context.supabase
           .from("cespe_questions")
@@ -363,13 +434,15 @@ export const getReview = createServerFn({ method: "GET" })
           key: answered ? q.is_correct : null,
           legal_basis: answered ? q.legal_basis : null,
           detailed_explanation: answered ? q.detailed_explanation : null,
+          exam_alert: null as string | null,
         };
       });
     return {
       review,
-      bucket: reviewBucket(review.due_at, review.completed_at, new Date(), review.time_zone),
+      bucket,
       chapter,
       lesson: lesson?.content_markdown ?? "",
+      cycle: null,
       questions: ordered,
     };
   });
@@ -384,6 +457,31 @@ export const answerReview = createServerFn({ method: "POST" })
     if (!review || review.completed_at) return { error: "Esta revisão já foi registrada." };
     if (reviewBucket(review.due_at, null, new Date(), review.time_zone) === "upcoming")
       return { error: "Esta revisão ainda não está liberada." };
+    const { supabaseAdmin: admin } = await import("@/integrations/supabase/client.server");
+    const { data: item } = await admin
+      .from("review_cycle_questions")
+      .select("is_correct,track,day_number,stage")
+      .eq("id", data.questionId)
+      .maybeSingle();
+    if (item) {
+      if (
+        item.track !== "ctb" ||
+        item.day_number !== review.day_number ||
+        item.stage !== review.stage
+      )
+        return { error: "Questão não pertence a esta revisão." };
+      const { error } = await admin.from("review_answers").upsert(
+        {
+          review_id: review.id,
+          user_id: context.userId,
+          cycle_question_id: data.questionId,
+          answer: data.answer,
+          is_correct: data.answer === item.is_correct,
+        },
+        { onConflict: "review_id,cycle_question_id", ignoreDuplicates: true },
+      );
+      return { error: error ? "Não foi possível salvar sua resposta." : null };
+    }
     const { data: lesson } = await context.supabase
       .from("lessons")
       .select("id")
@@ -395,7 +493,6 @@ export const answerReview = createServerFn({ method: "POST" })
       .eq("id", data.questionId)
       .maybeSingle();
     if (!q || q.lesson_id !== lesson?.id) return { error: "Questão não pertence a esta revisão." };
-    const { supabaseAdmin: admin } = await import("@/integrations/supabase/client.server");
     const { error } = await admin.from("review_answers").upsert(
       {
         review_id: review.id,

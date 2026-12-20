@@ -45,7 +45,7 @@ function ReviewPage() {
         </Link>
       </div>
     );
-  const { review, chapter, lesson, questions, bucket } = q.data;
+  const { review, chapter, lesson, questions, bucket, cycle } = q.data;
   const points = extractReviewPoints(lesson);
   const locked = bucket === "upcoming";
   const completed = !!review.completed_at;
@@ -104,6 +104,12 @@ function ReviewPage() {
         </div>
       </details>
       <h2>Questões Certo ou Errado</h2>
+      {cycle && (
+        <p className="source-notice">
+          Ciclo de {cycle.label} · {cycle.level} · {questions.length} itens. Questão inédita no
+          padrão Cebraspe.
+        </p>
+      )}
       {questions.length === 0 && (
         <p className="muted">As questões de revisão deste capítulo estarão disponíveis em breve.</p>
       )}
@@ -135,6 +141,12 @@ function ReviewPage() {
               <h4>Base legal</h4>
               <p>{item.legal_basis}</p>
               <p>{item.detailed_explanation}</p>
+              {item.exam_alert && (
+                <p>
+                  <strong>Alerta de prova:</strong> {item.exam_alert}
+                </p>
+              )}
+              {cycle && <small>Comentário SEREI-PRF, não oficial. Confira a lei vigente.</small>}
             </div>
           )}
         </div>

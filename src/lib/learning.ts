@@ -26,6 +26,12 @@ export function classify(accuracy: number) {
   return "Iniciante";
 }
 export const REVIEW_OFFSETS_HOURS = [24, 24 * 7, 24 * 15];
+/** Own question block of each review stage (sizes mirror scripts/validar-revisoes.mjs). */
+export const REVIEW_CYCLES: Record<number, { label: string; level: string; size: number }> = {
+  1: { label: "24 horas", level: "Fixação", size: 12 },
+  2: { label: "7 dias", level: "Pegadinhas", size: 15 },
+  3: { label: "15 dias", level: "Nível Prova", size: 15 },
+};
 export function scheduleReviews(studiedAt: Date) {
   return REVIEW_OFFSETS_HOURS.map((h, i) => ({
     stage: i + 1,

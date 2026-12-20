@@ -478,9 +478,10 @@ export type Database = {
         Row: {
           answer: boolean
           answered_at: string
+          cycle_question_id: string | null
           id: string
           is_correct: boolean
-          question_id: string
+          question_id: string | null
           review_id: string
           user_id: string
         }
@@ -488,22 +489,31 @@ export type Database = {
         Insert: {
           answer: boolean
           answered_at?: string
+          cycle_question_id?: string | null
           id?: string
           is_correct: boolean
-          question_id: string
+          question_id?: string | null
           review_id: string
           user_id: string
         }
         Update: {
           answer?: boolean
           answered_at?: string
+          cycle_question_id?: string | null
           id?: string
           is_correct?: boolean
-          question_id?: string
+          question_id?: string | null
           review_id?: string
           user_id?: string
         }
         Relationships: [
+          {
+            foreignKeyName: "review_answers_cycle_question_id_fkey"
+            columns: ["cycle_question_id"]
+            isOneToOne: false
+            referencedRelation: "review_cycle_questions"
+            referencedColumns: ["id"]
+          },
           {
             foreignKeyName: "review_answers_question_id_fkey"
             columns: ["question_id"]
@@ -519,6 +529,55 @@ export type Database = {
             referencedColumns: ["id"]
           },
         ]
+      }
+      review_cycle_questions: {
+        Row: {
+          created_at: string
+          day_number: number
+          detailed_explanation: string
+          exam_alert: string | null
+          id: string
+          is_correct: boolean
+          item_number: number
+          kind: string
+          legal_basis: string
+          stage: number
+          statement: string
+          track: string
+          updated_at: string
+        }
+        ComputedFields: never
+        Insert: {
+          created_at?: string
+          day_number: number
+          detailed_explanation: string
+          exam_alert?: string | null
+          id?: string
+          is_correct: boolean
+          item_number: number
+          kind: string
+          legal_basis: string
+          stage: number
+          statement: string
+          track?: string
+          updated_at?: string
+        }
+        Update: {
+          created_at?: string
+          day_number?: number
+          detailed_explanation?: string
+          exam_alert?: string | null
+          id?: string
+          is_correct?: boolean
+          item_number?: number
+          kind?: string
+          legal_basis?: string
+          stage?: number
+          statement?: string
+          track?: string
+          updated_at?: string
+        }
+        Relationships: []
       }
       review_schedules: {
         Row: {
