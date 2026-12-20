@@ -46,7 +46,7 @@ Cada objeto de aula em `scripts/lessons-batch.json` deve conter os metadados do 
    - **`[ALUNO]`**: co-host concurseiro que faz perguntas práticas, pede exemplos de rodovia e aponta as pegadinhas da banca Cebraspe/CESPE.
    - **Formato estrito:** cada fala em **uma linha própria** (no JSON, separe as falas com `\n`), iniciada **exatamente** por `[PROF]:` ou `[ALUNO]:`. Nenhum outro rótulo, nome ou narrador. Alterne as falas (pelo menos 20), começando e terminando com `[PROF]:`.
    - **Proibido:** Markdown, asteriscos (`*`), hashtags (`#`), tabelas (`|`), listas com marcadores, emojis, blocos de código ou cifrões (`$`). Prefira números e artigos por extenso ("artigo vinte e nove") para a leitura em voz alta.
-   - **Extensão:** nas duas trilhas, **25 a 30 minutos** (**3.800 a 4.800 palavras**), proporcional ao número de artigos vigentes: capítulo curto perto de 3.800 palavras (cerca de 25 minutos), capítulo extenso entre 4.500 e 4.800 (cerca de 28 a 30 minutos). Os prefixos não contam.
+   - **Extensão:** nas duas trilhas, **25 a 30 minutos** (**3.800 a 4.800 palavras**), proporcional ao número de artigos vigentes: capítulo curto perto de 3.800 palavras (cerca de 25 minutos), capítulo extenso entre 4.500 e 4.800 (cerca de 28 a 30 minutos). Exceção única: o **Dia 15** (arts. 161 a 255, 103 artigos) vai até **12.000 palavras** (cerca de 85 a 90 minutos). Os prefixos não contam.
    - **Profundidade:** aula completa, pausada e explicativa. O roteiro percorre a norma **em sequência** e dá a **cada artigo vigente** a sua própria explicação, citando-o por extenso ("artigo quinto"), com as quatro partes:
      1. **Regra principal** em linguagem clara e didática;
      2. **Parágrafos, incisos, exceções, prazos e números exatos** do artigo;

@@ -19,6 +19,9 @@ const PODCAST_WORDS = {
   ctb: { min: 3800, max: 4800 },
   contran: { min: 3800, max: 4800 },
 };
+// Day 15 (arts. 161 to 255) has 103 articles: 4,800 words cannot give each one its own rule,
+// details, PRF example and trap, so that lesson alone runs longer (about 85 to 90 minutes).
+const PODCAST_WORDS_BY_DAY = { 15: { min: 3800, max: 12000 } };
 const CONTRAN_MODULES = 10;
 
 // Minimum density of content_markdown (words outside the :::mindmap blocks). The CTB floor sits
@@ -272,7 +275,7 @@ function validatePodcastScript(item, roteiroAudio) {
     throw new Error(`Aula ${lessonLabel(item)}: roteiro_audio precisa de falas do [ALUNO].`);
   }
   const words = countSpokenWords(roteiroAudio);
-  const { min, max } = PODCAST_WORDS[item.track];
+  const { min, max } = (item.track === "ctb" && PODCAST_WORDS_BY_DAY[item.day_number]) || PODCAST_WORDS[item.track];
   if (words < min || words > max) {
     throw new Error(`Aula ${lessonLabel(item)}: roteiro_audio tem ${words} palavras (esperado ${min} a ${max}).`);
   }

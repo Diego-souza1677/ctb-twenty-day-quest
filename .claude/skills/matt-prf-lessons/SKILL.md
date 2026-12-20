@@ -39,7 +39,7 @@ Substitua o conteúdo de `scripts/lessons-batch.json` pelo lote novo. Os lotes a
 
 **Roteiro podcast (`roteiro_audio`).** Bate-papo descontraído entre `[PROF]` (professor especialista na PRF) e `[ALUNO]` (co-host que pergunta e aponta pegadinhas). Regras:
 - Cada fala ocupa uma linha e começa com `[PROF]:` ou `[ALUNO]:`. A primeira e a última falas são do `[PROF]`.
-- De **3.800 a 4.800 palavras** (cerca de 25 a 30 minutos) nas duas trilhas, `ctb` e `contran`. Os prefixos não contam. Calibre pelo número de artigos vigentes: capítulo curto perto de 3.800, capítulo extenso entre 4.500 e 4.800.
+- De **3.800 a 4.800 palavras** (cerca de 25 a 30 minutos) nas duas trilhas, `ctb` e `contran`. Os prefixos não contam. Calibre pelo número de artigos vigentes: capítulo curto perto de 3.800, capítulo extenso entre 4.500 e 4.800. Exceção única: o Dia 15 (arts. 161 a 255, 103 artigos) vai até **12.000 palavras** (cerca de 85 a 90 minutos), para manter as quatro partes por artigo.
 - O áudio é uma **aula completa, pausada e explicativa**: percorre a norma **em sequência**, e **cada artigo vigente ganha a sua própria explicação** no diálogo, com estas quatro partes:
   1. **Regra principal**, em linguagem clara e didática;
   2. **Parágrafos, incisos, exceções, prazos e números exatos**;
