@@ -1,0 +1,140 @@
+{
+  "day_number": 18,
+  "questions": [
+    {
+      "item_number": 1,
+      "level": "facil",
+      "kind": "literalidade",
+      "statement": "Do auto de infração constará a assinatura do infrator, sempre que possível, valendo esta como notificação do cometimento da infração.",
+      "is_correct": true,
+      "legal_basis": "Art. 280, VI, da Lei nº 9.503/1997 (CTB)",
+      "detailed_explanation": "O art. 280, VI, do CTB inclui entre os elementos do auto de infração a assinatura do infrator, sempre que possível, e atribui a ela valor de notificação do cometimento da infração. O item está certo porque reproduz o inciso. A banca costuma afirmar que a falta da assinatura invalida o auto, mas o próprio texto diz \"sempre que possível\"."
+    },
+    {
+      "item_number": 2,
+      "level": "medio",
+      "kind": "literalidade",
+      "statement": "A notificação da penalidade devolvida por desatualização do endereço do proprietário do veículo ou por recusa em recebê-la será considerada válida para todos os efeitos.",
+      "is_correct": true,
+      "legal_basis": "Art. 282, § 1º, da Lei nº 9.503/1997 (CTB), com redação da Lei nº 14.229/2021",
+      "detailed_explanation": "O art. 282, § 1º, do CTB considera válida, para todos os efeitos, a notificação devolvida por endereço desatualizado ou por recusa em recebê-la. O item está certo porque reproduz o dispositivo. A regra existe porque o art. 282-A, § 1º, obriga o proprietário e o condutor a manter o cadastro atualizado, e a banca costuma exigir nova notificação nesses casos."
+    },
+    {
+      "item_number": 3,
+      "level": "dificil",
+      "kind": "literalidade",
+      "statement": "Recebido o recurso tempestivo contra a penalidade, a autoridade que a imputou o remeterá à JARI no prazo de 30 dias, contado da data de sua interposição.",
+      "is_correct": false,
+      "legal_basis": "Art. 285, § 2º, da Lei nº 9.503/1997 (CTB), com redação da Lei nº 14.229/2021",
+      "detailed_explanation": "O art. 285, § 2º, do CTB manda a autoridade remeter o recurso tempestivo à JARI no prazo de 10 dias, contado da interposição. O item está errado porque amplia esse prazo para 30 dias. O recurso é interposto perante a própria autoridade que impôs a penalidade, que apenas o encaminha à JARI para julgamento."
+    },
+    {
+      "item_number": 4,
+      "level": "facil",
+      "kind": "literalidade",
+      "statement": "Das decisões da JARI cabe recurso, a ser interposto no prazo de quinze dias contado da publicação ou da notificação da decisão.",
+      "is_correct": false,
+      "legal_basis": "Art. 288, caput, da Lei nº 9.503/1997 (CTB)",
+      "detailed_explanation": "O art. 288 do CTB fixa em trinta dias, contados da publicação ou da notificação da decisão, o prazo para recorrer das decisões da JARI. O item está errado porque reduz o prazo para quinze dias. O marco inicial (publicação ou notificação) está correto, e o erro está apenas no número de dias."
+    },
+    {
+      "item_number": 5,
+      "level": "dificil",
+      "kind": "literalidade",
+      "statement": "Tratando-se de penalidade imposta por órgão ou entidade da União, o recurso contra a decisão da JARI é julgado por colegiado especial integrado pelo Coordenador-Geral da JARI, pelo Presidente da Junta que apreciou o recurso e por mais um Presidente de Junta.",
+      "is_correct": true,
+      "legal_basis": "Art. 289, I, da Lei nº 9.503/1997 (CTB), com redação da Lei nº 14.071/2020",
+      "detailed_explanation": "O art. 289, I, do CTB atribui o julgamento em segunda instância das penalidades impostas por órgão da União a um colegiado especial formado pelo Coordenador-Geral da JARI, pelo Presidente da Junta que apreciou o recurso e por mais um Presidente de Junta. O item está certo porque traz a composição exata. Desde a Lei nº 14.071/2020, o CONTRAN não julga mais esses recursos."
+    },
+    {
+      "item_number": 6,
+      "level": "medio",
+      "kind": "troca",
+      "statement": "O prazo para expedição da notificação das penalidades do art. 256 do CTB é de 360 dias ou, se houver interposição de defesa prévia, de 180 dias.",
+      "is_correct": false,
+      "legal_basis": "Art. 282, § 6º, da Lei nº 9.503/1997 (CTB), com redação da Lei nº 14.229/2021",
+      "detailed_explanation": "O art. 282, § 6º, do CTB fixa o prazo de 180 dias para notificar a penalidade, ampliado para 360 dias quando há defesa prévia. O item está errado porque inverte os dois prazos. O descumprimento desses prazos implica a decadência do direito de aplicar a penalidade (§ 7º)."
+    },
+    {
+      "item_number": 7,
+      "level": "dificil",
+      "kind": "troca",
+      "statement": "O recurso contra a decisão da JARI será interposto pelo responsável pela infração quando a decisão for de não provimento e pela autoridade que impôs a penalidade quando a decisão for de provimento.",
+      "is_correct": true,
+      "legal_basis": "Art. 288, § 1º, da Lei nº 9.503/1997 (CTB)",
+      "detailed_explanation": "O art. 288, § 1º, do CTB dá legitimidade ao responsável pela infração para recorrer da decisão de não provimento e à autoridade que impôs a penalidade para recorrer da decisão de provimento. O item está certo porque relaciona corretamente cada decisão a quem recorre. A banca costuma inverter a legitimidade ou dizer que só o infrator pode recorrer."
+    },
+    {
+      "item_number": 8,
+      "level": "medio",
+      "kind": "troca",
+      "statement": "Tratando-se de penalidade imposta por órgão de trânsito municipal, o recurso contra a decisão da JARI será julgado pelo CONTRAN.",
+      "is_correct": false,
+      "legal_basis": "Art. 289, II, da Lei nº 9.503/1997 (CTB)",
+      "detailed_explanation": "O art. 289, II, do CTB atribui ao CETRAN o julgamento do recurso contra decisão da JARI quando a penalidade foi imposta por órgão estadual ou municipal, e ao CONTRANDIFE quando foi imposta no Distrito Federal. O item está errado porque indica o CONTRAN, que não julga esses recursos. A pegadinha é trocar o conselho estadual pelo conselho nacional."
+    },
+    {
+      "item_number": 9,
+      "level": "facil",
+      "kind": "troca",
+      "statement": "Na notificação por meio eletrônico, o proprietário ou o condutor autuado será considerado notificado 15 dias após a inclusão da informação no sistema eletrônico e o envio da respectiva mensagem.",
+      "is_correct": false,
+      "legal_basis": "Art. 282-A, § 2º, da Lei nº 9.503/1997 (CTB), com redação da Lei nº 14.071/2020",
+      "detailed_explanation": "O art. 282-A, § 2º, do CTB considera o proprietário ou o condutor notificado 30 dias após a inclusão da informação no sistema eletrônico e o envio da mensagem. O item está errado porque reduz esse prazo para 15 dias. O marco inicial (inclusão no sistema e envio da mensagem) está correto, e o erro está apenas no número de dias."
+    },
+    {
+      "item_number": 10,
+      "level": "facil",
+      "kind": "pegadinha",
+      "statement": "O auto de infração será arquivado e seu registro julgado insubsistente se, no prazo máximo de sessenta dias, não for expedida a notificação da autuação.",
+      "is_correct": false,
+      "legal_basis": "Art. 281, § 1º, II, da Lei nº 9.503/1997 (CTB)",
+      "detailed_explanation": "O art. 281, § 1º, II, do CTB manda arquivar o auto e julgar insubsistente o registro se a notificação da autuação não for expedida no prazo máximo de trinta dias. O item está errado porque dobra o prazo para sessenta dias. É a primeira pegadinha do Radar deste capítulo, que costuma misturar os vários prazos do processo."
+    },
+    {
+      "item_number": 11,
+      "level": "medio",
+      "kind": "pegadinha",
+      "statement": "O recurso tempestivo contra a penalidade imposta, interposto perante a autoridade que a imputou, não tem efeito suspensivo.",
+      "is_correct": false,
+      "legal_basis": "Art. 285, caput e § 1º, da Lei nº 9.503/1997 (CTB), com redação da Lei nº 14.229/2021",
+      "detailed_explanation": "O art. 285 do CTB atribui efeito suspensivo ao recurso contra a penalidade, e o § 1º retira esse efeito apenas do recurso intempestivo ou interposto por parte ilegítima. O item está errado porque nega o efeito suspensivo ao recurso tempestivo. A pegadinha do Radar é generalizar para todo recurso a exceção do § 1º."
+    },
+    {
+      "item_number": 12,
+      "level": "dificil",
+      "kind": "pegadinha",
+      "statement": "Os prazos processuais previstos no CTB não se suspendem, salvo por motivo de força maior devidamente comprovado, nos termos de regulamento do Contran.",
+      "is_correct": true,
+      "legal_basis": "Art. 290-A da Lei nº 9.503/1997 (CTB), incluído pela Lei nº 14.229/2021",
+      "detailed_explanation": "O art. 290-A do CTB estabelece que os prazos processuais não se suspendem, admitindo exceção apenas por motivo de força maior devidamente comprovado, conforme regulamento do Contran. O item está certo porque reproduz o dispositivo. A pegadinha do Radar é afirmar que os prazos se suspendem nas férias ou em recessos, o que a lei não prevê."
+    },
+    {
+      "item_number": 13,
+      "level": "facil",
+      "kind": "caso_pratico",
+      "statement": "Na BR-020, um policial rodoviário federal flagra um automóvel ultrapassando em faixa contínua, e o condutor se recusa a assinar o auto de infração. Nessa situação, a recusa não invalida o auto, e o órgão deve expedir a notificação da autuação no prazo máximo de trinta dias.",
+      "is_correct": true,
+      "legal_basis": "Art. 280, VI, e art. 281, § 1º, II, da Lei nº 9.503/1997 (CTB)",
+      "detailed_explanation": "O art. 280, VI, do CTB exige a assinatura do infrator apenas sempre que possível, e o art. 281, § 1º, II, manda arquivar o auto se a notificação da autuação não for expedida em até trinta dias. O item está certo porque a recusa não anula o auto e, sem assinatura, o órgão precisa notificar o infrator nesse prazo. A notificação abre prazo de pelo menos 30 dias para a defesa prévia (art. 281-A)."
+    },
+    {
+      "item_number": 14,
+      "level": "medio",
+      "kind": "caso_pratico",
+      "statement": "Durante uma ação policial, uma viatura descaracterizada da PRF estaciona em local proibido, e um morador fotografa a cena e pede a autuação. Nessa situação, não há infração de estacionamento, ainda que a viatura não esteja identificada ostensivamente.",
+      "is_correct": true,
+      "legal_basis": "Art. 280, § 6º, da Lei nº 9.503/1997 (CTB), incluído pela Lei nº 14.599/2023",
+      "detailed_explanation": "O art. 280, § 6º, do CTB afasta a infração de circulação, parada ou estacionamento dos veículos de polícia, de socorro, de fiscalização e operação de trânsito e das ambulâncias, ainda que não identificados ostensivamente. O item está certo porque a viatura descaracterizada da PRF é veículo de polícia. A banca costuma exigir identificação visual para afastar a infração, o que a Lei nº 14.599/2023 dispensou."
+    },
+    {
+      "item_number": 15,
+      "level": "dificil",
+      "kind": "caso_pratico",
+      "statement": "Um condutor multado pela PRF em rodovia federal tem seu recurso negado pela JARI e decide recorrer novamente. Nessa situação, o recurso em segunda instância será julgado pelo CETRAN do Estado em que a infração foi cometida.",
+      "is_correct": false,
+      "legal_basis": "Art. 289, I e II, da Lei nº 9.503/1997 (CTB)",
+      "detailed_explanation": "O art. 289, I, do CTB atribui o julgamento em segunda instância das penalidades impostas por órgão da União, como a PRF, ao colegiado especial da JARI, enquanto o CETRAN julga as penalidades de órgãos estaduais e municipais (inciso II). O item está errado porque envia ao CETRAN o recurso de uma penalidade federal. Esse recurso deve ser julgado em 24 meses, sob pena de prescrição da pretensão punitiva (art. 289-A)."
+    }
+  ]
+}
