@@ -1,0 +1,140 @@
+{
+  "day_number": 7,
+  "questions": [
+    {
+      "item_number": 1,
+      "level": "facil",
+      "kind": "literalidade",
+      "statement": "Os sinais de trânsito classificam-se em verticais, horizontais, dispositivos de sinalização auxiliar, luminosos, sonoros e gestos do agente de trânsito e do condutor.",
+      "is_correct": true,
+      "legal_basis": "Art. 87, I a VI, da Lei nº 9.503/1997 (CTB)",
+      "detailed_explanation": "O art. 87 do CTB classifica os sinais de trânsito em seis grupos: verticais, horizontais, dispositivos de sinalização auxiliar, luminosos, sonoros e gestos do agente de trânsito e do condutor. O item está certo porque reproduz os seis incisos. A banca costuma omitir os sinais sonoros ou os gestos do condutor, reduzindo indevidamente a classificação."
+    },
+    {
+      "item_number": 2,
+      "level": "medio",
+      "kind": "literalidade",
+      "statement": "Nenhuma via pavimentada poderá ser entregue após sua construção, ou reaberta ao trânsito após obras ou manutenção, enquanto não estiver devidamente sinalizada, vertical e horizontalmente, de forma a garantir as condições adequadas de segurança na circulação.",
+      "is_correct": true,
+      "legal_basis": "Art. 88, caput, da Lei nº 9.503/1997 (CTB)",
+      "detailed_explanation": "O art. 88 do CTB proíbe entregar ou reabrir ao trânsito via pavimentada que não esteja sinalizada vertical e horizontalmente. O item está certo porque reproduz o dispositivo, que exige as duas formas de sinalização. O parágrafo único ainda exige sinalização específica e adequada nos trechos em obras."
+    },
+    {
+      "item_number": 3,
+      "level": "dificil",
+      "kind": "literalidade",
+      "statement": "O órgão ou entidade de trânsito com circunscrição sobre a via poderá retirar ou determinar a imediata retirada de qualquer elemento que prejudique a visibilidade da sinalização viária e a segurança do trânsito, sem ônus para quem o tenha colocado.",
+      "is_correct": false,
+      "legal_basis": "Art. 84 da Lei nº 9.503/1997 (CTB)",
+      "detailed_explanation": "O art. 84 do CTB autoriza o órgão com circunscrição sobre a via a retirar ou mandar retirar imediatamente o elemento que prejudique a visibilidade da sinalização, com ônus para quem o tenha colocado. O item está errado porque afasta esse ônus. A competência do órgão e a hipótese de retirada estão corretas, e o erro está apenas na parte final."
+    },
+    {
+      "item_number": 4,
+      "level": "facil",
+      "kind": "literalidade",
+      "statement": "Os locais destinados à travessia de pedestres deverão ser sinalizados apenas com placas verticais, dispensadas as faixas pintadas ou demarcadas no leito da via.",
+      "is_correct": false,
+      "legal_basis": "Art. 85 da Lei nº 9.503/1997 (CTB)",
+      "detailed_explanation": "O art. 85 do CTB determina que os locais de travessia de pedestres sejam sinalizados com faixas pintadas ou demarcadas no leito da via. O item está errado porque dispensa justamente as faixas, que são a sinalização exigida pela lei. A competência para definir esses locais é do órgão ou entidade de trânsito com circunscrição sobre a via."
+    },
+    {
+      "item_number": 5,
+      "level": "facil",
+      "kind": "literalidade",
+      "statement": "A afixação de publicidade ou de quaisquer legendas ou símbolos ao longo das vias condiciona-se à prévia aprovação do órgão ou entidade com circunscrição sobre a via.",
+      "is_correct": true,
+      "legal_basis": "Art. 83 da Lei nº 9.503/1997 (CTB)",
+      "detailed_explanation": "O art. 83 do CTB condiciona a publicidade, as legendas e os símbolos ao longo das vias à prévia aprovação do órgão ou entidade com circunscrição sobre a via. O item está certo porque reproduz o dispositivo. A banca costuma atribuir essa aprovação ao CONTRAN ou ao Município em qualquer caso, quando a lei fala no órgão com circunscrição sobre a via."
+    },
+    {
+      "item_number": 6,
+      "level": "medio",
+      "kind": "troca",
+      "statement": "Na ordem de prevalência da sinalização, as indicações dos sinais prevalecem sobre as do semáforo, e as indicações do semáforo prevalecem sobre as demais normas de trânsito.",
+      "is_correct": false,
+      "legal_basis": "Art. 89, II e III, da Lei nº 9.503/1997 (CTB)",
+      "detailed_explanation": "O art. 89 do CTB estabelece que as indicações do semáforo prevalecem sobre os demais sinais (inciso II) e que as indicações dos sinais prevalecem sobre as demais normas de trânsito (inciso III). O item está errado porque inverte a posição do semáforo e dos sinais. No topo da ordem ficam as ordens do agente de trânsito (inciso I)."
+    },
+    {
+      "item_number": 7,
+      "level": "dificil",
+      "kind": "troca",
+      "statement": "O órgão ou entidade de trânsito com circunscrição sobre a via é responsável pela implantação da sinalização, respondendo pela sua falta, insuficiência ou incorreta colocação.",
+      "is_correct": true,
+      "legal_basis": "Art. 90, § 1º, da Lei nº 9.503/1997 (CTB)",
+      "detailed_explanation": "O art. 90, § 1º, do CTB atribui ao órgão com circunscrição sobre a via a implantação da sinalização e a responsabilidade por sua falta, insuficiência ou incorreta colocação. O item está certo porque reproduz o dispositivo. A banca costuma transferir essa responsabilidade ao CONTRAN, que apenas edita as normas complementares de interpretação, colocação e uso (§ 2º)."
+    },
+    {
+      "item_number": 8,
+      "level": "dificil",
+      "kind": "troca",
+      "statement": "As vagas de estacionamento regulamentado deverão ser sinalizadas com as placas indicativas de destinação, dispensadas as placas com os dados sobre a infração por estacionamento indevido.",
+      "is_correct": false,
+      "legal_basis": "Art. 86-A da Lei nº 9.503/1997 (CTB), incluído pela Lei nº 13.146/2015",
+      "detailed_explanation": "O art. 86-A do CTB exige que as vagas de estacionamento regulamentado de que trata o art. 181, XVII, tenham placas indicativas de destinação e também placas com os dados sobre a infração por estacionamento indevido. O item está errado porque dispensa essa segunda placa. A exigência das placas de destinação está correta, e o erro está apenas na dispensa."
+    },
+    {
+      "item_number": 9,
+      "level": "medio",
+      "kind": "troca",
+      "statement": "É proibido afixar sobre a sinalização de trânsito e respectivos suportes, ou junto a ambos, qualquer tipo de publicidade, inscrições, legendas e símbolos que não se relacionem com a mensagem da sinalização.",
+      "is_correct": true,
+      "legal_basis": "Art. 82 da Lei nº 9.503/1997 (CTB)",
+      "detailed_explanation": "O art. 82 do CTB proíbe qualquer publicidade, inscrição, legenda ou símbolo sobre a sinalização ou junto a ela que não se relacione com a mensagem sinalizada. O item está certo porque reproduz o dispositivo. A banca costuma confundir essa proibição absoluta com a regra do art. 83, que admite publicidade ao longo das vias mediante prévia aprovação."
+    },
+    {
+      "item_number": 10,
+      "level": "facil",
+      "kind": "pegadinha",
+      "statement": "Na ordem de prevalência da sinalização de trânsito, as indicações do semáforo prevalecem sobre as ordens do agente de trânsito.",
+      "is_correct": false,
+      "legal_basis": "Art. 89, I e II, da Lei nº 9.503/1997 (CTB)",
+      "detailed_explanation": "O art. 89 do CTB coloca no topo as ordens do agente de trânsito, que prevalecem sobre as normas de circulação e outros sinais (inciso I), e só depois as indicações do semáforo (inciso II). O item está errado porque coloca o semáforo acima do agente. A ordem completa é agente, semáforo, sinais e demais normas."
+    },
+    {
+      "item_number": 11,
+      "level": "medio",
+      "kind": "pegadinha",
+      "statement": "Compete ao CONTRAN autorizar, em caráter experimental e por período prefixado, a utilização de sinalização e equipamentos não previstos no CTB.",
+      "is_correct": false,
+      "legal_basis": "Art. 80, § 2º, da Lei nº 9.503/1997 (CTB), com redação da Lei nº 14.599/2023",
+      "detailed_explanation": "O art. 80, § 2º, do CTB atribui ao órgão máximo executivo de trânsito da União a autorização, em caráter experimental e por período prefixado, de sinalização e equipamentos não previstos no Código. O item está errado porque atribui essa competência ao CONTRAN. O caráter experimental e o período prefixado estão corretos, e o erro está apenas no órgão."
+    },
+    {
+      "item_number": 12,
+      "level": "dificil",
+      "kind": "pegadinha",
+      "statement": "A responsabilidade pela instalação da sinalização nas vias internas de condomínios constituídos por unidades autônomas e nas áreas de estacionamento de estabelecimentos privados de uso coletivo é de seu proprietário.",
+      "is_correct": true,
+      "legal_basis": "Art. 80, § 3º, da Lei nº 9.503/1997 (CTB), incluído pela Lei nº 13.281/2016",
+      "detailed_explanation": "O art. 80, § 3º, do CTB atribui ao proprietário a instalação da sinalização nas vias internas de condomínios e nas vias e áreas de estacionamento de estabelecimentos privados de uso coletivo. O item está certo porque reproduz o dispositivo. A pegadinha do Radar é afirmar que essa sinalização cabe ao órgão municipal de trânsito."
+    },
+    {
+      "item_number": 13,
+      "level": "medio",
+      "kind": "caso_pratico",
+      "statement": "Na BR-116, a placa que indica velocidade máxima de 60 km/h está totalmente coberta por vegetação, e um condutor é flagrado a 75 km/h no trecho. Nessa situação, não se aplica a sanção por inobservância do limite indicado na placa, porque a sinalização é insuficiente.",
+      "is_correct": true,
+      "legal_basis": "Art. 90, caput e § 1º, da Lei nº 9.503/1997 (CTB)",
+      "detailed_explanation": "O art. 90 do CTB afasta as sanções por inobservância à sinalização quando ela for insuficiente ou incorreta, e o § 1º responsabiliza o órgão com circunscrição sobre a via por essa falha. O item está certo porque a placa encoberta não informa o limite ao condutor. A banca costuma afirmar que o condutor responde mesmo com a sinalização insuficiente, o que contraria o dispositivo."
+    },
+    {
+      "item_number": 14,
+      "level": "facil",
+      "kind": "caso_pratico",
+      "statement": "Durante uma interdição parcial na BR-116, um policial rodoviário federal faz gesto de parada a um motorista que avança com o semáforo provisório verde. Nessa situação, o motorista age corretamente ao seguir a indicação do semáforo e ignorar o gesto do agente.",
+      "is_correct": false,
+      "legal_basis": "Art. 89, I, da Lei nº 9.503/1997 (CTB)",
+      "detailed_explanation": "O art. 89, I, do CTB faz as ordens do agente de trânsito prevalecerem sobre as normas de circulação e outros sinais, inclusive o semáforo. O item está errado porque o motorista deveria ter parado ao gesto do policial. Desobedecer à ordem do agente é infração própria do CTB, sujeita a autuação."
+    },
+    {
+      "item_number": 15,
+      "level": "dificil",
+      "kind": "caso_pratico",
+      "statement": "Um trecho de rodovia federal pavimentada é reaberto após recapeamento com a sinalização vertical instalada, mas ainda sem a pintura das faixas. Nessa situação, a reabertura é admitida, porque o CTB exige apenas a sinalização vertical para liberar a via ao trânsito.",
+      "is_correct": false,
+      "legal_basis": "Art. 88, caput, da Lei nº 9.503/1997 (CTB)",
+      "detailed_explanation": "O art. 88 do CTB proíbe reabrir ao trânsito via pavimentada após obras ou manutenção enquanto não estiver sinalizada vertical e horizontalmente. O item está errado porque considera suficiente a sinalização vertical. A falta da pintura das faixas, que é sinalização horizontal, impede a reabertura do trecho."
+    }
+  ]
+}
