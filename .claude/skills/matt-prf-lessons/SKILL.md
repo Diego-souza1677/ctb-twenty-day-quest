@@ -39,27 +39,32 @@ Substitua o conteúdo de `scripts/lessons-batch.json` pelo lote novo. Os lotes a
 
 **Roteiro podcast (`roteiro_audio`).** Bate-papo descontraído entre `[PROF]` (professor especialista na PRF) e `[ALUNO]` (co-host que pergunta e aponta pegadinhas). Regras:
 - Cada fala ocupa uma linha e começa com `[PROF]:` ou `[ALUNO]:`. A primeira e a última falas são do `[PROF]`.
-- De **1.500 a 2.500 palavras** (cerca de 10 a 15 minutos) nas duas trilhas, `ctb` e `contran`. Os prefixos não contam.
-- O áudio é uma **aula completa**, não um resumo: percorre a norma **em sequência, artigo por artigo**, explicando cada um (o que diz, a exceção, o número que cai e a troca que a banca faz), sem agrupar artigos numa frase genérica.
+- De **3.800 a 4.800 palavras** (cerca de 25 a 30 minutos) nas duas trilhas, `ctb` e `contran`. Os prefixos não contam. Calibre pelo número de artigos vigentes: capítulo curto perto de 3.800, capítulo extenso entre 4.500 e 4.800.
+- O áudio é uma **aula completa, pausada e explicativa**: percorre a norma **em sequência**, e **cada artigo vigente ganha a sua própria explicação** no diálogo, com estas quatro partes:
+  1. **Regra principal**, em linguagem clara e didática;
+  2. **Parágrafos, incisos, exceções, prazos e números exatos**;
+  3. **Exemplo prático de fiscalização ou abordagem da PRF** na rodovia federal;
+  4. **Pegadinha clássica do Cebraspe/CESPE**: a troca de órgão, de prazo, de exceção ou a palavra absoluta, com a versão correta.
+- **Proibido** resumir regras, citar artigos de passagem ou agrupar artigos diferentes na mesma frase corrida. Artigo vetado ou revogado é apenas identificado como tal, em uma fala curta, sem ser ensinado como regra.
+- **Fechamento obrigatório:** uma rodada de **10 afirmações comentadas de Certo ou Errado** no estilo Cebraspe (o `[ALUNO]` lê a afirmação, o `[PROF]` dá o gabarito e o motivo, citando o artigo), seguida do **resumo final** dos números e prazos-chave do capítulo.
 - Texto pronto para a Web Speech API: só frases faladas, com números e artigos por extenso ("artigo vinte e nove").
-- O diálogo cobre a regra vigente, uma cena de abordagem da PRF e as pegadinhas da banca.
 
 **Concluído quando** toda aula do lote tem os seis blocos, de 1 a 2 mapas, de 1 a 3 fluxogramas e o roteiro, e todo item da Completude Normativa e do checklist abaixo foi aplicado.
 
 ### 3. Validar
 
 ```powershell
-node scripts/import-lessons.mjs --check
+node scripts/import-lessons.mjs --check --days 1-5
 ```
 
-Corrija cada `[ERRO]` e rode de novo. O modo `--check` não conecta ao Supabase. Além do schema, ele mede a **densidade** do `content_markdown` (palavras fora dos mapas, palavras da explicação e tabelas Markdown) e, na trilha `contran`, recusa expressões vagas como "dentre outras" e "conforme critérios da norma". Aula rasa se resolve completando a norma, nunca com enchimento.
+`--days N-M` (ou `--modules N-M` na trilha `contran`) valida e importa só essas aulas do lote; sem ele, o lote inteiro. Corrija cada `[ERRO]` e rode de novo. O modo `--check` não conecta ao Supabase. Além do schema, ele mede a **densidade** do `content_markdown` (palavras fora dos mapas, palavras da explicação e tabelas Markdown) e, na trilha `contran`, recusa expressões vagas como "dentre outras" e "conforme critérios da norma". Aula rasa se resolve completando a norma, nunca com enchimento.
 
 **Concluído quando** a saída termina em `Lote válido (trilha …): N aula(s)`, com N igual ao número de aulas do lote.
 
 ### 4. Importar
 
 ```powershell
-node scripts/import-lessons.mjs
+node scripts/import-lessons.mjs --days 1-5
 ```
 
 O script lê sozinho as credenciais do `.env` local. Rode-o sem abrir, imprimir ou copiar o `.env` nem a `SUPABASE_SERVICE_ROLE_KEY`, e faça commit apenas de `scripts/lessons-batch.json` e do código. O `.env` fica fora do git, pelo `.gitignore`.
@@ -73,7 +78,7 @@ node scripts/generate-podcast-audio.mjs --days 6-10
 node scripts/generate-podcast-audio.mjs --track contran --modules 1-2
 ```
 
-Gera o MP3 de cada dia com vozes neurais do Edge (`[PROF]` = `pt-BR-AntonioNeural`, `[ALUNO]` = `pt-BR-FranciscaNeural`), publica `dia-N.mp3` (ou `contran-N.mp3`) e o `.cues.json` no bucket público `lesson-audios` e grava `audio_url`. São alguns minutos por dia; rode em segundo plano. Toda reimportação que muda um `roteiro_audio` desvincula o MP3 daquele dia (o import avisa com `[AVISO]`), então repita este passo para esses dias.
+Gera o MP3 de cada dia com vozes neurais do Edge (`[PROF]` = `pt-BR-AntonioNeural`, `[ALUNO]` = `pt-BR-FranciscaNeural`), publica `dia-N.mp3` (ou `contran-N.mp3`) e o `.cues.json` no bucket público `lesson-audios` e grava `audio_url`. Cada aula de 25 a 30 minutos leva vários minutos para gerar; rode em segundo plano. Toda reimportação que muda um `roteiro_audio` desvincula o MP3 daquele dia (o import avisa com `[AVISO]`), então repita este passo para esses dias.
 
 **Concluído quando** há uma linha `[OK] Dia X` (ou `[OK] Módulo X`) por aula do lote. Informe ao usuário os `lesson_id`, as URLs dos MP3 e as dúvidas de vigência do passo 1.
 

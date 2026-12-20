@@ -13,10 +13,11 @@ import { articleCoverageProblems } from "./lib/article-coverage.mjs";
 const TRACKS = new Set(["ctb", "contran"]);
 
 // Spoken words of roteiro_audio (without the [PROF]:/[ALUNO]: tags). Every lesson, CTB or CONTRAN,
-// is a full dialogued class (about 10 to 15 minutes) that walks through the norm article by article.
+// is a full dialogued class of about 25 to 30 minutes that explains each article in force by
+// itself; short chapters sit near the floor, long ones near the ceiling.
 const PODCAST_WORDS = {
-  ctb: { min: 1500, max: 2500 },
-  contran: { min: 1500, max: 2500 },
+  ctb: { min: 3800, max: 4800 },
+  contran: { min: 3800, max: 4800 },
 };
 const CONTRAN_MODULES = 10;
 
@@ -38,6 +39,23 @@ const VAGUE_PHRASES = [
   /e assim por diante/i,
   /demais casos previstos/i,
 ];
+
+/** "1-5" or "1,3,7" -> Set of integers, the same syntax as generate-podcast-audio.mjs --days. */
+function parseUnits(spec) {
+  const units = new Set();
+  for (const part of spec.split(",").map((p) => p.trim()).filter(Boolean)) {
+    const range = part.match(/^(\d+)-(\d+)$/);
+    if (range) {
+      for (let n = Number(range[1]); n <= Number(range[2]); n += 1) units.add(n);
+    } else if (/^\d+$/.test(part)) {
+      units.add(Number(part));
+    } else {
+      throw new Error(`--days/--modules inválido: "${spec}" (use 1-5 ou 1,2,3).`);
+    }
+  }
+  if (!units.size) throw new Error("--days/--modules precisa de pelo menos um número (ex.: --days 1-5).");
+  return units;
+}
 
 function lessonLabel(item) {
   if (item.track === "contran") return `do módulo ${item.module_number ?? "?"}`;
@@ -481,8 +499,12 @@ async function main() {
   const checkOnly = args.includes("--check");
   const trackFlag = args.indexOf("--track");
   const trackArg = trackFlag >= 0 ? args[trackFlag + 1] : null;
+  // --days 1-5 (or --modules 1,3): validate and import only those lessons of the batch.
+  const unitFlag = args.findIndex((a) => a === "--days" || a === "--modules");
+  const only = unitFlag >= 0 ? parseUnits(args[unitFlag + 1] ?? "") : null;
+  const valueIndexes = new Set([trackFlag, unitFlag].filter((i) => i >= 0).map((i) => i + 1));
   const batchArg =
-    args.find((a, i) => !a.startsWith("--") && !(trackFlag >= 0 && i === trackFlag + 1)) || "scripts/lessons-batch.json";
+    args.find((a, i) => !a.startsWith("--") && !valueIndexes.has(i)) || "scripts/lessons-batch.json";
   const batchPath = path.resolve(process.cwd(), batchArg);
 
   if (!fs.existsSync(batchPath)) {
@@ -499,8 +521,16 @@ async function main() {
   if (!Array.isArray(rawLessons) || rawLessons.length === 0) {
     throw new Error("O arquivo JSON precisa conter um array de aulas ou { lessons: [...] }.");
   }
-  const lessons = rawLessons.map((item) => ({ ...item, track }));
   const keyOf = (item) => (track === "contran" ? item.module_number : item.day_number);
+  const lessons = rawLessons
+    .map((item) => ({ ...item, track }))
+    .filter((item) => !only || only.has(keyOf(item)));
+  if (only) {
+    const missing = [...only].filter((n) => !lessons.some((item) => keyOf(item) === n));
+    if (missing.length) {
+      throw new Error(`${track === "contran" ? "Módulo(s)" : "Dia(s)"} fora do lote: ${missing.join(", ")}.`);
+    }
+  }
   const keys = lessons.map(keyOf).filter((k) => k != null);
   const repeated = keys.filter((k, i) => keys.indexOf(k) !== i);
   if (repeated.length) {

@@ -46,9 +46,16 @@ Cada objeto de aula em `scripts/lessons-batch.json` deve conter os metadados do 
    - **`[ALUNO]`**: co-host concurseiro que faz perguntas práticas, pede exemplos de rodovia e aponta as pegadinhas da banca Cebraspe/CESPE.
    - **Formato estrito:** cada fala em **uma linha própria** (no JSON, separe as falas com `\n`), iniciada **exatamente** por `[PROF]:` ou `[ALUNO]:`. Nenhum outro rótulo, nome ou narrador. Alterne as falas (pelo menos 20), começando e terminando com `[PROF]:`.
    - **Proibido:** Markdown, asteriscos (`*`), hashtags (`#`), tabelas (`|`), listas com marcadores, emojis, blocos de código ou cifrões (`$`). Prefira números e artigos por extenso ("artigo vinte e nove") para a leitura em voz alta.
-   - **Extensão:** nas duas trilhas, **10 a 15 minutos** (**1.500 a 2.500 palavras**). Os prefixos não contam.
-   - **Profundidade:** aula completa, nunca resumo superficial. O roteiro percorre a norma **em sequência, artigo por artigo**, e explica cada um por si (regra, exceção, número de prova e pegadinha), citando-o por extenso ("artigo quinto"). Todo item de `required_articles` precisa aparecer assim no áudio e no texto, ou o `--check` falha.
-   - **Conteúdo:** o diálogo deve cobrir (1) a regra principal vigente (CTB + CONTRAN), (2) uma cena prática de abordagem/fiscalização da PRF na rodovia, e (3) as principais pegadinhas do Cebraspe no tema, levantadas pelo `[ALUNO]` e desmontadas pelo `[PROF]`.
+   - **Extensão:** nas duas trilhas, **25 a 30 minutos** (**3.800 a 4.800 palavras**), proporcional ao número de artigos vigentes: capítulo curto perto de 3.800 palavras (cerca de 25 minutos), capítulo extenso entre 4.500 e 4.800 (cerca de 28 a 30 minutos). Os prefixos não contam.
+   - **Profundidade:** aula completa, pausada e explicativa. O roteiro percorre a norma **em sequência** e dá a **cada artigo vigente** a sua própria explicação, citando-o por extenso ("artigo quinto"), com as quatro partes:
+     1. **Regra principal** em linguagem clara e didática;
+     2. **Parágrafos, incisos, exceções, prazos e números exatos** do artigo;
+     3. **Exemplo prático de fiscalização ou abordagem da PRF** na rodovia federal;
+     4. **Pegadinha clássica do Cebraspe/CESPE** (troca de órgão, de prazo, de exceção ou palavra absoluta), com a versão correta.
+   - **Proibido:** resumir regras, citar artigos de passagem ou agrupar artigos diferentes na mesma frase corrida. Artigo vetado ou revogado aparece só para ser identificado como tal, numa fala curta.
+   - **Fechamento obrigatório:** rodada de **10 afirmações comentadas de Certo ou Errado** no estilo Cebraspe (o `[ALUNO]` lê a afirmação, o `[PROF]` dá o gabarito, o motivo e o artigo) e, por fim, o **resumo dos números e prazos-chave** do capítulo, na última fala do `[PROF]`.
+   - **Cobertura:** todo item de `required_articles` precisa aparecer citado por si no áudio e no texto, ou o `--check` falha.
+   - **Papéis:** o `[ALUNO]` levanta as dúvidas e as pegadinhas do Cebraspe; o `[PROF]` as desmonta com a regra vigente (CTB + CONTRAN) e o exemplo de abordagem da PRF de cada artigo.
    - **Player:** o app lê `[PROF]` e `[ALUNO]` com duas vozes `pt-BR` distintas (Web Speech API), remove os prefixos da fala e da legenda e mostra quem está falando. Roteiros antigos em texto corrido continuam funcionando (lidos só pela voz do professor). Se `audio_url` tiver um MP3, ele tem prioridade.
    - **Exemplo:**
 
@@ -140,21 +147,21 @@ Cada objeto de aula em `scripts/lessons-batch.json` deve conter os metadados do 
    - `SUPABASE_SERVICE_ROLE_KEY` (recomendado para operações administrativas com bypass de RLS) **ou** `SUPABASE_PUBLISHABLE_KEY` + `SUPABASE_USER_EMAIL` + `SUPABASE_USER_PASSWORD`.
    - Opcionalmente, `SUPABASE_USER_ID` se houver múltiplos usuários em `ctb_chapters`.
 2. Gere ou atualize `scripts/lessons-batch.json` com o lote desejado (ex.: dias 1 a 5, 6 a 10, 11 a 15, 16 a 20).
-3. Valide o lote inteiro sem gravar nada (inclui os limites do schema de mapas mentais, que o app descartaria em silêncio, o formato `[PROF]:`/`[ALUNO]:` com 1.500 a 2.500 palavras e a citação de cada item de `required_articles` no texto e no áudio):
+3. Valide sem gravar nada (inclui os limites do schema de mapas mentais, que o app descartaria em silêncio, o formato `[PROF]:`/`[ALUNO]:` com 3.800 a 4.800 palavras e a citação de cada item de `required_articles` no texto e no áudio). `--days N-M` limita a validação e a importação a esses dias do lote; sem ele, vale o lote inteiro:
 
 ```powershell
-node scripts/import-lessons.mjs --check
+node scripts/import-lessons.mjs --check --days 1-5
 ```
 
-4. Com `Lote válido`, importe. O script valida o lote todo antes da primeira escrita:
+4. Com `Lote válido`, importe. O script valida todas as aulas selecionadas antes da primeira escrita:
 
 ```powershell
-node scripts/import-lessons.mjs
+node scripts/import-lessons.mjs --days 1-5
 ```
 
 5. Confira a saída no terminal (`[OK] Dia X ... -> lesson_id=...`).
 
-6. Gere e publique o podcast em MP3 com vozes neurais (`[PROF]` = `pt-BR-AntonioNeural`, `[ALUNO]` = `pt-BR-FranciscaNeural`). O script sobe `dia-N.mp3` e `dia-N.cues.json` (tempo de cada fala; o player não usa hoje) no bucket público `lesson-audios` e grava `audio_url`. Leva alguns minutos por dia:
+6. Gere e publique o podcast em MP3 com vozes neurais (`[PROF]` = `pt-BR-AntonioNeural`, `[ALUNO]` = `pt-BR-FranciscaNeural`). O script sobe `dia-N.mp3` e `dia-N.cues.json` (tempo de cada fala; o player não usa hoje) no bucket público `lesson-audios` e grava `audio_url`. Cada aula de 25 a 30 minutos leva vários minutos; rode em segundo plano:
 
 ```powershell
 node scripts/generate-podcast-audio.mjs --days 6-10
@@ -195,15 +202,15 @@ Trilha separada dos 20 dias do CTB, com os 10 módulos de `src/lib/contran.ts` (
 
 - `module_number` (1 a 10), `title` e `resolutions` substituem `day_number`, `roman_numeral` e `article_range`. Em `article_ids` vão os artigos da resolução.
 - `required_articles` (obrigatório): todos os artigos e anexos da norma, como `["1", "2", "Anexo I"]`; com mais de uma resolução no módulo, prefixe o número dela: `["945:1", "955:1", "955:Anexo"]`. O `--check` falha se qualquer item não estiver citado por si no `content_markdown` ("Art. 5º", "arts. 51 e 52", "Anexo II") e no `roteiro_audio` ("artigo quinto", "artigos cinquenta e um e cinquenta e dois", "anexo dois"). Intervalos ("arts. 1º a 5º") não contam.
-- `roteiro_audio` com 1.500 a 2.500 palavras faladas, artigo por artigo.
+- `roteiro_audio` com 3.800 a 4.800 palavras faladas, com as quatro partes por artigo vigente e o fechamento de 10 afirmações de Certo ou Errado da seção 7.
 - O `--check` exige, por módulo, pelo menos 3.000 palavras de texto fora dos mapas, 1.500 na `explicacao_esquematizada` e 2 tabelas Markdown, e recusa expressões vagas ("dentre outras", "entre outros", "etc.", "conforme critérios da norma", "nos termos da norma", "e assim por diante", "demais casos previstos"). A trilha `ctb` mantém o piso de 800 palavras, sem exigir tabelas.
 - Siga a seção **Completude Normativa e Didática Explicativa** da skill `matt-prf-lessons`.
 
 **Comandos.**
 
 ```powershell
-node scripts/import-lessons.mjs --check          # o "track" vem do lote (ou --track contran)
-node scripts/import-lessons.mjs
+node scripts/import-lessons.mjs --check --modules 1-5   # o "track" vem do lote (ou --track contran)
+node scripts/import-lessons.mjs --modules 1-5
 node scripts/generate-podcast-audio.mjs --track contran --modules 1-10
 ```
 
