@@ -1,0 +1,140 @@
+{
+  "day_number": 6,
+  "questions": [
+    {
+      "item_number": 1,
+      "level": "facil",
+      "kind": "literalidade",
+      "statement": "A educação para o trânsito é direito de todos e constitui dever prioritário para os componentes do Sistema Nacional de Trânsito.",
+      "is_correct": true,
+      "legal_basis": "Art. 74, caput, da Lei nº 9.503/1997 (CTB)",
+      "detailed_explanation": "O art. 74 do CTB define a educação para o trânsito como direito de todos e dever prioritário dos componentes do Sistema Nacional de Trânsito. O item está certo porque reproduz o caput. A banca costuma trocar \"dever prioritário\" por \"faculdade\" ou restringir o dever aos órgãos executivos."
+    },
+    {
+      "item_number": 2,
+      "level": "medio",
+      "kind": "literalidade",
+      "statement": "É obrigatória a existência de coordenação educacional em cada órgão ou entidade componente do Sistema Nacional de Trânsito.",
+      "is_correct": true,
+      "legal_basis": "Art. 74, § 1º, da Lei nº 9.503/1997 (CTB)",
+      "detailed_explanation": "O art. 74, § 1º, do CTB exige coordenação educacional em cada órgão ou entidade do Sistema Nacional de Trânsito. O item está certo porque reproduz o parágrafo. Por isso, a PRF, como integrante do Sistema, também deve manter coordenação educacional."
+    },
+    {
+      "item_number": 3,
+      "level": "dificil",
+      "kind": "literalidade",
+      "statement": "A veiculação de publicidade de produto da indústria automobilística sem a mensagem educativa obrigatória pode ser punida com a suspensão, nos veículos de divulgação, de qualquer outra propaganda do produto pelo prazo de até 90 dias.",
+      "is_correct": false,
+      "legal_basis": "Art. 77-E, II, da Lei nº 9.503/1997 (CTB), incluído pela Lei nº 12.006/2009",
+      "detailed_explanation": "O art. 77-E, II, do CTB prevê a suspensão de qualquer outra propaganda do produto, nos veículos de divulgação, pelo prazo de até 60 dias. O item está errado porque amplia o prazo para 90 dias. As demais sanções do dispositivo são a advertência por escrito e a multa, aplicadas isolada ou cumulativamente conforme o regulamento."
+    },
+    {
+      "item_number": 4,
+      "level": "facil",
+      "kind": "literalidade",
+      "statement": "A educação para o trânsito será promovida apenas nas escolas de ensino médio, por meio de ações coordenadas entre os órgãos de trânsito e de educação.",
+      "is_correct": false,
+      "legal_basis": "Art. 76, caput, da Lei nº 9.503/1997 (CTB)",
+      "detailed_explanation": "O art. 76 do CTB determina que a educação para o trânsito seja promovida na pré-escola e nas escolas de 1º, 2º e 3º graus, com ações coordenadas entre os órgãos de trânsito e de educação. O item está errado porque a restringe ao ensino médio. A coordenação entre os sistemas de trânsito e de educação está correta, e o erro está apenas no alcance."
+    },
+    {
+      "item_number": 5,
+      "level": "facil",
+      "kind": "literalidade",
+      "statement": "Para os efeitos das regras sobre mensagens educativas na publicidade, consideram-se produtos oriundos da indústria automobilística os veículos rodoviários automotores de qualquer espécie e os componentes, peças e acessórios utilizados nesses veículos.",
+      "is_correct": true,
+      "legal_basis": "Art. 77-B, § 1º, I e II, da Lei nº 9.503/1997 (CTB), incluído pela Lei nº 12.006/2009",
+      "detailed_explanation": "O art. 77-B, § 1º, do CTB inclui entre os produtos da indústria automobilística ou afins os veículos rodoviários automotores de qualquer espécie, de passageiros e de carga, e seus componentes, peças e acessórios. O item está certo porque reproduz os dois incisos. A banca costuma limitar a exigência à propaganda de veículos, esquecendo as peças e os acessórios."
+    },
+    {
+      "item_number": 6,
+      "level": "medio",
+      "kind": "troca",
+      "statement": "O órgão máximo executivo de trânsito da União especificará o conteúdo e o padrão de apresentação das mensagens educativas de trânsito veiculadas na publicidade, bem como os procedimentos da respectiva veiculação.",
+      "is_correct": false,
+      "legal_basis": "Art. 77-D da Lei nº 9.503/1997 (CTB), incluído pela Lei nº 12.006/2009",
+      "detailed_explanation": "O art. 77-D do CTB atribui ao Contran a especificação do conteúdo, do padrão de apresentação e dos procedimentos de veiculação das mensagens educativas. O item está errado porque transfere essa competência ao órgão máximo executivo de trânsito da União. A especificação deve seguir as diretrizes das campanhas educativas do art. 75."
+    },
+    {
+      "item_number": 7,
+      "level": "dificil",
+      "kind": "troca",
+      "statement": "Para a exigência de mensagem educativa na propaganda comercial de produtos da indústria automobilística, equiparam-se ao fabricante o montador, o encarroçador, o importador e o revendedor autorizado.",
+      "is_correct": true,
+      "legal_basis": "Art. 77-B, § 3º, da Lei nº 9.503/1997 (CTB), incluído pela Lei nº 12.006/2009",
+      "detailed_explanation": "O art. 77-B, § 3º, do CTB equipara ao fabricante o montador, o encarroçador, o importador e o revendedor autorizado, para fins da propaganda comercial do § 2º. O item está certo porque traz os quatro equiparados. A banca costuma excluir o revendedor autorizado, restringindo a obrigação a quem produz o veículo."
+    },
+    {
+      "item_number": 8,
+      "level": "medio",
+      "kind": "troca",
+      "statement": "Os órgãos ou entidades executivos de trânsito deverão promover, dentro de sua estrutura ou mediante convênio, o funcionamento de Escolas Públicas de Trânsito, nos moldes e padrões estabelecidos pelo Ministério da Educação.",
+      "is_correct": false,
+      "legal_basis": "Art. 74, § 2º, da Lei nº 9.503/1997 (CTB)",
+      "detailed_explanation": "O art. 74, § 2º, do CTB manda os órgãos executivos de trânsito promoverem as Escolas Públicas de Trânsito nos moldes e padrões estabelecidos pelo CONTRAN. O item está errado porque atribui esses padrões ao Ministério da Educação. A possibilidade de funcionamento na própria estrutura ou mediante convênio está correta."
+    },
+    {
+      "item_number": 9,
+      "level": "dificil",
+      "kind": "troca",
+      "statement": "Sem prejuízo das sanções aplicáveis, qualquer infração às regras de mensagem educativa na publicidade acarreta a imediata suspensão da veiculação da peça publicitária até que sejam cumpridas as exigências legais.",
+      "is_correct": true,
+      "legal_basis": "Art. 77-E, § 2º, da Lei nº 9.503/1997 (CTB), incluído pela Lei nº 12.006/2009",
+      "detailed_explanation": "O art. 77-E, § 2º, do CTB determina a imediata suspensão da veiculação da peça publicitária irregular até o cumprimento das exigências dos arts. 77-A a 77-D, sem prejuízo das sanções do caput. O item está certo porque reproduz o parágrafo. A banca costuma afirmar que a suspensão da peça depende de reincidência."
+    },
+    {
+      "item_number": 10,
+      "level": "facil",
+      "kind": "pegadinha",
+      "statement": "O órgão máximo executivo de trânsito da União estabelecerá, anualmente, os temas e os cronogramas das campanhas educativas de âmbito nacional a serem promovidas por todos os órgãos do Sistema Nacional de Trânsito.",
+      "is_correct": false,
+      "legal_basis": "Art. 75, caput, da Lei nº 9.503/1997 (CTB)",
+      "detailed_explanation": "O art. 75 do CTB atribui ao CONTRAN o estabelecimento anual dos temas e cronogramas das campanhas nacionais, em especial nas férias escolares, feriados prolongados e na Semana Nacional de Trânsito. O item está errado porque transfere essa competência ao órgão máximo executivo de trânsito da União. É a troca entre CONTRAN e SENATRAN do Radar deste capítulo."
+    },
+    {
+      "item_number": 11,
+      "level": "medio",
+      "kind": "pegadinha",
+      "statement": "No âmbito da educação para o trânsito, caberá ao Ministério da Educação, mediante proposta do Contran, estabelecer campanha nacional para esclarecer as condutas a serem seguidas nos primeiros socorros em caso de sinistros de trânsito.",
+      "is_correct": false,
+      "legal_basis": "Art. 77, caput e parágrafo único, da Lei nº 9.503/1997 (CTB), com redação da Lei nº 14.599/2023",
+      "detailed_explanation": "O art. 77 do CTB atribui ao Ministério da Saúde, mediante proposta do Contran, a campanha nacional de primeiros socorros, de caráter permanente por intermédio do SUS. O item está errado porque troca o Ministério da Saúde pelo Ministério da Educação. A pegadinha do Radar mistura o art. 77 com o art. 76, que trata do Ministério da Educação."
+    },
+    {
+      "item_number": 12,
+      "level": "dificil",
+      "kind": "pegadinha",
+      "statement": "As campanhas de trânsito de âmbito nacional são de caráter permanente, e os serviços de rádio e difusão sonora de sons e imagens explorados pelo poder público são obrigados a difundi-las gratuitamente.",
+      "is_correct": true,
+      "legal_basis": "Art. 75, § 2º, da Lei nº 9.503/1997 (CTB)",
+      "detailed_explanation": "O art. 75, § 2º, do CTB dá caráter permanente às campanhas e obriga os serviços de rádio e televisão explorados pelo poder público a difundi-las gratuitamente, com a frequência recomendada pelos órgãos do Sistema. O item está certo porque reproduz o parágrafo. A pegadinha do Radar é estender a obrigação de difusão gratuita a toda emissora privada."
+    },
+    {
+      "item_number": 13,
+      "level": "medio",
+      "kind": "caso_pratico",
+      "statement": "Na BR-101, a PRF observa, à margem da rodovia e fora da faixa de domínio, um outdoor de campanha institucional de uma prefeitura sem mensagem educativa de trânsito. Nessa situação, a peça deveria trazer mensagem educativa de trânsito, pois a obrigação alcança qualquer anunciante em outdoor à margem de rodovia.",
+      "is_correct": true,
+      "legal_basis": "Art. 77-C da Lei nº 9.503/1997 (CTB), incluído pela Lei nº 12.006/2009",
+      "detailed_explanation": "O art. 77-C do CTB estende a obrigação de mensagem educativa à propaganda de qualquer produto e anunciante, inclusive institucional ou eleitoral, quando veiculada em outdoor à margem de rodovia, dentro ou fora da faixa de domínio. O item está certo porque o outdoor institucional da prefeitura está nessa situação. Por isso, a equipe registra a ocorrência e comunica o órgão competente."
+    },
+    {
+      "item_number": 14,
+      "level": "facil",
+      "kind": "caso_pratico",
+      "statement": "Um outdoor de propaganda eleitoral está instalado à margem de uma rodovia federal, dentro da faixa de domínio. Nessa situação, a peça não precisa trazer mensagem educativa de trânsito, já que a exigência alcança apenas produtos da indústria automobilística.",
+      "is_correct": false,
+      "legal_basis": "Arts. 77-B e 77-C da Lei nº 9.503/1997 (CTB), incluídos pela Lei nº 12.006/2009",
+      "detailed_explanation": "O art. 77-B do CTB exige mensagem educativa na publicidade de produtos da indústria automobilística, e o art. 77-C estende essa obrigação a qualquer produto e anunciante, inclusive eleitoral, no outdoor à margem de rodovia. O item está errado porque restringe a exigência aos produtos automobilísticos. A pegadinha é ignorar a extensão própria do outdoor rodoviário."
+    },
+    {
+      "item_number": 15,
+      "level": "dificil",
+      "kind": "caso_pratico",
+      "statement": "Uma Superintendência da PRF planeja campanha educativa sobre ultrapassagens perigosas em trecho crítico de rodovia federal do Estado. Nessa situação, a PRF só pode promover campanhas cujos temas tenham sido fixados pelo CONTRAN, sendo vedadas campanhas próprias de âmbito local.",
+      "is_correct": false,
+      "legal_basis": "Art. 75, caput e § 1º, da Lei nº 9.503/1997 (CTB)",
+      "detailed_explanation": "O art. 75 do CTB faz o CONTRAN fixar os temas das campanhas nacionais, mas o § 1º determina que os órgãos do Sistema promovam outras campanhas no âmbito de sua circunscrição e de acordo com as peculiaridades locais. O item está errado porque veda as campanhas locais, que a lei exige. Por isso, a PRF pode e deve promover campanhas sobre os riscos específicos de suas rodovias."
+    }
+  ]
+}
