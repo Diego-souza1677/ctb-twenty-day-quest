@@ -101,7 +101,9 @@ function spokenCitations(script) {
       }
       let suffix = "";
       const maybeLetter = (rawTokens[j] ?? "").replace(/[,.;:!?]+$/, "");
-      if (isArticle && /^[A-Z]$/.test(maybeLetter)) {
+      // A capital after punctuation starts the next sentence ("artigo vinte e oito. O condutor").
+      const numberClosed = /[,.;:!?]$/.test(tokens[j - 1] ?? "");
+      if (isArticle && !numberClosed && /^[A-Z]$/.test(maybeLetter)) {
         suffix = `-${maybeLetter}`;
         j += 1;
       }
