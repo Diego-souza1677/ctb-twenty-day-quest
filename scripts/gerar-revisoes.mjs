@@ -1,0 +1,115 @@
+// Builds, from scripts/revisoes/dia-N.json (approved by validar-revisoes.mjs first):
+//   - supabase/migrations/<timestamp>_revisao_ciclos_dia_N.sql: upserts the 42 items of the three
+//     spaced-review cycles into public.review_cycle_questions (one shared copy, not one per student);
+//   - revisao/ciclos-dia-N.md: the three blocks in the study format (questions, quick key,
+//     commented key with legal basis).
+//
+//   node scripts/gerar-revisoes.mjs 16 17
+//
+// The migration is idempotent: (track, day_number, stage, item_number) is unique, so running it again
+// updates an item in place and answers already given stay linked to the same id.
+import fs from "node:fs";
+import path from "node:path";
+import { execFileSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
+const DIR = path.join(ROOT, "scripts", "revisoes");
+const MIGRATIONS = path.join(ROOT, "supabase", "migrations");
+const REVIEW = path.join(ROOT, "revisao");
+const CYCLE = {
+  1: { label: "24h", level: "Fixação" },
+  2: { label: "7 dias", level: "Pegadinhas" },
+  3: { label: "15 dias", level: "Nível Prova" },
+};
+
+const sql = (t) => (t == null ? "null" : `'${String(t).replace(/'/g, "''")}'`);
+
+function migrationFile(day) {
+  const existing = fs
+    .readdirSync(MIGRATIONS)
+    .find((f) => new RegExp(`^\\d{14}_revisao_ciclos_dia_${day}\\.sql$`).test(f));
+  if (existing) return path.join(MIGRATIONS, existing);
+  const now = new Date();
+  const stamp =
+    now.toISOString().slice(0, 10).replace(/-/g, "") +
+    String(now.getUTCHours()).padStart(2, "0") +
+    "01" +
+    String(day).padStart(2, "0");
+  return path.join(MIGRATIONS, `${stamp}_revisao_ciclos_dia_${day}.sql`);
+}
+
+function build(day) {
+  execFileSync(process.execPath, [path.join(ROOT, "scripts", "validar-revisoes.mjs"), String(day)], {
+    stdio: "inherit",
+  });
+  const data = JSON.parse(fs.readFileSync(path.join(DIR, `dia-${day}.json`), "utf8"));
+  const stages = Object.keys(CYCLE).map(Number);
+  const rows = stages.flatMap((stage) =>
+    [...data.cycles[stage]]
+      .sort((a, b) => a.item_number - b.item_number)
+      .map((q) => ({ stage, ...q })),
+  );
+  const values = rows
+    .map(
+      (q) =>
+        `  (${sql(data.track)}, ${day}, ${q.stage}, ${q.item_number}, ${sql(q.statement)}, ${q.is_correct}, ${sql(q.kind)}, ${sql(q.legal_basis)}, ${sql(q.detailed_explanation)}, ${sql(q.exam_alert)})`,
+    )
+    .join(",\n");
+  const migration = `-- Revisão espaçada do Dia ${day} (${data.title}): blocos próprios dos ciclos de 24 h, 7 e 15 dias.
+-- Gerado por scripts/gerar-revisoes.mjs a partir de scripts/revisoes/dia-${day}.json; edite o JSON
+-- e gere de novo em vez de editar este arquivo.
+insert into public.review_cycle_questions
+  (track, day_number, stage, item_number, statement, is_correct, kind, legal_basis, detailed_explanation, exam_alert)
+values
+${values}
+on conflict (track, day_number, stage, item_number) do update set
+  statement = excluded.statement,
+  is_correct = excluded.is_correct,
+  kind = excluded.kind,
+  legal_basis = excluded.legal_basis,
+  detailed_explanation = excluded.detailed_explanation,
+  exam_alert = excluded.exam_alert,
+  updated_at = now();
+`;
+  const mfile = migrationFile(day);
+  fs.writeFileSync(mfile, migration);
+
+  const md = [`# Revisão espaçada: Dia ${day}, ${data.title}`, ""];
+  for (const stage of stages) {
+    const items = rows.filter((q) => q.stage === stage);
+    const { label, level } = CYCLE[stage];
+    md.push(
+      `## ${data.title} | Ciclo: ${label} | Nível: ${level}`,
+      "",
+      "### Parte 1: Bloco de questões",
+      "",
+      ...items.map((q) => `${q.item_number}. ${q.statement}`),
+      "",
+      "### Parte 2: Gabarito rápido",
+      "",
+      items.map((q) => `${q.item_number}-${q.is_correct ? "C" : "E"}`).join(" | "),
+      "",
+      "### Parte 3: Gabarito comentado",
+      "",
+      ...items.flatMap((q) => [
+        `**Item ${q.item_number}: Gabarito ${q.is_correct ? "CERTO" : "ERRADO"}**`,
+        "",
+        `- **Explicação:** ${q.detailed_explanation}`,
+        `- **Fundamento legal:** ${q.legal_basis}`,
+        ...(q.exam_alert ? [`- **Alerta de prova:** ${q.exam_alert}`] : []),
+        "",
+      ]),
+    );
+  }
+  fs.mkdirSync(REVIEW, { recursive: true });
+  fs.writeFileSync(path.join(REVIEW, `ciclos-dia-${day}.md`), md.join("\n"));
+  console.log(`[OK] Dia ${day}: ${path.relative(ROOT, mfile)} e revisao/ciclos-dia-${day}.md (${rows.length} itens)`);
+}
+
+const days = process.argv.slice(2).map(Number);
+if (!days.length || days.some((d) => !Number.isInteger(d) || d < 1 || d > 20)) {
+  console.error("Uso: node scripts/gerar-revisoes.mjs <dia> [dia...]");
+  process.exit(1);
+}
+for (const day of days) build(day);
