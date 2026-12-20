@@ -1,0 +1,140 @@
+{
+  "day_number": 13,
+  "questions": [
+    {
+      "item_number": 1,
+      "level": "facil",
+      "kind": "literalidade",
+      "statement": "Para circular, os veículos especialmente destinados à condução coletiva de escolares devem estar registrados como veículo de passageiros e passar por inspeção semestral para verificação dos equipamentos obrigatórios e de segurança.",
+      "is_correct": true,
+      "legal_basis": "Art. 136, I e II, da Lei nº 9.503/1997 (CTB)",
+      "detailed_explanation": "O art. 136 do CTB exige, entre os requisitos do veículo escolar, o registro como veículo de passageiros (inciso I) e a inspeção semestral dos equipamentos obrigatórios e de segurança (inciso II). O item está certo porque reproduz os dois incisos. A banca costuma trocar a inspeção semestral por anual."
+    },
+    {
+      "item_number": 2,
+      "level": "medio",
+      "kind": "literalidade",
+      "statement": "A autorização para a condução de escolares deverá ser afixada na parte interna do veículo, em local visível, com inscrição da lotação permitida, sendo vedada a condução de escolares em número superior à capacidade estabelecida pelo fabricante.",
+      "is_correct": true,
+      "legal_basis": "Art. 137 da Lei nº 9.503/1997 (CTB)",
+      "detailed_explanation": "O art. 137 do CTB manda afixar a autorização na parte interna do veículo, em local visível, com a lotação permitida, e proíbe levar escolares acima da capacidade fixada pelo fabricante. O item está certo porque reproduz o dispositivo. A banca costuma exigir a autorização na parte externa do veículo."
+    },
+    {
+      "item_number": 3,
+      "level": "dificil",
+      "kind": "literalidade",
+      "statement": "O veículo de condução de escolares deve ter lanternas de luz vermelha dispostas nas extremidades da parte superior dianteira e lanternas de luz branca, fosca ou amarela na extremidade superior da parte traseira.",
+      "is_correct": false,
+      "legal_basis": "Art. 136, V, da Lei nº 9.503/1997 (CTB)",
+      "detailed_explanation": "O art. 136, V, do CTB exige lanternas de luz branca, fosca ou amarela nas extremidades da parte superior dianteira e lanternas de luz vermelha na extremidade superior da parte traseira. O item está errado porque inverte as cores entre a dianteira e a traseira. A posição das lanternas, na parte superior, está correta."
+    },
+    {
+      "item_number": 4,
+      "level": "facil",
+      "kind": "literalidade",
+      "statement": "O condutor de veículo destinado à condução de escolares deve ser habilitado, no mínimo, na categoria C.",
+      "is_correct": false,
+      "legal_basis": "Art. 138, II, da Lei nº 9.503/1997 (CTB)",
+      "detailed_explanation": "O art. 138, II, do CTB exige que o condutor de escolares seja habilitado na categoria D. O item está errado porque admite a categoria C, que habilita para o transporte de carga, e não de passageiros. A exigência da categoria D acompanha a natureza do veículo, destinado ao transporte coletivo."
+    },
+    {
+      "item_number": 5,
+      "level": "facil",
+      "kind": "literalidade",
+      "statement": "O veículo de condução de escolares deve possuir equipamento registrador instantâneo inalterável de velocidade e tempo e cintos de segurança em número igual à lotação.",
+      "is_correct": true,
+      "legal_basis": "Art. 136, IV e VI, da Lei nº 9.503/1997 (CTB)",
+      "detailed_explanation": "O art. 136 do CTB inclui entre os requisitos do veículo escolar o registrador instantâneo inalterável de velocidade e tempo (inciso IV) e cintos de segurança em número igual à lotação (inciso VI). O item está certo porque reproduz os dois incisos. A banca costuma dispensar o registrador nos veículos escolares de pequeno porte, o que o dispositivo não prevê."
+    },
+    {
+      "item_number": 6,
+      "level": "medio",
+      "kind": "troca",
+      "statement": "Os veículos destinados à condução coletiva de escolares somente poderão circular nas vias com autorização emitida pelo órgão executivo de trânsito do Município.",
+      "is_correct": false,
+      "legal_basis": "Art. 136, caput, da Lei nº 9.503/1997 (CTB)",
+      "detailed_explanation": "O art. 136 do CTB exige autorização emitida pelo órgão ou entidade executivos de trânsito dos Estados e do Distrito Federal. O item está errado porque atribui essa autorização ao órgão municipal. O Município pode apenas acrescentar exigências em seus regulamentos (art. 139), sem substituir a autorização estadual."
+    },
+    {
+      "item_number": 7,
+      "level": "dificil",
+      "kind": "troca",
+      "statement": "As exigências do CTB para a condução de escolares não excluem a competência municipal de aplicar as exigências previstas em seus regulamentos para o transporte de escolares.",
+      "is_correct": true,
+      "legal_basis": "Art. 139 da Lei nº 9.503/1997 (CTB)",
+      "detailed_explanation": "O art. 139 do CTB preserva a competência municipal de aplicar as exigências de seus próprios regulamentos ao transporte de escolares. O item está certo porque reproduz o dispositivo. A banca costuma afirmar que as regras do CTB esgotam o tema e afastam a regulamentação municipal."
+    },
+    {
+      "item_number": 8,
+      "level": "medio",
+      "kind": "troca",
+      "statement": "As regras do CTB sobre o moto-frete excluem a competência estadual e municipal de aplicar exigências próprias às atividades de moto-frete em suas circunscrições.",
+      "is_correct": false,
+      "legal_basis": "Art. 139-B da Lei nº 9.503/1997 (CTB), incluído pela Lei nº 12.009/2009",
+      "detailed_explanation": "O art. 139-B do CTB estabelece que as regras do capítulo não excluem a competência municipal ou estadual de aplicar exigências de seus regulamentos ao moto-frete. O item está errado porque afirma que essas competências ficam excluídas. Note que, no moto-frete, a lei preserva o Estado e o Município, e não apenas o Município, como no transporte escolar (art. 139)."
+    },
+    {
+      "item_number": 9,
+      "level": "dificil",
+      "kind": "troca",
+      "statement": "As motocicletas e motonetas de moto-frete devem ter protetor de motor mata-cachorro fixado no chassi e aparador de linha antena corta-pipas, nos termos de regulamentação do Contran.",
+      "is_correct": true,
+      "legal_basis": "Art. 139-A, II e III, da Lei nº 9.503/1997 (CTB), incluído pela Lei nº 12.009/2009",
+      "detailed_explanation": "O art. 139-A do CTB exige no moto-frete o protetor de motor mata-cachorro fixado no chassi (inciso II) e o aparador de linha antena corta-pipas (inciso III), conforme regulamentação do Contran. O item está certo porque reproduz os dois incisos. O mata-cachorro protege o motor e a perna do condutor em caso de tombamento."
+    },
+    {
+      "item_number": 10,
+      "level": "facil",
+      "kind": "pegadinha",
+      "statement": "O veículo de condução de escolares deve ter pintura de faixa horizontal na cor amarela, com vinte centímetros de largura, à meia altura, em toda a extensão das partes laterais e traseira da carroçaria, com o dístico ESCOLAR em preto.",
+      "is_correct": false,
+      "legal_basis": "Art. 136, III, da Lei nº 9.503/1997 (CTB)",
+      "detailed_explanation": "O art. 136, III, do CTB exige no veículo escolar faixa amarela com quarenta centímetros de largura, à meia altura, nas laterais e na traseira, com o dístico ESCOLAR em preto. O item está errado porque usa a largura de vinte centímetros, que é a da faixa do veículo de autoescola (art. 154). É a troca de medidas do Radar."
+    },
+    {
+      "item_number": 11,
+      "level": "medio",
+      "kind": "pegadinha",
+      "statement": "Para conduzir escolares, o condutor não pode ter cometido nenhuma infração grave ou gravíssima nem ser reincidente em infração média durante os doze últimos meses.",
+      "is_correct": false,
+      "legal_basis": "Art. 138, IV, da Lei nº 9.503/1997 (CTB), com redação da Lei nº 14.071/2020",
+      "detailed_explanation": "O art. 138, IV, do CTB, na redação da Lei nº 14.071/2020, exige que o condutor de escolares não tenha cometido mais de uma infração gravíssima nos 12 últimos meses. O item está errado porque usa o critério antigo, de nenhuma infração grave ou gravíssima e nenhuma reincidência em média. É a pegadinha do Radar com a redação anterior à lei de 2020."
+    },
+    {
+      "item_number": 12,
+      "level": "dificil",
+      "kind": "pegadinha",
+      "statement": "Nos veículos de moto-frete, é permitido o transporte de gás de cozinha e de galões contendo água mineral, desde que com o auxílio de side-car, nos termos de regulamentação do Contran.",
+      "is_correct": true,
+      "legal_basis": "Art. 139-A, § 2º, da Lei nº 9.503/1997 (CTB), incluído pela Lei nº 12.009/2009",
+      "detailed_explanation": "O art. 139-A, § 2º, do CTB proíbe no moto-frete o transporte de combustíveis, produtos inflamáveis ou tóxicos e galões, mas excetua o gás de cozinha e os galões de água mineral transportados com side-car. O item está certo porque reproduz a exceção. A pegadinha do Radar é dizer que o gás de cozinha é totalmente proibido."
+    },
+    {
+      "item_number": 13,
+      "level": "medio",
+      "kind": "caso_pratico",
+      "statement": "Na BR-230, a PRF aborda uma van escolar cujo condutor tem 22 anos, CNH categoria D e duas infrações gravíssimas no último ano. Nessa situação, o condutor não preenche os requisitos do CTB para conduzir escolares.",
+      "is_correct": true,
+      "legal_basis": "Art. 138, I, II e IV, da Lei nº 9.503/1997 (CTB)",
+      "detailed_explanation": "O art. 138 do CTB exige idade superior a 21 anos (inciso I), categoria D (inciso II) e no máximo uma infração gravíssima nos 12 últimos meses (inciso IV). O item está certo porque, embora a idade e a categoria estejam regulares, as duas gravíssimas violam o inciso IV. Por isso, a equipe retém o veículo até a apresentação de condutor que cumpra os requisitos e providencia o transporte seguro das crianças."
+    },
+    {
+      "item_number": 14,
+      "level": "facil",
+      "kind": "caso_pratico",
+      "statement": "A PRF aborda uma van escolar que transporta 18 crianças, embora a autorização afixada indique lotação de 15 lugares. Nessa situação, o transporte é regular, desde que haja um cinto de segurança para cada criança.",
+      "is_correct": false,
+      "legal_basis": "Art. 137 da Lei nº 9.503/1997 (CTB)",
+      "detailed_explanation": "O art. 137 do CTB exige a inscrição da lotação permitida na autorização e veda a condução de escolares em número superior à capacidade estabelecida pelo fabricante. O item está errado porque admite excesso de lotação mediante cintos adicionais. O cinto em número igual à lotação (art. 136, VI) é requisito do veículo e não autoriza ultrapassar a capacidade."
+    },
+    {
+      "item_number": 15,
+      "level": "dificil",
+      "kind": "caso_pratico",
+      "statement": "A PRF aborda uma motocicleta de moto-frete que leva um galão de gasolina preso a um side-car. Nessa situação, o transporte é permitido, porque o uso do side-car autoriza o transporte de galões no moto-frete.",
+      "is_correct": false,
+      "legal_basis": "Art. 139-A, § 2º, da Lei nº 9.503/1997 (CTB), incluído pela Lei nº 12.009/2009",
+      "detailed_explanation": "O art. 139-A, § 2º, do CTB proíbe no moto-frete o transporte de combustíveis, produtos inflamáveis ou tóxicos e de galões, admitindo com side-car apenas o gás de cozinha e os galões de água mineral. O item está errado porque estende a exceção à gasolina, que é combustível. O side-car só legitima os dois produtos expressamente ressalvados."
+    }
+  ]
+}
