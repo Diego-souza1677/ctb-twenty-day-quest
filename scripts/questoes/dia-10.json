@@ -1,0 +1,140 @@
+{
+  "day_number": 10,
+  "questions": [
+    {
+      "item_number": 1,
+      "level": "facil",
+      "kind": "literalidade",
+      "statement": "As repartições aduaneiras e os órgãos de controle de fronteira comunicarão diretamente ao RENAVAM a entrada e a saída de veículos do território nacional.",
+      "is_correct": true,
+      "legal_basis": "Art. 119, caput, da Lei nº 9.503/1997 (CTB)",
+      "detailed_explanation": "O art. 119 do CTB atribui às repartições aduaneiras e aos órgãos de controle de fronteira a comunicação direta ao RENAVAM da entrada e da saída de veículos. O item está certo porque indica os órgãos e o destinatário corretos. A banca costuma trocar esses órgãos pela PRF ou pelo DETRAN."
+    },
+    {
+      "item_number": 2,
+      "level": "medio",
+      "kind": "literalidade",
+      "statement": "Para sair do território nacional, o veículo licenciado no exterior pode, em vez de pagar os valores devidos, efetuar o depósito judicial ou administrativo correspondente.",
+      "is_correct": true,
+      "legal_basis": "Art. 119, § 1º, da Lei nº 9.503/1997 (CTB), incluído pela Lei nº 13.281/2016",
+      "detailed_explanation": "O art. 119, § 1º, do CTB condiciona a saída do veículo licenciado no exterior ao prévio pagamento ou ao depósito, judicial ou administrativo, dos valores devidos. O item está certo porque o depósito é alternativa expressa ao pagamento. A banca costuma exigir apenas o pagamento ou admitir somente o depósito judicial."
+    },
+    {
+      "item_number": 3,
+      "level": "dificil",
+      "kind": "literalidade",
+      "statement": "As repartições aduaneiras e os órgãos de controle de fronteira comunicarão ao RENAVAM apenas a entrada e a saída definitivas de veículos, dispensada a comunicação das entradas e saídas temporárias.",
+      "is_correct": false,
+      "legal_basis": "Art. 119, caput, da Lei nº 9.503/1997 (CTB)",
+      "detailed_explanation": "O art. 119 do CTB manda comunicar ao RENAVAM a entrada e a saída temporária ou definitiva de veículos. O item está errado porque dispensa a comunicação dos movimentos temporários. Os órgãos responsáveis pela comunicação estão corretos, e o erro está apenas na exclusão das entradas e saídas temporárias."
+    },
+    {
+      "item_number": 4,
+      "level": "facil",
+      "kind": "literalidade",
+      "statement": "O veículo licenciado no exterior que saiu do país sem pagar ou depositar os valores devidos e é flagrado em circulação no território nacional será retido pelo prazo fixo de 30 dias.",
+      "is_correct": false,
+      "legal_basis": "Art. 119, § 2º, da Lei nº 9.503/1997 (CTB), incluído pela Lei nº 13.281/2016",
+      "detailed_explanation": "O art. 119, § 2º, do CTB determina a retenção desse veículo até a regularização da situação. O item está errado porque fixa um prazo de 30 dias que o texto não prevê. A retenção dura enquanto não houver o pagamento ou o depósito exigido pelo § 1º."
+    },
+    {
+      "item_number": 5,
+      "level": "facil",
+      "kind": "literalidade",
+      "statement": "A retenção do veículo licenciado no exterior que saiu do país sem quitar ou depositar os valores devidos alcança tanto o veículo flagrado tentando ingressar no território nacional quanto o que já estiver em circulação nele.",
+      "is_correct": true,
+      "legal_basis": "Art. 119, § 2º, da Lei nº 9.503/1997 (CTB), incluído pela Lei nº 13.281/2016",
+      "detailed_explanation": "O art. 119, § 2º, do CTB alcança os veículos flagrados tentando ingressar ou já em circulação no território nacional. O item está certo porque inclui as duas situações previstas. Por isso, a fiscalização pode ocorrer tanto na fronteira quanto em qualquer rodovia do país."
+    },
+    {
+      "item_number": 6,
+      "level": "medio",
+      "kind": "troca",
+      "statement": "A exigência de prévio pagamento ou depósito dos valores das infrações de trânsito para sair do território nacional aplica-se aos veículos licenciados no Brasil que se dirijam a outro país.",
+      "is_correct": false,
+      "legal_basis": "Art. 119, § 1º, da Lei nº 9.503/1997 (CTB), incluído pela Lei nº 13.281/2016",
+      "detailed_explanation": "O art. 119, § 1º, do CTB impõe essa exigência aos veículos licenciados no exterior. O item está errado porque a transfere aos veículos licenciados no Brasil. A regra existe porque, depois da saída, o Estado brasileiro tem dificuldade de cobrar os valores de veículos registrados fora do país."
+    },
+    {
+      "item_number": 7,
+      "level": "dificil",
+      "kind": "troca",
+      "statement": "A regra sobre a circulação de veículos em trânsito entre o Brasil e países com os quais exista acordo ou tratado internacional aplica-se independentemente da origem do veículo.",
+      "is_correct": true,
+      "legal_basis": "Art. 118 da Lei nº 9.503/1997 (CTB)",
+      "detailed_explanation": "O art. 118 do CTB rege a circulação de veículo no território nacional, independentemente de sua origem, em trânsito entre o Brasil e os países com acordo ou tratado internacional. O item está certo porque reproduz a expressão \"independentemente de sua origem\". A banca costuma restringir a regra aos veículos de países vizinhos ou aos registrados no Brasil."
+    },
+    {
+      "item_number": 8,
+      "level": "medio",
+      "kind": "troca",
+      "statement": "Antes de sair do território nacional, o veículo licenciado no exterior deve pagar ou depositar apenas os valores correspondentes às infrações de trânsito cometidas, não abrangendo o ressarcimento de danos que tiver causado.",
+      "is_correct": false,
+      "legal_basis": "Art. 119, § 1º, da Lei nº 9.503/1997 (CTB), incluído pela Lei nº 13.281/2016",
+      "detailed_explanation": "O art. 119, § 1º, do CTB exige o pagamento ou o depósito dos valores das infrações de trânsito e do ressarcimento dos danos causados ao patrimônio público ou de particulares. O item está errado porque exclui o ressarcimento dos danos. Por isso, a avaria em defensa metálica da rodovia, por exemplo, também precisa ser paga ou depositada antes da saída."
+    },
+    {
+      "item_number": 9,
+      "level": "dificil",
+      "kind": "troca",
+      "statement": "A circulação de veículo no território nacional, em trânsito entre o Brasil e países com acordo ou tratado internacional, reger-se-á pelas disposições do CTB e pelas convenções e acordos internacionais ratificados.",
+      "is_correct": true,
+      "legal_basis": "Art. 118 da Lei nº 9.503/1997 (CTB)",
+      "detailed_explanation": "O art. 118 do CTB submete essa circulação ao próprio CTB e às convenções e acordos internacionais ratificados. O item está certo porque cita as duas fontes normativas. A banca costuma dizer que vale apenas o tratado ou apenas a lei do país de origem do veículo."
+    },
+    {
+      "item_number": 10,
+      "level": "facil",
+      "kind": "pegadinha",
+      "statement": "Enquanto houver recurso pendente contra as infrações de trânsito, o veículo licenciado no exterior pode deixar o território nacional sem pagar nem depositar os valores correspondentes.",
+      "is_correct": false,
+      "legal_basis": "Art. 119, § 1º, da Lei nº 9.503/1997 (CTB), incluído pela Lei nº 13.281/2016",
+      "detailed_explanation": "O art. 119, § 1º, do CTB exige o pagamento ou o depósito dos valores independentemente da fase do processo administrativo ou judicial. O item está errado porque condiciona a exigência ao fim do recurso. É a pegadinha do Radar: o recurso pendente não libera a saída do veículo."
+    },
+    {
+      "item_number": 11,
+      "level": "medio",
+      "kind": "pegadinha",
+      "statement": "Compete à Polícia Rodoviária Federal comunicar diretamente ao RENAVAM a entrada e a saída temporária ou definitiva de veículos do território nacional.",
+      "is_correct": false,
+      "legal_basis": "Art. 119, caput, da Lei nº 9.503/1997 (CTB)",
+      "detailed_explanation": "O art. 119 do CTB atribui essa comunicação às repartições aduaneiras e aos órgãos de controle de fronteira. O item está errado porque a transfere à PRF, que fiscaliza o trânsito nas rodovias federais, mas não registra a entrada e a saída de veículos. É a troca de órgão apontada no Radar."
+    },
+    {
+      "item_number": 12,
+      "level": "dificil",
+      "kind": "pegadinha",
+      "statement": "O veículo licenciado no exterior que deixou o país sem pagar nem depositar os valores das infrações e é flagrado de volta em circulação será retido até a regularização da situação, e não removido ao depósito.",
+      "is_correct": true,
+      "legal_basis": "Art. 119, § 2º, da Lei nº 9.503/1997 (CTB), incluído pela Lei nº 13.281/2016",
+      "detailed_explanation": "O art. 119, § 2º, do CTB prevê a retenção do veículo até a regularização da situação. O item está certo porque indica a medida administrativa prevista no texto. A pegadinha do Radar é trocar a retenção pela apreensão ou pela remoção, que o dispositivo não menciona."
+    },
+    {
+      "item_number": 13,
+      "level": "medio",
+      "kind": "caso_pratico",
+      "statement": "Na BR-277, perto de Foz do Iguaçu, um automóvel licenciado no Paraguai foi autuado por excesso de velocidade, e o condutor pretende voltar ao seu país alegando que o recurso ainda está em análise. Nessa situação, a saída depende do prévio pagamento ou depósito dos valores devidos.",
+      "is_correct": true,
+      "legal_basis": "Art. 119, § 1º, da Lei nº 9.503/1997 (CTB), incluído pela Lei nº 13.281/2016",
+      "detailed_explanation": "O art. 119, § 1º, do CTB exige que o veículo licenciado no exterior pague ou deposite os valores das infrações antes de sair, independentemente da fase do processo. O item está certo porque o recurso pendente não afasta essa exigência. Se o veículo sair sem cumpri-la e voltar a circular, será retido até a regularização (§ 2º)."
+    },
+    {
+      "item_number": 14,
+      "level": "facil",
+      "kind": "caso_pratico",
+      "statement": "Na BR-290, a PRF aborda um veículo licenciado na Argentina, e o condutor afirma que só está sujeito às regras de trânsito de seu país. Nessa situação, a alegação procede, porque o veículo estrangeiro segue exclusivamente a lei do país em que está registrado.",
+      "is_correct": false,
+      "legal_basis": "Art. 118 da Lei nº 9.503/1997 (CTB)",
+      "detailed_explanation": "O art. 118 do CTB submete a circulação do veículo no território nacional, independentemente de sua origem, ao próprio CTB e às convenções e acordos internacionais ratificados. O item está errado porque afasta a aplicação do CTB ao veículo estrangeiro. Por isso, a PRF pode autuar o veículo argentino pelas infrações cometidas no Brasil."
+    },
+    {
+      "item_number": 15,
+      "level": "dificil",
+      "kind": "caso_pratico",
+      "statement": "Um veículo licenciado no Uruguai danifica a cerca de uma propriedade particular às margens de rodovia federal e se dirige à fronteira. Nessa situação, como o dano atingiu um particular, e não o patrimônio público, a saída do veículo não depende do pagamento ou do depósito do ressarcimento.",
+      "is_correct": false,
+      "legal_basis": "Art. 119, § 1º, da Lei nº 9.503/1997 (CTB), incluído pela Lei nº 13.281/2016",
+      "detailed_explanation": "O art. 119, § 1º, do CTB exige o pagamento ou o depósito do ressarcimento dos danos causados ao patrimônio público ou de particulares. O item está errado porque exclui o dano ao particular, que está expressamente incluído. A exigência protege tanto o Estado quanto os terceiros prejudicados pelo veículo estrangeiro."
+    }
+  ]
+}
