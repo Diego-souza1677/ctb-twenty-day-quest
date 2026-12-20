@@ -193,7 +193,7 @@ async function ensurePublicBucket(client) {
   const { error: createError } = await client.storage.createBucket(BUCKET, {
     public: true,
     allowedMimeTypes: ["audio/mpeg", "application/json"],
-    fileSizeLimit: "20MB",
+    fileSizeLimit: "40MB", // o Dia 15 (~79 min a 48 kbps) passa de 20 MB
   });
   if (createError) throw new Error(`Erro ao criar o bucket ${BUCKET}: ${createError.message}`);
   console.log(`Bucket público "${BUCKET}" criado.`);
