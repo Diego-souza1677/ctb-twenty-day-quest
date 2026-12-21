@@ -75,11 +75,11 @@ export function Diagnosis() {
         </div>
       </div>
       <div className="panel">
-        <h2>Desempenho por capítulo</h2>
+        <h2>Desempenho por capítulo e módulo</h2>
         <table className="diagnosis-table">
           <thead>
             <tr>
-              <th>Capítulo</th>
+              <th>Capítulo / módulo</th>
               <th>Questões</th>
               <th>Acertos</th>
               <th>Aproveitamento</th>
@@ -88,7 +88,11 @@ export function Diagnosis() {
           <tbody>
             {d.byChapter.map((c) => (
               <tr key={c.name}>
-                <td>{ROMANS[Number(c.name) - 1]}</td>
+                <td>
+                  {c.track === "contran"
+                    ? `Módulo ${String(c.number).padStart(2, "0")}`
+                    : `Capítulo ${ROMANS[c.number - 1] ?? c.number}`}
+                </td>
                 <td>{c.total}</td>
                 <td>{c.correct}</td>
                 <td>{c.accuracy}%</td>

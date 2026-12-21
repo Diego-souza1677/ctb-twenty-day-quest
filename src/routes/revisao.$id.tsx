@@ -9,7 +9,7 @@ import { useStudy } from "@/components/study/study-provider";
 import { getReview, answerReview, completeReview } from "@/lib/learning.functions";
 import { extractReviewPoints } from "@/lib/learning";
 export const Route = createFileRoute("/revisao/$id")({
-  head: () => pageMeta("Revisão", "Revisão espaçada do capítulo do CTB."),
+  head: () => pageMeta("Revisão", "Revisão espaçada do CTB e das Resoluções CONTRAN."),
   component: () => (
     <SignInGate text="Entre para fazer sua revisão.">
       <ReviewPage />
@@ -45,7 +45,7 @@ function ReviewPage() {
         </Link>
       </div>
     );
-  const { review, chapter, lesson, questions, bucket, cycle } = q.data;
+  const { review, unit, lesson, questions, bucket, cycle } = q.data;
   const points = extractReviewPoints(lesson);
   const locked = bucket === "upcoming";
   const completed = !!review.completed_at;
@@ -54,10 +54,10 @@ function ReviewPage() {
       <div className="page-heading">
         <div>
           <div className="eyebrow">
-            {review.stage}ª REVISÃO · CAPÍTULO {chapter?.roman_numeral}
+            {review.stage}ª REVISÃO · {unit.eyebrow}
           </div>
-          <h1>{chapter?.title}</h1>
-          <p>Artigos relacionados: {chapter?.article_range} · Lei nº 9.503/1997</p>
+          <h1>{unit.title}</h1>
+          {unit.subtitle && <p>{unit.subtitle}</p>}
         </div>
         <Link to="/revisoes" className="button secondary">
           Revisões
@@ -94,7 +94,9 @@ function ReviewPage() {
             ))}
           </ul>
         ) : (
-          <p className="muted">Nenhuma pegadinha destacada nesta aula.</p>
+          <p className="muted">
+            Nenhuma pegadinha destacada {unit.track === "contran" ? "neste módulo" : "nesta aula"}.
+          </p>
         )}
       </div>
       <details className="panel">
@@ -110,9 +112,17 @@ function ReviewPage() {
           padrão Cebraspe.
         </p>
       )}
-      {questions.length === 0 && (
-        <p className="muted">As questões de revisão deste capítulo estarão disponíveis em breve.</p>
-      )}
+      {questions.length === 0 &&
+        (unit.track === "contran" ? (
+          <p className="muted">
+            Conteúdo em preparação. As questões de revisão deste módulo estarão disponíveis em
+            breve.
+          </p>
+        ) : (
+          <p className="muted">
+            As questões de revisão deste capítulo estarão disponíveis em breve.
+          </p>
+        ))}
       {questions.map((item, n) => (
         <div className="panel question-card" key={item.id}>
           <div className="question-meta">

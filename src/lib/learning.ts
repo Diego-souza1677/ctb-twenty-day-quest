@@ -1,4 +1,6 @@
 import { lessonTextOnly } from "./mindmap";
+import { contranModule } from "./contran";
+import { ROMANS } from "./study";
 /** Client-safe rules for the question bank, diagnosis and spaced reviews. */
 export const LEVELS = ["facil", "medio", "dificil"] as const;
 export type Level = (typeof LEVELS)[number];
@@ -32,6 +34,31 @@ export const REVIEW_CYCLES: Record<number, { label: string; level: string; size:
   2: { label: "7 dias", level: "Pegadinhas", size: 15 },
   3: { label: "15 dias", level: "Nível Prova", size: 15 },
 };
+/**
+ * Both tracks share one review queue. In the contran track a review's day_number holds the
+ * module number (1–10), as in review_cycle_questions.
+ */
+export const REVIEW_TRACKS = ["ctb", "contran"] as const;
+export type ReviewTrack = (typeof REVIEW_TRACKS)[number];
+export function reviewTrack(value: string | null | undefined): ReviewTrack {
+  return value === "contran" ? "contran" : "ctb";
+}
+/** "Capítulo IV · Título" or "Módulo 01 · Título" for the review list. */
+export function reviewUnitLabel(
+  track: ReviewTrack,
+  number: number,
+  chapter?: { roman_numeral?: string | null; title?: string | null },
+) {
+  if (track === "contran") {
+    const m = contranModule(number);
+    return `Módulo ${String(number).padStart(2, "0")} · ${m?.title ?? "Resoluções CONTRAN"}`;
+  }
+  return `Capítulo ${chapter?.roman_numeral ?? ROMANS[number - 1] ?? number} · ${chapter?.title ?? ""}`;
+}
+/** Short unit tag for diagnosis subjects: "Cap. 4" or "Mód. 1". */
+export function unitTag(track: ReviewTrack, number: number) {
+  return track === "contran" ? `Mód. ${number}` : `Cap. ${number}`;
+}
 export function scheduleReviews(studiedAt: Date) {
   return REVIEW_OFFSETS_HOURS.map((h, i) => ({
     stage: i + 1,
@@ -63,7 +90,9 @@ export function reviewBucket(
       : ("upcoming" as const);
 }
 export type AnswerRecord = {
+  /** CTB chapter, or CONTRAN module when track is "contran". */
   chapter: number;
+  track?: ReviewTrack;
   origin?: "official" | "generated";
   subject: string;
   correct: boolean;
@@ -83,7 +112,18 @@ export function diagnose(records: AnswerRecord[], timeZone = "America/Sao_Paulo"
     }
     return [...map].map(([name, g]) => ({ name, ...g, accuracy: pct(g.correct, g.total) }));
   };
-  const byChapter = group((r) => String(r.chapter)).sort((a, b) => Number(a.name) - Number(b.name));
+  // CTB chapters keep their plain number as key; CONTRAN modules come after them as "contran-N".
+  const byChapter = group((r) =>
+    r.track === "contran" ? `contran-${r.chapter}` : String(r.chapter),
+  )
+    .map((g) => {
+      const track: ReviewTrack = g.name.startsWith("contran-") ? "contran" : "ctb";
+      return { ...g, track, number: Number(g.name.replace("contran-", "")) };
+    })
+    .sort(
+      (a, b) =>
+        Number(a.track === "contran") - Number(b.track === "contran") || a.number - b.number,
+    );
   const bySubject = group((r) => r.subject || "Assunto não informado").sort(
     (a, b) => a.accuracy - b.accuracy || b.total - a.total,
   );

@@ -1,12 +1,28 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { useQuery } from "@tanstack/react-query";
-import { BookOpen, ChevronRight, LoaderCircle, Scale, ShieldCheck, Target } from "lucide-react";
+import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
+import { useServerFn } from "@tanstack/react-start";
+import {
+  BookOpen,
+  CheckCheck,
+  ChevronRight,
+  LoaderCircle,
+  LogIn,
+  Scale,
+  ShieldCheck,
+  Target,
+} from "lucide-react";
+import { toast } from "sonner";
 import { LessonMarkdown } from "@/components/study/lesson-markdown";
 import { LessonAudioPlayer } from "@/components/study/lesson-audio-player";
 import { Diagrams } from "@/components/study/diagrams";
 import { pageMeta, RouteError } from "@/components/study/shared";
 import { CONTRAN_MODULES, CONTRAN_PREPARING, contranModule, moduleLabel } from "@/lib/contran";
-import { getContranLesson } from "@/lib/contran.functions";
+import { useStudy } from "@/components/study/study-provider";
+import {
+  completeContranModule,
+  getContranLesson,
+  getContranProgress,
+} from "@/lib/contran.functions";
 
 export const Route = createFileRoute("/resolucoes/$modulo")({
   loader: ({ params }) => {
@@ -103,8 +119,73 @@ function ContranLessonPage() {
             <strong>Atenção à legislação vigente.</strong> Este módulo segue o texto das resoluções
             adotado na plataforma. Confira eventuais alterações antes da prova.
           </div>
+          <ModuleCompletion module={module.number} />
         </>
       )}
     </>
+  );
+}
+
+/** The module text stays public; concluding it (and scheduling its reviews) needs an account. */
+function ModuleCompletion({ module }: { module: number }) {
+  const { session, ready, signIn } = useStudy();
+  const client = useQueryClient();
+  const progressFn = useServerFn(getContranProgress),
+    completeFn = useServerFn(completeContranModule);
+  const key = ["contran-progress", session?.user.id, module];
+  const progress = useQuery({
+    queryKey: key,
+    queryFn: () => progressFn({ data: { module } }),
+    enabled: ready && !!session,
+  });
+  const completing = useMutation({
+    mutationFn: completeFn,
+    onSuccess: (r) => {
+      if (r.error) toast.error(r.error);
+      else toast.success("Módulo concluído! Suas revisões foram agendadas.");
+      void client.invalidateQueries({ queryKey: key });
+      void client.invalidateQueries({ queryKey: ["reviews"] });
+    },
+  });
+  if (!ready) return null;
+  if (!session)
+    return (
+      <div className="panel lesson-complete-row">
+        <p>
+          Entre na sua conta para concluir este módulo e agendar as revisões de 24 horas, 7 e 15
+          dias.
+        </p>
+        <button className="button primary" onClick={signIn}>
+          <LogIn size={15} />
+          Entrar na conta
+        </button>
+      </div>
+    );
+  const completedAt = progress.data?.completedAt ?? null;
+  return (
+    <div className="panel lesson-complete-row">
+      <p>
+        {completedAt
+          ? `Módulo concluído em ${new Date(completedAt).toLocaleDateString("pt-BR")}. Suas revisões estão na fila.`
+          : "Leu o módulo? Conclua para agendar as revisões de 24 horas, 7 e 15 dias."}
+      </p>
+      <button
+        className="button primary"
+        disabled={progress.isPending || completing.isPending || !!completedAt}
+        onClick={() =>
+          completing.mutate({
+            data: { module, timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone },
+          })
+        }
+      >
+        <CheckCheck size={15} />
+        {completedAt ? "Módulo concluído" : "Concluir módulo"}
+      </button>
+      {completedAt && (
+        <Link to="/revisoes" className="button secondary">
+          Ver revisões
+        </Link>
+      )}
+    </div>
   );
 }

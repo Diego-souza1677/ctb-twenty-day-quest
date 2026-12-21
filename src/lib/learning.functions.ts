@@ -2,7 +2,15 @@ import { createServerFn } from "@tanstack/react-start";
 import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import { canFinishHybrid, hideBankKey } from "./hybrid";
-import { LEVELS, REVIEW_CYCLES, reviewBucket, type AnswerRecord } from "./learning";
+import {
+  LEVELS,
+  REVIEW_CYCLES,
+  reviewBucket,
+  reviewTrack,
+  unitTag,
+  type AnswerRecord,
+} from "./learning";
+import { contranModule, moduleLabel } from "./contran";
 
 const level = z.enum(LEVELS);
 const tz = z.string().min(1).max(64).default("America/Sao_Paulo");
@@ -224,7 +232,7 @@ export const getDiagnosisData = createServerFn({ method: "GET" })
     const { data: cycleItems, error: cycleError } = cycleIds.length
       ? await admin
           .from("review_cycle_questions")
-          .select("id,day_number,legal_basis")
+          .select("id,track,day_number,legal_basis")
           .in("id", cycleIds)
       : { data: [], error: null };
     if (cycleError) throw new Error("Não foi possível carregar o diagnóstico completo.");
@@ -258,16 +266,20 @@ export const getDiagnosisData = createServerFn({ method: "GET" })
         continue;
       }
       const q = a.cycle_question_id ? cycle.get(a.cycle_question_id) : undefined;
-      if (q)
-        records.push({
-          chapter: q.day_number,
-          origin: "generated",
-          subject: article(q.legal_basis)
-            ? `Cap. ${q.day_number} · ${article(q.legal_basis)}`
+      if (!q) continue;
+      const track = reviewTrack(q.track);
+      records.push({
+        chapter: q.day_number,
+        track,
+        origin: "generated",
+        subject: article(q.legal_basis)
+          ? `${unitTag(track, q.day_number)} · ${article(q.legal_basis)}`
+          : track === "contran"
+            ? `Módulo ${q.day_number}`
             : `Capítulo ${q.day_number}`,
-          correct: a.is_correct,
-          at: a.answered_at,
-        });
+        correct: a.is_correct,
+        at: a.answered_at,
+      });
     }
     const offRecord = (id: string, ok: boolean, at: string) => {
       const q = off.get(id);
@@ -302,16 +314,31 @@ export const getReviews = createServerFn({ method: "GET" })
       .select("id,day_number")
       .eq("user_id", context.userId)
       .eq("status", "completed");
+    const { data: modules } = await context.supabase
+      .from("track_progress")
+      .select("module_number,completed_at")
+      .eq("user_id", context.userId)
+      .eq("track", "contran");
     const { data: existing } = await context.supabase
       .from("review_schedules")
-      .select("chapter_id")
+      .select("track,chapter_id,day_number")
       .eq("user_id", context.userId);
     const have = new Set((existing ?? []).map((r) => r.chapter_id));
+    const haveModule = new Set(
+      (existing ?? []).filter((r) => r.track === "contran").map((r) => r.day_number),
+    );
+    const server = await import("./learning.server");
     for (const c of done ?? [])
       if (!have.has(c.id))
-        await (
-          await import("./learning.server")
-        ).scheduleChapterReviews(context.userId, c, new Date(), data.timeZone);
+        await server.scheduleChapterReviews(context.userId, c, new Date(), data.timeZone);
+    for (const m of modules ?? [])
+      if (!haveModule.has(m.module_number))
+        await server.scheduleUnitReviews(
+          context.userId,
+          { track: "contran", number: m.module_number, chapterId: null },
+          new Date(m.completed_at),
+          data.timeZone,
+        );
     const { data: rows, error } = await context.supabase
       .from("review_schedules")
       .select("*")
@@ -341,26 +368,59 @@ export const getReview = createServerFn({ method: "GET" })
   .handler(async ({ data, context }) => {
     const review = await ownedReview(context.supabase, context.userId, data.id);
     if (!review) return null;
-    const { data: chapter } = await context.supabase
-      .from("ctb_chapters")
-      .select("roman_numeral,title,article_range,day_number")
-      .eq("id", review.chapter_id)
-      .single();
-    const { data: lesson } = await context.supabase
-      .from("lessons")
-      .select("id,content_markdown")
-      .eq("chapter_id", review.chapter_id)
-      .maybeSingle();
+    const track = reviewTrack(review.track);
     const bucket = reviewBucket(review.due_at, review.completed_at, new Date(), review.time_zone);
     const { supabaseAdmin: admin } = await import("@/integrations/supabase/client.server");
+    let unit: { track: typeof track; eyebrow: string; title: string; subtitle: string };
+    let lesson: { id: string; content_markdown: string } | null = null;
+    if (track === "contran") {
+      const meta = contranModule(review.day_number);
+      const { data: row } = await admin
+        .from("track_lessons")
+        .select("title,resolutions,content_markdown")
+        .eq("track", "contran")
+        .eq("module_number", review.day_number)
+        .eq("is_complete", true)
+        .maybeSingle();
+      unit = {
+        track,
+        eyebrow: `${moduleLabel(review.day_number)} · RESOLUÇÕES CONTRAN`,
+        title: row?.title ?? meta?.title ?? "Resoluções CONTRAN",
+        subtitle: row?.resolutions ?? meta?.resolutions ?? "",
+      };
+      lesson = row ? { id: "", content_markdown: row.content_markdown } : null;
+    } else {
+      const [{ data: chapter }, { data: ctbLesson }] = await Promise.all([
+        context.supabase
+          .from("ctb_chapters")
+          .select("roman_numeral,title,article_range")
+          .eq("id", review.chapter_id ?? "")
+          .maybeSingle(),
+        context.supabase
+          .from("lessons")
+          .select("id,content_markdown")
+          .eq("chapter_id", review.chapter_id ?? "")
+          .maybeSingle(),
+      ]);
+      unit = {
+        track,
+        eyebrow: `CAPÍTULO ${chapter?.roman_numeral ?? review.day_number}`,
+        title: chapter?.title ?? "",
+        subtitle: chapter
+          ? `Artigos relacionados: ${chapter.article_range} · Lei nº 9.503/1997`
+          : "",
+      };
+      lesson = ctbLesson;
+    }
     const { data: block, error: blockError } = await admin
       .from("review_cycle_questions")
       .select("*")
-      .eq("track", "ctb")
+      .eq("track", track)
       .eq("day_number", review.day_number)
       .eq("stage", review.stage)
       .order("item_number");
-    // Without its own block (or if it cannot be read), the review falls back to the lesson quiz.
+    // Without its own block (or if it cannot be read), a CTB review falls back to the lesson
+    // quiz; a CONTRAN module has no lesson quiz, so its review shows "Conteúdo em preparação".
     if (blockError) console.error("review_cycle_questions:", blockError.message);
     if (block?.length) {
       const { data: mine } = await context.supabase
@@ -371,7 +431,7 @@ export const getReview = createServerFn({ method: "GET" })
       return {
         review,
         bucket,
-        chapter,
+        unit,
         lesson: lesson?.content_markdown ?? "",
         cycle: REVIEW_CYCLES[review.stage] ?? null,
         questions: block.map((q) => {
@@ -390,13 +450,14 @@ export const getReview = createServerFn({ method: "GET" })
         }),
       };
     }
-    const { data: questions } = lesson
-      ? await context.supabase
-          .from("cespe_questions")
-          .select("*")
-          .eq("lesson_id", lesson.id)
-          .order("item_number")
-      : { data: [] };
+    const { data: questions } =
+      track === "ctb" && lesson
+        ? await context.supabase
+            .from("cespe_questions")
+            .select("*")
+            .eq("lesson_id", lesson.id)
+            .order("item_number")
+        : { data: [] };
     const ids = (questions ?? []).map((q) => q.id);
     const [{ data: prior }, { data: priorReviews }, { data: mine }] = await Promise.all([
       context.supabase.from("question_answers").select("question_id,answer").in("question_id", ids),
@@ -440,7 +501,7 @@ export const getReview = createServerFn({ method: "GET" })
     return {
       review,
       bucket,
-      chapter,
+      unit,
       lesson: lesson?.content_markdown ?? "",
       cycle: null,
       questions: ordered,
@@ -465,7 +526,7 @@ export const answerReview = createServerFn({ method: "POST" })
       .maybeSingle();
     if (item) {
       if (
-        item.track !== "ctb" ||
+        item.track !== reviewTrack(review.track) ||
         item.day_number !== review.day_number ||
         item.stage !== review.stage
       )
@@ -482,6 +543,7 @@ export const answerReview = createServerFn({ method: "POST" })
       );
       return { error: error ? "Não foi possível salvar sua resposta." : null };
     }
+    if (!review.chapter_id) return { error: "Questão não pertence a esta revisão." };
     const { data: lesson } = await context.supabase
       .from("lessons")
       .select("id")

@@ -6,7 +6,7 @@ import { PageHeading, pageMeta, RouteError, useChapters } from "@/components/stu
 import { SignInGate } from "@/components/study/sign-in-gate";
 import { useStudy } from "@/components/study/study-provider";
 import { getReviews } from "@/lib/learning.functions";
-import { reviewBucket } from "@/lib/learning";
+import { reviewBucket, reviewTrack, reviewUnitLabel } from "@/lib/learning";
 export const Route = createFileRoute("/revisoes")({
   loader: ({ context }) => context.queryClient.ensureQueryData(catalogOptions),
   head: () => pageMeta("Revisões", "Revisões espaçadas de 24 horas, 7 dias e 15 dias."),
@@ -20,9 +20,9 @@ function Reviews() {
       <PageHeading
         eyebrow="REVISÕES INTELIGENTES"
         title="Revise no momento certo."
-        description="Ao concluir um capítulo, suas revisões são agendadas para 24 horas, 7 dias e 15 dias depois."
+        description="Ao concluir um capítulo do CTB ou um módulo das Resoluções CONTRAN, suas revisões são agendadas para 24 horas, 7 dias e 15 dias depois."
       />
-      <SignInGate text="Suas revisões são agendadas a partir dos capítulos que você concluir.">
+      <SignInGate text="Suas revisões são agendadas a partir dos capítulos e módulos que você concluir.">
         <List />
       </SignInGate>
     </>
@@ -48,9 +48,12 @@ function List() {
     return (
       <div className="empty-state panel">
         <h2>Nenhuma revisão agendada ainda.</h2>
-        <p>Conclua um capítulo para iniciar o seu ciclo de revisões.</p>
+        <p>Conclua um capítulo ou um módulo para iniciar o seu ciclo de revisões.</p>
         <Link to="/aulas" className="button primary">
           Ir para minhas aulas
+        </Link>{" "}
+        <Link to="/resolucoes" className="button secondary">
+          Resoluções CONTRAN
         </Link>
       </div>
     );
@@ -66,8 +69,10 @@ function List() {
         ) : (
           <ul className="block-list">
             {list.map((r) => {
-              const c = chapters.find((x) => x.day_number === r.day_number);
-              const label = `Capítulo ${c?.roman_numeral ?? r.day_number} · ${c?.title ?? ""}`;
+              const track = reviewTrack(r.track);
+              const c =
+                track === "ctb" ? chapters.find((x) => x.day_number === r.day_number) : undefined;
+              const label = reviewUnitLabel(track, r.day_number, c);
               return (
                 <li key={r.id}>
                   {bucket === "upcoming" ? (
