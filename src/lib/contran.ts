@@ -15,7 +15,7 @@ export const CONTRAN_MODULES: readonly ContranModule[] = [
   {
     number: 1,
     title: "Fiscalização de Alcoolemia e Substâncias Psicoativas",
-    resolutions: "Res. 432/2013 e alterações vigentes",
+    resolutions: "Res. CONTRAN nº 1.031/2026",
   },
   {
     number: 2,
