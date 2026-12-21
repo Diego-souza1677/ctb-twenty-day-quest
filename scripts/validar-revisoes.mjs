@@ -1,20 +1,23 @@
-// Validates the spaced-review cycle blocks of each day before they are seeded.
+// Validates the spaced-review cycle blocks of each unit before they are seeded.
 //
-//   node scripts/validar-revisoes.mjs          -> every scripts/revisoes/dia-N.json
-//   node scripts/validar-revisoes.mjs 16 17    -> only those days
+//   node scripts/validar-revisoes.mjs                 -> every dia-N.json and contran-N.json
+//   node scripts/validar-revisoes.mjs 16 contran-3    -> Dia 16 (CTB) and Módulo 3 (CONTRAN)
 //
-// File format (scripts/revisoes/dia-N.json):
+// File format (scripts/revisoes/dia-N.json, or contran-N.json for the CONTRAN module N):
 // { "track": "ctb", "day_number": 16, "title": "...",
 //   "cycles": { "1": [item x12], "2": [item x15], "3": [item x15] } }
+// In contran-N.json, track is "contran" and day_number holds the module number (1 to 10).
 // item = { item_number, statement, is_correct, kind, legal_basis, detailed_explanation, exam_alert? }
 // kind: literalidade | pegadinha | situacao | integracao.
 //
 // Cycles (stage of public.review_schedules): 1 = 24 h, Fixação; 2 = 7 dias, Pegadinhas;
 // 3 = 15 dias, Nível Prova. Sizes and mixes mirror REVIEW_CYCLES in src/lib/learning.ts.
-// A day FAILS (exit code 1) on any [ERRO]; [AVISO] lines do not fail it.
+// legal_basis cites an article; in CONTRAN it also names the resolution ("Res. CONTRAN nº ...").
+// A unit FAILS (exit code 1) on any [ERRO]; [AVISO] lines do not fail it.
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
+import { parseUnit, unitFiles } from "./lib/review-units.mjs";
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const DIR = path.join(ROOT, "revisoes");
@@ -67,18 +70,24 @@ function jaccard(a, b) {
   return inter / (a.size + b.size - inter);
 }
 
-function validate(file) {
+const RESOLUTION = /\bRes(?:olução|\.)\s*(?:do\s+)?(?:CONTRAN\s*)?(?:n[º°o.]\s*)?\d+/i;
+
+function validate(unit) {
   const errors = [];
   const warnings = [];
+  const file = path.join(DIR, `${unit.slug}.json`);
   let data;
   try {
     data = JSON.parse(fs.readFileSync(file, "utf8"));
   } catch (e) {
-    return { day: "?", errors: [`arquivo ilegível: ${e.message}`], warnings, total: 0 };
+    return { unit, errors: [`arquivo ilegível: ${e.message}`], warnings, total: 0 };
   }
-  const day = data.day_number;
-  if (data.track !== "ctb" && data.track !== "contran") errors.push(`track inválida: ${data.track}`);
-  if (!Number.isInteger(day) || day < 1 || day > 20) errors.push(`day_number inválido: ${day}`);
+  // The file name decides the unit; the JSON must agree with it.
+  if (data.track !== unit.track)
+    errors.push(`track "${data.track}" não confere com o arquivo (${unit.track})`);
+  if (data.day_number !== unit.number)
+    errors.push(`day_number ${data.day_number} não confere com o arquivo (${unit.number})`);
+  const contran = unit.track === "contran";
   const all = [];
   for (const [stage, rule] of Object.entries(CYCLES)) {
     const items = data.cycles?.[stage];
@@ -105,7 +114,10 @@ function validate(file) {
         if (typeof q[f] !== "string" || q[f].trim().length < 20) errors.push(`${id}: ${f} ausente ou curto`);
       if (q.exam_alert != null && (typeof q.exam_alert !== "string" || q.exam_alert.length > 160))
         errors.push(`${id}: exam_alert deve ser uma frase curta (até 160 caracteres)`);
-      if (!/\bArts?\.\s*\d/.test(q.legal_basis ?? "")) errors.push(`${id}: legal_basis sem artigo`);
+      if (!(contran ? /\barts?\.\s*\d/i : /\bArts?\.\s*\d/).test(q.legal_basis ?? ""))
+        errors.push(`${id}: legal_basis sem artigo`);
+      if (contran && !RESOLUTION.test(q.legal_basis ?? ""))
+        errors.push(`${id}: legal_basis sem a Resolução do CONTRAN`);
       if (/\b(certo|errado|gabarito)\b/i.test(q.statement ?? "")) errors.push(`${id}: enunciado dá pista do gabarito`);
       if (/^Situação hipotética:/.test(q.statement ?? "") !== ["situacao", "integracao"].includes(q.kind))
         warnings.push(`${id}: enunciado e kind divergem quanto a "Situação hipotética"`);
@@ -113,8 +125,9 @@ function validate(file) {
     }
     errors.push(...rule.mix(kinds).map((m) => `${where}: ${m}`));
   }
-  // No repeated statement across cycles, nor against the day's lesson quiz (scripts/questoes).
-  const sim = path.join(SIMULADOS, `dia-${day}.json`);
+  // No repeated statement across cycles, nor against the unit's lesson quiz, when it has one
+  // (scripts/questoes/dia-N.json; CONTRAN modules have none yet).
+  const sim = path.join(SIMULADOS, `${unit.slug}.json`);
   const others = fs.existsSync(sim)
     ? JSON.parse(fs.readFileSync(sim, "utf8")).questions.map((q) => ({
         id: `simulado, item ${q.item_number}`,
@@ -127,22 +140,21 @@ function validate(file) {
       if (j >= DUPLICATE) errors.push(`${all[i].id} quase igual a ${other.id} (${j.toFixed(2)})`);
       else if (j >= SIMILAR) warnings.push(`${all[i].id} parecido com ${other.id} (${j.toFixed(2)})`);
     }
-  return { day, errors, warnings, total: all.length };
+  return { unit, errors, warnings, total: all.length };
 }
 
 const args = process.argv.slice(2);
-const files = args.length
-  ? args.map((d) => path.join(DIR, `dia-${d}.json`))
-  : fs
-      .readdirSync(DIR)
-      .filter((f) => /^dia-\d+\.json$/.test(f))
-      .map((f) => path.join(DIR, f));
+const units = args.length ? args.map(parseUnit) : unitFiles(fs.readdirSync(DIR));
+if (units.some((u) => !u)) {
+  console.error("Uso: node scripts/validar-revisoes.mjs [dia | contran-N ...] (dia 1 a 20, módulo 1 a 10)");
+  process.exit(1);
+}
 let failed = 0;
-for (const file of files) {
-  const r = validate(file);
-  for (const w of r.warnings) console.log(`[AVISO] Dia ${r.day}: ${w}`);
-  for (const e of r.errors) console.log(`[ERRO] Dia ${r.day}: ${e}`);
+for (const u of units) {
+  const r = validate(u);
+  for (const w of r.warnings) console.log(`[AVISO] ${u.name}: ${w}`);
+  for (const e of r.errors) console.log(`[ERRO] ${u.name}: ${e}`);
   if (r.errors.length) failed++;
-  else console.log(`[OK] Dia ${r.day}: ${r.total} itens nos 3 ciclos`);
+  else console.log(`[OK] ${u.name}: ${r.total} itens nos 3 ciclos`);
 }
 process.exit(failed ? 1 : 0);
