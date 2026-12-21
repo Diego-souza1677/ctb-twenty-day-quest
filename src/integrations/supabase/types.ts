@@ -582,7 +582,7 @@ export type Database = {
       review_schedules: {
         Row: {
           answered: number
-          chapter_id: string
+          chapter_id: string | null
           completed_at: string | null
           correct: number
           created_at: string
@@ -592,12 +592,13 @@ export type Database = {
           stage: number
           studied_at: string
           time_zone: string
+          track: string
           user_id: string
         }
         ComputedFields: never
         Insert: {
           answered?: number
-          chapter_id: string
+          chapter_id?: string | null
           completed_at?: string | null
           correct?: number
           created_at?: string
@@ -607,11 +608,12 @@ export type Database = {
           stage: number
           studied_at: string
           time_zone?: string
+          track?: string
           user_id: string
         }
         Update: {
           answered?: number
-          chapter_id?: string
+          chapter_id?: string | null
           completed_at?: string | null
           correct?: number
           created_at?: string
@@ -621,6 +623,7 @@ export type Database = {
           stage?: number
           studied_at?: string
           time_zone?: string
+          track?: string
           user_id?: string
         }
         Relationships: [
@@ -679,6 +682,37 @@ export type Database = {
           title?: string
           track?: string
           updated_at?: string
+        }
+        Relationships: []
+      }
+      track_progress: {
+        Row: {
+          completed_at: string
+          created_at: string
+          id: string
+          module_number: number
+          time_zone: string
+          track: string
+          user_id: string
+        }
+        ComputedFields: never
+        Insert: {
+          completed_at?: string
+          created_at?: string
+          id?: string
+          module_number: number
+          time_zone?: string
+          track: string
+          user_id: string
+        }
+        Update: {
+          completed_at?: string
+          created_at?: string
+          id?: string
+          module_number?: number
+          time_zone?: string
+          track?: string
+          user_id?: string
         }
         Relationships: []
       }
