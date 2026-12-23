@@ -12,7 +12,8 @@
 //
 // Cycles (stage of public.review_schedules): 1 = 24 h, Fixação; 2 = 7 dias, Pegadinhas;
 // 3 = 15 dias, Nível Prova. Sizes and mixes mirror REVIEW_CYCLES in src/lib/learning.ts.
-// legal_basis cites an article; in CONTRAN it also names the resolution ("Res. CONTRAN nº ...").
+// legal_basis cites an article. In CONTRAN, an item without a resolution ("Res. CONTRAN nº ...") only
+// warns: modules also cover the CTB articles they regulate (e.g. arts. 80 to 90 for signalling).
 // A unit FAILS (exit code 1) on any [ERRO]; [AVISO] lines do not fail it.
 import fs from "node:fs";
 import path from "node:path";
@@ -117,7 +118,7 @@ function validate(unit) {
       if (!(contran ? /\barts?\.\s*\d/i : /\bArts?\.\s*\d/).test(q.legal_basis ?? ""))
         errors.push(`${id}: legal_basis sem artigo`);
       if (contran && !RESOLUTION.test(q.legal_basis ?? ""))
-        errors.push(`${id}: legal_basis sem a Resolução do CONTRAN`);
+        warnings.push(`${id}: legal_basis só com o CTB, sem Resolução do CONTRAN`);
       if (/\b(certo|errado|gabarito)\b/i.test(q.statement ?? "")) errors.push(`${id}: enunciado dá pista do gabarito`);
       if (/^Situação hipotética:/.test(q.statement ?? "") !== ["situacao", "integracao"].includes(q.kind))
         warnings.push(`${id}: enunciado e kind divergem quanto a "Situação hipotética"`);
