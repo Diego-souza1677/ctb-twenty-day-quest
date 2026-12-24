@@ -7,7 +7,7 @@ import { pageMeta, RouteError } from "@/components/study/shared";
 import { SignInGate } from "@/components/study/sign-in-gate";
 import { useStudy } from "@/components/study/study-provider";
 import { getReview, answerReview, completeReview } from "@/lib/learning.functions";
-import { extractReviewPoints } from "@/lib/learning";
+import { extractReviewPoints, extractReviewSections } from "@/lib/learning";
 export const Route = createFileRoute("/revisao/$id")({
   head: () => pageMeta("Revisão", "Revisão espaçada do CTB e das Resoluções CONTRAN."),
   component: () => (
@@ -46,7 +46,12 @@ function ReviewPage() {
       </div>
     );
   const { review, unit, lesson, questions, bucket, cycle } = q.data;
-  const points = extractReviewPoints(lesson);
+  // The lesson's own summary sections; older lessons without them fall back to extracted lines.
+  const sections = extractReviewSections(lesson);
+  const points = sections.summary && sections.traps ? null : extractReviewPoints(lesson);
+  const asList = (lines: string[]) => lines.map((line) => `- ${line}`).join("\n");
+  const summary = sections.summary || asList(points?.rules ?? []);
+  const traps = sections.traps || asList(points?.traps ?? []);
   const locked = bucket === "upcoming";
   const completed = !!review.completed_at;
   return (
@@ -73,34 +78,38 @@ function ReviewPage() {
           Esta revisão será liberada em {new Date(review.due_at).toLocaleString("pt-BR")}.
         </p>
       )}
-      <div className="panel">
-        <h2>Pontos fundamentais</h2>
-        {points.rules.length ? (
-          <ul>
-            {points.rules.map((r, i) => (
-              <li key={i}>{r}</li>
-            ))}
-          </ul>
+      {sections.overview && (
+        <section className="panel review-block">
+          <h2>O que a banca cobra</h2>
+          <div className="markdown">
+            <LessonMarkdown text={sections.overview} />
+          </div>
+        </section>
+      )}
+      <section className="panel review-block">
+        <h2>Resumo rápido</h2>
+        {summary ? (
+          <div className="markdown">
+            <LessonMarkdown text={summary} />
+          </div>
         ) : (
-          <p className="muted">Consulte o conteúdo estudado abaixo.</p>
+          <p className="muted">Consulte a aula completa abaixo.</p>
         )}
-      </div>
-      <div className="panel trap-callout">
-        <h2>Pegadinhas CEBRASPE</h2>
-        {points.traps.length ? (
-          <ul>
-            {points.traps.map((r, i) => (
-              <li key={i}>{r}</li>
-            ))}
-          </ul>
+      </section>
+      <section className="panel trap-callout review-block">
+        <h2>Pegadinhas Cebraspe</h2>
+        {traps ? (
+          <div className="markdown">
+            <LessonMarkdown text={traps} />
+          </div>
         ) : (
           <p className="muted">
             Nenhuma pegadinha destacada {unit.track === "contran" ? "neste módulo" : "nesta aula"}.
           </p>
         )}
-      </div>
+      </section>
       <details className="panel">
-        <summary>Conteúdo estudado</summary>
+        <summary>Aula completa</summary>
         <div className="markdown">
           <LessonMarkdown text={lesson} />
         </div>

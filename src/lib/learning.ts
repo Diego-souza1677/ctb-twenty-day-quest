@@ -151,6 +151,26 @@ export function diagnose(records: AnswerRecord[], timeZone = "America/Sao_Paulo"
     weakest,
   };
 }
+/**
+ * The review is the lesson's own quick summary: its "##" sections for the exam overview
+ * (Raio-X / Alerta da Banca), the Síntese Relâmpago and the Radar de Pegadinhas, kept as Markdown.
+ * Any part the lesson lacks comes back as "".
+ */
+export function extractReviewSections(markdown: string) {
+  const parts = lessonTextOnly(markdown)
+    .split(/^(?=##\s)/m)
+    .map((part) => {
+      const [heading = "", ...body] = part.split("\n");
+      return { heading: heading.replace(/^##\s+/, "").trim(), body: body.join("\n").trim() };
+    })
+    .filter((part) => part.body);
+  const find = (re: RegExp) => parts.find((part) => re.test(part.heading))?.body ?? "";
+  return {
+    overview: find(/raio-x|alerta da banca/i),
+    summary: find(/s[ií]ntese|resumo/i),
+    traps: find(/pegadinha|aten[çc][ãa]o\s+ce(bra)?spe/i),
+  };
+}
 /** Pulls "Atenção CESPE" traps and key-rule lines out of a generated lesson. */
 export function extractReviewPoints(markdown: string) {
   markdown = lessonTextOnly(markdown);
@@ -172,7 +192,8 @@ export function extractReviewPoints(markdown: string) {
       traps.push(inline[2]);
       continue;
     }
-    const text = line.replace(/^[-*>]\s*|^\d+\.\s*/, "").trim();
+    // A list marker needs a following space, so "**CTB, Art. 1º:**" keeps both asterisks of its bold.
+    const text = line.replace(/^(?:[-*>]\s+|\d+\.\s+)/, "").trim();
     if (!text || text.startsWith("|")) continue;
     if (mode === "trap") traps.push(text);
     else if (mode === "rule") rules.push(text);

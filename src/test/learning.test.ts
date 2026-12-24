@@ -1,5 +1,13 @@
 import { describe, it, expect } from "vitest";
-import { classify, levelFromDifficulty, scheduleReviews, reviewBucket, diagnose, extractReviewPoints } from "@/lib/learning";
+import {
+  classify,
+  levelFromDifficulty,
+  scheduleReviews,
+  reviewBucket,
+  diagnose,
+  extractReviewPoints,
+  extractReviewSections,
+} from "@/lib/learning";
 describe("question bank, diagnosis and reviews", () => {
   it("maps Quest difficulty 1–5 to three levels", () => {
     expect(levelFromDifficulty(1)).toBe("facil");
@@ -41,8 +49,33 @@ describe("question bank, diagnosis and reviews", () => {
     expect(d.weakest[0]?.name).toBe("B");
     expect(d.history.at(-1)?.cumulative).toBe(33);
   });
+  it("keeps the bold of lines that start with it", () => {
+    const p = extractReviewPoints("## Base legal\n**CTB, Art. 1º:** vias terrestres.");
+    expect(p.rules).toEqual(["**CTB, Art. 1º:** vias terrestres."]);
+  });
+  it("reads the review from the lesson summary sections", () => {
+    const lesson = [
+      "# Capítulo I — Disposições",
+      "## Raio-X Estratégico e Alerta da Banca (Cebraspe/CESPE)\n\nA banca cobra o **Art. 1º**.",
+      "## Base Legal Destacada (CTB + Resoluções CONTRAN)\n\nTexto da lei.",
+      "## Atenção CESPE — Radar de Pegadinhas\n\n1. Troca de **objetiva** por subjetiva.",
+      "## Síntese Relâmpago\n\n- Praias abertas são vias terrestres.",
+    ].join("\n\n");
+    expect(extractReviewSections(lesson)).toEqual({
+      overview: "A banca cobra o **Art. 1º**.",
+      summary: "- Praias abertas são vias terrestres.",
+      traps: "1. Troca de **objetiva** por subjetiva.",
+    });
+    expect(extractReviewSections("## Regra Traduzida\nRegra X")).toEqual({
+      overview: "",
+      summary: "",
+      traps: "",
+    });
+  });
   it("extracts CEBRASPE traps from lessons", () => {
-    const p = extractReviewPoints("### Atenção CESPE\n- Troca de prazo\n### Regra Traduzida\nRegra X");
+    const p = extractReviewPoints(
+      "### Atenção CESPE\n- Troca de prazo\n### Regra Traduzida\nRegra X",
+    );
     expect(p.traps).toEqual(["Troca de prazo"]);
     expect(p.rules).toEqual(["Regra X"]);
   });
