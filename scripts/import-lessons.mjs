@@ -265,7 +265,7 @@ function validateArticleCoverage(item, contentMarkdown, roteiroAudio) {
   }
 }
 
-function validatePodcastScript(item, roteiroAudio) {
+function validatePodcastScript(item, roteiroAudio, { keepAudio = false } = {}) {
   const lines = roteiroAudio.split("\n");
   const untagged = lines.find((line) => !/^\[(PROF|ALUNO)\]: \S/.test(line));
   if (untagged) {
@@ -274,6 +274,8 @@ function validatePodcastScript(item, roteiroAudio) {
   if (!lines.some((l) => l.startsWith("[ALUNO]:"))) {
     throw new Error(`Aula ${lessonLabel(item)}: roteiro_audio precisa de falas do [ALUNO].`);
   }
+  // --keep-audio republishes text only: the published roteiro (and its MP3) stays as is, so its length rule is not reapplied.
+  if (keepAudio) return;
   const words = countSpokenWords(roteiroAudio);
   const { min, max } = (item.track === "ctb" && PODCAST_WORDS_BY_DAY[item.day_number]) || PODCAST_WORDS[item.track];
   if (words < min || words > max) {
@@ -282,7 +284,7 @@ function validatePodcastScript(item, roteiroAudio) {
 }
 
 /** Validate one lesson without touching Supabase; returns the values to persist. */
-function prepareLesson(item) {
+function prepareLesson(item, { keepAudio = false } = {}) {
   const contentMarkdown = assembleContentMarkdown(item);
   const roteiroAudio = normalizeAudioScript(item.roteiro_audio ?? "");
   if (item.track === "contran") {
@@ -302,7 +304,7 @@ function prepareLesson(item) {
     throw new Error(`Aula ${lessonLabel(item)} está sem roteiro_audio.`);
   }
   validateVisualStructures(item, contentMarkdown);
-  validatePodcastScript(item, roteiroAudio);
+  validatePodcastScript(item, roteiroAudio, { keepAudio });
   const density = validateDensity(item, contentMarkdown);
   validateArticleCoverage(item, contentMarkdown, roteiroAudio);
   return { contentMarkdown, roteiroAudio, density };
@@ -448,16 +450,35 @@ async function resolveChapterId(client, userId, item) {
  * CONTRAN modules live in public.track_lessons (one shared catalog row per track/module),
  * apart from the 20 CTB days in ctb_chapters/lessons, which this path never touches.
  */
-async function importTrackLessons(client, lessons, prepared) {
-  let saved = 0;
-  for (const [index, item] of lessons.entries()) {
-    const { contentMarkdown, roteiroAudio } = prepared[index];
-    const { data: existing, error: lookupError } = await client
+async function importTrackLessons(client, lessons, prepared, { keepAudio = false } = {}) {
+  const lookups = [];
+  for (const item of lessons) {
+    const lookup = await client
       .from("track_lessons")
       .select("id, roteiro_audio, audio_url")
       .eq("track", item.track)
       .eq("module_number", item.module_number)
       .maybeSingle();
+    lookups.push(lookup);
+  }
+  // --keep-audio: every module must already be published with this exact roteiro and an MP3, checked before any write.
+  if (keepAudio) {
+    const blocked = lessons.flatMap((item, index) => {
+      const { data: existing, error } = lookups[index];
+      if (error) return [];
+      if (!existing) return [`${shortLabel(item)}: ainda não publicado`];
+      if (existing.roteiro_audio !== prepared[index].roteiroAudio) return [`${shortLabel(item)}: roteiro do lote difere do publicado`];
+      if (!existing.audio_url) return [`${shortLabel(item)}: sem MP3 publicado`];
+      return [];
+    });
+    if (blocked.length) {
+      throw new Error(`--keep-audio só republica textos com o roteiro e o MP3 já publicados. Nada foi gravado:\n- ${blocked.join("\n- ")}`);
+    }
+  }
+  let saved = 0;
+  for (const [index, item] of lessons.entries()) {
+    const { contentMarkdown, roteiroAudio } = prepared[index];
+    const { data: existing, error: lookupError } = lookups[index];
     if (lookupError) {
       const hint = /permission denied/i.test(lookupError.message)
         ? " A tabela existe, mas faltam os GRANTs: aplique supabase/migrations/20261213120000_track_lessons.sql (npx supabase db push ou editor SQL do projeto)."
@@ -500,6 +521,8 @@ async function main() {
 
   const args = process.argv.slice(2);
   const checkOnly = args.includes("--check");
+  // --keep-audio (CONTRAN only): republish the text blocks and keep the published roteiro and MP3 untouched.
+  const keepAudio = args.includes("--keep-audio");
   const trackFlag = args.indexOf("--track");
   const trackArg = trackFlag >= 0 ? args[trackFlag + 1] : null;
   // --days 1-5 (or --modules 1,3): validate and import only those lessons of the batch.
@@ -519,6 +542,9 @@ async function main() {
   const track = trackArg ?? (Array.isArray(parsed) ? null : parsed.track) ?? "ctb";
   if (!TRACKS.has(track)) {
     throw new Error(`Trilha inválida: "${track}" (use ctb ou contran).`);
+  }
+  if (keepAudio && track !== "contran") {
+    throw new Error("--keep-audio vale só para a trilha contran.");
   }
 
   if (!Array.isArray(rawLessons) || rawLessons.length === 0) {
@@ -541,7 +567,7 @@ async function main() {
   }
 
   // Validate the whole lot before any write, so a bad lesson never leaves a half-imported lot.
-  const prepared = lessons.map((item) => prepareLesson(item));
+  const prepared = lessons.map((item) => prepareLesson(item, { keepAudio }));
   if (checkOnly) {
     for (const [i, item] of lessons.entries()) {
       console.log(
@@ -556,7 +582,7 @@ async function main() {
   console.log(`Conectado ao Supabase (modo: ${mode}). Importando ${lessons.length} aula(s) da trilha ${track}...`);
 
   if (track === "contran") {
-    await importTrackLessons(client, lessons, prepared);
+    await importTrackLessons(client, lessons, prepared, { keepAudio });
     return;
   }
 
