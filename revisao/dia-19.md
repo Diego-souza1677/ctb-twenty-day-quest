@@ -18,7 +18,7 @@
 | 12 | Certo | Fácil | Radar de Pegadinhas | Art. 306, § 2º, da Lei nº 9.503/1997 (CTB) |
 | 13 | Certo | Médio | Caso prático PRF | Art. 309 da Lei nº 9.503/1997 (CTB) |
 | 14 | Errado | Difícil | Caso prático PRF | Art. 303, caput e § 2º, da Lei nº 9.503/1997 (CTB) |
-| 15 | Errado | Fácil | Caso prático PRF | Art. 307, caput, da Lei nº 9.503/1997 (CTB) |
+| 15 | Errado | Fácil | Caso prático PRF | Art. 307, caput, da Lei nº 9.503/1997 (CTB); STJ, HC 427.472/SP (Sexta Turma, Informativo 641) |
 
 ## 1. CERTO · Fácil · Literalidade
 
@@ -134,8 +134,8 @@ O art. 303, § 2º, do CTB prevê reclusão de dois a cinco anos quando a lesão
 
 ## 15. ERRADO · Fácil · Caso prático PRF
 
-> A PRF flagra condutor dirigindo durante o prazo de suspensão do direito de dirigir imposta com fundamento no CTB. Nessa situação, o condutor responde pelo crime de violação da suspensão, punido com detenção de seis meses a um ano e multa, sem nova imposição de prazo de suspensão.
+> Situação hipotética: ao condenar um motorista por crime de trânsito, o juiz impôs a suspensão do direito de dirigir. Durante o prazo da suspensão, a PRF o flagra dirigindo. Nessa situação, o condutor responde pelo crime de violação da suspensão, punido com detenção de seis meses a um ano e multa, sem nova imposição de prazo de suspensão.
 
-**Base legal:** Art. 307, caput, da Lei nº 9.503/1997 (CTB)
+**Base legal:** Art. 307, caput, da Lei nº 9.503/1997 (CTB); STJ, HC 427.472/SP (Sexta Turma, Informativo 641)
 
-O art. 307 do CTB pune a violação da suspensão ou da proibição com detenção de seis meses a um ano e multa, com nova imposição adicional de idêntico prazo de suspensão ou de proibição. O item está errado porque afasta essa nova imposição, que integra a pena do crime. A pena privativa de liberdade e a multa estão corretas, e o erro está apenas na parte final.
+O art. 307 do CTB pune a violação da suspensão com detenção de seis meses a um ano e multa, com nova imposição adicional de idêntico prazo de suspensão. O item está errado porque afasta essa nova imposição, que integra a pena. Atenção: o STJ entende que o art. 307 alcança só a suspensão imposta por decisão judicial. Se a suspensão fosse administrativa, aplicada pelo DETRAN, a conduta seria atípica para o art. 307 (HC 427.472/SP), restando a infração gravíssima do art. 162, II, e a cassação do documento de habilitação (art. 263, I).
