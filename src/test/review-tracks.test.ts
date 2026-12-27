@@ -29,7 +29,11 @@ describe("CTB and CONTRAN share one review queue", () => {
     expect(reviewUnitLabel("igualdade_racial", 1)).toBe(
       "Igualdade Racial · Módulo 01 · Crimes de Preconceito de Raça ou de Cor e Injúria Racial",
     );
-    expect(reviewUnitLabel("adm", 1)).toBe("Administrativo · Módulo 01 · Direito Administrativo");
+    expect(reviewUnitLabel("adm", 1)).toBe(
+      "Administrativo · Módulo 01 · Processo Administrativo Federal",
+    );
+    // A module missing from the catalog falls back to the track title.
+    expect(reviewUnitLabel("adm", 10)).toBe("Administrativo · Módulo 10 · Direito Administrativo");
   });
   it("maps each track to one unique URL slug", () => {
     const slugs = LAW_TRACKS.map((t) => LAW_TRACK_INFO[t].slug);

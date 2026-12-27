@@ -79,7 +79,76 @@ export const LAW_TRACK_INFO: Record<LawTrack, LawTrackInfo> = {
     slug: "administrativo",
     title: "Direito Administrativo",
     short: "Administrativo",
-    modules: [],
+    modules: [
+      {
+        number: 1,
+        title: "Processo Administrativo Federal",
+        laws: "Lei nº 9.784/1999",
+        sources: ["referencia-ctresb/federal/leis-ordinarias/1999/lei-9784-1999-01-29.md"],
+        status: "planejado",
+      },
+      {
+        number: 2,
+        title: "Servidores Públicos Federais: Provimento, Vacância, Direitos e Vantagens",
+        laws: "Lei nº 8.112/1990 (Arts. 1º a 115)",
+        sources: ["referencia-ctresb/federal/leis-ordinarias/1990/lei-8112-1990-12-11.md"],
+        status: "planejado",
+      },
+      {
+        number: 3,
+        title: "Servidores Públicos Federais: Deveres, Proibições, Responsabilidades e Penalidades",
+        laws: "Lei nº 8.112/1990 (Arts. 116 a 142)",
+        sources: ["referencia-ctresb/federal/leis-ordinarias/1990/lei-8112-1990-12-11.md"],
+        status: "planejado",
+      },
+      {
+        number: 4,
+        title: "Processo Administrativo Disciplinar",
+        laws: "Lei nº 8.112/1990 (Arts. 143 a 182)",
+        sources: ["referencia-ctresb/federal/leis-ordinarias/1990/lei-8112-1990-12-11.md"],
+        status: "planejado",
+      },
+      {
+        number: 5,
+        title: "Improbidade Administrativa",
+        laws: "Lei nº 8.429/1992",
+        sources: ["referencia-ctresb/federal/leis-ordinarias/1992/lei-8429-1992-06-02.md"],
+        status: "planejado",
+      },
+      {
+        number: 6,
+        title: "Acesso à Informação",
+        laws: "Lei nº 12.527/2011",
+        sources: ["referencia-ctresb/federal/leis-ordinarias/2011/lei-12527-2011-11-18.md"],
+        status: "planejado",
+      },
+      {
+        number: 7,
+        title: "Carreira de Policial Rodoviário Federal e Código de Ética do Servidor",
+        laws: "Lei nº 9.654/1998 e Decreto nº 1.171/1994",
+        sources: [
+          "referencia-ctresb/federal/leis-ordinarias/1998/lei-9654-1998-06-02.md",
+          "referencia-ctresb/federal/decretos/1994/dec-1171-1994-06-22.md",
+        ],
+        status: "planejado",
+      },
+      {
+        // The ctresb file of Lei 14.133/2021 holds only the promulgated vetoed parts, not the law.
+        number: 8,
+        title: "Licitações e Contratos Administrativos",
+        laws: "Fonte a definir",
+        sources: [],
+        status: "pendente",
+      },
+      {
+        // Depends on the Constitution and doctrine, not yet in referencia-ctresb/.
+        number: 9,
+        title: "Princípios, Atos e Poderes Administrativos e Responsabilidade Civil do Estado",
+        laws: "Fonte a definir",
+        sources: [],
+        status: "pendente",
+      },
+    ],
   },
   const: {
     slug: "constitucional",
