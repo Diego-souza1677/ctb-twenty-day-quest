@@ -18,6 +18,7 @@ import {
   Scale,
   Headphones,
   AudioLines,
+  Landmark,
 } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { useSuspenseQuery, useQueryClient } from "@tanstack/react-query";
@@ -32,6 +33,7 @@ const navigation = [
   { to: "/cronograma", label: "Cronograma", icon: CalendarDays },
   { to: "/aulas", label: "Minhas aulas", icon: BookOpen },
   { to: "/resolucoes", label: "Resoluções CONTRAN", icon: Scale },
+  { to: "/trilhas", label: "Direito · Bloco III", icon: Landmark },
   { to: "/audios/ctb", label: "CTB em Áudio", icon: Headphones },
   { to: "/audios/resolucoes", label: "Resoluções em Áudio", icon: AudioLines },
   { to: "/questoes", label: "Questões", icon: ListChecks },
@@ -90,7 +92,7 @@ export function StudyShell({ children }: { children: ReactNode }) {
               key={to}
               to={to}
               onClick={() => setMobile(false)}
-              className={`nav-link ${pathname === to || (to === "/aulas" && pathname.startsWith("/aula/")) || (to === "/questoes" && pathname.startsWith("/questoes/")) || (to === "/revisoes" && pathname.startsWith("/revisao/")) || (to === "/resolucoes" && pathname.startsWith("/resolucoes")) || pathname === `${to}/` ? "active" : ""}`}
+              className={`nav-link ${pathname === to || (to === "/aulas" && pathname.startsWith("/aula/")) || (to === "/questoes" && pathname.startsWith("/questoes/")) || (to === "/revisoes" && pathname.startsWith("/revisao/")) || (to === "/resolucoes" && pathname.startsWith("/resolucoes")) || (to === "/trilhas" && pathname.startsWith("/trilhas")) || pathname === `${to}/` ? "active" : ""}`}
             >
               <Icon size={18} />
               <span>{label}</span>
@@ -188,7 +190,11 @@ export function StudyShell({ children }: { children: ReactNode }) {
             <ChevronRight size={13} />
             <strong>
               {navigation.find((n) => n.to === pathname)?.label ||
-                (pathname.startsWith("/resolucoes") ? "Resoluções CONTRAN" : "Minha aula")}
+                (pathname.startsWith("/resolucoes")
+                  ? "Resoluções CONTRAN"
+                  : pathname.startsWith("/trilhas")
+                    ? "Direito · Bloco III"
+                    : "Minha aula")}
             </strong>
           </div>
           <div className="topbar-right">

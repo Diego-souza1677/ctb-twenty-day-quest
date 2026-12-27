@@ -1,5 +1,6 @@
 import { lessonTextOnly } from "./mindmap";
 import { contranModule } from "./contran";
+import { isLawTrack, LAW_TRACK_INFO, LAW_TRACKS, lawModule } from "./tracks";
 import { ROMANS } from "./study";
 /** Client-safe rules for the question bank, diagnosis and spaced reviews. */
 export const LEVELS = ["facil", "medio", "dificil"] as const;
@@ -35,13 +36,22 @@ export const REVIEW_CYCLES: Record<number, { label: string; level: string; size:
   3: { label: "15 dias", level: "Nível Prova", size: 15 },
 };
 /**
- * Both tracks share one review queue. In the contran track a review's day_number holds the
- * module number (1–10), as in review_cycle_questions.
+ * Every track shares one review queue. Outside the CTB a review's day_number holds the module
+ * number, as in review_cycle_questions. The order here is the order of the diagnosis.
  */
-export const REVIEW_TRACKS = ["ctb", "contran"] as const;
+export const REVIEW_TRACKS = ["ctb", "contran", ...LAW_TRACKS] as const;
 export type ReviewTrack = (typeof REVIEW_TRACKS)[number];
+/** Legacy rows without a track are CTB. */
 export function reviewTrack(value: string | null | undefined): ReviewTrack {
-  return value === "contran" ? "contran" : "ctb";
+  return (REVIEW_TRACKS as readonly string[]).includes(value ?? "")
+    ? (value as ReviewTrack)
+    : "ctb";
+}
+/** Track name shown above its rows in the diagnosis. */
+export function trackTitle(track: ReviewTrack) {
+  if (track === "ctb") return "CTB · Lei nº 9.503/1997";
+  if (track === "contran") return "Resoluções CONTRAN";
+  return LAW_TRACK_INFO[track].title;
 }
 /** "Capítulo IV · Título" or "Módulo 01 · Título" for the review list. */
 export function reviewUnitLabel(
@@ -49,15 +59,18 @@ export function reviewUnitLabel(
   number: number,
   chapter?: { roman_numeral?: string | null; title?: string | null },
 ) {
-  if (track === "contran") {
-    const m = contranModule(number);
-    return `Módulo ${String(number).padStart(2, "0")} · ${m?.title ?? "Resoluções CONTRAN"}`;
-  }
+  const mod = `Módulo ${String(number).padStart(2, "0")}`;
+  if (track === "contran")
+    return `${mod} · ${contranModule(number)?.title ?? "Resoluções CONTRAN"}`;
+  if (isLawTrack(track))
+    return `${LAW_TRACK_INFO[track].short} · ${mod} · ${lawModule(track, number)?.title ?? LAW_TRACK_INFO[track].title}`;
   return `Capítulo ${chapter?.roman_numeral ?? ROMANS[number - 1] ?? number} · ${chapter?.title ?? ""}`;
 }
-/** Short unit tag for diagnosis subjects: "Cap. 4" or "Mód. 1". */
+/** Short unit tag for diagnosis subjects: "Cap. 4", "Mód. 1" or "Penal · Mód. 1". */
 export function unitTag(track: ReviewTrack, number: number) {
-  return track === "contran" ? `Mód. ${number}` : `Cap. ${number}`;
+  if (track === "ctb") return `Cap. ${number}`;
+  if (track === "contran") return `Mód. ${number}`;
+  return `${LAW_TRACK_INFO[track].short} · Mód. ${number}`;
 }
 export function scheduleReviews(studiedAt: Date) {
   return REVIEW_OFFSETS_HOURS.map((h, i) => ({
@@ -90,7 +103,7 @@ export function reviewBucket(
       : ("upcoming" as const);
 }
 export type AnswerRecord = {
-  /** CTB chapter, or CONTRAN module when track is "contran". */
+  /** CTB chapter, or the module number in any other track. */
   chapter: number;
   track?: ReviewTrack;
   origin?: "official" | "generated";
@@ -112,18 +125,27 @@ export function diagnose(records: AnswerRecord[], timeZone = "America/Sao_Paulo"
     }
     return [...map].map(([name, g]) => ({ name, ...g, accuracy: pct(g.correct, g.total) }));
   };
-  // CTB chapters keep their plain number as key; CONTRAN modules come after them as "contran-N".
+  // CTB chapters keep their plain number as key; every other unit is "<track>:N", so module N of
+  // one track never merges with chapter N or with module N of another track.
   const byChapter = group((r) =>
-    r.track === "contran" ? `contran-${r.chapter}` : String(r.chapter),
+    !r.track || r.track === "ctb" ? String(r.chapter) : `${r.track}:${r.chapter}`,
   )
     .map((g) => {
-      const track: ReviewTrack = g.name.startsWith("contran-") ? "contran" : "ctb";
-      return { ...g, track, number: Number(g.name.replace("contran-", "")) };
+      const [t, n] = g.name.includes(":") ? g.name.split(":") : ["ctb", g.name];
+      return { ...g, track: reviewTrack(t), number: Number(n) };
     })
     .sort(
       (a, b) =>
-        Number(a.track === "contran") - Number(b.track === "contran") || a.number - b.number,
+        REVIEW_TRACKS.indexOf(a.track) - REVIEW_TRACKS.indexOf(b.track) || a.number - b.number,
     );
+  // One subtotal per track, in the same order, for the diagnosis headers.
+  const byTrack = REVIEW_TRACKS.flatMap((track) => {
+    const rows = byChapter.filter((c) => c.track === track);
+    if (!rows.length) return [];
+    const total = rows.reduce((n, c) => n + c.total, 0),
+      right = rows.reduce((n, c) => n + c.correct, 0);
+    return [{ track, total, correct: right, accuracy: pct(right, total), units: rows }];
+  });
   const bySubject = group((r) => r.subject || "Assunto não informado").sort(
     (a, b) => a.accuracy - b.accuracy || b.total - a.total,
   );
@@ -146,6 +168,7 @@ export function diagnose(records: AnswerRecord[], timeZone = "America/Sao_Paulo"
     level: classify(accuracy),
     byOrigin: group((r) => r.origin ?? "generated"),
     byChapter,
+    byTrack,
     bySubject,
     history,
     weakest,

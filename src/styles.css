@@ -4003,6 +4003,11 @@ svg {
     padding: 7px 8px;
     border-bottom: 1px solid var(--border);
   }
+  .diagnosis-track-row th {
+    padding-top: 14px;
+    font-weight: 700;
+    background: var(--muted);
+  }
   .trap-callout {
     border-left: 4px solid var(--warning, oklch(0.77 0.16 70));
   }

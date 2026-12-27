@@ -131,7 +131,7 @@ function ReviewPage() {
         </p>
       )}
       {questions.length === 0 &&
-        (unit.track === "contran" ? (
+        (unit.track !== "ctb" ? (
           <p className="muted">
             Conteúdo em preparação. As questões de revisão deste módulo estarão disponíveis em
             breve.

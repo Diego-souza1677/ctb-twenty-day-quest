@@ -24,6 +24,9 @@ import { Route as QuestoesBlocoRouteImport } from './routes/questoes.$bloco'
 import { Route as ResolucoesIndexRouteImport } from './routes/resolucoes.index'
 import { Route as ResolucoesModuloRouteImport } from './routes/resolucoes.$modulo'
 import { Route as RevisaoIdRouteImport } from './routes/revisao.$id'
+import { Route as TrilhasIndexRouteImport } from './routes/trilhas.index'
+import { Route as TrilhasTrilhaIndexRouteImport } from './routes/trilhas.$trilha.index'
+import { Route as TrilhasTrilhaModuloRouteImport } from './routes/trilhas.$trilha.$modulo'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
@@ -100,6 +103,21 @@ const RevisaoIdRoute = RevisaoIdRouteImport.update({
   path: '/revisao/$id',
   getParentRoute: () => rootRouteImport,
 } as any)
+const TrilhasIndexRoute = TrilhasIndexRouteImport.update({
+  id: '/trilhas/',
+  path: '/trilhas/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TrilhasTrilhaIndexRoute = TrilhasTrilhaIndexRouteImport.update({
+  id: '/trilhas/$trilha/',
+  path: '/trilhas/$trilha/',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const TrilhasTrilhaModuloRoute = TrilhasTrilhaModuloRouteImport.update({
+  id: '/trilhas/$trilha/$modulo',
+  path: '/trilhas/$trilha/$modulo',
+  getParentRoute: () => rootRouteImport,
+} as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
@@ -117,6 +135,9 @@ export interface FileRoutesByFullPath {
   '/revisao/$id': typeof RevisaoIdRoute
   '/questoes/': typeof QuestoesIndexRoute
   '/resolucoes/': typeof ResolucoesIndexRoute
+  '/trilhas/': typeof TrilhasIndexRoute
+  '/trilhas/$trilha/$modulo': typeof TrilhasTrilhaModuloRoute
+  '/trilhas/$trilha/': typeof TrilhasTrilhaIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
@@ -133,6 +154,9 @@ export interface FileRoutesByTo {
   '/revisao/$id': typeof RevisaoIdRoute
   '/questoes': typeof QuestoesIndexRoute
   '/resolucoes': typeof ResolucoesIndexRoute
+  '/trilhas': typeof TrilhasIndexRoute
+  '/trilhas/$trilha/$modulo': typeof TrilhasTrilhaModuloRoute
+  '/trilhas/$trilha': typeof TrilhasTrilhaIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -151,6 +175,9 @@ export interface FileRoutesById {
   '/revisao/$id': typeof RevisaoIdRoute
   '/questoes/': typeof QuestoesIndexRoute
   '/resolucoes/': typeof ResolucoesIndexRoute
+  '/trilhas/': typeof TrilhasIndexRoute
+  '/trilhas/$trilha/$modulo': typeof TrilhasTrilhaModuloRoute
+  '/trilhas/$trilha/': typeof TrilhasTrilhaIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -170,6 +197,9 @@ export interface FileRouteTypes {
     | '/revisao/$id'
     | '/questoes/'
     | '/resolucoes/'
+    | '/trilhas/'
+    | '/trilhas/$trilha/$modulo'
+    | '/trilhas/$trilha/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
@@ -186,6 +216,9 @@ export interface FileRouteTypes {
     | '/revisao/$id'
     | '/questoes'
     | '/resolucoes'
+    | '/trilhas'
+    | '/trilhas/$trilha/$modulo'
+    | '/trilhas/$trilha'
   id:
     | '__root__'
     | '/'
@@ -203,6 +236,9 @@ export interface FileRouteTypes {
     | '/revisao/$id'
     | '/questoes/'
     | '/resolucoes/'
+    | '/trilhas/'
+    | '/trilhas/$trilha/$modulo'
+    | '/trilhas/$trilha/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -219,6 +255,9 @@ export interface RootRouteChildren {
   ResolucoesModuloRoute: typeof ResolucoesModuloRoute
   RevisaoIdRoute: typeof RevisaoIdRoute
   ResolucoesIndexRoute: typeof ResolucoesIndexRoute
+  TrilhasIndexRoute: typeof TrilhasIndexRoute
+  TrilhasTrilhaModuloRoute: typeof TrilhasTrilhaModuloRoute
+  TrilhasTrilhaIndexRoute: typeof TrilhasTrilhaIndexRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -328,6 +367,27 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof RevisaoIdRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/trilhas/': {
+      id: '/trilhas/'
+      path: '/trilhas'
+      fullPath: '/trilhas/'
+      preLoaderRoute: typeof TrilhasIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/trilhas/$trilha/': {
+      id: '/trilhas/$trilha/'
+      path: '/trilhas/$trilha'
+      fullPath: '/trilhas/$trilha/'
+      preLoaderRoute: typeof TrilhasTrilhaIndexRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/trilhas/$trilha/$modulo': {
+      id: '/trilhas/$trilha/$modulo'
+      path: '/trilhas/$trilha/$modulo'
+      fullPath: '/trilhas/$trilha/$modulo'
+      preLoaderRoute: typeof TrilhasTrilhaModuloRouteImport
+      parentRoute: typeof rootRouteImport
+    }
   }
 }
 
@@ -359,6 +419,9 @@ const rootRouteChildren: RootRouteChildren = {
   ResolucoesModuloRoute: ResolucoesModuloRoute,
   RevisaoIdRoute: RevisaoIdRoute,
   ResolucoesIndexRoute: ResolucoesIndexRoute,
+  TrilhasIndexRoute: TrilhasIndexRoute,
+  TrilhasTrilhaModuloRoute: TrilhasTrilhaModuloRoute,
+  TrilhasTrilhaIndexRoute: TrilhasTrilhaIndexRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

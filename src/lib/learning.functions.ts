@@ -11,6 +11,7 @@ import {
   type AnswerRecord,
 } from "./learning";
 import { contranModule, moduleLabel } from "./contran";
+import { isLawTrack, LAW_TRACK_INFO, lawModule } from "./tracks";
 
 const level = z.enum(LEVELS);
 const tz = z.string().min(1).max(64).default("America/Sao_Paulo");
@@ -274,9 +275,9 @@ export const getDiagnosisData = createServerFn({ method: "GET" })
         origin: "generated",
         subject: article(q.legal_basis)
           ? `${unitTag(track, q.day_number)} · ${article(q.legal_basis)}`
-          : track === "contran"
-            ? `Módulo ${q.day_number}`
-            : `Capítulo ${q.day_number}`,
+          : track === "ctb"
+            ? `Capítulo ${q.day_number}`
+            : unitTag(track, q.day_number),
         correct: a.is_correct,
         at: a.answered_at,
       });
@@ -316,29 +317,30 @@ export const getReviews = createServerFn({ method: "GET" })
       .eq("status", "completed");
     const { data: modules } = await context.supabase
       .from("track_progress")
-      .select("module_number,completed_at")
-      .eq("user_id", context.userId)
-      .eq("track", "contran");
+      .select("track,module_number,completed_at")
+      .eq("user_id", context.userId);
     const { data: existing } = await context.supabase
       .from("review_schedules")
       .select("track,chapter_id,day_number")
       .eq("user_id", context.userId);
     const have = new Set((existing ?? []).map((r) => r.chapter_id));
     const haveModule = new Set(
-      (existing ?? []).filter((r) => r.track === "contran").map((r) => r.day_number),
+      (existing ?? []).filter((r) => r.track !== "ctb").map((r) => `${r.track}:${r.day_number}`),
     );
     const server = await import("./learning.server");
     for (const c of done ?? [])
       if (!have.has(c.id))
         await server.scheduleChapterReviews(context.userId, c, new Date(), data.timeZone);
-    for (const m of modules ?? [])
-      if (!haveModule.has(m.module_number))
+    for (const m of modules ?? []) {
+      const track = reviewTrack(m.track);
+      if (track !== "ctb" && !haveModule.has(`${track}:${m.module_number}`))
         await server.scheduleUnitReviews(
           context.userId,
-          { track: "contran", number: m.module_number, chapterId: null },
+          { track, number: m.module_number, chapterId: null },
           new Date(m.completed_at),
           data.timeZone,
         );
+    }
     const { data: rows, error } = await context.supabase
       .from("review_schedules")
       .select("*")
@@ -373,20 +375,32 @@ export const getReview = createServerFn({ method: "GET" })
     const { supabaseAdmin: admin } = await import("@/integrations/supabase/client.server");
     let unit: { track: typeof track; eyebrow: string; title: string; subtitle: string };
     let lesson: { id: string; content_markdown: string } | null = null;
-    if (track === "contran") {
-      const meta = contranModule(review.day_number);
+    if (track !== "ctb") {
+      const meta =
+        track === "contran"
+          ? contranModule(review.day_number)
+          : isLawTrack(track)
+            ? lawModule(track, review.day_number)
+            : undefined;
+      const trackName = track === "contran" ? "Resoluções CONTRAN" : LAW_TRACK_INFO[track].title;
       const { data: row } = await admin
         .from("track_lessons")
         .select("title,resolutions,content_markdown")
-        .eq("track", "contran")
+        .eq("track", track)
         .eq("module_number", review.day_number)
         .eq("is_complete", true)
         .maybeSingle();
       unit = {
         track,
-        eyebrow: `${moduleLabel(review.day_number)} · RESOLUÇÕES CONTRAN`,
-        title: row?.title ?? meta?.title ?? "Resoluções CONTRAN",
-        subtitle: row?.resolutions ?? meta?.resolutions ?? "",
+        eyebrow: `${moduleLabel(review.day_number)} · ${trackName.toUpperCase()}`,
+        title: row?.title ?? meta?.title ?? trackName,
+        subtitle:
+          row?.resolutions ??
+          (meta && "resolutions" in meta
+            ? meta.resolutions
+            : meta && "laws" in meta
+              ? meta.laws
+              : ""),
       };
       lesson = row ? { id: "", content_markdown: row.content_markdown } : null;
     } else {
@@ -420,7 +434,7 @@ export const getReview = createServerFn({ method: "GET" })
       .eq("stage", review.stage)
       .order("item_number");
     // Without its own block (or if it cannot be read), a CTB review falls back to the lesson
-    // quiz; a CONTRAN module has no lesson quiz, so its review shows "Conteúdo em preparação".
+    // quiz; a module of any other track has no lesson quiz, so its review shows "Conteúdo em preparação".
     if (blockError) console.error("review_cycle_questions:", blockError.message);
     if (block?.length) {
       const { data: mine } = await context.supabase

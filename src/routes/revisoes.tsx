@@ -20,7 +20,7 @@ function Reviews() {
       <PageHeading
         eyebrow="REVISÕES INTELIGENTES"
         title="Revise no momento certo."
-        description="Ao concluir um capítulo do CTB ou um módulo das Resoluções CONTRAN, suas revisões são agendadas para 24 horas, 7 dias e 15 dias depois."
+        description="Ao concluir um capítulo do CTB, um módulo das Resoluções CONTRAN ou um módulo de Direito, suas revisões são agendadas para 24 horas, 7 dias e 15 dias depois."
       />
       <SignInGate text="Suas revisões são agendadas a partir dos capítulos e módulos que você concluir.">
         <List />
@@ -54,6 +54,9 @@ function List() {
         </Link>{" "}
         <Link to="/resolucoes" className="button secondary">
           Resoluções CONTRAN
+        </Link>{" "}
+        <Link to="/trilhas" className="button secondary">
+          Direito · Bloco III
         </Link>
       </div>
     );

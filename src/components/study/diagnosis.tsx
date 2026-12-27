@@ -3,7 +3,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { Link } from "@tanstack/react-router";
 import { useStudy } from "./study-provider";
 import { getDiagnosisData } from "@/lib/learning.functions";
-import { diagnose } from "@/lib/learning";
+import { diagnose, trackTitle } from "@/lib/learning";
 import { ROMANS } from "@/lib/study";
 export function Diagnosis() {
   const { session } = useStudy();
@@ -75,7 +75,7 @@ export function Diagnosis() {
         </div>
       </div>
       <div className="panel">
-        <h2>Desempenho por capítulo e módulo</h2>
+        <h2>Desempenho por trilha, capítulo e módulo</h2>
         <table className="diagnosis-table">
           <thead>
             <tr>
@@ -85,20 +85,28 @@ export function Diagnosis() {
               <th>Aproveitamento</th>
             </tr>
           </thead>
-          <tbody>
-            {d.byChapter.map((c) => (
-              <tr key={c.name}>
-                <td>
-                  {c.track === "contran"
-                    ? `Módulo ${String(c.number).padStart(2, "0")}`
-                    : `Capítulo ${ROMANS[c.number - 1] ?? c.number}`}
-                </td>
-                <td>{c.total}</td>
-                <td>{c.correct}</td>
-                <td>{c.accuracy}%</td>
+          {d.byTrack.map((t) => (
+            <tbody key={t.track}>
+              <tr className="diagnosis-track-row">
+                <th scope="rowgroup">{trackTitle(t.track)}</th>
+                <th>{t.total}</th>
+                <th>{t.correct}</th>
+                <th>{t.accuracy}%</th>
               </tr>
-            ))}
-          </tbody>
+              {t.units.map((c) => (
+                <tr key={c.name}>
+                  <td>
+                    {c.track === "ctb"
+                      ? `Capítulo ${ROMANS[c.number - 1] ?? c.number}`
+                      : `Módulo ${String(c.number).padStart(2, "0")}`}
+                  </td>
+                  <td>{c.total}</td>
+                  <td>{c.correct}</td>
+                  <td>{c.accuracy}%</td>
+                </tr>
+              ))}
+            </tbody>
+          ))}
         </table>
       </div>
       <div className="panel">
