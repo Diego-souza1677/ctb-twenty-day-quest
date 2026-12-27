@@ -5,6 +5,8 @@
 //   node scripts/generate-podcast-audio.mjs --days 1,3 --dry-run  only write MP3s to --out (default: OS temp)
 //   node scripts/generate-podcast-audio.mjs --track contran --modules 1-3
 //                                       CONTRAN modules: contran-N.mp3, sets track_lessons.audio_url
+//   node scripts/generate-podcast-audio.mjs --track igualdade_racial --modules 1-2
+//                                       Direito modules: <trilha>-N.mp3 (igualdade_racial-1.mp3)
 //
 // Besides dia-N.mp3 (or contran-N.mp3) it uploads dia-N.cues.json ([{speaker,start,end}] in seconds). The
 // player does not read it today; it is a timing map (who speaks when) kept for future use.
@@ -27,6 +29,10 @@ const MAX_ATTEMPTS = 5;
 const TRACKS = {
   ctb: { prefix: "dia", unit: "Dia" },
   contran: { prefix: "contran", unit: "Módulo" },
+  // Direito tracks (src/lib/tracks.ts): the file prefix is the track itself.
+  ...Object.fromEntries(
+    ["igualdade_racial", "adm", "const", "leg_esp", "penal", "proc_penal", "dh"].map((t) => [t, { prefix: t, unit: "Módulo" }]),
+  ),
 };
 
 // The Edge endpoint rejects SSML <break>, so pauses are silent MP3 frames in the exact format
@@ -60,7 +66,7 @@ function parseArgs(argv) {
     else if (arg === "--days" || arg === "--modules") opts.days = parseDays(argv[++i] ?? "");
     else if (arg === "--track") {
       opts.track = argv[++i] ?? "";
-      if (!TRACKS[opts.track]) throw new Error(`--track inválido: "${opts.track}" (use ctb ou contran)`);
+      if (!TRACKS[opts.track]) throw new Error(`--track inválido: "${opts.track}" (use ${Object.keys(TRACKS).join(", ")})`);
     }
     else if (arg === "--out") opts.out = path.resolve(argv[++i] ?? opts.out);
     else throw new Error(`Argumento desconhecido: ${arg}`);

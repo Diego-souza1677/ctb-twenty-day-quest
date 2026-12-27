@@ -244,4 +244,5 @@ Cada trilha tem módulos numerados de 1 a 10 em `src/lib/tracks.ts` (rotas `/tri
 node scripts/import-lessons.mjs scripts/direito-batch-igualdade_racial-1.json --check
 node scripts/validar-revisoes.mjs igualdade_racial-1
 node scripts/gerar-revisoes.mjs igualdade_racial-1
+node scripts/generate-podcast-audio.mjs --track igualdade_racial --modules 1
 ```
