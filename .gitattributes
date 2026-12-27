@@ -1,0 +1,3 @@
+# Law texts copied from ctresb/leis: keep the upstream bytes (LF), no line-ending conversion.
+referencia-ctresb/federal/** -text
+referencia-ctresb/LICENSE -text
