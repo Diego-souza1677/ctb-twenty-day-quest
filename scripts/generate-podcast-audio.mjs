@@ -23,7 +23,9 @@ const VOICES = { PROF: "pt-BR-AntonioNeural", ALUNO: "pt-BR-FranciscaNeural" };
 const OUTPUT = OUTPUT_FORMAT.AUDIO_24KHZ_48KBITRATE_MONO_MP3;
 const BITRATE_BPS = 48_000; // constant bitrate of OUTPUT, used to time each fala
 const PAUSE_BETWEEN_TURNS_MS = 350;
-const MAX_ATTEMPTS = 5;
+const MAX_ATTEMPTS = 10;
+// Wait before retry N: RETRY_DELAY_MS * N (3 s, 6 s, ... 27 s), so a flaky TTS endpoint has time to recover.
+const RETRY_DELAY_MS = 3000;
 // The library's synthesisTimeoutMs does not always fire: a stream that never ends stalled a whole run.
 // This guard bounds each fala; on expiry the client is dropped and the fala retried.
 const FALA_TIMEOUT_MS = 90_000;
@@ -149,7 +151,7 @@ async function synthesize(pool, voice, text) {
       lastError = error;
       console.log(`  [tentativa ${attempt}/${MAX_ATTEMPTS}] ${voice}: ${error instanceof Error ? error.message : error}`);
       pool.drop(voice);
-      await new Promise((r) => setTimeout(r, 2000 * attempt));
+      await new Promise((r) => setTimeout(r, RETRY_DELAY_MS * attempt));
     }
   }
   throw new Error(`Falha ao sintetizar com ${voice}: ${lastError instanceof Error ? lastError.message : lastError}`);
