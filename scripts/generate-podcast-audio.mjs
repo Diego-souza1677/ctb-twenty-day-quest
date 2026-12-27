@@ -24,6 +24,10 @@ const OUTPUT = OUTPUT_FORMAT.AUDIO_24KHZ_48KBITRATE_MONO_MP3;
 const BITRATE_BPS = 48_000; // constant bitrate of OUTPUT, used to time each fala
 const PAUSE_BETWEEN_TURNS_MS = 350;
 const MAX_ATTEMPTS = 5;
+// The library's synthesisTimeoutMs does not always fire: a stream that never ends stalled a whole run.
+// This guard bounds each fala; on expiry the client is dropped and the fala retried.
+const FALA_TIMEOUT_MS = 90_000;
+const PROGRESS_EVERY = 20;
 
 // Where each track keeps its lessons and how its MP3 files are named.
 const TRACKS = {
@@ -128,13 +132,22 @@ async function synthesize(pool, voice, text) {
     try {
       const tts = await pool.get(voice);
       const { audioStream } = tts.toStream(ssml);
-      const chunks = [];
-      for await (const chunk of audioStream) chunks.push(chunk);
-      const audio = Buffer.concat(chunks);
+      const collect = (async () => {
+        const chunks = [];
+        for await (const chunk of audioStream) chunks.push(chunk);
+        return Buffer.concat(chunks);
+      })();
+      let timer;
+      const timeout = new Promise((_, reject) => {
+        timer = setTimeout(() => reject(new Error(`sem resposta em ${FALA_TIMEOUT_MS / 1000} s`)), FALA_TIMEOUT_MS);
+      });
+      collect.catch(() => {}); // a stream torn down after the timeout must not surface as unhandled
+      const audio = await Promise.race([collect, timeout]).finally(() => clearTimeout(timer));
       if (!audio.length) throw new Error("áudio vazio");
       return audio;
     } catch (error) {
       lastError = error;
+      console.log(`  [tentativa ${attempt}/${MAX_ATTEMPTS}] ${voice}: ${error instanceof Error ? error.message : error}`);
       pool.drop(voice);
       await new Promise((r) => setTimeout(r, 2000 * attempt));
     }
@@ -161,6 +174,7 @@ async function buildPodcast(pool, script) {
     });
     elapsed += seconds;
     parts.push(audio);
+    if ((index + 1) % PROGRESS_EVERY === 0) console.log(`  ${index + 1}/${turns.length} falas`);
     if (index < turns.length - 1) {
       parts.push(pause);
       elapsed += pauseSeconds;
