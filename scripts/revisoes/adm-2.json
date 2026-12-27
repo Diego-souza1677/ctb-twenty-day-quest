@@ -1,0 +1,373 @@
+{
+  "track": "adm",
+  "day_number": 2,
+  "title": "Servidores públicos federais: provimento, vacância, direitos e vantagens (Lei nº 8.112/1990, Arts. 1º a 115)",
+  "sources": [
+    "referencia-ctresb/federal/leis-ordinarias/1990/lei-8112-1990-12-11.md"
+  ],
+  "cycles": {
+    "1": [
+      {
+        "item_number": 1,
+        "statement": "Segundo a Lei nº 8.112/1990, a investidura em cargo público ocorre com a posse.",
+        "is_correct": true,
+        "kind": "literalidade",
+        "legal_basis": "Art. 7º da Lei nº 8.112/1990",
+        "detailed_explanation": "O item reproduz o art. 7º. A nomeação é forma de provimento (art. 8º, I); a investidura se dá com a posse."
+      },
+      {
+        "item_number": 2,
+        "statement": "A idade mínima de vinte e um anos é requisito básico para a investidura em cargo público federal.",
+        "is_correct": false,
+        "kind": "literalidade",
+        "legal_basis": "Art. 5º, V, da Lei nº 8.112/1990",
+        "detailed_explanation": "O item está errado porque o inciso V do art. 5º fixa a idade mínima de dezoito anos.",
+        "exam_alert": "Idade mínima: 18 anos."
+      },
+      {
+        "item_number": 3,
+        "statement": "O concurso público terá validade de até dois anos, podendo ser prorrogado uma única vez, por igual período.",
+        "is_correct": true,
+        "kind": "literalidade",
+        "legal_basis": "Art. 12 da Lei nº 8.112/1990",
+        "detailed_explanation": "O item reproduz o caput do art. 12. O § 2º ainda proíbe abrir novo concurso enquanto houver aprovado em concurso anterior com validade não expirada."
+      },
+      {
+        "item_number": 4,
+        "statement": "A posse ocorre em todas as formas de provimento de cargo público previstas na Lei nº 8.112/1990.",
+        "is_correct": false,
+        "kind": "literalidade",
+        "legal_basis": "Art. 13, § 4º, da Lei nº 8.112/1990",
+        "detailed_explanation": "O item está errado porque, pelo § 4º do art. 13, só haverá posse nos casos de provimento de cargo por nomeação.",
+        "exam_alert": "Posse só na nomeação."
+      },
+      {
+        "item_number": 5,
+        "statement": "O servidor estável só perderá o cargo em virtude de sentença judicial transitada em julgado ou de processo administrativo disciplinar no qual lhe seja assegurada ampla defesa.",
+        "is_correct": true,
+        "kind": "literalidade",
+        "legal_basis": "Art. 22 da Lei nº 8.112/1990",
+        "detailed_explanation": "O item reproduz o art. 22."
+      },
+      {
+        "item_number": 6,
+        "statement": "Não poderá reverter o aposentado que já tiver completado setenta e cinco anos de idade.",
+        "is_correct": false,
+        "kind": "literalidade",
+        "legal_basis": "Art. 27 da Lei nº 8.112/1990",
+        "detailed_explanation": "O item está errado porque o limite do art. 27 é de setenta anos de idade.",
+        "exam_alert": "Reversão: limite de 70 anos."
+      },
+      {
+        "item_number": 7,
+        "statement": "As indenizações não se incorporam ao vencimento ou provento para qualquer efeito.",
+        "is_correct": true,
+        "kind": "literalidade",
+        "legal_basis": "Art. 49, § 1º, da Lei nº 8.112/1990",
+        "detailed_explanation": "O item reproduz o § 1º do art. 49. Gratificações e adicionais é que se incorporam, nos casos e condições indicados em lei (§ 2º)."
+      },
+      {
+        "item_number": 8,
+        "statement": "O serviço extraordinário somente será permitido para atender a situações excepcionais e temporárias, respeitado o limite máximo de três horas por jornada.",
+        "is_correct": false,
+        "kind": "literalidade",
+        "legal_basis": "Art. 74 da Lei nº 8.112/1990",
+        "detailed_explanation": "O item está errado porque o limite do art. 74 é de duas horas por jornada.",
+        "exam_alert": "Serviço extraordinário: até 2 horas por jornada."
+      },
+      {
+        "item_number": 9,
+        "statement": "A prescrição do direito de requerer é de ordem pública, não podendo ser relevada pela administração.",
+        "is_correct": true,
+        "kind": "literalidade",
+        "legal_basis": "Art. 112 da Lei nº 8.112/1990",
+        "detailed_explanation": "O item reproduz o art. 112."
+      },
+      {
+        "item_number": 10,
+        "statement": "O prazo de quinze dias para o servidor empossado entrar em exercício é contado da data de publicação do ato de provimento.",
+        "is_correct": false,
+        "kind": "pegadinha",
+        "legal_basis": "Art. 15, § 1º, e art. 13, § 1º, da Lei nº 8.112/1990",
+        "detailed_explanation": "O item está errado porque os quinze dias do art. 15, § 1º, contam da data da posse. Da publicação do ato de provimento conta o prazo de trinta dias para a posse (art. 13, § 1º).",
+        "exam_alert": "Posse: 30 dias da publicação. Exercício: 15 dias da posse."
+      },
+      {
+        "item_number": 11,
+        "statement": "Remoção é o deslocamento do servidor, a pedido ou de ofício, no âmbito do mesmo quadro, com ou sem mudança de sede.",
+        "is_correct": true,
+        "kind": "pegadinha",
+        "legal_basis": "Art. 36 da Lei nº 8.112/1990",
+        "detailed_explanation": "O item reproduz o caput do art. 36. A redistribuição, do art. 37, desloca o cargo, e não o servidor."
+      },
+      {
+        "item_number": 12,
+        "statement": "A transferência é forma de provimento de cargo público prevista no texto vigente da Lei nº 8.112/1990.",
+        "is_correct": false,
+        "kind": "pegadinha",
+        "legal_basis": "Arts. 8º e 23 da Lei nº 8.112/1990",
+        "detailed_explanation": "O item está errado porque os incisos III e IV do art. 8º e o art. 23, que tratava da transferência, foram revogados pela Lei nº 9.527/1997, conforme o texto compilado.",
+        "exam_alert": "Formas vigentes: nomeação, promoção, readaptação, reversão, aproveitamento, reintegração e recondução."
+      }
+    ],
+    "2": [
+      {
+        "item_number": 1,
+        "statement": "Se a posse não ocorrer no prazo legal, o nomeado será exonerado de ofício.",
+        "is_correct": false,
+        "kind": "pegadinha",
+        "legal_basis": "Art. 13, § 6º, e art. 34, parágrafo único, da Lei nº 8.112/1990",
+        "detailed_explanation": "O item está errado porque, sem posse no prazo, o ato de provimento é tornado sem efeito (art. 13, § 6º). A exoneração de ofício cabe a quem tomou posse e não entrou em exercício (art. 34, parágrafo único, II).",
+        "exam_alert": "Sem posse: ato sem efeito. Sem exercício: exoneração."
+      },
+      {
+        "item_number": 2,
+        "statement": "Na reintegração, encontrando-se provido o cargo, o seu eventual ocupante será reconduzido ao cargo de origem, sem direito à indenização, ou aproveitado em outro cargo, ou, ainda, posto em disponibilidade.",
+        "is_correct": true,
+        "kind": "pegadinha",
+        "legal_basis": "Art. 28, § 2º, da Lei nº 8.112/1990",
+        "detailed_explanation": "O item reproduz o § 2º do art. 28."
+      },
+      {
+        "item_number": 3,
+        "statement": "A redistribuição é o deslocamento de cargo de provimento efetivo, ocupado ou vago, para órgão ou entidade de outro Poder, com prévia apreciação do órgão central do SIPEC.",
+        "is_correct": false,
+        "kind": "pegadinha",
+        "legal_basis": "Art. 37 da Lei nº 8.112/1990",
+        "detailed_explanation": "O item está errado porque a redistribuição se faz para outro órgão ou entidade do mesmo Poder.",
+        "exam_alert": "Redistribuição: mesmo Poder."
+      },
+      {
+        "item_number": 4,
+        "statement": "O serviço noturno, prestado entre vinte e duas horas de um dia e cinco horas do dia seguinte, terá o valor-hora acrescido de vinte e cinco por cento, computando-se cada hora como cinquenta e dois minutos e trinta segundos.",
+        "is_correct": true,
+        "kind": "pegadinha",
+        "legal_basis": "Art. 75 da Lei nº 8.112/1990",
+        "detailed_explanation": "O item reproduz o caput do art. 75."
+      },
+      {
+        "item_number": 5,
+        "statement": "O serviço extraordinário será remunerado com acréscimo de vinte e cinco por cento em relação à hora normal de trabalho.",
+        "is_correct": false,
+        "kind": "pegadinha",
+        "legal_basis": "Arts. 73 e 75 da Lei nº 8.112/1990",
+        "detailed_explanation": "O item está errado porque o acréscimo do serviço extraordinário é de cinquenta por cento (art. 73). Os vinte e cinco por cento são do adicional noturno (art. 75).",
+        "exam_alert": "Extra: 50%. Noturno: 25%."
+      },
+      {
+        "item_number": 6,
+        "statement": "Após cada quinquênio de efetivo exercício, o servidor poderá, no interesse da Administração, afastar-se com remuneração por até três meses para curso de capacitação profissional, e esses períodos não são acumuláveis.",
+        "is_correct": true,
+        "kind": "pegadinha",
+        "legal_basis": "Art. 87 da Lei nº 8.112/1990",
+        "detailed_explanation": "O item reproduz o caput e o parágrafo único do art. 87."
+      },
+      {
+        "item_number": 7,
+        "statement": "A licença por motivo de doença em pessoa da família pode ser concedida em razão de doença de irmão do servidor, ainda que ele não seja seu dependente.",
+        "is_correct": false,
+        "kind": "pegadinha",
+        "legal_basis": "Art. 83 da Lei nº 8.112/1990",
+        "detailed_explanation": "O item está errado porque o art. 83 lista cônjuge ou companheiro, pais, filhos, padrasto ou madrasta, enteado e dependente que viva às expensas do servidor e conste do assentamento funcional. Irmão aparece no art. 97, III, b, entre os lutos que dão oito dias de ausência.",
+        "exam_alert": "Irmão: luto do art. 97, não licença do art. 83."
+      },
+      {
+        "item_number": 8,
+        "statement": "O vencimento, a remuneração e o provento não serão objeto de arresto, sequestro ou penhora, exceto nos casos de prestação de alimentos resultante de decisão judicial.",
+        "is_correct": true,
+        "kind": "pegadinha",
+        "legal_basis": "Art. 48 da Lei nº 8.112/1990",
+        "detailed_explanation": "O item reproduz o art. 48."
+      },
+      {
+        "item_number": 9,
+        "statement": "Situação hipotética: um servidor tomou posse em cargo efetivo, mas, sem justificativa, não entrou em exercício no prazo de quinze dias contados da posse. Nessa situação, ele será exonerado de ofício.",
+        "is_correct": true,
+        "kind": "situacao",
+        "legal_basis": "Art. 15, §§ 1º e 2º, e art. 34, parágrafo único, II, da Lei nº 8.112/1990",
+        "detailed_explanation": "O item está certo. O art. 15, § 2º, manda exonerar quem não entra em exercício no prazo, e o art. 34, parágrafo único, II, prevê a exoneração de ofício de quem tomou posse e não entrou em exercício."
+      },
+      {
+        "item_number": 10,
+        "statement": "Situação hipotética: um servidor no sexto mês de estágio probatório requer licença para tratar de interesses particulares por um ano. Nessa situação, a Administração pode conceder a licença, a seu critério.",
+        "is_correct": false,
+        "kind": "situacao",
+        "legal_basis": "Art. 91 e art. 20, § 4º, da Lei nº 8.112/1990",
+        "detailed_explanation": "O item está errado porque o art. 91 só permite a licença ao servidor que não esteja em estágio probatório, e o art. 20, § 4º, não a inclui entre as admitidas no estágio.",
+        "exam_alert": "Interesses particulares: fora do estágio probatório."
+      },
+      {
+        "item_number": 11,
+        "statement": "Situação hipotética: um servidor é removido de ofício, no interesse do serviço, para outro município, com mudança de domicílio em caráter permanente. Nessa situação, faz jus a ajuda de custo, que não pode exceder a importância correspondente a três meses de sua remuneração.",
+        "is_correct": true,
+        "kind": "situacao",
+        "legal_basis": "Arts. 53 e 54 da Lei nº 8.112/1990",
+        "detailed_explanation": "O item está certo. A ajuda de custo compensa as despesas de instalação na nova sede no interesse do serviço (art. 53) e não pode exceder três meses de remuneração (art. 54)."
+      },
+      {
+        "item_number": 12,
+        "statement": "Situação hipotética: um servidor obtém remoção a pedido, a critério da Administração, para outra cidade, com mudança de domicílio. Nessa situação, ele terá direito a ajuda de custo para compensar as despesas de instalação.",
+        "is_correct": false,
+        "kind": "situacao",
+        "legal_basis": "Art. 53, § 3º, e art. 36, parágrafo único, II, da Lei nº 8.112/1990",
+        "detailed_explanation": "O item está errado porque o § 3º do art. 53 nega a ajuda de custo nas remoções dos incisos II e III do parágrafo único do art. 36, que são as remoções a pedido.",
+        "exam_alert": "Remoção a pedido: sem ajuda de custo."
+      },
+      {
+        "item_number": 13,
+        "statement": "Situação hipotética: um servidor se desloca a serviço, de forma eventual, para outra cidade fora da região metropolitana de sua sede e retorna no mesmo dia, sem pernoite. Nessa situação, a diária será devida pela metade.",
+        "is_correct": true,
+        "kind": "situacao",
+        "legal_basis": "Art. 58, § 1º, da Lei nº 8.112/1990",
+        "detailed_explanation": "O item está certo. O § 1º do art. 58 prevê a diária pela metade quando o deslocamento não exigir pernoite fora da sede."
+      },
+      {
+        "item_number": 14,
+        "statement": "Situação hipotética: um servidor recebeu diárias para uma missão que foi cancelada, e ele não chegou a se afastar da sede. Nessa situação, terá o prazo de trinta dias para restituí-las integralmente.",
+        "is_correct": false,
+        "kind": "situacao",
+        "legal_basis": "Art. 59 da Lei nº 8.112/1990",
+        "detailed_explanation": "O item está errado porque o art. 59 fixa o prazo de cinco dias para a restituição integral.",
+        "exam_alert": "Diárias não usadas: devolução em 5 dias."
+      },
+      {
+        "item_number": 15,
+        "statement": "Situação hipotética: um servidor federal é eleito vereador e há compatibilidade entre o horário do cargo e o da Câmara Municipal. Nessa situação, ele deverá ser afastado do cargo, podendo optar pela remuneração.",
+        "is_correct": false,
+        "kind": "situacao",
+        "legal_basis": "Art. 94, III, da Lei nº 8.112/1990",
+        "detailed_explanation": "O item está errado porque, havendo compatibilidade de horário, o vereador perceberá as vantagens de seu cargo sem prejuízo da remuneração do cargo eletivo (art. 94, III, a). O afastamento com opção é para o caso sem compatibilidade (alínea b).",
+        "exam_alert": "Vereador com horário compatível acumula."
+      }
+    ],
+    "3": [
+      {
+        "item_number": 1,
+        "statement": "Situação hipotética: a demissão de um servidor estável é invalidada por decisão judicial, mas o cargo que ele ocupava foi extinto. Nessa situação, o servidor ficará em disponibilidade.",
+        "is_correct": true,
+        "kind": "situacao",
+        "legal_basis": "Art. 28, § 1º, da Lei nº 8.112/1990",
+        "detailed_explanation": "O item está certo. O § 1º do art. 28 prevê que, extinto o cargo, o reintegrando fica em disponibilidade, observados os arts. 30 e 31."
+      },
+      {
+        "item_number": 2,
+        "statement": "Situação hipotética: um servidor estável que se aposentou voluntariamente há sete anos solicita a reversão, e há cargo vago. Nessa situação, a reversão no interesse da administração é possível.",
+        "is_correct": false,
+        "kind": "situacao",
+        "legal_basis": "Art. 25, II, da Lei nº 8.112/1990",
+        "detailed_explanation": "O item está errado porque a alínea d do inciso II do art. 25 exige que a aposentadoria tenha ocorrido nos cinco anos anteriores à solicitação.",
+        "exam_alert": "Reversão a pedido: aposentadoria nos 5 anos anteriores."
+      },
+      {
+        "item_number": 3,
+        "statement": "Situação hipotética: um servidor estável é aprovado em concurso para outro cargo efetivo federal, toma posse e, durante o estágio probatório do novo cargo, é reprovado. Nessa situação, ele será reconduzido ao cargo anteriormente ocupado.",
+        "is_correct": true,
+        "kind": "situacao",
+        "legal_basis": "Art. 20, § 2º, e art. 29, I, da Lei nº 8.112/1990",
+        "detailed_explanation": "O item está certo. O servidor estável não aprovado no estágio é reconduzido (art. 20, § 2º), e a recondução decorre da inabilitação em estágio probatório relativo a outro cargo (art. 29, I)."
+      },
+      {
+        "item_number": 4,
+        "statement": "Situação hipotética: o titular de uma chefia se afasta por vinte dias consecutivos, e o substituto designado assume a função. Nessa situação, o substituto fará jus à retribuição pelo exercício da chefia durante todo o período.",
+        "is_correct": false,
+        "kind": "situacao",
+        "legal_basis": "Art. 38, § 2º, da Lei nº 8.112/1990",
+        "detailed_explanation": "O item está errado porque o substituto só faz jus à retribuição nos afastamentos superiores a trinta dias consecutivos, paga na proporção dos dias que excederem esse período.",
+        "exam_alert": "Substituição remunerada: acima de 30 dias consecutivos."
+      },
+      {
+        "item_number": 5,
+        "statement": "Situação hipotética: um servidor é exonerado do cargo efetivo em setembro, depois de oito meses de exercício no ano. Nessa situação, receberá gratificação natalina proporcional aos meses de exercício, calculada sobre a remuneração do mês da exoneração, e indenização relativa às férias a que tiver direito e ao período incompleto.",
+        "is_correct": true,
+        "kind": "integracao",
+        "legal_basis": "Art. 65 e art. 78, § 3º, da Lei nº 8.112/1990",
+        "detailed_explanation": "O item está certo. O art. 65 garante a natalina proporcional ao exonerado, e o art. 78, § 3º, assegura a indenização das férias, inclusive do período incompleto, à razão de um doze avos por mês de efetivo exercício ou fração superior a catorze dias."
+      },
+      {
+        "item_number": 6,
+        "statement": "Situação hipotética: diante de situação excepcional e temporária, a chefia determina que o servidor preste três horas de serviço extraordinário na mesma jornada. Nessa situação, a determinação respeita a Lei nº 8.112/1990, por se tratar de situação excepcional.",
+        "is_correct": false,
+        "kind": "situacao",
+        "legal_basis": "Art. 74 da Lei nº 8.112/1990",
+        "detailed_explanation": "O item está errado porque, mesmo em situação excepcional e temporária, o art. 74 limita o serviço extraordinário a duas horas por jornada.",
+        "exam_alert": "Serviço extraordinário: excepcional, temporário e até 2 horas."
+      },
+      {
+        "item_number": 7,
+        "statement": "Situação hipotética: um servidor em estágio probatório precisa prestar assistência direta e indispensável ao pai, que está doente, comprovada por perícia médica oficial. Nessa situação, a licença por motivo de doença em pessoa da família pode ser concedida, e o estágio probatório ficará suspenso durante a licença.",
+        "is_correct": true,
+        "kind": "integracao",
+        "legal_basis": "Art. 20, §§ 4º e 5º, e art. 83 da Lei nº 8.112/1990",
+        "detailed_explanation": "O item está certo. A licença do art. 81, I, está entre as admitidas no estágio (art. 20, § 4º); o art. 83 inclui os pais; e o art. 20, § 5º, suspende o estágio durante a licença do art. 83."
+      },
+      {
+        "item_number": 8,
+        "statement": "Situação hipotética: um servidor que faltou três dias ao serviço sem justificativa pede que essas faltas sejam descontadas de suas férias, para não perder remuneração. Nessa situação, a Administração pode atender ao pedido.",
+        "is_correct": false,
+        "kind": "situacao",
+        "legal_basis": "Art. 77, § 2º, e art. 44, I, da Lei nº 8.112/1990",
+        "detailed_explanation": "O item está errado porque o § 2º do art. 77 veda levar à conta de férias qualquer falta ao serviço. A falta sem motivo justificado faz perder a remuneração do dia (art. 44, I).",
+        "exam_alert": "Falta não se troca por férias."
+      },
+      {
+        "item_number": 9,
+        "statement": "Situação hipotética: uma servidora que trabalha com habitualidade em local insalubre, recebendo o respectivo adicional, comunica que está grávida. Nessa situação, ela deverá ser afastada das operações e locais insalubres enquanto durarem a gestação e a lactação, exercendo suas atividades em local salubre.",
+        "is_correct": true,
+        "kind": "integracao",
+        "legal_basis": "Art. 68 e art. 69, parágrafo único, da Lei nº 8.112/1990",
+        "detailed_explanation": "O item está certo. O art. 68 trata do adicional de insalubridade, e o parágrafo único do art. 69 manda afastar a servidora gestante ou lactante desses locais, com atividades em local salubre e em serviço não penoso e não perigoso."
+      },
+      {
+        "item_number": 10,
+        "statement": "Situação hipotética: um sindicato representativo da categoria tem vinte mil associados. Nessa situação, até oito servidores eleitos para cargos de direção ou de representação poderão obter licença para o desempenho de mandato classista.",
+        "is_correct": false,
+        "kind": "situacao",
+        "legal_basis": "Art. 92, II, da Lei nº 8.112/1990",
+        "detailed_explanation": "O item está errado porque, para entidades de cinco mil e um a trinta mil associados, o limite é de quatro servidores (art. 92, II). Oito é o limite para entidades com mais de trinta mil associados.",
+        "exam_alert": "Mandato classista: 2, 4 ou 8 servidores."
+      },
+      {
+        "item_number": 11,
+        "statement": "Situação hipotética: um servidor tem um requerimento indeferido e apresenta, no prazo legal, pedido de reconsideração à autoridade que proferiu a decisão; indeferida a reconsideração, interpõe recurso à autoridade imediatamente superior. Nessa situação, o pedido de reconsideração interrompeu a prescrição.",
+        "is_correct": true,
+        "kind": "integracao",
+        "legal_basis": "Arts. 106, 107, 108 e 111 da Lei nº 8.112/1990",
+        "detailed_explanation": "O item está certo. A reconsideração é dirigida a quem decidiu (art. 106), o recurso cabe do indeferimento da reconsideração (art. 107, I), o prazo é de trinta dias (art. 108) e o pedido de reconsideração e o recurso, quando cabíveis, interrompem a prescrição (art. 111)."
+      },
+      {
+        "item_number": 12,
+        "statement": "Situação hipotética: um servidor demitido quer requerer administrativamente a revisão do ato de demissão. Nessa situação, o direito de requerer prescreve em cento e vinte dias, contados da publicação do ato.",
+        "is_correct": false,
+        "kind": "integracao",
+        "legal_basis": "Art. 110 da Lei nº 8.112/1990",
+        "detailed_explanation": "O item está errado porque, quanto aos atos de demissão, o direito de requerer prescreve em cinco anos (art. 110, I). Os cento e vinte dias valem para os demais casos (inciso II).",
+        "exam_alert": "Demissão e cassação: 5 anos."
+      },
+      {
+        "item_number": 13,
+        "statement": "Situação hipotética: um servidor estudante é removido de ofício, no interesse da administração, para outra cidade. Nessa situação, ele tem assegurada matrícula em instituição de ensino congênere na nova localidade, em qualquer época, independentemente de vaga.",
+        "is_correct": true,
+        "kind": "situacao",
+        "legal_basis": "Art. 99 da Lei nº 8.112/1990",
+        "detailed_explanation": "O item está certo. O art. 99 assegura a matrícula ao servidor estudante que muda de sede no interesse da administração, na localidade da nova residência ou na mais próxima."
+      },
+      {
+        "item_number": 14,
+        "statement": "Situação hipotética: antes de ingressar no serviço público federal, um servidor trabalhou dez anos como servidor público municipal. Nessa situação, esse tempo será contado para todos os efeitos na Lei nº 8.112/1990.",
+        "is_correct": false,
+        "kind": "integracao",
+        "legal_basis": "Art. 100 e art. 103, I, da Lei nº 8.112/1990",
+        "detailed_explanation": "O item está errado porque o tempo de serviço público prestado aos Estados, Municípios e Distrito Federal conta apenas para efeito de aposentadoria e disponibilidade (art. 103, I). Para todos os efeitos conta o serviço público federal (art. 100).",
+        "exam_alert": "Serviço municipal: só aposentadoria e disponibilidade."
+      },
+      {
+        "item_number": 15,
+        "statement": "Situação hipotética: um servidor titular de cargo efetivo há dois anos no órgão requer afastamento, com remuneração, para cursar mestrado em instituição de ensino superior no País. Nessa situação, o afastamento não pode ser concedido, porque a lei exige que o servidor seja titular de cargo efetivo no órgão há pelo menos três anos.",
+        "is_correct": true,
+        "kind": "situacao",
+        "legal_basis": "Art. 96-A, § 2º, da Lei nº 8.112/1990",
+        "detailed_explanation": "O item está certo. O § 2º do art. 96-A exige pelo menos três anos para mestrado e quatro anos para doutorado, incluído o período de estágio probatório."
+      }
+    ]
+  }
+}

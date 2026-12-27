@@ -29,6 +29,9 @@ const PODCAST_WORDS = {
 // Day 15 (arts. 161 to 255) has 103 articles: 4,800 words cannot give each one its own rule,
 // details, PRF example and trap, so that lesson alone runs longer (about 85 to 90 minutes).
 const PODCAST_WORDS_BY_DAY = { 15: { min: 3800, max: 12000 } };
+// Module tracks with the same problem, keyed "<track>:<module>": adm Module 2 (Lei 8.112/1990,
+// Arts. 1º to 115) has 123 articles, so its class runs about 60 minutes.
+const PODCAST_WORDS_BY_MODULE = { "adm:2": { min: 3800, max: 9000 } };
 const MAX_MODULES = 10;
 
 // Minimum density of content_markdown (words outside the :::mindmap blocks). The CTB floor sits
@@ -290,7 +293,10 @@ function validatePodcastScript(item, roteiroAudio, { keepAudio = false } = {}) {
   // --keep-audio republishes text only: the published roteiro (and its MP3) stays as is, so its length rule is not reapplied.
   if (keepAudio) return;
   const words = countSpokenWords(roteiroAudio);
-  const { min, max } = (item.track === "ctb" && PODCAST_WORDS_BY_DAY[item.day_number]) || PODCAST_WORDS[ruleKey(item.track)];
+  const { min, max } =
+    (item.track === "ctb" && PODCAST_WORDS_BY_DAY[item.day_number]) ||
+    (isModuleTrack(item.track) && PODCAST_WORDS_BY_MODULE[`${item.track}:${item.module_number}`]) ||
+    PODCAST_WORDS[ruleKey(item.track)];
   if (words < min || words > max) {
     throw new Error(`Aula ${lessonLabel(item)}: roteiro_audio tem ${words} palavras (esperado ${min} a ${max}).`);
   }
