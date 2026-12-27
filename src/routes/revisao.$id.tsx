@@ -2,6 +2,7 @@ import { createFileRoute, Link } from "@tanstack/react-router";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { useState } from "react";
+import { ListChecks, Target, TriangleAlert } from "lucide-react";
 import { LessonMarkdown } from "@/components/study/lesson-markdown";
 import { pageMeta, RouteError } from "@/components/study/shared";
 import { SignInGate } from "@/components/study/sign-in-gate";
@@ -55,7 +56,7 @@ function ReviewPage() {
   const locked = bucket === "upcoming";
   const completed = !!review.completed_at;
   return (
-    <>
+    <div className="review-page">
       <div className="page-heading">
         <div>
           <div className="eyebrow">
@@ -79,15 +80,20 @@ function ReviewPage() {
         </p>
       )}
       {sections.overview && (
-        <section className="panel review-block">
-          <h2>O que a banca cobra</h2>
+        <section className="panel review-block review-overview">
+          <h2>
+            <Target aria-hidden size={18} />O que a banca cobra
+          </h2>
           <div className="markdown">
             <LessonMarkdown text={sections.overview} />
           </div>
         </section>
       )}
-      <section className="panel review-block">
-        <h2>Resumo rápido</h2>
+      <section className="panel review-block review-summary">
+        <h2>
+          <ListChecks aria-hidden size={18} />
+          Resumo rápido
+        </h2>
         {summary ? (
           <div className="markdown">
             <LessonMarkdown text={summary} />
@@ -96,8 +102,11 @@ function ReviewPage() {
           <p className="muted">Consulte a aula completa abaixo.</p>
         )}
       </section>
-      <section className="panel trap-callout review-block">
-        <h2>Pegadinhas Cebraspe</h2>
+      <section className="panel trap-callout review-block review-traps">
+        <h2>
+          <TriangleAlert aria-hidden size={18} />
+          Pegadinhas Cebraspe
+        </h2>
         {traps ? (
           <div className="markdown">
             <LessonMarkdown text={traps} />
@@ -108,13 +117,13 @@ function ReviewPage() {
           </p>
         )}
       </section>
-      <details className="panel">
+      <details className="panel review-full">
         <summary>Aula completa</summary>
         <div className="markdown">
           <LessonMarkdown text={lesson} />
         </div>
       </details>
-      <h2>Questões Certo ou Errado</h2>
+      <h2 className="review-questions-title">Questões Certo ou Errado</h2>
       {cycle && (
         <p className="source-notice">
           Ciclo de {cycle.label} · {cycle.level} · {questions.length} itens. Questão inédita no
@@ -186,6 +195,6 @@ function ReviewPage() {
           </button>
         )
       )}
-    </>
+    </div>
   );
 }
