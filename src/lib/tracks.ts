@@ -59,7 +59,11 @@ export const LAW_TRACK_INFO: Record<LawTrack, LawTrackInfo> = {
         number: 2,
         title: "Estatuto da Igualdade Racial",
         laws: "Lei nº 12.288/2010",
-        sources: ["referencia-ctresb/federal/leis-ordinarias/2010/lei-12288-2010-07-20.md"],
+        sources: [
+          "referencia-ctresb/federal/leis-ordinarias/2010/lei-12288-2010-07-20.md",
+          // Arts. 54, 60 and 64 of the Statute point to Lei nº 7.716/1989.
+          "referencia-ctresb/federal/leis-ordinarias/1989/lei-7716-1989-01-05.md",
+        ],
         status: "planejado",
       },
       {
