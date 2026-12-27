@@ -2,7 +2,7 @@
 description: Gerar aulas offline do SEREI-PRF (CTB + Resoluções CONTRAN vigentes) em scripts/lessons-batch.json e importar para public.lessons no Supabase sem gastar cota da API web.
 ---
 
-# Workflow: Gerar Aulas Offline — SEREI-PRF (CTB + CONTRAN)
+# Workflow: Gerar Aulas Offline — SEREI-PRF (CTB + CONTRAN + Direito)
 
 Este workflow orienta a geração offline das aulas do **SEREI-PRF**, com foco exclusivo em **Legislação de Trânsito**: Código de Trânsito Brasileiro (Lei nº 9.503/1997) e **Resoluções do CONTRAN vigentes**, no estilo da banca **Cebraspe/CESPE**, salvando diretamente no Supabase via `scripts/import-lessons.mjs`.
 
@@ -223,3 +223,25 @@ node scripts/import-lessons.mjs scripts/contran-batch-modulos-1-5.json --keep-au
 ```
 
 **Tabela `public.track_lessons`** (migração `supabase/migrations/20261213120000_track_lessons.sql`, que também concede SELECT a `anon`/`authenticated` e escrita à `service_role`; aplique com `npx supabase db push` e regenere `src/integrations/supabase/types.ts`, como descrito em `AGENTS.md`): `id uuid pk default gen_random_uuid()`, `track text not null check (track in ('contran'))`, `module_number int not null check (module_number between 1 and 10)`, `title text not null`, `resolutions text not null`, `content_markdown text not null`, `diagrams jsonb not null default '[]'`, `roteiro_audio text`, `audio_url text`, `is_complete boolean not null default false`, `generated_at timestamptz`, `created_at`/`updated_at timestamptz default now()`, `unique (track, module_number)`. RLS ligado, só com SELECT para `anon` e `authenticated`; a escrita fica com a service role do importador.
+
+## 6. Trilhas de Direito do Bloco III (`igualdade_racial`, `adm`, `const`, `leg_esp`, `penal`, `proc_penal`, `dh`)
+
+Cada trilha tem módulos numerados de 1 a 10 em `src/lib/tracks.ts` (rotas `/trilhas/$trilha/$modulo`), gravados em `public.track_lessons` como os da trilha `contran` e revisados na mesma fila. Um módulo `pendente` no catálogo, ou sem linha publicada, aparece como "Conteúdo em preparação".
+
+**Fonte única.** A letra da lei vem só dos arquivos de `referencia-ctresb/` (cópias sem alteração de `ctresb/leis`; veja `referencia-ctresb/README.md`). Artigo, inciso, pena, prazo ou lei de alteração que não esteja nesses arquivos não entra no texto nem nas questões: vai para `pendencias` no lote, até o arquivo ser acrescentado à pasta. A didática, as pegadinhas e as questões inéditas são redigidas a partir dos artigos lidos, conferidos um a um.
+
+**Lote.** Um módulo por lote, em `scripts/direito-batch-<trilha>-<N>.json` (`{ "track": "<trilha>", "lessons": [ ... ] }`), com os mesmos campos e pisos da seção 5, mais:
+- `resolutions`: as leis estudadas, como o aluno as vê ("Lei nº 7.716/1989, com as alterações da Lei nº 14.532/2023");
+- `sources` (obrigatório): os caminhos de `referencia-ctresb/` lidos; o `--check` falha se algum não existir;
+- `pendencias`: os pontos do tema que os arquivos não cobrem (não aparecem para o aluno);
+- `required_articles` com o número da lei como prefixo: `["7716:1", "7716:2-A", "14532:1"]`.
+
+**Revisões.** `scripts/revisoes/<trilha>-<N>.json` (por exemplo `igualdade_racial-1.json`), com `track` igual à trilha, `day_number` igual ao módulo e `sources` com os mesmos caminhos. O `validar-revisoes.mjs` recusa a fonte que não exista e o item cuja `legal_basis` cite "Lei nº N/AAAA" ou "Decreto-Lei nº N/AAAA" fora de `sources`.
+
+**Comandos.**
+
+```powershell
+node scripts/import-lessons.mjs scripts/direito-batch-igualdade_racial-1.json --check
+node scripts/validar-revisoes.mjs igualdade_racial-1
+node scripts/gerar-revisoes.mjs igualdade_racial-1
+```

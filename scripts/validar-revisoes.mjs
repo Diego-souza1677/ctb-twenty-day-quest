@@ -7,6 +7,10 @@
 // { "track": "ctb", "day_number": 16, "title": "...",
 //   "cycles": { "1": [item x12], "2": [item x15], "3": [item x15] } }
 // In contran-N.json, track is "contran" and day_number holds the module number (1 to 10).
+// In <direito track>-N.json (igualdade_racial-1.json, penal-2.json...), track is the Direito track,
+// day_number the module number, and "sources" lists the referencia-ctresb/ files the items were
+// written from: each must exist, and every "Lei nº N/AAAA" or "Decreto-Lei nº N/AAAA" a legal_basis
+// cites must be one of them, since those copies are the only source of law text of these tracks.
 // item = { item_number, statement, is_correct, kind, legal_basis, detailed_explanation, exam_alert? }
 // kind: literalidade | pegadinha | situacao | integracao.
 //
@@ -18,7 +22,7 @@
 import fs from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
-import { parseUnit, unitFiles } from "./lib/review-units.mjs";
+import { parseUnit, TRACKS, unitFiles } from "./lib/review-units.mjs";
 
 const ROOT = path.dirname(fileURLToPath(import.meta.url));
 const DIR = path.join(ROOT, "revisoes");
@@ -72,6 +76,17 @@ function jaccard(a, b) {
 }
 
 const RESOLUTION = /\bRes(?:olução|\.)\s*(?:do\s+)?(?:CONTRAN\s*)?(?:n[º°o.]\s*)?\d+/i;
+const LAW_SOURCE_DIR = "referencia-ctresb/";
+const REPO = path.resolve(ROOT, "..");
+// "Lei nº 7.716/1989" -> "lei:7716/1989"; "Decreto-Lei nº 2.848/1940" -> "del:2848/1940".
+const CITED_LAW = /\b(Decreto-Lei|Lei)\s+(?:Complementar\s+)?n?[º°o.]?\s*([\d.]+)\s*\/\s*(\d{4})/gi;
+const lawKey = (kind, number, year) =>
+  `${/^decreto/i.test(kind) ? "del" : "lei"}:${number.replace(/\./g, "")}/${year}`;
+// referencia-ctresb/federal/leis-ordinarias/1989/lei-7716-1989-01-05.md -> "lei:7716/1989".
+function sourceKey(file) {
+  const m = /\/(lei|del|lcp)-(\d+)-(\d{4})-\d{2}-\d{2}\.md$/.exec(file);
+  return m ? `${m[1] === "del" ? "del" : "lei"}:${m[2]}/${m[3]}` : null;
+}
 
 function validate(unit) {
   const errors = [];
@@ -89,6 +104,20 @@ function validate(unit) {
   if (data.day_number !== unit.number)
     errors.push(`day_number ${data.day_number} não confere com o arquivo (${unit.number})`);
   const contran = unit.track === "contran";
+  const law = !!TRACKS[unit.track]?.law;
+  // Direito: the referencia-ctresb/ files this unit was written from, and the laws they hold.
+  const allowed = new Set();
+  if (law) {
+    const sources = data.sources;
+    if (!Array.isArray(sources) || sources.length === 0)
+      errors.push(`sources ausente: liste os arquivos de ${LAW_SOURCE_DIR} usados`);
+    for (const s of sources ?? []) {
+      const rel = String(s ?? "");
+      if (!rel.startsWith(LAW_SOURCE_DIR) || rel.includes("..") || !fs.existsSync(path.join(REPO, rel)))
+        errors.push(`fonte "${rel}" não está em ${LAW_SOURCE_DIR}`);
+      else if (sourceKey(rel)) allowed.add(sourceKey(rel));
+    }
+  }
   const all = [];
   for (const [stage, rule] of Object.entries(CYCLES)) {
     const items = data.cycles?.[stage];
@@ -117,6 +146,10 @@ function validate(unit) {
         errors.push(`${id}: exam_alert deve ser uma frase curta (até 160 caracteres)`);
       if (!(contran ? /\barts?\.\s*\d/i : /\bArts?\.\s*\d/).test(q.legal_basis ?? ""))
         errors.push(`${id}: legal_basis sem artigo`);
+      if (law)
+        for (const [, kind, number, year] of String(q.legal_basis ?? "").matchAll(CITED_LAW))
+          if (!allowed.has(lawKey(kind, number, year)))
+            errors.push(`${id}: legal_basis cita ${kind} nº ${number}/${year}, que não está em sources`);
       if (contran && !RESOLUTION.test(q.legal_basis ?? ""))
         warnings.push(`${id}: legal_basis só com o CTB, sem Resolução do CONTRAN`);
       if (/\b(certo|errado|gabarito)\b/i.test(q.statement ?? "")) errors.push(`${id}: enunciado dá pista do gabarito`);
@@ -147,7 +180,7 @@ function validate(unit) {
 const args = process.argv.slice(2);
 const units = args.length ? args.map(parseUnit) : unitFiles(fs.readdirSync(DIR));
 if (units.some((u) => !u)) {
-  console.error("Uso: node scripts/validar-revisoes.mjs [dia | contran-N ...] (dia 1 a 20, módulo 1 a 10)");
+  console.error("Uso: node scripts/validar-revisoes.mjs [dia | contran-N | <trilha de Direito>-N ...] (dia 1 a 20, módulo 1 a 10)");
   process.exit(1);
 }
 let failed = 0;

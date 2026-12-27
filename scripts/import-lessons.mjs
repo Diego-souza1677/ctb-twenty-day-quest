@@ -10,7 +10,13 @@ import {
 } from "./lib/podcast-shared.mjs";
 import { articleCoverageProblems } from "./lib/article-coverage.mjs";
 
-const TRACKS = new Set(["ctb", "contran"]);
+// Direito tracks of Bloco III; keep in sync with LAW_TRACKS in src/lib/tracks.ts.
+const LAW_TRACKS = new Set(["igualdade_racial", "adm", "const", "leg_esp", "penal", "proc_penal", "dh"]);
+const TRACKS = new Set(["ctb", "contran", ...LAW_TRACKS]);
+// Every track but the CTB keeps its lessons as numbered modules in public.track_lessons.
+const isModuleTrack = (track) => track !== "ctb";
+// Law text of the Direito tracks comes only from these local copies of ctresb/leis.
+const LAW_SOURCE_DIR = "referencia-ctresb/";
 
 // Spoken words of roteiro_audio (without the [PROF]:/[ALUNO]: tags). Every lesson, CTB or CONTRAN,
 // is a full dialogued class of about 25 to 30 minutes that explains each article in force by
@@ -18,11 +24,12 @@ const TRACKS = new Set(["ctb", "contran"]);
 const PODCAST_WORDS = {
   ctb: { min: 3800, max: 4800 },
   contran: { min: 3800, max: 4800 },
+  law: { min: 3800, max: 4800 },
 };
 // Day 15 (arts. 161 to 255) has 103 articles: 4,800 words cannot give each one its own rule,
 // details, PRF example and trap, so that lesson alone runs longer (about 85 to 90 minutes).
 const PODCAST_WORDS_BY_DAY = { 15: { min: 3800, max: 12000 } };
-const CONTRAN_MODULES = 10;
+const MAX_MODULES = 10;
 
 // Minimum density of content_markdown (words outside the :::mindmap blocks). The CTB floor sits
 // below the thinnest CTB lesson already published; CONTRAN modules cover whole resolutions and
@@ -30,7 +37,10 @@ const CONTRAN_MODULES = 10;
 const DENSITY = {
   ctb: { contentWords: 800, explanationWords: 250, tables: 0 },
   contran: { contentWords: 3000, explanationWords: 1500, tables: 2 },
+  // Direito modules study whole laws article by article, as deep as a CONTRAN module.
+  law: { contentWords: 3000, explanationWords: 1500, tables: 2 },
 };
+const ruleKey = (track) => (LAW_TRACKS.has(track) ? "law" : track);
 
 // Vague phrases that hide what a resolution actually lists. CONTRAN lessons must enumerate.
 const VAGUE_PHRASES = [
@@ -61,12 +71,12 @@ function parseUnits(spec) {
 }
 
 function lessonLabel(item) {
-  if (item.track === "contran") return `do módulo ${item.module_number ?? "?"}`;
+  if (isModuleTrack(item.track)) return `do módulo ${item.module_number ?? "?"}`;
   return `do dia ${item.day_number ?? "?"}`;
 }
 
 function shortLabel(item) {
-  return item.track === "contran" ? `Módulo ${item.module_number ?? "-"}` : `Dia ${item.day_number ?? "-"}`;
+  return isModuleTrack(item.track) ? `Módulo ${item.module_number ?? "-"}` : `Dia ${item.day_number ?? "-"}`;
 }
 
 function countWords(text) {
@@ -74,7 +84,7 @@ function countWords(text) {
 }
 
 function validateDensity(item, contentMarkdown) {
-  const rules = DENSITY[item.track];
+  const rules = DENSITY[ruleKey(item.track)];
   const prose = contentMarkdown.replace(/:::mindmap[\s\S]*?:::/g, " ");
   const words = countWords(prose);
   if (words < rules.contentWords) {
@@ -89,7 +99,7 @@ function validateDensity(item, contentMarkdown) {
   if (tables < rules.tables) {
     throw new Error(`Aula ${lessonLabel(item)}: precisa de pelo menos ${rules.tables} tabela(s) comparativa(s) em Markdown (tem ${tables}).`);
   }
-  if (item.track === "contran") {
+  if (isModuleTrack(item.track)) {
     for (const pattern of VAGUE_PHRASES) {
       const hit = prose.match(pattern);
       if (hit) {
@@ -107,7 +117,7 @@ function assembleContentMarkdown(item) {
 
   const sections = [];
   const headerTitle =
-    item.track === "contran"
+    isModuleTrack(item.track)
       ? `# Módulo ${String(item.module_number).padStart(2, "0")} — ${item.title ?? "Resoluções CONTRAN"}`
       : item.title
         ? `# ${item.roman_numeral ? `Capítulo ${item.roman_numeral} — ` : ""}${item.title}`
@@ -118,8 +128,11 @@ function assembleContentMarkdown(item) {
     sections.push(`## Raio-X Estratégico e Alerta da Banca (Cebraspe/CESPE)\n\n${item.alerta_banca}`);
   }
   if (item.base_legal_destacada) {
-    const baseHeading =
-      item.track === "contran" ? "Base Legal Destacada (Resoluções CONTRAN + CTB)" : "Base Legal Destacada (CTB + Resoluções CONTRAN)";
+    const baseHeading = LAW_TRACKS.has(item.track)
+      ? "Base Legal Destacada (Lei Seca)"
+      : item.track === "contran"
+        ? "Base Legal Destacada (Resoluções CONTRAN + CTB)"
+        : "Base Legal Destacada (CTB + Resoluções CONTRAN)";
     sections.push(`## ${baseHeading}\n\n${item.base_legal_destacada}`);
   }
   if (item.explicacao_esquematizada) {
@@ -277,9 +290,23 @@ function validatePodcastScript(item, roteiroAudio, { keepAudio = false } = {}) {
   // --keep-audio republishes text only: the published roteiro (and its MP3) stays as is, so its length rule is not reapplied.
   if (keepAudio) return;
   const words = countSpokenWords(roteiroAudio);
-  const { min, max } = (item.track === "ctb" && PODCAST_WORDS_BY_DAY[item.day_number]) || PODCAST_WORDS[item.track];
+  const { min, max } = (item.track === "ctb" && PODCAST_WORDS_BY_DAY[item.day_number]) || PODCAST_WORDS[ruleKey(item.track)];
   if (words < min || words > max) {
     throw new Error(`Aula ${lessonLabel(item)}: roteiro_audio tem ${words} palavras (esperado ${min} a ${max}).`);
+  }
+}
+
+/** A Direito module names the referencia-ctresb/ files its law text comes from; each must exist. */
+function validateLawSources(item) {
+  const sources = item.sources;
+  if (!Array.isArray(sources) || sources.length === 0) {
+    throw new Error(`Aula ${lessonLabel(item)}: "sources" é obrigatório e lista os arquivos de ${LAW_SOURCE_DIR} de onde a lei foi lida.`);
+  }
+  for (const source of sources) {
+    const rel = String(source ?? "");
+    if (!rel.startsWith(LAW_SOURCE_DIR) || rel.includes("..") || !fs.existsSync(path.resolve(process.cwd(), rel))) {
+      throw new Error(`Aula ${lessonLabel(item)}: fonte "${rel}" não está em ${LAW_SOURCE_DIR}.`);
+    }
   }
 }
 
@@ -287,13 +314,14 @@ function validatePodcastScript(item, roteiroAudio, { keepAudio = false } = {}) {
 function prepareLesson(item, { keepAudio = false } = {}) {
   const contentMarkdown = assembleContentMarkdown(item);
   const roteiroAudio = normalizeAudioScript(item.roteiro_audio ?? "");
-  if (item.track === "contran") {
-    if (!Number.isInteger(item.module_number) || item.module_number < 1 || item.module_number > CONTRAN_MODULES) {
-      throw new Error(`Cada módulo CONTRAN precisa de module_number inteiro de 1 a ${CONTRAN_MODULES}.`);
+  if (isModuleTrack(item.track)) {
+    if (!Number.isInteger(item.module_number) || item.module_number < 1 || item.module_number > MAX_MODULES) {
+      throw new Error(`Cada módulo precisa de module_number inteiro de 1 a ${MAX_MODULES}.`);
     }
     if (!String(item.title ?? "").trim() || !String(item.resolutions ?? "").trim()) {
-      throw new Error(`Aula ${lessonLabel(item)} precisa de "title" e "resolutions".`);
+      throw new Error(`Aula ${lessonLabel(item)} precisa de "title" e "resolutions" (as normas estudadas).`);
     }
+    if (LAW_TRACKS.has(item.track)) validateLawSources(item);
   } else if (!Number.isInteger(item.day_number) && !item.chapter_id) {
     throw new Error("Cada aula precisa ter chapter_id ou day_number (1 a 20).");
   }
@@ -447,7 +475,7 @@ async function resolveChapterId(client, userId, item) {
 }
 
 /**
- * CONTRAN modules live in public.track_lessons (one shared catalog row per track/module),
+ * CONTRAN and Direito modules live in public.track_lessons (one shared catalog row per track/module),
  * apart from the 20 CTB days in ctb_chapters/lessons, which this path never touches.
  */
 async function importTrackLessons(client, lessons, prepared, { keepAudio = false } = {}) {
@@ -490,7 +518,7 @@ async function importTrackLessons(client, lessons, prepared, { keepAudio = false
     const audioUrl =
       "audio_url" in item ? item.audio_url : existing?.roteiro_audio === roteiroAudio ? (existing?.audio_url ?? null) : null;
     if (existing?.audio_url && !audioUrl) {
-      console.log(`[AVISO] ${shortLabel(item)}: roteiro mudou; o MP3 antigo foi desvinculado. Gere de novo com scripts/generate-podcast-audio.mjs --track contran.`);
+      console.log(`[AVISO] ${shortLabel(item)}: roteiro mudou; o MP3 antigo foi desvinculado. Gere de novo com scripts/generate-podcast-audio.mjs --track ${item.track}.`);
     }
     const payload = {
       track: item.track,
@@ -541,7 +569,7 @@ async function main() {
   const rawLessons = Array.isArray(parsed) ? parsed : parsed.lessons;
   const track = trackArg ?? (Array.isArray(parsed) ? null : parsed.track) ?? "ctb";
   if (!TRACKS.has(track)) {
-    throw new Error(`Trilha inválida: "${track}" (use ctb ou contran).`);
+    throw new Error(`Trilha inválida: "${track}" (use ${[...TRACKS].join(", ")}).`);
   }
   if (keepAudio && track !== "contran") {
     throw new Error("--keep-audio vale só para a trilha contran.");
@@ -550,20 +578,20 @@ async function main() {
   if (!Array.isArray(rawLessons) || rawLessons.length === 0) {
     throw new Error("O arquivo JSON precisa conter um array de aulas ou { lessons: [...] }.");
   }
-  const keyOf = (item) => (track === "contran" ? item.module_number : item.day_number);
+  const keyOf = (item) => (isModuleTrack(track) ? item.module_number : item.day_number);
   const lessons = rawLessons
     .map((item) => ({ ...item, track }))
     .filter((item) => !only || only.has(keyOf(item)));
   if (only) {
     const missing = [...only].filter((n) => !lessons.some((item) => keyOf(item) === n));
     if (missing.length) {
-      throw new Error(`${track === "contran" ? "Módulo(s)" : "Dia(s)"} fora do lote: ${missing.join(", ")}.`);
+      throw new Error(`${isModuleTrack(track) ? "Módulo(s)" : "Dia(s)"} fora do lote: ${missing.join(", ")}.`);
     }
   }
   const keys = lessons.map(keyOf).filter((k) => k != null);
   const repeated = keys.filter((k, i) => keys.indexOf(k) !== i);
   if (repeated.length) {
-    throw new Error(`Lote com ${track === "contran" ? "módulo" : "dia"} repetido: ${[...new Set(repeated)].join(", ")}.`);
+    throw new Error(`Lote com ${isModuleTrack(track) ? "módulo" : "dia"} repetido: ${[...new Set(repeated)].join(", ")}.`);
   }
 
   // Validate the whole lot before any write, so a bad lesson never leaves a half-imported lot.
@@ -581,7 +609,7 @@ async function main() {
   const { client, authUserId, mode } = await createSupabaseClient();
   console.log(`Conectado ao Supabase (modo: ${mode}). Importando ${lessons.length} aula(s) da trilha ${track}...`);
 
-  if (track === "contran") {
+  if (isModuleTrack(track)) {
     await importTrackLessons(client, lessons, prepared, { keepAudio });
     return;
   }

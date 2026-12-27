@@ -14,7 +14,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { execFileSync } from "node:child_process";
 import { fileURLToPath } from "node:url";
-import { parseUnit } from "./lib/review-units.mjs";
+import { parseUnit, TRACKS } from "./lib/review-units.mjs";
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const DIR = path.join(ROOT, "scripts", "revisoes");
@@ -39,7 +39,8 @@ function migrationFile(unit) {
   const stamp =
     now.toISOString().slice(0, 10).replace(/-/g, "") +
     String(now.getUTCHours()).padStart(2, "0") +
-    (unit.track === "contran" ? "02" : "01") +
+    // 01 CTB, 02 CONTRAN, 03 onward one code per Direito track, so two tracks never share a version.
+    String(Object.keys(TRACKS).indexOf(unit.track) + 1).padStart(2, "0") +
     String(unit.number).padStart(2, "0");
   return path.join(MIGRATIONS, `${stamp}_${name}.sql`);
 }
@@ -63,7 +64,11 @@ function build(unit) {
     )
     .join(",\n");
   const contranNote =
-    unit.track === "contran" ? `\n-- Trilha contran: day_number guarda o número do módulo.` : "";
+    unit.track === "ctb"
+      ? ""
+      : `\n-- Trilha ${unit.track}: day_number guarda o número do módulo.${
+          data.sources?.length ? `\n-- Fontes da lei: ${data.sources.join(", ")}.` : ""
+        }`;
   const migration = `-- Revisão espaçada do ${unit.name} (${data.title}): blocos próprios dos ciclos de 24 h, 7 e 15 dias.
 -- Gerado por scripts/gerar-revisoes.mjs a partir de scripts/revisoes/${unit.slug}.json; edite o JSON
 -- e gere de novo em vez de editar este arquivo.${contranNote}
@@ -119,7 +124,7 @@ on conflict (track, day_number, stage, item_number) do update set
 
 const units = process.argv.slice(2).map(parseUnit);
 if (!units.length || units.some((u) => !u)) {
-  console.error("Uso: node scripts/gerar-revisoes.mjs <dia | contran-N> [...] (dia 1 a 20, módulo 1 a 10)");
+  console.error("Uso: node scripts/gerar-revisoes.mjs <dia | contran-N | <trilha de Direito>-N> [...] (dia 1 a 20, módulo 1 a 10)");
   process.exit(1);
 }
 for (const unit of units) build(unit);
