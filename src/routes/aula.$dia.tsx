@@ -28,7 +28,7 @@ import {
   useListeningTime,
   useReadingProgress,
 } from "@/components/study/chapter-activity";
-import { scoreAnswers, type Question } from "@/lib/study";
+import { countLabel, plural, scoreAnswers, type Question } from "@/lib/study";
 import { OfficialPractice, useOfficialPractice } from "@/components/study/official-practice";
 import { LessonPdfButton } from "@/components/study/lesson-pdf-button";
 import type { PdfQuestion } from "@/lib/lesson-pdf";
@@ -141,7 +141,7 @@ function LessonPage() {
       label: query.isPending
         ? "Simulado"
         : practiceCount(officialQuestions.length, questions.length)
-          ? `Simulado · ${practiceCount(officialQuestions.length, questions.length)} questões`
+          ? `Simulado · ${countLabel(practiceCount(officialQuestions.length, questions.length), "questão", "questões")}`
           : "Simulado",
       icon: Target,
     },
@@ -371,8 +371,8 @@ function Quiz({
           {score.correct}
           <span>
             {" "}
-            {score.correct === 1 ? "acerto" : "acertos"} · {score.answered}/{questions.length}{" "}
-            respondidas
+            {plural(score.correct, "acerto", "acertos")} · {score.answered}/{questions.length}{" "}
+            {plural(score.answered, "respondida", "respondidas")}
           </span>
         </div>
       </div>

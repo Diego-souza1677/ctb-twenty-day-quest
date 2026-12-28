@@ -18,7 +18,7 @@ import { getBank, startBlock } from "@/lib/learning.functions";
 import { getQuestSubjects } from "@/lib/quest.functions";
 import { QUEST_MATERIA } from "@/lib/quest";
 import { LEVELS, LEVEL_LABEL, type Level } from "@/lib/learning";
-import { subjectLabel } from "@/lib/study";
+import { plural, subjectLabel } from "@/lib/study";
 import { toast } from "sonner";
 export const Route = createFileRoute("/questoes/")({
   loader: ({ context }) => context.queryClient.ensureQueryData(catalogOptions),
@@ -200,7 +200,7 @@ function Bank() {
                     <span>
                       Capítulo {chapters.find((c) => c.day_number === b.day_number)?.roman_numeral}{" "}
                       · {LEVEL_LABEL[b.level as Level]} · Montagem interrompida · {b.total}{" "}
-                      questão(ões) salvas{" "}
+                      {plural(b.total, "questão salva", "questões salvas")}{" "}
                       <button
                         type="button"
                         className="text-link"
@@ -224,7 +224,7 @@ function Bank() {
                       Capítulo {chapters.find((c) => c.day_number === b.day_number)?.roman_numeral}{" "}
                       · {LEVEL_LABEL[b.level as Level]} ·{" "}
                       {b.status === "finished"
-                        ? `${b.correct}/${b.total} acertos`
+                        ? `${b.correct}/${b.total} ${plural(b.correct, "acerto", "acertos")}`
                         : b.status === "assembling"
                           ? `Em preparação · ${b.total}/20`
                           : "Em andamento"}

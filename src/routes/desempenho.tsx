@@ -9,7 +9,7 @@ import {
   RouteError,
   ValueSkeleton,
 } from "@/components/study/shared";
-import { chapterStatus, nextChapter } from "@/lib/study";
+import { chapterStatus, nextChapter, plural } from "@/lib/study";
 import { Diagnosis } from "@/components/study/diagnosis";
 import { usePerformance } from "@/components/study/use-performance";
 export const Route = createFileRoute("/desempenho")({
@@ -127,10 +127,11 @@ function Performance() {
           <h2>Seu resultado nas questões</h2>
           <div className="results-row">
             <span>
-              <strong>{perf.correct}</strong> acertos
+              <strong>{perf.correct}</strong> {plural(perf.correct, "acerto", "acertos")}
             </span>
             <span>
-              <strong>{perf.answered - perf.correct}</strong> erros
+              <strong>{perf.answered - perf.correct}</strong>{" "}
+              {plural(perf.answered - perf.correct, "erro", "erros")}
             </span>
             <span>
               <strong>{perf.accuracy}%</strong> de aproveitamento

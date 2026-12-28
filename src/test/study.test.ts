@@ -150,3 +150,13 @@ describe("CTB study rules", () => {
     ).toEqual({ content: "Aula.\n\n## Explicação\n\nTexto.", bankFocus: "**Resolução** Regra." });
   });
 });
+
+describe("plural and countLabel", () => {
+  it("use the singular only for exactly one", async () => {
+    const { plural, countLabel } = await import("@/lib/study");
+    expect(countLabel(1, "acerto", "acertos")).toBe("1 acerto");
+    expect(countLabel(0, "questão", "questões")).toBe("0 questões");
+    expect(countLabel(2, "questão salva", "questões salvas")).toBe("2 questões salvas");
+    expect(plural(1, "respondida", "respondidas")).toBe("respondida");
+  });
+});

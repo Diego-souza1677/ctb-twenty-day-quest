@@ -11,7 +11,7 @@ import { getBlock, answerBlockItem, finishBlock } from "@/lib/learning.functions
 import { answerOfficialQuestion } from "@/lib/quest.functions";
 import { originLabel } from "@/lib/hybrid";
 import { LEVEL_LABEL, type Level } from "@/lib/learning";
-import { subjectLabel } from "@/lib/study";
+import { countLabel, plural, subjectLabel } from "@/lib/study";
 export const Route = createFileRoute("/questoes/$bloco")({
   head: () =>
     pageMeta(
@@ -74,8 +74,10 @@ function Runner() {
       <div className="panel empty-state">
         <h1>A montagem deste bloco falhou.</h1>
         <p>
-          {block.total} questão(ões) já foram salvas. Volte ao banco e toque em “Tentar de novo”
-          para retomar este mesmo bloco de onde parou.
+          {block.total === 1
+            ? "1 questão já foi salva."
+            : `${block.total} questões já foram salvas.`}{" "}
+          Volte ao banco e toque em “Tentar de novo” para retomar este mesmo bloco de onde parou.
         </p>
         <Link to="/questoes" className="button primary">
           Voltar ao banco
@@ -110,8 +112,8 @@ function Runner() {
         <h1>{finished ? "Resultado do bloco" : `Questão ${index + 1}/${items.length}`}</h1>
         <p>
           {finished
-            ? `${block.correct} acertos em ${block.total} questões (${Math.round((block.correct / Math.max(block.total, 1)) * 100)}%).`
-            : `${answered} de ${items.length} respondidas. O gabarito aparece ao finalizar.`}
+            ? `${countLabel(block.correct, "acerto", "acertos")} em ${countLabel(block.total, "questão", "questões")} (${Math.round((block.correct / Math.max(block.total, 1)) * 100)}%).`
+            : `${answered} de ${items.length} ${plural(answered, "respondida", "respondidas")}. O gabarito aparece ao finalizar.`}
         </p>
       </div>
       <Link to="/questoes" className="button secondary">
@@ -127,7 +129,8 @@ function Runner() {
           <h2>Resultado por origem</h2>
           {byOrigin.map((r) => (
             <p key={r.origin}>
-              <strong>{originLabel(r.origin)}</strong> · {r.correct}/{r.total} acertos ·{" "}
+              <strong>{originLabel(r.origin)}</strong> · {r.correct}/{r.total}{" "}
+              {plural(r.correct, "acerto", "acertos")} ·{" "}
               {r.total ? Math.round((r.correct / r.total) * 100) : 0}%
             </p>
           ))}

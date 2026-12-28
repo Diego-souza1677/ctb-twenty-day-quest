@@ -9,7 +9,7 @@ import {
   answerOfficialQuestion,
 } from "@/lib/quest.functions";
 import { QUEST_MATERIA, reviewLabel } from "@/lib/quest";
-import { sortSubjects, subjectLabel } from "@/lib/study";
+import { countLabel, sortSubjects, subjectLabel } from "@/lib/study";
 import { useStudy } from "./study-provider";
 import { useChapterActivity } from "./chapter-activity";
 export function useOfficialPractice(day: number) {
@@ -101,7 +101,9 @@ export function OfficialPractice({ day, roman }: { day: number; roman: string })
           ("cached" in r && r.cached
             ? "Você já tem as questões recentes. Carregue novamente para ver mais."
             : r.added
-              ? `${r.added} novas questões oficiais salvas.`
+              ? r.added === 1
+                ? "1 nova questão oficial salva."
+                : `${r.added} novas questões oficiais salvas.`
               : r.hasMore
                 ? "Nenhuma questão nova desta vez. Carregue novamente para ver mais."
                 : "Não há questões recentes disponíveis para estes filtros (2026–2024). As inéditas continuam disponíveis."),
@@ -190,8 +192,9 @@ export function OfficialPractice({ day, roman }: { day: number; roman: string })
         </button>
         {message && <p role="status">{message}</p>}
         <p>
-          {questions.length} questões oficiais · {answers.length} respostas salvas. Questões
-          inéditas complementam o simulado abaixo.
+          {countLabel(questions.length, "questão oficial", "questões oficiais")} ·{" "}
+          {countLabel(answers.length, "resposta salva", "respostas salvas")}. Questões inéditas
+          complementam o simulado abaixo.
         </p>
       </div>
       {query.isError && (

@@ -24,7 +24,7 @@ import {
   RouteError,
   ValueSkeleton,
 } from "@/components/study/shared";
-import { chapterStatus, nextChapter } from "@/lib/study";
+import { chapterStatus, countLabel, nextChapter, plural } from "@/lib/study";
 import { usePerformance } from "@/components/study/use-performance";
 import { useReviewCounts } from "@/components/study/use-reviews";
 export const Route = createFileRoute("/")({
@@ -92,7 +92,7 @@ function Dashboard() {
           </div>
           <div className="stat-number">
             {loading || perf.loading ? <ValueSkeleton /> : perf.answered}
-            <span>questões</span>
+            <span>{plural(perf.answered, "questão", "questões")}</span>
           </div>
           <div className="stat-bottom">Cada questão é um passo à frente</div>
         </div>
@@ -290,7 +290,6 @@ function Dashboard() {
 }
 /** Shown only when reviews are overdue or due today; hidden at zero. */
 function ReviewAlert({ overdue, today }: { overdue: number; today: number }) {
-  const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
   return (
     <div className="panel review-alert" role="status">
       <span className="review-alert-icon">
@@ -299,12 +298,12 @@ function ReviewAlert({ overdue, today }: { overdue: number; today: number }) {
       <div>
         <strong>
           {overdue > 0
-            ? `Você tem ${plural(overdue, "revisão atrasada", "revisões atrasadas")}`
-            : `Você tem ${plural(today, "revisão para hoje", "revisões para hoje")}`}
+            ? `Você tem ${countLabel(overdue, "revisão atrasada", "revisões atrasadas")}`
+            : `Você tem ${countLabel(today, "revisão para hoje", "revisões para hoje")}`}
         </strong>
         <p>
           {overdue > 0 && today > 0
-            ? `E mais ${plural(today, "revisão", "revisões")} para hoje. Revise agora para fixar o conteúdo.`
+            ? `E mais ${countLabel(today, "revisão", "revisões")} para hoje. Revise agora para fixar o conteúdo.`
             : "Revise agora para fixar o conteúdo no momento certo."}
         </p>
       </div>

@@ -3773,6 +3773,13 @@ svg {
     color: var(--prf-gold);
     border-color: color-mix(in oklch, var(--prf-gold) 45%, transparent);
   }
+  /* Overdue count on the dark sidebar: light rose, about 5:1 on both chrome tones. */
+  .sidebar .nav-link:not(.active) .nav-count.due {
+    --due-ink: oklch(0.88 0.11 20);
+    color: var(--due-ink);
+    background: color-mix(in oklch, var(--due-ink) 12%, var(--navy-deep));
+    border-color: color-mix(in oklch, var(--due-ink) 45%, var(--navy-border));
+  }
   .sidebar-course {
     background: linear-gradient(150deg, var(--navy-raised), var(--navy-deep));
     border-color: color-mix(in oklch, var(--prf-gold) 30%, transparent);

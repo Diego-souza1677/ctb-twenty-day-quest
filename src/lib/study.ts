@@ -96,6 +96,14 @@ export function articleBatches(text: string) {
     articles.slice(i * 5, i * 5 + 5),
   );
 }
+/** The noun agreeing with a count: plural(1, "questão", "questões") is "questão". */
+export function plural(count: number, one: string, many: string) {
+  return count === 1 ? one : many;
+}
+/** The count and its noun: countLabel(1, "acerto", "acertos") is "1 acerto". */
+export function countLabel(count: number, one: string, many: string) {
+  return `${count} ${plural(count, one, many)}`;
+}
 export function scoreAnswers(
   questions: Pick<Question, "id" | "is_correct">[],
   answers: { question_id: string; answer: boolean }[],

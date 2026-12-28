@@ -1,6 +1,6 @@
 import { Link } from "@tanstack/react-router";
 import { trackTitle } from "@/lib/learning";
-import { ROMANS } from "@/lib/study";
+import { countLabel, plural, ROMANS } from "@/lib/study";
 import { usePerformance } from "./use-performance";
 export function Diagnosis() {
   const perf = usePerformance();
@@ -16,19 +16,19 @@ export function Diagnosis() {
         </div>
         {perf.toUnlock > 0 && (
           <p className="source-notice" role="status">
-            Responda mais {perf.toUnlock} {perf.toUnlock === 1 ? "questão" : "questões"} para
-            liberar seu diagnóstico.
+            Responda mais {countLabel(perf.toUnlock, "questão", "questões")} para liberar seu
+            diagnóstico.
           </p>
         )}
         <div className="results-row">
           <span>
-            <strong>{d.total}</strong> respondidas
+            <strong>{d.total}</strong> {plural(d.total, "respondida", "respondidas")}
           </span>
           <span>
-            <strong>{d.correct}</strong> acertos
+            <strong>{d.correct}</strong> {plural(d.correct, "acerto", "acertos")}
           </span>
           <span>
-            <strong>{d.wrong}</strong> erros
+            <strong>{d.wrong}</strong> {plural(d.wrong, "erro", "erros")}
           </span>
           <span>
             <strong>{d.accuracy}%</strong> de aproveitamento
@@ -46,7 +46,7 @@ export function Diagnosis() {
             <strong>
               {r.name === "official" ? "Oficiais — CEBRASPE" : "Inéditas — Estilo CEBRASPE"}
             </strong>{" "}
-            · {r.correct}/{r.total} acertos · {r.accuracy}%
+            · {r.correct}/{r.total} {plural(r.correct, "acerto", "acertos")} · {r.accuracy}%
           </p>
         ))}
         <p className="muted">
@@ -128,12 +128,15 @@ export function Diagnosis() {
       </div>
       <div className="panel trap-callout">
         <h2>Recomendações de estudo</h2>
-        {d.weakest.length ? (
+        {perf.toUnlock > 0 ? (
+          <p>Responda mais questões para receber recomendações.</p>
+        ) : d.weakest.length ? (
           <ul>
             {d.weakest.map((s) => (
               <li key={s.name}>
-                <strong>{s.name}</strong> — {s.accuracy}% em {s.total} questão(ões). Releia a aula e
-                refaça as questões deste ponto.
+                <strong>{s.name}</strong> — {s.accuracy}% em{" "}
+                {countLabel(s.total, "questão", "questões")}. Releia a aula e refaça as questões
+                deste ponto.
               </li>
             ))}
           </ul>

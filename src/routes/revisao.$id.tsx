@@ -9,6 +9,7 @@ import { SignInGate } from "@/components/study/sign-in-gate";
 import { useStudy } from "@/components/study/study-provider";
 import { getReview, answerReview, completeReview } from "@/lib/learning.functions";
 import { extractReviewPoints, extractReviewSections } from "@/lib/learning";
+import { plural } from "@/lib/study";
 export const Route = createFileRoute("/revisao/$id")({
   head: () => pageMeta("Revisão", "Revisão espaçada do CTB e das Resoluções CONTRAN."),
   component: () => (
@@ -186,7 +187,7 @@ function ReviewPage() {
       {completed ? (
         <p className="source-notice">
           Revisão registrada em {new Date(review.completed_at!).toLocaleString("pt-BR")} ·{" "}
-          {review.correct}/{review.answered} acertos.
+          {review.correct}/{review.answered} {plural(review.correct, "acerto", "acertos")}.
         </p>
       ) : (
         !locked && (
