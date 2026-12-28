@@ -1,0 +1,373 @@
+{
+  "track": "adm",
+  "day_number": 3,
+  "title": "Servidores públicos federais: deveres, proibições, responsabilidades e penalidades (Lei nº 8.112/1990, Arts. 116 a 142)",
+  "sources": [
+    "referencia-ctresb/federal/leis-ordinarias/1990/lei-8112-1990-12-11.md"
+  ],
+  "cycles": {
+    "1": [
+      {
+        "item_number": 1,
+        "statement": "É dever do servidor cumprir as ordens superiores, exceto quando manifestamente ilegais.",
+        "is_correct": true,
+        "kind": "literalidade",
+        "legal_basis": "Art. 116, IV, da Lei nº 8.112/1990",
+        "detailed_explanation": "O item reproduz o inciso IV do art. 116."
+      },
+      {
+        "item_number": 2,
+        "statement": "A representação contra ilegalidade, omissão ou abuso de poder será encaminhada pela via hierárquica e apreciada pela própria autoridade contra a qual é formulada.",
+        "is_correct": false,
+        "kind": "literalidade",
+        "legal_basis": "Art. 116, XII e parágrafo único, da Lei nº 8.112/1990",
+        "detailed_explanation": "O item está errado porque, pelo parágrafo único do art. 116, a representação é apreciada pela autoridade superior àquela contra a qual é formulada, assegurando-se ao representando ampla defesa.",
+        "exam_alert": "Representação: julga a autoridade superior à representada."
+      },
+      {
+        "item_number": 3,
+        "statement": "Ao servidor é proibido manter sob sua chefia imediata, em cargo ou função de confiança, cônjuge, companheiro ou parente até o segundo grau civil.",
+        "is_correct": true,
+        "kind": "literalidade",
+        "legal_basis": "Art. 117, VIII, da Lei nº 8.112/1990",
+        "detailed_explanation": "O item reproduz o inciso VIII do art. 117."
+      },
+      {
+        "item_number": 4,
+        "statement": "É vedado ao servidor participar de gerência ou administração de sociedade privada e exercer o comércio, inclusive na qualidade de acionista, cotista ou comanditário.",
+        "is_correct": false,
+        "kind": "literalidade",
+        "legal_basis": "Art. 117, X, da Lei nº 8.112/1990",
+        "detailed_explanation": "O item está errado porque o inciso X do art. 117 excetua expressamente a participação na qualidade de acionista, cotista ou comanditário.",
+        "exam_alert": "Acionista, cotista e comanditário: permitido."
+      },
+      {
+        "item_number": 5,
+        "statement": "A acumulação de cargos, ainda que lícita, fica condicionada à comprovação da compatibilidade de horários.",
+        "is_correct": true,
+        "kind": "literalidade",
+        "legal_basis": "Art. 118, § 2º, da Lei nº 8.112/1990",
+        "detailed_explanation": "O item reproduz o § 2º do art. 118."
+      },
+      {
+        "item_number": 6,
+        "statement": "As sanções civis, penais e administrativas poderão cumular-se, sendo independentes entre si.",
+        "is_correct": true,
+        "kind": "literalidade",
+        "legal_basis": "Art. 125 da Lei nº 8.112/1990",
+        "detailed_explanation": "O item reproduz o art. 125."
+      },
+      {
+        "item_number": 7,
+        "statement": "A advertência será aplicada verbalmente ou por escrito, conforme a gravidade da falta.",
+        "is_correct": false,
+        "kind": "literalidade",
+        "legal_basis": "Art. 129 da Lei nº 8.112/1990",
+        "detailed_explanation": "O item está errado porque o art. 129 determina que a advertência seja aplicada por escrito.",
+        "exam_alert": "Advertência: sempre por escrito."
+      },
+      {
+        "item_number": 8,
+        "statement": "Configura abandono de cargo a ausência intencional do servidor ao serviço por mais de trinta dias consecutivos.",
+        "is_correct": true,
+        "kind": "literalidade",
+        "legal_basis": "Art. 138 da Lei nº 8.112/1990",
+        "detailed_explanation": "O item reproduz o art. 138."
+      },
+      {
+        "item_number": 9,
+        "statement": "A ação disciplinar prescreverá em um ano quanto à advertência.",
+        "is_correct": false,
+        "kind": "literalidade",
+        "legal_basis": "Art. 142, III, da Lei nº 8.112/1990",
+        "detailed_explanation": "O item está errado porque o inciso III do art. 142 fixa a prescrição de cento e oitenta dias quanto à advertência.",
+        "exam_alert": "Prescrição: 5 anos, 2 anos e 180 dias."
+      },
+      {
+        "item_number": 10,
+        "statement": "Proceder de forma desidiosa é proibição cuja violação sujeita o servidor à penalidade de advertência.",
+        "is_correct": false,
+        "kind": "pegadinha",
+        "legal_basis": "Art. 117, XV, e art. 132, XIII, da Lei nº 8.112/1990",
+        "detailed_explanation": "O item está errado porque o inciso XV do art. 117 está entre os incisos IX a XVI, cuja transgressão é hipótese de demissão (art. 132, XIII). A advertência cabe nos incisos I a VIII e XIX (art. 129).",
+        "exam_alert": "Desídia: demissão."
+      },
+      {
+        "item_number": 11,
+        "statement": "A responsabilidade administrativa do servidor será afastada no caso de absolvição criminal que negue a existência do fato ou sua autoria.",
+        "is_correct": true,
+        "kind": "pegadinha",
+        "legal_basis": "Art. 126 da Lei nº 8.112/1990",
+        "detailed_explanation": "O item reproduz o art. 126. Só esses dois fundamentos de absolvição afastam a responsabilidade administrativa."
+      },
+      {
+        "item_number": 12,
+        "statement": "As penalidades de advertência e de suspensão terão seus registros cancelados após o decurso de cinco e três anos de efetivo exercício, respectivamente.",
+        "is_correct": false,
+        "kind": "pegadinha",
+        "legal_basis": "Art. 131 da Lei nº 8.112/1990",
+        "detailed_explanation": "O item está errado porque inverte os prazos do art. 131: três anos para a advertência e cinco anos para a suspensão.",
+        "exam_alert": "Cancelamento: advertência 3, suspensão 5."
+      }
+    ],
+    "2": [
+      {
+        "item_number": 1,
+        "statement": "A suspensão será aplicada em caso de reincidência das faltas punidas com advertência e não poderá exceder noventa dias.",
+        "is_correct": true,
+        "kind": "pegadinha",
+        "legal_basis": "Art. 130 da Lei nº 8.112/1990",
+        "detailed_explanation": "O item reproduz o caput do art. 130."
+      },
+      {
+        "item_number": 2,
+        "statement": "Quando houver conveniência para o serviço, a suspensão poderá ser convertida em multa, na base de cinquenta por cento por dia de vencimento ou remuneração, ficando o servidor dispensado de comparecer ao serviço.",
+        "is_correct": false,
+        "kind": "pegadinha",
+        "legal_basis": "Art. 130, § 2º, da Lei nº 8.112/1990",
+        "detailed_explanation": "O item está errado porque, na conversão em multa, o servidor fica obrigado a permanecer em serviço (art. 130, § 2º).",
+        "exam_alert": "Multa: o servidor continua trabalhando."
+      },
+      {
+        "item_number": 3,
+        "statement": "Entende-se por inassiduidade habitual a falta ao serviço, sem causa justificada, por sessenta dias, interpoladamente, durante o período de doze meses.",
+        "is_correct": true,
+        "kind": "pegadinha",
+        "legal_basis": "Art. 139 da Lei nº 8.112/1990",
+        "detailed_explanation": "O item reproduz o art. 139. O abandono de cargo é a ausência intencional por mais de trinta dias consecutivos (art. 138)."
+      },
+      {
+        "item_number": 4,
+        "statement": "No procedimento sumário de apuração de acumulação ilegal, a comissão será composta por três servidores estáveis.",
+        "is_correct": false,
+        "kind": "pegadinha",
+        "legal_basis": "Art. 133, I, da Lei nº 8.112/1990",
+        "detailed_explanation": "O item está errado porque o inciso I do art. 133 prevê comissão composta por dois servidores estáveis.",
+        "exam_alert": "Rito sumário: dois servidores estáveis."
+      },
+      {
+        "item_number": 5,
+        "statement": "A demissão ou a destituição de cargo em comissão por infringência do art. 117, incisos IX e XI, incompatibiliza o ex-servidor para nova investidura em cargo público federal pelo prazo de cinco anos.",
+        "is_correct": true,
+        "kind": "pegadinha",
+        "legal_basis": "Art. 137 da Lei nº 8.112/1990",
+        "detailed_explanation": "O item reproduz o caput do art. 137."
+      },
+      {
+        "item_number": 6,
+        "statement": "A responsabilidade civil do servidor decorre apenas de ato doloso, comissivo ou omissivo, que resulte em prejuízo ao erário ou a terceiros.",
+        "is_correct": false,
+        "kind": "pegadinha",
+        "legal_basis": "Art. 122 da Lei nº 8.112/1990",
+        "detailed_explanation": "O item está errado porque o caput do art. 122 abrange ato doloso ou culposo.",
+        "exam_alert": "Responsabilidade civil: dolo ou culpa."
+      },
+      {
+        "item_number": 7,
+        "statement": "A obrigação de reparar o dano estende-se aos sucessores e contra eles será executada até o limite do valor da herança recebida.",
+        "is_correct": true,
+        "kind": "pegadinha",
+        "legal_basis": "Art. 122, § 3º, da Lei nº 8.112/1990",
+        "detailed_explanation": "O item reproduz o § 3º do art. 122."
+      },
+      {
+        "item_number": 8,
+        "statement": "O prazo de prescrição da ação disciplinar começa a correr da data em que a infração foi praticada.",
+        "is_correct": false,
+        "kind": "pegadinha",
+        "legal_basis": "Art. 142, § 1º, da Lei nº 8.112/1990",
+        "detailed_explanation": "O item está errado porque, pelo § 1º do art. 142, o prazo começa a correr da data em que o fato se tornou conhecido.",
+        "exam_alert": "Prescrição: conta do conhecimento do fato."
+      },
+      {
+        "item_number": 9,
+        "statement": "Situação hipotética: um servidor deixa de comparecer ao serviço, sem justificativa, em sessenta e dois dias espalhados ao longo de doze meses. Nessa situação, configura-se a inassiduidade habitual, hipótese de demissão.",
+        "is_correct": true,
+        "kind": "situacao",
+        "legal_basis": "Arts. 132, III, e 139 da Lei nº 8.112/1990",
+        "detailed_explanation": "O item está certo. Sessenta dias ou mais de falta sem causa justificada, interpoladamente, em doze meses, configuram inassiduidade habitual (art. 139), hipótese de demissão (art. 132, III)."
+      },
+      {
+        "item_number": 10,
+        "statement": "Situação hipotética: um servidor, chefe de uma unidade, aplica a um subordinado suspensão de quarenta e cinco dias, com base nos regimentos internos. Nessa situação, a penalidade foi aplicada pela autoridade competente.",
+        "is_correct": false,
+        "kind": "situacao",
+        "legal_basis": "Art. 141, II e III, da Lei nº 8.112/1990",
+        "detailed_explanation": "O item está errado porque o chefe da repartição aplica advertência e suspensão de até trinta dias (art. 141, III). A suspensão superior a trinta dias cabe às autoridades de hierarquia imediatamente inferior às do inciso I (art. 141, II).",
+        "exam_alert": "Suspensão acima de 30 dias: não é do chefe da repartição."
+      },
+      {
+        "item_number": 11,
+        "statement": "Situação hipotética: um servidor recusa-se, sem justificativa, a ser submetido a inspeção médica determinada pela autoridade competente. Nessa situação, poderá ser punido com suspensão de até quinze dias, cujos efeitos cessam uma vez cumprida a determinação.",
+        "is_correct": true,
+        "kind": "situacao",
+        "legal_basis": "Art. 130, § 1º, da Lei nº 8.112/1990",
+        "detailed_explanation": "O item está certo e reproduz o § 1º do art. 130."
+      },
+      {
+        "item_number": 12,
+        "statement": "Situação hipotética: um servidor, valendo-se de seu conhecimento das repartições, atua como intermediário na obtenção de benefício previdenciário para sua mãe. Nessa situação, ele violou a proibição de atuar como procurador ou intermediário junto a repartições públicas.",
+        "is_correct": false,
+        "kind": "situacao",
+        "legal_basis": "Art. 117, XI, da Lei nº 8.112/1990",
+        "detailed_explanation": "O item está errado porque o inciso XI do art. 117 excetua os benefícios previdenciários ou assistenciais de parentes até o segundo grau e de cônjuge ou companheiro.",
+        "exam_alert": "Intermediação permitida: benefício previdenciário ou assistencial de parente próximo."
+      },
+      {
+        "item_number": 13,
+        "statement": "Situação hipotética: um servidor recebe de uma empresa fiscalizada um presente em razão de suas atribuições. Nessa situação, a conduta é hipótese de demissão.",
+        "is_correct": true,
+        "kind": "situacao",
+        "legal_basis": "Art. 117, XII, e art. 132, XIII, da Lei nº 8.112/1990",
+        "detailed_explanation": "O item está certo. Receber presente em razão das atribuições é proibido pelo art. 117, XII, e a transgressão dos incisos IX a XVI do art. 117 é hipótese de demissão (art. 132, XIII)."
+      },
+      {
+        "item_number": 14,
+        "statement": "Situação hipotética: um servidor que acumula licitamente dois cargos efetivos é investido em cargo em comissão, sem que haja compatibilidade de horário e local com o exercício de qualquer deles. Nessa situação, ele poderá permanecer em um dos cargos efetivos, à sua escolha.",
+        "is_correct": false,
+        "kind": "situacao",
+        "legal_basis": "Art. 120 da Lei nº 8.112/1990",
+        "detailed_explanation": "O item está errado porque, sem compatibilidade de horário e local declarada pelas autoridades máximas, o servidor fica afastado de ambos os cargos efetivos (art. 120).",
+        "exam_alert": "Sem compatibilidade: afastamento dos dois cargos."
+      },
+      {
+        "item_number": 15,
+        "statement": "Situação hipotética: um servidor foi absolvido na esfera penal por sentença que reconheceu não ter sido ele o autor do fato. Nessa situação, a responsabilidade administrativa pelo mesmo fato fica afastada.",
+        "is_correct": true,
+        "kind": "integracao",
+        "legal_basis": "Arts. 125 e 126 da Lei nº 8.112/1990",
+        "detailed_explanation": "O item está certo. Embora as instâncias sejam independentes (art. 125), a absolvição criminal que negue a autoria afasta a responsabilidade administrativa (art. 126)."
+      }
+    ],
+    "3": [
+      {
+        "item_number": 1,
+        "statement": "Situação hipotética: um servidor notificado sobre acumulação ilegal não apresenta opção no prazo de dez dias, e é instaurado o procedimento sumário. No último dia do prazo para defesa, ele faz a opção por um dos cargos. Nessa situação, fica configurada a boa-fé, e a opção se converte automaticamente em pedido de exoneração do outro cargo.",
+        "is_correct": true,
+        "kind": "situacao",
+        "legal_basis": "Art. 133, caput e § 5º, da Lei nº 8.112/1990",
+        "detailed_explanation": "O item está certo. O § 5º do art. 133 considera de boa-fé a opção feita até o último dia do prazo para defesa e a converte automaticamente em pedido de exoneração do outro cargo."
+      },
+      {
+        "item_number": 2,
+        "statement": "Situação hipotética: no procedimento sumário de acumulação ilegal, a comissão lavrou o termo de indiciação e citou o servidor. Nessa situação, ele terá dez dias para apresentar defesa escrita.",
+        "is_correct": false,
+        "kind": "situacao",
+        "legal_basis": "Art. 133, § 2º, da Lei nº 8.112/1990",
+        "detailed_explanation": "O item está errado porque o prazo de defesa escrita no rito sumário é de cinco dias (art. 133, § 2º). Os dez dias são do prazo para apresentar opção após a notificação (caput).",
+        "exam_alert": "Rito sumário: 10 dias para optar, 5 dias para defender."
+      },
+      {
+        "item_number": 3,
+        "statement": "Situação hipotética: um servidor esteve ausente do serviço, intencionalmente, por exatos trinta dias consecutivos. Nessa situação, já está configurado o abandono de cargo.",
+        "is_correct": false,
+        "kind": "situacao",
+        "legal_basis": "Art. 138 da Lei nº 8.112/1990",
+        "detailed_explanation": "O item está errado porque o art. 138 exige ausência intencional por mais de trinta dias consecutivos.",
+        "exam_alert": "Abandono: mais de 30 dias consecutivos."
+      },
+      {
+        "item_number": 4,
+        "statement": "Situação hipotética: um ocupante de cargo em comissão que não é titular de cargo efetivo pratica infração sujeita à penalidade de suspensão. Nessa situação, a penalidade cabível é a destituição do cargo em comissão.",
+        "is_correct": true,
+        "kind": "situacao",
+        "legal_basis": "Art. 135 da Lei nº 8.112/1990",
+        "detailed_explanation": "O item está certo. O art. 135 manda aplicar a destituição de cargo em comissão ao não ocupante de cargo efetivo nas infrações sujeitas a suspensão e demissão."
+      },
+      {
+        "item_number": 5,
+        "statement": "Situação hipotética: um servidor aposentado é investigado por ter praticado, quando estava na atividade, falta punível com demissão. Nessa situação, a aposentadoria não pode ser atingida, porque o vínculo ativo já se encerrou.",
+        "is_correct": false,
+        "kind": "situacao",
+        "legal_basis": "Art. 134 da Lei nº 8.112/1990",
+        "detailed_explanation": "O item está errado porque o art. 134 determina a cassação da aposentadoria ou da disponibilidade do inativo que houver praticado, na atividade, falta punível com demissão.",
+        "exam_alert": "Inativo: cassação de aposentadoria."
+      },
+      {
+        "item_number": 6,
+        "statement": "Situação hipotética: um servidor é demitido por aplicação irregular de dinheiros públicos. Nessa situação, a demissão implica a indisponibilidade dos bens e o ressarcimento ao erário, sem prejuízo da ação penal cabível.",
+        "is_correct": true,
+        "kind": "integracao",
+        "legal_basis": "Arts. 132, VIII, e 136 da Lei nº 8.112/1990",
+        "detailed_explanation": "O item está certo. A aplicação irregular de dinheiros públicos é o inciso VIII do art. 132, e o art. 136 liga os incisos IV, VIII, X e XI à indisponibilidade dos bens e ao ressarcimento ao erário."
+      },
+      {
+        "item_number": 7,
+        "statement": "Situação hipotética: um servidor demitido por ter se valido do cargo para obter proveito pessoal pretende tomar posse, três anos depois, em outro cargo público federal para o qual foi aprovado. Nessa situação, a posse é possível, porque a lei não prevê impedimento temporário.",
+        "is_correct": false,
+        "kind": "integracao",
+        "legal_basis": "Art. 117, IX, e art. 137 da Lei nº 8.112/1990",
+        "detailed_explanation": "O item está errado porque a demissão por infringência do art. 117, IX, incompatibiliza o ex-servidor para nova investidura em cargo público federal pelo prazo de cinco anos (art. 137).",
+        "exam_alert": "Art. 117, IX e XI: 5 anos de incompatibilidade."
+      },
+      {
+        "item_number": 8,
+        "statement": "Situação hipotética: um servidor, desconfiado de que seu chefe imediato está envolvido em desvio de recursos, comunica os fatos a outra autoridade competente para apuração, e não ao próprio chefe. Nessa situação, ele cumpriu o dever legal e não pode ser responsabilizado civil, penal ou administrativamente pela comunicação.",
+        "is_correct": true,
+        "kind": "integracao",
+        "legal_basis": "Art. 116, VI, e art. 126-A da Lei nº 8.112/1990",
+        "detailed_explanation": "O item está certo. O art. 116, VI, admite a comunicação a outra autoridade competente quando houver suspeita de envolvimento da autoridade superior, e o art. 126-A protege quem dá ciência de crime ou improbidade."
+      },
+      {
+        "item_number": 9,
+        "statement": "Situação hipotética: um servidor causou, culposamente, dano a um particular durante o exercício de suas atribuições. Nessa situação, o particular deverá acionar diretamente o servidor, que responde sozinho pelo prejuízo.",
+        "is_correct": false,
+        "kind": "situacao",
+        "legal_basis": "Art. 122, § 2º, da Lei nº 8.112/1990",
+        "detailed_explanation": "O item está errado porque, tratando-se de dano causado a terceiros, o servidor responde perante a Fazenda Pública, em ação regressiva (art. 122, § 2º).",
+        "exam_alert": "Dano a terceiro: regresso perante a Fazenda."
+      },
+      {
+        "item_number": 10,
+        "statement": "Situação hipotética: uma infração punível com suspensão tornou-se conhecida pela Administração, que abriu sindicância um ano depois. Nessa situação, a abertura da sindicância interrompeu a prescrição, que só voltará a correr a partir do dia em que cessar a interrupção.",
+        "is_correct": true,
+        "kind": "integracao",
+        "legal_basis": "Art. 142, II e §§ 1º, 3º e 4º, da Lei nº 8.112/1990",
+        "detailed_explanation": "O item está certo. A suspensão prescreve em dois anos (inciso II) contados do conhecimento do fato (§ 1º); a sindicância foi aberta dentro do prazo e o interrompeu até a decisão final (§ 3º), recomeçando a contagem quando cessar a interrupção (§ 4º)."
+      },
+      {
+        "item_number": 11,
+        "statement": "Situação hipotética: um servidor foi punido com suspensão de quinze dias. Passados quatro anos de efetivo exercício sem nova infração, ele requer o cancelamento do registro. Nessa situação, o registro deve ser cancelado.",
+        "is_correct": false,
+        "kind": "situacao",
+        "legal_basis": "Art. 131 da Lei nº 8.112/1990",
+        "detailed_explanation": "O item está errado porque o registro da suspensão só é cancelado após cinco anos de efetivo exercício sem nova infração (art. 131). Três anos é o prazo da advertência.",
+        "exam_alert": "Suspensão: cancelamento após 5 anos."
+      },
+      {
+        "item_number": 12,
+        "statement": "Situação hipotética: um servidor já advertido por ausentar-se do serviço sem autorização do chefe imediato volta a praticar a mesma falta. Nessa situação, a penalidade aplicável é a suspensão.",
+        "is_correct": true,
+        "kind": "integracao",
+        "legal_basis": "Art. 117, I, e arts. 129 e 130 da Lei nº 8.112/1990",
+        "detailed_explanation": "O item está certo. A primeira falta do art. 117, I, gera advertência (art. 129), e a reincidência das faltas punidas com advertência é punida com suspensão (art. 130)."
+      },
+      {
+        "item_number": 13,
+        "statement": "Situação hipotética: um servidor submetido a processo disciplinar por falta punível com demissão é exonerado do cargo em comissão que ocupava, a pedido, sem ser titular de cargo efetivo. Constatada depois a infração, nada mais pode ser feito, porque a exoneração já extinguiu o vínculo.",
+        "is_correct": false,
+        "kind": "integracao",
+        "legal_basis": "Arts. 35 e 135, parágrafo único, da Lei nº 8.112/1990",
+        "detailed_explanation": "O item está errado porque, constatada a hipótese do art. 135, a exoneração efetuada nos termos do art. 35 será convertida em destituição de cargo em comissão (parágrafo único).",
+        "exam_alert": "Exoneração convertida em destituição."
+      },
+      {
+        "item_number": 14,
+        "statement": "Situação hipotética: um servidor, chamado por um particular para sanar uma dúvida sobre um auto de infração, presta prontamente as informações requeridas, salvo as protegidas por sigilo. Nessa situação, ele cumpriu dever previsto na Lei nº 8.112/1990.",
+        "is_correct": true,
+        "kind": "situacao",
+        "legal_basis": "Art. 116, V, a, da Lei nº 8.112/1990",
+        "detailed_explanation": "O item está certo. O art. 116, V, a, impõe atender com presteza ao público em geral, prestando as informações requeridas, ressalvadas as protegidas por sigilo."
+      },
+      {
+        "item_number": 15,
+        "statement": "Situação hipotética: a Administração aplica a um servidor a penalidade de demissão em ato que não menciona o fundamento legal nem a causa da sanção, por considerá-los evidentes. Nessa situação, o ato atende à Lei nº 8.112/1990.",
+        "is_correct": false,
+        "kind": "situacao",
+        "legal_basis": "Art. 128, parágrafo único, da Lei nº 8.112/1990",
+        "detailed_explanation": "O item está errado porque o parágrafo único do art. 128 exige que o ato de imposição da penalidade mencione sempre o fundamento legal e a causa da sanção disciplinar.",
+        "exam_alert": "Ato punitivo: sempre fundamento legal e causa."
+      }
+    ]
+  }
+}
