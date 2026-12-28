@@ -5,7 +5,7 @@ import { CONTRAN_MODULES, moduleLabel } from "@/lib/contran";
 import { getContranAudios } from "@/lib/contran.functions";
 import { useStudy } from "@/components/study/study-provider";
 import { AudioPlaylist, type AudioTrack } from "@/components/study/audio-playlist";
-import { PageHeading, pageMeta, RouteError } from "@/components/study/shared";
+import { PageHeading, pageMeta, RouteError, QueryError } from "@/components/study/shared";
 
 export const Route = createFileRoute("/audios/resolucoes")({
   head: () =>
@@ -46,6 +46,11 @@ function ContranAudios() {
           <LoaderCircle className="spinner" size={26} />
           <p>Carregando os áudios…</p>
         </div>
+      ) : audios.isError ? (
+        <QueryError
+          text="Não foi possível carregar os áudios."
+          onRetry={() => void audios.refetch()}
+        />
       ) : (
         <AudioPlaylist
           tracks={tracks}

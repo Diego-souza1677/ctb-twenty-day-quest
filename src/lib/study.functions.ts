@@ -4,7 +4,7 @@ import { z } from "zod";
 import { requireSupabaseAuth } from "@/integrations/supabase/auth-middleware";
 import type { Database } from "@/integrations/supabase/types";
 import { sameLegalEdition } from "./quest";
-import { articleBatches, lessonUpdate } from "./study";
+import { articleBatches, CHAPTER_COLUMNS, lessonUpdate } from "./study";
 import { serializeMindMaps } from "./mindmap";
 
 export const getCatalog = createServerFn({ method: "GET" }).handler(async () => {
@@ -22,7 +22,7 @@ export const getCatalog = createServerFn({ method: "GET" }).handler(async () => 
   });
   const { data, error } = await client
     .from("ctb_chapters")
-    .select("*")
+    .select(CHAPTER_COLUMNS)
     .is("user_id", null)
     .order("day_number");
   if (error) throw new Error("Não foi possível carregar o plano de estudos.");
@@ -33,12 +33,13 @@ export const getStudy = createServerFn({ method: "GET" })
   .handler(async ({ context }) => {
     const { supabaseAdmin: admin } = await import("@/integrations/supabase/client.server");
     const { lockedQuestionIds } = await import("./hybrid.server");
-    const locked = await lockedQuestionIds(context.userId);
-    const [chapters, lessons, questions, answers, officialQuestions, officialAnswers] =
+    // All reads in parallel; the chapter rows leave out the raw CTB text the screens never use.
+    const [locked, chapters, lessons, questions, answers, officialQuestions, officialAnswers] =
       await Promise.all([
+        lockedQuestionIds(context.userId),
         context.supabase
           .from("ctb_chapters")
-          .select("*")
+          .select(CHAPTER_COLUMNS)
           .eq("user_id", context.userId)
           .order("day_number"),
         context.supabase
@@ -221,10 +222,7 @@ export const generateBatch = createServerFn({ method: "POST" })
           .eq("id", lesson.id)
           .eq("completed_batches", lesson.completed_batches);
         if (error) throw new Error();
-        await context.supabase
-          .from("ctb_chapters")
-          .update({ status: "in_progress" })
-          .eq("id", chapter.id);
+        // Preparing content is not study activity: the chapter keeps its status.
         return {
           error: null,
           done: false,
@@ -273,9 +271,19 @@ export const generateBatch = createServerFn({ method: "POST" })
     }
   });
 /** Opening a lesson moves its chapter from "A estudar" to "Em estudo" (never back from completed). */
-export const openChapter = createServerFn({ method: "POST" })
+/**
+ * "A estudar" becomes "Em estudo" only after real activity in the lesson: one minute of audio,
+ * an answered question or a quarter of the handout read. Opening the page changes nothing, and
+ * only the completion button sets "Concluído".
+ */
+export const startChapter = createServerFn({ method: "POST" })
   .middleware([requireSupabaseAuth])
-  .inputValidator(z.object({ day: z.number().int().min(1).max(20) }))
+  .inputValidator(
+    z.object({
+      day: z.number().int().min(1).max(20),
+      activity: z.enum(["audio", "answer", "reading"]),
+    }),
+  )
   .handler(async ({ data, context }) => {
     const { data: updated, error } = await context.supabase
       .from("ctb_chapters")

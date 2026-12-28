@@ -333,19 +333,21 @@ export const getReviews = createServerFn({ method: "GET" })
   .middleware([requireSupabaseAuth])
   .inputValidator(z.object({ timeZone: tz }))
   .handler(async ({ data, context }) => {
-    const { data: done } = await context.supabase
-      .from("ctb_chapters")
-      .select("id,day_number")
-      .eq("user_id", context.userId)
-      .eq("status", "completed");
-    const { data: modules } = await context.supabase
-      .from("track_progress")
-      .select("track,module_number,completed_at")
-      .eq("user_id", context.userId);
-    const { data: existing } = await context.supabase
-      .from("review_schedules")
-      .select("track,chapter_id,day_number")
-      .eq("user_id", context.userId);
+    const [{ data: done }, { data: modules }, { data: existing }] = await Promise.all([
+      context.supabase
+        .from("ctb_chapters")
+        .select("id,day_number")
+        .eq("user_id", context.userId)
+        .eq("status", "completed"),
+      context.supabase
+        .from("track_progress")
+        .select("track,module_number,completed_at")
+        .eq("user_id", context.userId),
+      context.supabase
+        .from("review_schedules")
+        .select("track,chapter_id,day_number")
+        .eq("user_id", context.userId),
+    ]);
     const have = new Set((existing ?? []).map((r) => r.chapter_id));
     const haveModule = new Set(
       (existing ?? []).filter((r) => r.track !== "ctb").map((r) => `${r.track}:${r.day_number}`),

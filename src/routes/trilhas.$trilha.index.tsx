@@ -1,7 +1,13 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useQuery } from "@tanstack/react-query";
 import { ArrowRight, Check, ChevronRight, Clock3, Landmark } from "lucide-react";
-import { PageHeading, pageMeta, RouteError } from "@/components/study/shared";
+import {
+  PageHeading,
+  pageMeta,
+  QueryError,
+  RouteError,
+  ValueSkeleton,
+} from "@/components/study/shared";
 import { moduleLabel } from "@/lib/contran";
 import { LAW_TRACK_INFO, lawTrackBySlug } from "@/lib/tracks";
 import { getLawTrackAvailability } from "@/lib/tracks.functions";
@@ -56,49 +62,62 @@ function LawTrackModules() {
           <p>Os módulos desta trilha estarão disponíveis em breve no seu cronograma.</p>
         </div>
       ) : (
-        <div className="all-chapters-grid">
-          {info.modules.map((m) => {
-            const available = ready.has(m.number);
-            return (
-              <Link
-                key={m.number}
-                to="/trilhas/$trilha/$modulo"
-                params={{ trilha: info.slug, modulo: String(m.number) }}
-                className="chapter-card"
-              >
-                <div className="chapter-card-top">
-                  <span className="day-label">{moduleLabel(m.number)}</span>
-                  <span className={`status ${available ? "available" : ""}`}>
-                    {available ? (
-                      <>
-                        <Check size={11} />
-                        Disponível
-                      </>
-                    ) : (
-                      <>
-                        <Clock3 size={11} />
-                        Em preparação
-                      </>
+        <>
+          {availability.isError && (
+            <QueryError
+              text="Não foi possível conferir quais módulos estão disponíveis."
+              onRetry={() => void availability.refetch()}
+            />
+          )}
+          <div className="all-chapters-grid">
+            {info.modules.map((m) => {
+              const available = ready.has(m.number);
+              return (
+                <Link
+                  key={m.number}
+                  to="/trilhas/$trilha/$modulo"
+                  params={{ trilha: info.slug, modulo: String(m.number) }}
+                  className="chapter-card"
+                >
+                  <div className="chapter-card-top">
+                    <span className="day-label">{moduleLabel(m.number)}</span>
+                    {/* While loading, a skeleton; never a status that might be wrong. */}
+                    {availability.isPending ? (
+                      <ValueSkeleton />
+                    ) : availability.isError ? null : (
+                      <span className={`status ${available ? "available" : ""}`}>
+                        {available ? (
+                          <>
+                            <Check size={11} />
+                            Disponível
+                          </>
+                        ) : (
+                          <>
+                            <Clock3 size={11} />
+                            Em preparação
+                          </>
+                        )}
+                      </span>
                     )}
-                  </span>
-                </div>
-                <div className="chapter-title-row">
-                  <div className="chapter-icon">
-                    <Landmark size={19} />
                   </div>
-                  <div>
-                    <span className="chapter-roman">{info.short.toUpperCase()}</span>
-                    <h3>{m.title}</h3>
+                  <div className="chapter-title-row">
+                    <div className="chapter-icon">
+                      <Landmark size={19} />
+                    </div>
+                    <div>
+                      <span className="chapter-roman">{info.short.toUpperCase()}</span>
+                      <h3>{m.title}</h3>
+                    </div>
                   </div>
-                </div>
-                <div className="chapter-card-bottom">
-                  <span>{m.status === "pendente" ? "Conteúdo em preparação" : m.laws}</span>
-                  <ArrowRight size={16} />
-                </div>
-              </Link>
-            );
-          })}
-        </div>
+                  <div className="chapter-card-bottom">
+                    <span>{m.status === "pendente" ? "Conteúdo em preparação" : m.laws}</span>
+                    <ArrowRight size={16} />
+                  </div>
+                </Link>
+              );
+            })}
+          </div>
+        </>
       )}
     </>
   );

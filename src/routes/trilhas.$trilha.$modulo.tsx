@@ -15,7 +15,7 @@ import { toast } from "sonner";
 import { LessonMarkdown } from "@/components/study/lesson-markdown";
 import { LessonAudioPlayer } from "@/components/study/lesson-audio-player";
 import { Diagrams } from "@/components/study/diagrams";
-import { pageMeta, RouteError } from "@/components/study/shared";
+import { pageMeta, RouteError, QueryError } from "@/components/study/shared";
 import { useStudy } from "@/components/study/study-provider";
 import { moduleLabel } from "@/lib/contran";
 import {
@@ -86,6 +86,11 @@ function LawLessonPage() {
           <LoaderCircle className="spinner" size={26} />
           <h2>Preparando seu espaço de estudos...</h2>
         </div>
+      ) : query.isError ? (
+        <QueryError
+          text="Não foi possível carregar este módulo."
+          onRetry={() => void query.refetch()}
+        />
       ) : !lesson ? (
         <div className="panel lesson-preparation">
           <Landmark size={28} />

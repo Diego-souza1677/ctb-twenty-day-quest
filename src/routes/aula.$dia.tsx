@@ -1,6 +1,6 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { z } from "zod";
-import { useEffect, useState } from "react";
+import { useRef, useState } from "react";
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
 import { LessonMarkdown } from "@/components/study/lesson-markdown";
@@ -23,7 +23,12 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import { catalogOptions } from "@/lib/study.queries";
-import { getLesson, completeChapter, saveAnswer, openChapter } from "@/lib/study.functions";
+import { getLesson, completeChapter, saveAnswer } from "@/lib/study.functions";
+import {
+  useChapterActivity,
+  useListeningTime,
+  useReadingProgress,
+} from "@/components/study/chapter-activity";
 import { scoreAnswers, type Question } from "@/lib/study";
 import {
   OfficialPractice,
@@ -66,23 +71,14 @@ function LessonPage() {
   const chapter = catalog.find((c) => c.day_number === day);
   const { session, ready, signIn, refresh } = useStudy();
   const get = useServerFn(getLesson),
-    complete = useServerFn(completeChapter),
-    open = useServerFn(openChapter);
-  const userId = session?.user.id;
-  // Opening the lesson marks the chapter "Em estudo" (only from "A estudar").
-  useEffect(() => {
-    if (!ready || !userId) return;
-    let active = true;
-    void open({ data: { day } })
-      .then((r) => {
-        if (active && r.changed) refresh();
-      })
-      .catch(() => {});
-    return () => {
-      active = false;
-    };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [day, ready, userId]);
+    complete = useServerFn(completeChapter);
+  // Opening the lesson changes nothing: a minute of audio, an answer or a quarter of the
+  // handout marks it "Em estudo".
+  const markStarted = useChapterActivity(day);
+  const [audioPlaying, setAudioPlaying] = useState(false);
+  useListeningTime(audioPlaying, () => markStarted("audio"));
+  const handout = useRef<HTMLDivElement>(null);
+  useReadingProgress(handout, () => markStarted("reading"));
   const query = useQuery({
     queryKey: ["lesson", session?.user.id, day],
     queryFn: () => get({ data: { day } }),
@@ -262,8 +258,9 @@ function LessonPage() {
                 dayNumber={day}
                 roteiroAudio={(lesson as { roteiro_audio?: string | null }).roteiro_audio}
                 audioUrl={(lesson as { audio_url?: string | null }).audio_url}
+                onPlayingChange={setAudioPlaying}
               />
-              <div className="panel lesson-content">
+              <div className="panel lesson-content" ref={handout}>
                 <div className="markdown">
                   <LessonMarkdown text={lesson.content_markdown} lessonId={lesson.id}>
                     <div className="source-notice">
@@ -417,11 +414,13 @@ function Quiz({
   const { session, refresh } = useStudy();
   const save = useServerFn(saveAnswer);
   const client = useQueryClient();
+  const markStarted = useChapterActivity(day);
   const mutation = useMutation({
     mutationFn: save,
     onSuccess: (r) => {
       if (r.error) toast.error(r.error);
       else {
+        markStarted("answer");
         void client.invalidateQueries({ queryKey: ["lesson", session?.user.id, day] });
         refresh();
       }

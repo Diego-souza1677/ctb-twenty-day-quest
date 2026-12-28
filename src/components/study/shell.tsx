@@ -11,7 +11,6 @@ import {
   LogOut,
   Menu,
   X,
-  LifeBuoy,
   Shield,
   ListChecks,
   Repeat,
@@ -25,6 +24,8 @@ import { useSuspenseQuery, useQueryClient } from "@tanstack/react-query";
 import * as DropdownMenu from "@radix-ui/react-dropdown-menu";
 import { catalogOptions } from "@/lib/study.queries";
 import { useStudy } from "./study-provider";
+import { useReviewCounts } from "./use-reviews";
+import { StudyGuide } from "./study-guide";
 import { ValueSkeleton } from "./shared";
 import { chapterStatus, CHAPTER_STATUS_LABEL } from "@/lib/study";
 import { supabase } from "@/integrations/supabase/client";
@@ -130,6 +131,7 @@ export function StudyShell({ children }: { children: ReactNode }) {
   const name =
     (session?.user.user_metadata["full_name"] as string | undefined)?.split(" ")[0] || "Estudante";
   const completed = study?.chapters.filter((c) => c.status === "completed").length ?? 0;
+  const reviews = useReviewCounts();
   async function signOut() {
     await client.cancelQueries();
     client.clear();
@@ -161,6 +163,14 @@ export function StudyShell({ children }: { children: ReactNode }) {
               <Icon size={18} />
               <span>{label}</span>
               {to === "/cronograma" && <span className="nav-count">20</span>}
+              {to === "/revisoes" && reviews.due > 0 && (
+                <span
+                  className="nav-count due"
+                  aria-label={`${reviews.due} revisões atrasadas ou para hoje`}
+                >
+                  {reviews.due}
+                </span>
+              )}
             </Link>
           ))}
         </nav>
@@ -213,15 +223,7 @@ export function StudyShell({ children }: { children: ReactNode }) {
           </nav>
         </div>
         <div className="sidebar-bottom">
-          <button
-            onClick={() =>
-              toast.info(
-                "Comece pelo capítulo I: estude a apostila, ouça o resumo em áudio e pratique as questões.",
-              )
-            }
-          >
-            <LifeBuoy size={17} /> Guia de estudos <ArrowUpRight size={14} />
-          </button>
+          <StudyGuide onNavigate={() => setMobile(false)} />
           <div className="student-account">
             <div className="avatar">{name.slice(0, 1)}</div>
             <div>

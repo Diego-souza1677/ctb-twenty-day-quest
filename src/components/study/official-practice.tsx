@@ -11,6 +11,7 @@ import {
 import { QUEST_MATERIA, reviewLabel } from "@/lib/quest";
 import { sortSubjects, subjectLabel } from "@/lib/study";
 import { useStudy } from "./study-provider";
+import { useChapterActivity } from "./chapter-activity";
 export function useOfficialPractice(day: number) {
   const { session, ready } = useStudy();
   const get = useServerFn(getOfficialPractice);
@@ -69,6 +70,7 @@ export function OfficialContent({ question }: { question: Official }) {
   );
 }
 export function OfficialPractice({ day, roman }: { day: number; roman: string }) {
+  const markStarted = useChapterActivity(day);
   const query = useOfficialPractice(day);
   const { session, refresh } = useStudy();
   const client = useQueryClient();
@@ -112,6 +114,7 @@ export function OfficialPractice({ day, roman }: { day: number; roman: string })
     mutationFn: answerFn,
     onSuccess: (r) => {
       if (r.error) toast.error(r.error);
+      else markStarted("answer");
       void client.invalidateQueries({ queryKey: ["official", session?.user.id, day] });
       refresh();
     },

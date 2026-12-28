@@ -1,5 +1,13 @@
 import type { Database } from "@/integrations/supabase/types";
-export type Chapter = Database["public"]["Tables"]["ctb_chapters"]["Row"];
+/**
+ * Chapter fields the study screens use. The raw CTB text (hundreds of KB per student) stays on
+ * the server, read only by the functions that need it.
+ */
+export const CHAPTER_COLUMNS = "id,user_id,day_number,roman_numeral,title,article_range,status";
+export type Chapter = Omit<
+  Database["public"]["Tables"]["ctb_chapters"]["Row"],
+  "raw_markdown_text"
+>;
 export type LessonRow = {
   id: string;
   user_id: string;

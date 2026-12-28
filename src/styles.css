@@ -356,6 +356,51 @@ svg {
   border-radius: 4px;
   color: var(--muted-foreground);
 }
+.nav-count.due {
+  border-color: color-mix(in oklch, var(--destructive) 35%, var(--border));
+  background: color-mix(in oklch, var(--destructive) 8%, var(--card));
+  color: var(--destructive);
+  font-weight: 600;
+}
+.review-alert {
+  display: flex;
+  gap: 14px;
+  align-items: center;
+  margin-bottom: 18px;
+  padding: 16px 18px;
+  border-color: color-mix(in oklch, var(--destructive) 28%, var(--border));
+  background: color-mix(in oklch, var(--destructive) 4%, var(--card));
+}
+.review-alert > div {
+  flex: 1;
+  min-width: 0;
+}
+.review-alert strong {
+  font-size: 14px;
+}
+.review-alert p {
+  margin: 3px 0 0;
+  font-size: 12px;
+  color: var(--muted-foreground);
+}
+.review-alert-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  color: var(--destructive);
+  background: color-mix(in oklch, var(--destructive) 10%, var(--card));
+}
+@media (max-width: 720px) {
+  .review-alert {
+    flex-wrap: wrap;
+  }
+  .review-alert .button {
+    width: 100%;
+  }
+}
 .sidebar-course {
   margin: 31px 5px 0;
   padding: 18px 16px;
@@ -1562,6 +1607,40 @@ svg {
 .auth-content {
   text-align: center;
   padding: 37px 32px;
+}
+.study-guide-steps {
+  list-style: none;
+  display: grid;
+  gap: 12px;
+  margin: 0 0 22px;
+  padding: 0;
+}
+.study-guide-steps li {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+}
+.study-guide-steps strong {
+  font-size: 13px;
+}
+.study-guide-steps li p {
+  margin: 2px 0 0;
+  line-height: 1.6;
+}
+.study-guide-icon {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  color: var(--primary);
+  background: color-mix(in oklch, var(--primary) 9%, var(--card));
+}
+.study-guide-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
 }
 .auth-symbol {
   height: 54px;

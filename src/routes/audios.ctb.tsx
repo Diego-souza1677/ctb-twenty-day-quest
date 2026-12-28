@@ -59,7 +59,7 @@ function CtbPlaylist() {
       <div className="empty-state panel">
         <p>Não foi possível carregar os áudios.</p>
         <button className="button secondary" onClick={() => void audios.refetch()}>
-          Tentar de novo
+          Tentar novamente
         </button>
       </div>
     );

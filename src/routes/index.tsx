@@ -10,6 +10,7 @@ import {
   Clock3,
   ChevronRight,
   Flag,
+  Repeat,
 } from "lucide-react";
 import { catalogOptions } from "@/lib/study.queries";
 import { useStudy } from "@/components/study/study-provider";
@@ -25,6 +26,7 @@ import {
 } from "@/components/study/shared";
 import { chapterStatus, nextChapter } from "@/lib/study";
 import { usePerformance } from "@/components/study/use-performance";
+import { useReviewCounts } from "@/components/study/use-reviews";
 export const Route = createFileRoute("/")({
   loader: ({ context }) => context.queryClient.ensureQueryData(catalogOptions),
   head: () =>
@@ -41,6 +43,7 @@ function Dashboard() {
   const stats = useStats();
   // Same source as the performance page and its diagnosis.
   const perf = usePerformance();
+  const reviews = useReviewCounts();
   const next = nextChapter(chapters);
   const loading = stats.loading;
   const name = (session?.user.user_metadata["full_name"] as string | undefined)?.split(" ")[0];
@@ -129,6 +132,7 @@ function Dashboard() {
           </div>
         </div>
       </div>
+      {reviews.due > 0 && <ReviewAlert overdue={reviews.overdue} today={reviews.today} />}
       {next && (
         <div className="next-lesson">
           <div className="next-content">
@@ -282,6 +286,32 @@ function Dashboard() {
         </Link>
       </div>
     </>
+  );
+}
+/** Shown only when reviews are overdue or due today; hidden at zero. */
+function ReviewAlert({ overdue, today }: { overdue: number; today: number }) {
+  const plural = (n: number, one: string, many: string) => `${n} ${n === 1 ? one : many}`;
+  return (
+    <div className="panel review-alert" role="status">
+      <span className="review-alert-icon">
+        <Repeat size={18} />
+      </span>
+      <div>
+        <strong>
+          {overdue > 0
+            ? `Você tem ${plural(overdue, "revisão atrasada", "revisões atrasadas")}`
+            : `Você tem ${plural(today, "revisão para hoje", "revisões para hoje")}`}
+        </strong>
+        <p>
+          {overdue > 0 && today > 0
+            ? `E mais ${plural(today, "revisão", "revisões")} para hoje. Revise agora para fixar o conteúdo.`
+            : "Revise agora para fixar o conteúdo no momento certo."}
+        </p>
+      </div>
+      <Link to="/revisoes" className="button primary">
+        Ir para revisões <ArrowRight size={15} />
+      </Link>
+    </div>
   );
 }
 function ChartIcon() {

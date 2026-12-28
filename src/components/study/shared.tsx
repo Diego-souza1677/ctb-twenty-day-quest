@@ -26,6 +26,17 @@ export function useStats() {
     ...score,
   };
 }
+/** A failed read: says so plainly and lets the student retry, never a content status. */
+export function QueryError({ text, onRetry }: { text: string; onRetry: () => void }) {
+  return (
+    <div className="empty-state panel" role="alert">
+      <p className="error-message">{text}</p>
+      <button className="button secondary" onClick={onRetry}>
+        Tentar novamente
+      </button>
+    </div>
+  );
+}
 /** Shown in place of a number while the student's progress is still loading. */
 export function ValueSkeleton({ wide = false }: { wide?: boolean }) {
   return <span className={`value-skeleton ${wide ? "wide" : ""}`} aria-label="Carregando" />;

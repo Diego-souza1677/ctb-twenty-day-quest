@@ -1,11 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useQuery } from "@tanstack/react-query";
-import { useServerFn } from "@tanstack/react-start";
 import { catalogOptions } from "@/lib/study.queries";
 import { PageHeading, pageMeta, RouteError, useChapters } from "@/components/study/shared";
 import { SignInGate } from "@/components/study/sign-in-gate";
-import { useStudy } from "@/components/study/study-provider";
-import { getReviews } from "@/lib/learning.functions";
+import { useReviews } from "@/components/study/use-reviews";
 import { reviewBucket, reviewTrack, reviewUnitLabel } from "@/lib/learning";
 export const Route = createFileRoute("/revisoes")({
   loader: ({ context }) => context.queryClient.ensureQueryData(catalogOptions),
@@ -29,16 +26,18 @@ function Reviews() {
   );
 }
 function List() {
-  const { session } = useStudy();
   const chapters = useChapters();
-  const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
-  const fn = useServerFn(getReviews);
-  const q = useQuery({
-    queryKey: ["reviews", session?.user.id],
-    queryFn: () => fn({ data: { timeZone } }),
-  });
+  const { query: q, timeZone } = useReviews();
   if (q.isPending) return <p className="muted">Carregando revisões…</p>;
-  if (q.isError) return <p className="error-message">Não foi possível carregar suas revisões.</p>;
+  if (q.isError)
+    return (
+      <div className="empty-state panel" role="alert">
+        <p className="error-message">Não foi possível carregar suas revisões.</p>
+        <button className="button secondary" onClick={() => void q.refetch()}>
+          Tentar novamente
+        </button>
+      </div>
+    );
   const now = new Date();
   const rows = (q.data ?? []).map((r) => ({
     ...r,
@@ -105,7 +104,7 @@ function List() {
   };
   return (
     <div className="review-sections">
-      {section("Revisões pendentes", "overdue")}
+      {section("Revisões atrasadas", "overdue")}
       {section("Revisões de hoje", "today")}
       {section("Próximas revisões", "upcoming")}
       {section("Revisões realizadas", "done")}

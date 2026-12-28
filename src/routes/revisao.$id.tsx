@@ -4,7 +4,7 @@ import { useServerFn } from "@tanstack/react-start";
 import { useState } from "react";
 import { ListChecks, Target, TriangleAlert } from "lucide-react";
 import { LessonMarkdown } from "@/components/study/lesson-markdown";
-import { pageMeta, RouteError } from "@/components/study/shared";
+import { pageMeta, QueryError, RouteError } from "@/components/study/shared";
 import { SignInGate } from "@/components/study/sign-in-gate";
 import { useStudy } from "@/components/study/study-provider";
 import { getReview, answerReview, completeReview } from "@/lib/learning.functions";
@@ -37,6 +37,10 @@ function ReviewPage() {
   const answer = useMutation({ mutationFn: answerFn, onSuccess: after });
   const done = useMutation({ mutationFn: doneFn, onSuccess: after });
   if (q.isPending) return <p className="muted">Carregando revisão…</p>;
+  if (q.isError)
+    return (
+      <QueryError text="Não foi possível carregar esta revisão." onRetry={() => void q.refetch()} />
+    );
   if (!q.data)
     return (
       <div className="empty-state panel">

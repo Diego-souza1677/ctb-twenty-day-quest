@@ -4,7 +4,14 @@ import { useServerFn } from "@tanstack/react-start";
 import { useState } from "react";
 import { ListChecks } from "lucide-react";
 import { catalogOptions } from "@/lib/study.queries";
-import { PageHeading, pageMeta, RouteError, useChapters } from "@/components/study/shared";
+import {
+  PageHeading,
+  pageMeta,
+  QueryError,
+  RouteError,
+  useChapters,
+  ValueSkeleton,
+} from "@/components/study/shared";
 import { SignInGate } from "@/components/study/sign-in-gate";
 import { useStudy } from "@/components/study/study-provider";
 import { getBank, startBlock } from "@/lib/learning.functions";
@@ -132,6 +139,7 @@ function Bank() {
                   return (
                     <button
                       key={l}
+                      aria-busy={bank.isPending}
                       className={`button secondary level-${l}`}
                       disabled={start.isPending}
                       onClick={() => {
@@ -146,7 +154,17 @@ function Bank() {
                       }}
                     >
                       {LEVEL_LABEL[l]}
-                      <small>{open ? "Continuar" : done ? `${done} feito(s)` : "Novo bloco"}</small>
+                      <small>
+                        {bank.isPending ? (
+                          <ValueSkeleton />
+                        ) : open ? (
+                          "Continuar"
+                        ) : done ? (
+                          `${done} feito(s)`
+                        ) : (
+                          "Novo bloco"
+                        )}
+                      </small>
                     </button>
                   );
                 })}
@@ -161,7 +179,16 @@ function Bank() {
         )}
         <div className="panel bank-panel">
           <h2>Seus blocos</h2>
-          {blocks.length === 0 ? (
+          {bank.isPending ? (
+            <p role="status">
+              <ValueSkeleton wide />
+            </p>
+          ) : bank.isError ? (
+            <QueryError
+              text="Não foi possível carregar seus blocos."
+              onRetry={() => void bank.refetch()}
+            />
+          ) : blocks.length === 0 ? (
             <p className="muted">
               <ListChecks size={15} /> Nenhum bloco ainda. Escolha um capítulo e um nível.
             </p>
