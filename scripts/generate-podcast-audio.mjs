@@ -7,6 +7,9 @@
 //                                       CONTRAN modules: contran-N.mp3, sets track_lessons.audio_url
 //   node scripts/generate-podcast-audio.mjs --track igualdade_racial --modules 1-2
 //                                       Direito modules: <trilha>-N.mp3 (igualdade_racial-1.mp3)
+//   node scripts/generate-podcast-audio.mjs --track adm --modules 3 --upload-saved
+//                                       no synthesis: publish the MP3 and cues an earlier run saved to --out
+//                                       after its upload failed
 //
 // Besides dia-N.mp3 (or contran-N.mp3) it uploads dia-N.cues.json ([{speaker,start,end}] in seconds). The
 // player does not read it today; it is a timing map (who speaks when) kept for future use.
@@ -30,6 +33,10 @@ const RETRY_DELAY_MS = 3000;
 // This guard bounds each fala; on expiry the client is dropped and the fala retried.
 const FALA_TIMEOUT_MS = 90_000;
 const PROGRESS_EVERY = 20;
+// A finished podcast costs many minutes of synthesis: a network blip on upload must not throw it away.
+// Each upload is retried; if it still fails, the MP3 and cues are saved to --out for --upload-saved.
+const UPLOAD_ATTEMPTS = 5;
+const UPLOAD_RETRY_DELAY_MS = 5000;
 
 // Where each track keeps its lessons and how its MP3 files are named.
 const TRACKS = {
@@ -65,10 +72,11 @@ function assertExpectedFormat(audio) {
 }
 
 function parseArgs(argv) {
-  const opts = { track: "ctb", days: null, dryRun: false, out: path.join(os.tmpdir(), "prf-podcast-audio") };
+  const opts = { track: "ctb", days: null, dryRun: false, uploadSaved: false, out: path.join(os.tmpdir(), "prf-podcast-audio") };
   for (let i = 0; i < argv.length; i += 1) {
     const arg = argv[i];
     if (arg === "--dry-run") opts.dryRun = true;
+    else if (arg === "--upload-saved") opts.uploadSaved = true;
     else if (arg === "--days" || arg === "--modules") opts.days = parseDays(argv[++i] ?? "");
     else if (arg === "--track") {
       opts.track = argv[++i] ?? "";
@@ -77,6 +85,7 @@ function parseArgs(argv) {
     else if (arg === "--out") opts.out = path.resolve(argv[++i] ?? opts.out);
     else throw new Error(`Argumento desconhecido: ${arg}`);
   }
+  if (opts.dryRun && opts.uploadSaved) throw new Error("Use --dry-run ou --upload-saved, não os dois.");
   return opts;
 }
 
@@ -270,6 +279,39 @@ async function loadLessons(client, days) {
   return lessons;
 }
 
+async function uploadWithRetry(client, objectPath, body, contentType) {
+  let lastError;
+  for (let attempt = 1; attempt <= UPLOAD_ATTEMPTS; attempt += 1) {
+    try {
+      const { error } = await client.storage
+        .from(BUCKET)
+        .upload(objectPath, body, { contentType, upsert: true, cacheControl: "3600" });
+      if (!error) return;
+      lastError = error;
+    } catch (error) {
+      lastError = error;
+    }
+    const message = lastError instanceof Error ? lastError.message : String(lastError?.message ?? lastError);
+    console.log(`  [upload ${attempt}/${UPLOAD_ATTEMPTS}] ${objectPath}: ${message}`);
+    if (attempt < UPLOAD_ATTEMPTS) await new Promise((r) => setTimeout(r, UPLOAD_RETRY_DELAY_MS * attempt));
+  }
+  const message = lastError instanceof Error ? lastError.message : String(lastError?.message ?? lastError);
+  throw new Error(`Erro no upload de ${objectPath}: ${message}`);
+}
+
+function savedFiles(out, prefix, day) {
+  const mp3 = path.join(out, `${prefix}-${day}.mp3`);
+  return { mp3, cues: mp3.replace(/\.mp3$/, ".cues.json") };
+}
+
+function savePodcast(out, prefix, day, podcast) {
+  fs.mkdirSync(out, { recursive: true });
+  const files = savedFiles(out, prefix, day);
+  fs.writeFileSync(files.mp3, podcast.mp3);
+  fs.writeFileSync(files.cues, JSON.stringify(podcast.cues, null, 2));
+  return files.mp3;
+}
+
 async function publish(client, track, lesson, podcast) {
   const base = `${TRACKS[track].prefix}-${lesson.day}`;
   const uploads = [
@@ -277,10 +319,7 @@ async function publish(client, track, lesson, podcast) {
     [`${base}.cues.json`, Buffer.from(JSON.stringify(podcast.cues)), "application/json"],
   ];
   for (const [objectPath, body, contentType] of uploads) {
-    const { error } = await client.storage
-      .from(BUCKET)
-      .upload(objectPath, body, { contentType, upsert: true, cacheControl: "3600" });
-    if (error) throw new Error(`Erro no upload de ${objectPath}: ${error.message}`);
+    await uploadWithRetry(client, objectPath, body, contentType);
   }
   const { data } = client.storage.from(BUCKET).getPublicUrl(`${base}.mp3`);
   // Version query defeats the CDN/browser cache when a day is regenerated.
@@ -303,18 +342,39 @@ async function main() {
   if (opts.dryRun) fs.mkdirSync(opts.out, { recursive: true });
   else await ensurePublicBucket(client);
 
+  if (opts.uploadSaved) {
+    for (const lesson of lessons) {
+      const files = savedFiles(opts.out, prefix, lesson.day);
+      if (!fs.existsSync(files.mp3) || !fs.existsSync(files.cues)) {
+        throw new Error(`${unit} ${lesson.day}: não há ${files.mp3} e ${path.basename(files.cues)} salvos por uma geração anterior.`);
+      }
+      const podcast = { mp3: fs.readFileSync(files.mp3), cues: JSON.parse(fs.readFileSync(files.cues, "utf8")) };
+      const url = await publish(client, opts.track, lesson, podcast);
+      console.log(`[OK] ${unit} ${lesson.day} (${lesson.title}) | ${(podcast.mp3.length / 1024).toFixed(0)} KB, arquivo salvo -> ${url}`);
+    }
+    return;
+  }
+
   const pool = new VoicePool();
   try {
     for (const lesson of lessons) {
       const podcast = await buildPodcast(pool, lesson.script);
       const summary = `${podcast.turns} falas, ${Math.round(podcast.seconds)} s, ${(podcast.mp3.length / 1024).toFixed(0)} KB`;
       if (opts.dryRun) {
-        const file = path.join(opts.out, `${prefix}-${lesson.day}.mp3`);
-        fs.writeFileSync(file, podcast.mp3);
-        fs.writeFileSync(file.replace(/\.mp3$/, ".cues.json"), JSON.stringify(podcast.cues, null, 2));
+        const file = savePodcast(opts.out, prefix, lesson.day, podcast);
         console.log(`[DRY] ${unit} ${lesson.day} (${lesson.title}) | ${summary} -> ${file}`);
       } else {
-        const url = await publish(client, opts.track, lesson, podcast);
+        let url;
+        try {
+          url = await publish(client, opts.track, lesson, podcast);
+        } catch (error) {
+          const file = savePodcast(opts.out, prefix, lesson.day, podcast);
+          const message = error instanceof Error ? error.message : String(error);
+          throw new Error(
+            `${message}\nO MP3 já sintetizado foi salvo em ${file}. Publique-o sem sintetizar de novo com:\n` +
+              `  node scripts/generate-podcast-audio.mjs --track ${opts.track} --${opts.track === "ctb" ? "days" : "modules"} ${lesson.day} --upload-saved`,
+          );
+        }
         console.log(`[OK] ${unit} ${lesson.day} (${lesson.title}) | ${summary} -> ${url}`);
       }
     }
