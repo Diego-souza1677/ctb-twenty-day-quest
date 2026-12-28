@@ -1,0 +1,373 @@
+{
+  "track": "adm",
+  "day_number": 4,
+  "title": "Processo administrativo disciplinar (Lei nº 8.112/1990, Arts. 143 a 182)",
+  "sources": [
+    "referencia-ctresb/federal/leis-ordinarias/1990/lei-8112-1990-12-11.md"
+  ],
+  "cycles": {
+    "1": [
+      {
+        "item_number": 1,
+        "statement": "A autoridade que tiver ciência de irregularidade no serviço público é obrigada a promover a sua apuração imediata, mediante sindicância ou processo administrativo disciplinar, assegurada ao acusado ampla defesa.",
+        "is_correct": true,
+        "kind": "literalidade",
+        "legal_basis": "Art. 143 da Lei nº 8.112/1990",
+        "detailed_explanation": "O item reproduz o caput do art. 143."
+      },
+      {
+        "item_number": 2,
+        "statement": "As denúncias sobre irregularidades serão objeto de apuração desde que formuladas por escrito, dispensadas a identificação e o endereço do denunciante.",
+        "is_correct": false,
+        "kind": "literalidade",
+        "legal_basis": "Art. 144 da Lei nº 8.112/1990",
+        "detailed_explanation": "O item está errado porque o art. 144 exige que a denúncia contenha a identificação e o endereço do denunciante, seja formulada por escrito e tenha a autenticidade confirmada.",
+        "exam_alert": "Denúncia: identificação, endereço, por escrito e autenticidade."
+      },
+      {
+        "item_number": 3,
+        "statement": "O prazo para conclusão da sindicância não excederá trinta dias, podendo ser prorrogado por igual período, a critério da autoridade superior.",
+        "is_correct": true,
+        "kind": "literalidade",
+        "legal_basis": "Art. 145, parágrafo único, da Lei nº 8.112/1990",
+        "detailed_explanation": "O item reproduz o parágrafo único do art. 145."
+      },
+      {
+        "item_number": 4,
+        "statement": "Como medida cautelar, a autoridade instauradora poderá determinar o afastamento do servidor do exercício do cargo por até noventa dias, sem prejuízo da remuneração.",
+        "is_correct": false,
+        "kind": "literalidade",
+        "legal_basis": "Art. 147 da Lei nº 8.112/1990",
+        "detailed_explanation": "O item está errado porque o art. 147 fixa o prazo de até sessenta dias, prorrogável por igual prazo.",
+        "exam_alert": "Afastamento preventivo: 60 + 60 dias."
+      },
+      {
+        "item_number": 5,
+        "statement": "O processo disciplinar será conduzido por comissão composta de três servidores estáveis designados pela autoridade competente.",
+        "is_correct": true,
+        "kind": "literalidade",
+        "legal_basis": "Art. 149 da Lei nº 8.112/1990",
+        "detailed_explanation": "O item reproduz o caput do art. 149, que ainda exige do presidente cargo efetivo superior ou de mesmo nível, ou escolaridade igual ou superior à do indiciado."
+      },
+      {
+        "item_number": 6,
+        "statement": "As reuniões e as audiências das comissões de processo disciplinar terão caráter público.",
+        "is_correct": false,
+        "kind": "literalidade",
+        "legal_basis": "Art. 150, parágrafo único, da Lei nº 8.112/1990",
+        "detailed_explanation": "O item está errado porque o parágrafo único do art. 150 dá às reuniões e audiências das comissões caráter reservado.",
+        "exam_alert": "Reuniões e audiências: caráter reservado."
+      },
+      {
+        "item_number": 7,
+        "statement": "O depoimento será prestado oralmente e reduzido a termo, não sendo lícito à testemunha trazê-lo por escrito.",
+        "is_correct": true,
+        "kind": "literalidade",
+        "legal_basis": "Art. 158 da Lei nº 8.112/1990",
+        "detailed_explanation": "O item reproduz o caput do art. 158."
+      },
+      {
+        "item_number": 8,
+        "statement": "O indiciado será citado para apresentar defesa escrita no prazo de quinze dias, assegurando-se-lhe vista do processo na repartição.",
+        "is_correct": false,
+        "kind": "literalidade",
+        "legal_basis": "Art. 161, § 1º, da Lei nº 8.112/1990",
+        "detailed_explanation": "O item está errado porque o § 1º do art. 161 fixa o prazo de dez dias. Quinze dias é o prazo da citação por edital, contado da última publicação (art. 163, parágrafo único).",
+        "exam_alert": "Defesa: 10 dias; por edital, 15."
+      },
+      {
+        "item_number": 9,
+        "statement": "O julgamento fora do prazo legal não implica nulidade do processo.",
+        "is_correct": true,
+        "kind": "literalidade",
+        "legal_basis": "Art. 169, § 1º, da Lei nº 8.112/1990",
+        "detailed_explanation": "O item reproduz o § 1º do art. 169."
+      },
+      {
+        "item_number": 10,
+        "statement": "Da sindicância poderá resultar a aplicação de penalidade de suspensão de até sessenta dias.",
+        "is_correct": false,
+        "kind": "pegadinha",
+        "legal_basis": "Arts. 145, II, e 146 da Lei nº 8.112/1990",
+        "detailed_explanation": "O item está errado porque da sindicância só pode resultar advertência ou suspensão de até trinta dias (art. 145, II). Suspensão por mais de trinta dias exige processo disciplinar (art. 146).",
+        "exam_alert": "Sindicância: no máximo suspensão de 30 dias."
+      },
+      {
+        "item_number": 11,
+        "statement": "No processo revisional, o ônus da prova cabe ao requerente.",
+        "is_correct": true,
+        "kind": "pegadinha",
+        "legal_basis": "Art. 175 da Lei nº 8.112/1990",
+        "detailed_explanation": "O item reproduz o art. 175."
+      },
+      {
+        "item_number": 12,
+        "statement": "Julgada procedente a revisão, será declarada sem efeito a penalidade aplicada, restabelecendo-se todos os direitos do servidor, inclusive o retorno ao cargo em comissão do qual tenha sido destituído.",
+        "is_correct": false,
+        "kind": "pegadinha",
+        "legal_basis": "Art. 182 da Lei nº 8.112/1990",
+        "detailed_explanation": "O item está errado porque, quanto à destituição do cargo em comissão, o art. 182 manda convertê-la em exoneração.",
+        "exam_alert": "Revisão procedente: destituição vira exoneração."
+      }
+    ],
+    "2": [
+      {
+        "item_number": 1,
+        "statement": "Será obrigatória a instauração de processo disciplinar sempre que o ilícito ensejar suspensão por mais de trinta dias, demissão, cassação de aposentadoria ou disponibilidade, ou destituição de cargo em comissão.",
+        "is_correct": true,
+        "kind": "pegadinha",
+        "legal_basis": "Art. 146 da Lei nº 8.112/1990",
+        "detailed_explanation": "O item reproduz o art. 146."
+      },
+      {
+        "item_number": 2,
+        "statement": "Findo o prazo do afastamento preventivo e de sua prorrogação, o afastamento será mantido até a conclusão do processo disciplinar.",
+        "is_correct": false,
+        "kind": "pegadinha",
+        "legal_basis": "Art. 147, parágrafo único, da Lei nº 8.112/1990",
+        "detailed_explanation": "O item está errado porque, findo o prazo de prorrogação, cessam os efeitos do afastamento, ainda que não concluído o processo (art. 147, parágrafo único).",
+        "exam_alert": "Afastamento: cessa mesmo sem fim do processo."
+      },
+      {
+        "item_number": 3,
+        "statement": "Não poderá participar de comissão de sindicância ou de inquérito cônjuge, companheiro ou parente do acusado, consanguíneo ou afim, em linha reta ou colateral, até o terceiro grau.",
+        "is_correct": true,
+        "kind": "pegadinha",
+        "legal_basis": "Art. 149, § 2º, da Lei nº 8.112/1990",
+        "detailed_explanation": "O item reproduz o § 2º do art. 149."
+      },
+      {
+        "item_number": 4,
+        "statement": "O prazo para a conclusão do processo disciplinar não excederá sessenta dias, contados da data em que a autoridade tomou ciência da irregularidade.",
+        "is_correct": false,
+        "kind": "pegadinha",
+        "legal_basis": "Art. 152 da Lei nº 8.112/1990",
+        "detailed_explanation": "O item está errado porque os sessenta dias contam da data de publicação do ato que constituir a comissão (art. 152).",
+        "exam_alert": "PAD: 60 dias da publicação do ato da comissão."
+      },
+      {
+        "item_number": 5,
+        "statement": "O procurador do acusado poderá assistir ao interrogatório e à inquirição das testemunhas, sendo-lhe vedado interferir nas perguntas e respostas, mas facultado reinquiri-las por intermédio do presidente da comissão.",
+        "is_correct": true,
+        "kind": "pegadinha",
+        "legal_basis": "Art. 159, § 2º, da Lei nº 8.112/1990",
+        "detailed_explanation": "O item reproduz o § 2º do art. 159."
+      },
+      {
+        "item_number": 6,
+        "statement": "Havendo dois ou mais indiciados, cada um terá prazo sucessivo de dez dias para apresentar defesa.",
+        "is_correct": false,
+        "kind": "pegadinha",
+        "legal_basis": "Art. 161, § 2º, da Lei nº 8.112/1990",
+        "detailed_explanation": "O item está errado porque, havendo dois ou mais indiciados, o prazo é comum e de vinte dias (art. 161, § 2º).",
+        "exam_alert": "Vários indiciados: 20 dias, prazo comum."
+      },
+      {
+        "item_number": 7,
+        "statement": "O julgamento acatará o relatório da comissão, salvo quando contrário às provas dos autos.",
+        "is_correct": true,
+        "kind": "pegadinha",
+        "legal_basis": "Art. 168 da Lei nº 8.112/1990",
+        "detailed_explanation": "O item reproduz o caput do art. 168."
+      },
+      {
+        "item_number": 8,
+        "statement": "A simples alegação de injustiça da penalidade constitui fundamento suficiente para a revisão do processo disciplinar.",
+        "is_correct": false,
+        "kind": "pegadinha",
+        "legal_basis": "Art. 176 da Lei nº 8.112/1990",
+        "detailed_explanation": "O item está errado porque o art. 176 nega que a simples alegação de injustiça seja fundamento para a revisão, que requer elementos novos, ainda não apreciados no processo originário.",
+        "exam_alert": "Revisão exige elementos novos."
+      },
+      {
+        "item_number": 9,
+        "statement": "Situação hipotética: uma sindicância apura falta de um servidor e conclui que a conduta justifica advertência. Nessa situação, a penalidade pode ser aplicada como resultado da própria sindicância.",
+        "is_correct": true,
+        "kind": "situacao",
+        "legal_basis": "Art. 145, II, da Lei nº 8.112/1990",
+        "detailed_explanation": "O item está certo. O inciso II do art. 145 prevê a aplicação de advertência ou suspensão de até trinta dias como resultado da sindicância."
+      },
+      {
+        "item_number": 10,
+        "statement": "Situação hipotética: durante um processo disciplinar, uma testemunha arrolada pelo acusado é servidora de outra repartição. Nessa situação, a comissão está dispensada de comunicar a expedição do mandado ao chefe da repartição da testemunha.",
+        "is_correct": false,
+        "kind": "situacao",
+        "legal_basis": "Art. 157, parágrafo único, da Lei nº 8.112/1990",
+        "detailed_explanation": "O item está errado porque, sendo a testemunha servidor público, a expedição do mandado será imediatamente comunicada ao chefe da repartição onde serve, com a indicação do dia e hora da inquirição.",
+        "exam_alert": "Testemunha servidora: comunicar o chefe da repartição."
+      },
+      {
+        "item_number": 11,
+        "statement": "Situação hipotética: a comissão de um processo disciplinar tem dúvida sobre a sanidade mental do acusado. Nessa situação, ela proporá à autoridade competente o exame por junta médica oficial, da qual participe pelo menos um médico psiquiatra.",
+        "is_correct": true,
+        "kind": "situacao",
+        "legal_basis": "Art. 160 da Lei nº 8.112/1990",
+        "detailed_explanation": "O item está certo e reproduz o caput do art. 160. O incidente é processado em auto apartado e apenso ao processo principal."
+      },
+      {
+        "item_number": 12,
+        "statement": "Situação hipotética: o indiciado se recusa a apor o ciente na cópia da citação. Nessa situação, o prazo de defesa só começa a correr quando ele assinar a cópia.",
+        "is_correct": false,
+        "kind": "situacao",
+        "legal_basis": "Art. 161, § 4º, da Lei nº 8.112/1990",
+        "detailed_explanation": "O item está errado porque, recusado o ciente, o prazo conta da data declarada, em termo próprio, pelo membro da comissão que fez a citação, com a assinatura de duas testemunhas (art. 161, § 4º).",
+        "exam_alert": "Recusa do ciente: termo com duas testemunhas."
+      },
+      {
+        "item_number": 13,
+        "statement": "Situação hipotética: o indiciado se encontra em lugar incerto e não sabido. Nessa situação, será citado por edital, publicado no Diário Oficial da União e em jornal de grande circulação na localidade do último domicílio conhecido, com prazo de defesa de quinze dias a partir da última publicação.",
+        "is_correct": true,
+        "kind": "situacao",
+        "legal_basis": "Art. 163 da Lei nº 8.112/1990",
+        "detailed_explanation": "O item está certo e reproduz o art. 163 e seu parágrafo único."
+      },
+      {
+        "item_number": 14,
+        "statement": "Situação hipotética: um indiciado regularmente citado não apresenta defesa no prazo legal. Nessa situação, o presidente da comissão designará advogado para atuar como defensor dativo.",
+        "is_correct": false,
+        "kind": "situacao",
+        "legal_basis": "Art. 164, § 2º, da Lei nº 8.112/1990",
+        "detailed_explanation": "O item está errado porque quem designa o defensor dativo é a autoridade instauradora do processo, e o dativo é um servidor ocupante de cargo efetivo superior ou de mesmo nível, ou com escolaridade igual ou superior à do indiciado (art. 164, § 2º).",
+        "exam_alert": "Defensor dativo: servidor designado pela autoridade instauradora."
+      },
+      {
+        "item_number": 15,
+        "statement": "Situação hipotética: em um processo disciplinar com dois indiciados, a comissão propõe suspensão para um e demissão para o outro. Nessa situação, o julgamento caberá às autoridades competentes para aplicar a demissão.",
+        "is_correct": true,
+        "kind": "integracao",
+        "legal_basis": "Art. 167, §§ 2º e 3º, e art. 141, I, da Lei nº 8.112/1990",
+        "detailed_explanation": "O item está certo. Havendo mais de um indiciado e diversidade de sanções, julga a autoridade competente para a pena mais grave (art. 167, § 2º), e a demissão cabe às autoridades do art. 141, I (art. 167, § 3º)."
+      }
+    ],
+    "3": [
+      {
+        "item_number": 1,
+        "statement": "Situação hipotética: uma servidora respondia a processo disciplinar quando pediu exoneração do cargo. Nessa situação, ela só poderá ser exonerada a pedido após a conclusão do processo e o cumprimento da penalidade, acaso aplicada.",
+        "is_correct": true,
+        "kind": "situacao",
+        "legal_basis": "Art. 172 da Lei nº 8.112/1990",
+        "detailed_explanation": "O item está certo e reproduz o caput do art. 172, que vale também para a aposentadoria voluntária."
+      },
+      {
+        "item_number": 2,
+        "statement": "Situação hipotética: a corregedoria recebe denúncia escrita e identificada, mas o fato narrado não configura evidente infração disciplinar nem ilícito penal. Nessa situação, a autoridade deverá instaurar processo disciplinar para apurar a denúncia.",
+        "is_correct": false,
+        "kind": "situacao",
+        "legal_basis": "Art. 144, parágrafo único, da Lei nº 8.112/1990",
+        "detailed_explanation": "O item está errado porque, quando o fato narrado não configurar evidente infração disciplinar ou ilícito penal, a denúncia será arquivada, por falta de objeto.",
+        "exam_alert": "Sem evidente infração: arquivamento por falta de objeto."
+      },
+      {
+        "item_number": 3,
+        "statement": "Situação hipotética: a autoridade instauradora afastou preventivamente um servidor por sessenta dias, sem remuneração, para que ele não influísse na apuração. Nessa situação, o afastamento observou a Lei nº 8.112/1990.",
+        "is_correct": false,
+        "kind": "situacao",
+        "legal_basis": "Art. 147 da Lei nº 8.112/1990",
+        "detailed_explanation": "O item está errado porque o afastamento preventivo é sem prejuízo da remuneração (art. 147).",
+        "exam_alert": "Afastamento preventivo: com remuneração."
+      },
+      {
+        "item_number": 4,
+        "statement": "Situação hipotética: o relatório da sindicância conclui que a infração está capitulada como ilícito penal, e a autoridade competente decide instaurar processo disciplinar. Nessa situação, ela encaminhará cópia dos autos ao Ministério Público independentemente da imediata instauração do processo, e os autos da sindicância integrarão o processo como peça informativa da instrução.",
+        "is_correct": true,
+        "kind": "integracao",
+        "legal_basis": "Art. 154 da Lei nº 8.112/1990",
+        "detailed_explanation": "O item está certo. O art. 154 manda integrar os autos da sindicância ao processo disciplinar como peça informativa e, no parágrafo único, encaminhar cópia ao Ministério Público independentemente da imediata instauração do processo."
+      },
+      {
+        "item_number": 5,
+        "statement": "Situação hipotética: o acusado requer prova pericial para comprovar um fato que independe de conhecimento especial de perito. Nessa situação, a comissão deverá deferir o pedido, por força da ampla defesa.",
+        "is_correct": false,
+        "kind": "situacao",
+        "legal_basis": "Art. 156, § 2º, da Lei nº 8.112/1990",
+        "detailed_explanation": "O item está errado porque o § 2º do art. 156 manda indeferir o pedido de prova pericial quando a comprovação do fato independer de conhecimento especial de perito.",
+        "exam_alert": "Perícia desnecessária: indeferida."
+      },
+      {
+        "item_number": 6,
+        "statement": "Situação hipotética: a comissão concluiu a inquirição das testemunhas e, em seguida, interrogou separadamente os dois acusados, que divergiram sobre os fatos. Nessa situação, deverá ser promovida a acareação entre eles.",
+        "is_correct": true,
+        "kind": "situacao",
+        "legal_basis": "Art. 159, caput e § 1º, da Lei nº 8.112/1990",
+        "detailed_explanation": "O item está certo. O interrogatório vem depois das testemunhas (art. 159), cada acusado é ouvido separadamente e, quando divergirem, promove-se a acareação (§ 1º)."
+      },
+      {
+        "item_number": 7,
+        "statement": "Situação hipotética: reconhecida pela comissão a inocência do servidor, a autoridade instauradora verifica que essa conclusão é flagrantemente contrária à prova dos autos. Nessa situação, ela está obrigada a determinar o arquivamento do processo.",
+        "is_correct": false,
+        "kind": "integracao",
+        "legal_basis": "Art. 167, § 4º, e art. 168 da Lei nº 8.112/1990",
+        "detailed_explanation": "O item está errado porque o § 4º do art. 167 ressalva o arquivamento quando a conclusão for flagrantemente contrária à prova dos autos, e o art. 168 permite à autoridade, motivadamente, agravar, abrandar ou isentar quando o relatório contrariar as provas.",
+        "exam_alert": "Relatório contra a prova não vincula."
+      },
+      {
+        "item_number": 8,
+        "statement": "Situação hipotética: a autoridade julgadora constata vício insanável no processo disciplinar. Nessa situação, ela ou outra autoridade de hierarquia superior declarará a nulidade, total ou parcial, e ordenará, no mesmo ato, a constituição de outra comissão para instauração de novo processo.",
+        "is_correct": true,
+        "kind": "situacao",
+        "legal_basis": "Art. 169 da Lei nº 8.112/1990",
+        "detailed_explanation": "O item está certo e reproduz o caput do art. 169."
+      },
+      {
+        "item_number": 9,
+        "statement": "Situação hipotética: a autoridade julgadora proferiu a decisão trinta dias depois de receber o processo disciplinar. Nessa situação, o processo é nulo, por ter sido excedido o prazo de vinte dias.",
+        "is_correct": false,
+        "kind": "integracao",
+        "legal_basis": "Art. 167 e art. 169, § 1º, da Lei nº 8.112/1990",
+        "detailed_explanation": "O item está errado porque, embora o prazo de julgamento seja de vinte dias (art. 167), o julgamento fora do prazo legal não implica nulidade do processo (art. 169, § 1º).",
+        "exam_alert": "Julgamento tardio não anula."
+      },
+      {
+        "item_number": 10,
+        "statement": "Situação hipotética: a punibilidade de uma infração disciplinar foi extinta pela prescrição. Nessa situação, a autoridade julgadora determinará o registro do fato nos assentamentos individuais do servidor.",
+        "is_correct": true,
+        "kind": "situacao",
+        "legal_basis": "Art. 170 da Lei nº 8.112/1990",
+        "detailed_explanation": "O item está certo e reproduz o art. 170."
+      },
+      {
+        "item_number": 11,
+        "statement": "Situação hipotética: um servidor demitido faleceu, e sua filha pretende pedir a revisão do processo com base em documentos novos que demonstrariam a inocência dele. Nessa situação, a revisão não é possível, porque só o próprio punido pode requerê-la.",
+        "is_correct": false,
+        "kind": "situacao",
+        "legal_basis": "Art. 174, § 1º, da Lei nº 8.112/1990",
+        "detailed_explanation": "O item está errado porque, em caso de falecimento, ausência ou desaparecimento do servidor, qualquer pessoa da família poderá requerer a revisão (art. 174, § 1º).",
+        "exam_alert": "Falecido: a família pode pedir a revisão."
+      },
+      {
+        "item_number": 12,
+        "statement": "Situação hipotética: deferido o pedido de revisão de um processo disciplinar, a autoridade competente constitui a comissão revisora. Nessa situação, a comissão deverá ser formada na forma do art. 149 e terá sessenta dias para concluir os trabalhos.",
+        "is_correct": true,
+        "kind": "integracao",
+        "legal_basis": "Arts. 149, 177, parágrafo único, e 179 da Lei nº 8.112/1990",
+        "detailed_explanation": "O item está certo. O parágrafo único do art. 177 manda constituir a comissão na forma do art. 149, e o art. 179 dá à comissão revisora sessenta dias."
+      },
+      {
+        "item_number": 13,
+        "statement": "Situação hipotética: na revisão de um processo que resultou em suspensão, a comissão revisora encontra provas novas de que a infração foi mais grave do que se apurou. Nessa situação, a autoridade poderá converter a suspensão em demissão.",
+        "is_correct": false,
+        "kind": "integracao",
+        "legal_basis": "Art. 182, parágrafo único, da Lei nº 8.112/1990",
+        "detailed_explanation": "O item está errado porque da revisão do processo não poderá resultar agravamento de penalidade (art. 182, parágrafo único).",
+        "exam_alert": "Revisão nunca agrava."
+      },
+      {
+        "item_number": 14,
+        "statement": "Situação hipotética: um servidor punido com suspensão por um chefe de repartição pede a revisão do processo, que é deferida e concluída pela comissão revisora. Nessa situação, o julgamento da revisão caberá à autoridade que aplicou a penalidade, no prazo de vinte dias contados do recebimento do processo.",
+        "is_correct": true,
+        "kind": "integracao",
+        "legal_basis": "Art. 181 e art. 141, III, da Lei nº 8.112/1990",
+        "detailed_explanation": "O item está certo. O art. 181 atribui o julgamento à autoridade que aplicou a penalidade, nos termos do art. 141, e fixa o prazo de vinte dias, no curso do qual podem ser determinadas diligências."
+      },
+      {
+        "item_number": 15,
+        "statement": "Situação hipotética: durante um processo disciplinar, um servidor é convocado a depor como testemunha em cidade diferente da sede de sua repartição. Nessa situação, ele não terá direito a transporte nem a diárias, que a lei reserva aos membros da comissão.",
+        "is_correct": false,
+        "kind": "situacao",
+        "legal_basis": "Art. 173 da Lei nº 8.112/1990",
+        "detailed_explanation": "O item está errado porque o art. 173, I, assegura transporte e diárias ao servidor convocado para depor fora da sede de sua repartição, na condição de testemunha, denunciado ou indiciado. O inciso II alcança os membros da comissão e o secretário.",
+        "exam_alert": "Testemunha fora da sede: transporte e diárias."
+      }
+    ]
+  }
+}
