@@ -24,6 +24,7 @@ import {
   ValueSkeleton,
 } from "@/components/study/shared";
 import { chapterStatus, nextChapter } from "@/lib/study";
+import { usePerformance } from "@/components/study/use-performance";
 export const Route = createFileRoute("/")({
   loader: ({ context }) => context.queryClient.ensureQueryData(catalogOptions),
   head: () =>
@@ -38,6 +39,8 @@ function Dashboard() {
   const { session } = useStudy();
   const chapters = useChapters();
   const stats = useStats();
+  // Same source as the performance page and its diagnosis.
+  const perf = usePerformance();
   const next = nextChapter(chapters);
   const loading = stats.loading;
   const name = (session?.user.user_metadata["full_name"] as string | undefined)?.split(" ")[0];
@@ -85,7 +88,7 @@ function Dashboard() {
             </span>
           </div>
           <div className="stat-number">
-            {loading ? <ValueSkeleton /> : stats.answered}
+            {loading || perf.loading ? <ValueSkeleton /> : perf.answered}
             <span>questões</span>
           </div>
           <div className="stat-bottom">Cada questão é um passo à frente</div>
@@ -98,14 +101,14 @@ function Dashboard() {
             </span>
           </div>
           <div className="stat-number">
-            {loading ? <ValueSkeleton /> : stats.answered ? stats.accuracy : "—"}
+            {loading || perf.loading ? <ValueSkeleton /> : perf.answered ? perf.accuracy : "—"}
             <span>%</span>
           </div>
           <div className="stat-bottom">
-            {loading ? (
+            {loading || perf.loading ? (
               <ValueSkeleton wide />
-            ) : stats.answered ? (
-              "Seu resultado nos simulados"
+            ) : perf.answered ? (
+              "Aulas, questões, blocos e revisões"
             ) : (
               "Seu desempenho começa na prática"
             )}

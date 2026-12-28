@@ -22,6 +22,7 @@ import {
 } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { useSuspenseQuery, useQueryClient } from "@tanstack/react-query";
+import * as DropdownMenu from "@radix-ui/react-dropdown-menu";
 import { catalogOptions } from "@/lib/study.queries";
 import { useStudy } from "./study-provider";
 import { ValueSkeleton } from "./shared";
@@ -53,9 +54,72 @@ export function Brand() {
     </div>
   );
 }
+/**
+ * Top-bar account control. While the session is being checked it does nothing; signed out it
+ * opens the sign-in dialog; signed in it opens a menu with the account and its actions.
+ */
+function AccountMenu({ name, onSignOut }: { name: string; onSignOut: () => Promise<void> }) {
+  const { session, ready, signIn } = useStudy();
+  if (!ready)
+    return (
+      <button
+        type="button"
+        className="account-control"
+        disabled
+        aria-busy="true"
+        aria-label="Verificando sua conta"
+      >
+        <span className="avatar small" aria-hidden="true" />
+        <ChevronDown size={14} />
+      </button>
+    );
+  if (!session)
+    return (
+      <button
+        type="button"
+        className="account-control"
+        aria-label="Entrar na conta"
+        onClick={signIn}
+      >
+        <span className="avatar small">E</span>
+        <ChevronDown size={14} />
+      </button>
+    );
+  const fullName = (session.user.user_metadata["full_name"] as string | undefined) || name;
+  return (
+    <DropdownMenu.Root modal={false}>
+      <DropdownMenu.Trigger className="account-control" aria-label="Abrir menu da conta">
+        <span className="avatar small">{fullName.slice(0, 1).toUpperCase()}</span>
+        <ChevronDown size={14} />
+      </DropdownMenu.Trigger>
+      <DropdownMenu.Portal>
+        <DropdownMenu.Content
+          className="account-menu"
+          align="end"
+          sideOffset={8}
+          collisionPadding={12}
+        >
+          <div className="account-menu-identity">
+            <strong>{fullName}</strong>
+            {session.user.email && <span>{session.user.email}</span>}
+          </div>
+          <DropdownMenu.Separator className="account-menu-separator" />
+          <DropdownMenu.Item asChild className="account-menu-item">
+            <Link to="/desempenho">
+              <ChartNoAxesCombined size={16} /> Desempenho
+            </Link>
+          </DropdownMenu.Item>
+          <DropdownMenu.Item className="account-menu-item" onSelect={() => void onSignOut()}>
+            <LogOut size={16} /> Sair da conta
+          </DropdownMenu.Item>
+        </DropdownMenu.Content>
+      </DropdownMenu.Portal>
+    </DropdownMenu.Root>
+  );
+}
 export function StudyShell({ children }: { children: ReactNode }) {
   const { pathname } = useLocation();
-  const { session, signIn, study, loading } = useStudy();
+  const { session, signIn, study, loading, ready } = useStudy();
   const [mobile, setMobile] = useState(false);
   const client = useQueryClient();
   const { data: catalog } = useSuspenseQuery(catalogOptions);
@@ -169,7 +233,8 @@ export function StudyShell({ children }: { children: ReactNode }) {
             <button
               className="icon-button"
               aria-label={session ? "Sair da conta" : "Entrar na conta"}
-              onClick={session ? signOut : signIn}
+              disabled={!ready}
+              onClick={session ? () => void signOut() : signIn}
             >
               {session ? <LogOut size={16} /> : <ChevronRight size={17} />}
             </button>
@@ -202,10 +267,7 @@ export function StudyShell({ children }: { children: ReactNode }) {
               <span className="tiny-dot" /> Preparação PRF
             </span>
             <span className="topbar-divider" />
-            <button className="account-control" onClick={signIn}>
-              <span className="avatar small">{name.slice(0, 1)}</span>
-              <ChevronDown size={14} />
-            </button>
+            <AccountMenu name={name} onSignOut={signOut} />
           </div>
         </header>
         <main className="main-content">{children}</main>

@@ -6,42 +6,54 @@ export const originLabel = (origin: string) =>
   origin === "generated" ? "Inédita — Estilo CEBRASPE" : "Oficial — CEBRASPE";
 export const missingQuestions = (official: number) =>
   Math.max(0, BLOCK_SIZE - Math.min(BLOCK_SIZE, Math.max(0, official)));
+/** A block may hold fewer than 20 items when no more could be found; every item must be answered. */
 export const canFinishHybrid = (total: number, answered: number) =>
-  total === BLOCK_SIZE && answered === BLOCK_SIZE;
+  total > 0 && total <= BLOCK_SIZE && answered === total;
 export const normalizeLegal = (text: string) =>
   text.normalize("NFKC").replace(/[*_`]/g, "").replace(/\s+/g, " ").trim().toLowerCase();
 export const fingerprint = (text: string) =>
   normalizeLegal(text.replace(/<[^>]*>/g, " ")).replace(/[^\p{L}\p{N}]/gu, "");
-/** Every substantive saved paragraph must still appear in its official article. */
-export function checkedChapterSource(source: string, officialSource: string) {
+const cleanLegal = (text: string) =>
+  normalizeLegal(
+    text
+      .replace(/\\([\\`*_{}[\]()#+\-.!])/g, "$1") // Markdown escapes such as "1\."
+      .replace(/\([^)]*\)/g, "")
+      .replace(/\[[^\]]*\]\([^)]*\)/g, "")
+      .replace(/[º°]/g, ""),
+  );
+/**
+ * Keeps only the saved articles whose every paragraph appears in the same official article.
+ * Divergent or unmatched articles are left out (never used as evidence); the chapter is refused
+ * only when no article could be confirmed.
+ */
+export function verifyChapterSource(source: string, officialSource: string) {
   const officialArticles = splitArticles(officialSource);
-  const sections = splitArticles(source).map((article) => {
+  const saved = splitArticles(source);
+  if (!saved.length) throw new Error("Nenhum artigo encontrado no capítulo salvo.");
+  const verified: { saved: string; official: string }[] = [];
+  const skipped: string[] = [];
+  for (const article of saved) {
     const official = officialArticles.find((a) => a.id.toUpperCase() === article.id.toUpperCase());
-    if (!official)
-      throw new Error(
-        "Não foi possível conferir todos os artigos na fonte oficial. Nenhuma inédita foi liberada.",
-      );
-    const clean = (text: string) =>
-      normalizeLegal(
-        text
-          .replace(/\([^)]*\)/g, "")
-          .replace(/\[[^\]]*\]\([^)]*\)/g, "")
-          .replace(/[º°]/g, ""),
-      );
-    const reference = clean(official.text);
+    const reference = official ? cleanLegal(official.text) : "";
     const paragraphs = article.text
       .split(/\n\s*\n/)
-      .map(clean)
+      .map(cleanLegal)
       .filter((line) => line && !line.startsWith("#"));
-    if (paragraphs.some((line) => !reference.includes(line)))
-      throw new Error(
-        "O CTB salvo diverge da fonte oficial, por isso nenhuma questão inédita foi gerada. Suas aulas e respostas foram preservadas.",
-      );
-    return official.text;
-  });
-  if (!sections.length) throw new Error("Nenhum artigo encontrado no capítulo salvo.");
-  return sections.join("\n\n");
+    if (!official || paragraphs.some((line) => !reference.includes(line))) skipped.push(article.id);
+    else verified.push({ saved: article.text, official: official.text });
+  }
+  if (!verified.length)
+    throw new Error(
+      "O CTB salvo diverge da fonte oficial, por isso nenhuma questão inédita foi gerada. Suas aulas e respostas foram preservadas.",
+    );
+  return {
+    saved: verified.map((a) => a.saved).join("\n\n"),
+    official: verified.map((a) => a.official).join("\n\n"),
+    skipped,
+  };
 }
+export const checkedChapterSource = (source: string, officialSource: string) =>
+  verifyChapterSource(source, officialSource).official;
 export const generatedSchema = z.object({
   statement: z.string().min(40).max(1600),
   is_correct: z.boolean(),

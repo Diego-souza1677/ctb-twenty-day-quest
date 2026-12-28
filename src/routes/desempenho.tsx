@@ -11,6 +11,7 @@ import {
 } from "@/components/study/shared";
 import { chapterStatus, nextChapter } from "@/lib/study";
 import { Diagnosis } from "@/components/study/diagnosis";
+import { usePerformance } from "@/components/study/use-performance";
 export const Route = createFileRoute("/desempenho")({
   loader: ({ context }) => context.queryClient.ensureQueryData(catalogOptions),
   head: () => pageMeta("Desempenho", "Acompanhe sua evolução nos capítulos e simulados de CTB."),
@@ -19,8 +20,10 @@ export const Route = createFileRoute("/desempenho")({
 });
 function Performance() {
   const stats = useStats();
+  // Answer counts come from the same source as the diagnosis below.
+  const perf = usePerformance();
   const chapters = useChapters();
-  const loading = stats.loading;
+  const loading = stats.loading || perf.loading;
   const next = nextChapter(chapters);
   return (
     <>
@@ -40,13 +43,13 @@ function Performance() {
         </div>
         <div className="panel performance-stat">
           <Target size={22} />
-          <strong>{loading ? <ValueSkeleton /> : stats.answered}</strong>
+          <strong>{loading ? <ValueSkeleton /> : perf.answered}</strong>
           <p>Questões respondidas</p>
         </div>
         <div className="panel performance-stat">
           <TrendingUp size={22} />
           <strong>
-            {loading ? <ValueSkeleton /> : stats.answered ? stats.accuracy : "—"}
+            {loading ? <ValueSkeleton /> : perf.answered ? perf.accuracy : "—"}
             <small>%</small>
           </strong>
           <p>Taxa de acerto</p>
@@ -99,7 +102,7 @@ function Performance() {
         <div className="empty-state panel" role="status">
           <ValueSkeleton wide />
         </div>
-      ) : stats.answered === 0 ? (
+      ) : perf.answered === 0 ? (
         <div className="empty-state panel">
           <Target size={35} />
           <h2>Seu primeiro resultado começa com uma questão.</h2>
@@ -121,16 +124,16 @@ function Performance() {
         </div>
       ) : (
         <div className="panel progress-panel">
-          <h2>Seu resultado nos simulados</h2>
+          <h2>Seu resultado nas questões</h2>
           <div className="results-row">
             <span>
-              <strong>{stats.correct}</strong> acertos
+              <strong>{perf.correct}</strong> acertos
             </span>
             <span>
-              <strong>{stats.answered - stats.correct}</strong> erros
+              <strong>{perf.answered - perf.correct}</strong> erros
             </span>
             <span>
-              <strong>{stats.accuracy}%</strong> de aproveitamento
+              <strong>{perf.accuracy}%</strong> de aproveitamento
             </span>
           </div>
           <p className="muted">

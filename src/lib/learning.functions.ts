@@ -50,12 +50,21 @@ export const startBlock = createServerFn({ method: "POST" })
       const { assembleHybrid } = await import("./hybrid.server");
       return await assembleHybrid(context.userId, data);
     } catch (e) {
-      if (e instanceof z.ZodError)
-        console.error("Hybrid validation failed", JSON.stringify(e.issues));
+      // The real cause goes to the server log; the student sees a plain message.
+      console.error(
+        "startBlock failed",
+        `day ${data.day} ${data.level}`,
+        e instanceof z.ZodError
+          ? `validation: ${JSON.stringify(e.issues)}`
+          : e instanceof Error
+            ? `${e.name}: ${e.message}`
+            : String(e),
+      );
       return {
         id: null,
         pending: false,
         count: 0,
+        note: null,
         error: fail(
           e,
           "Não foi possível preparar o bloco. Sua montagem foi salva; tente novamente.",
@@ -162,7 +171,7 @@ export const finishBlock = createServerFn({ method: "POST" })
             (items ?? []).filter((i) => i.answer !== null).length,
           ))
       )
-        throw new Error("Responda às 20 questões antes de finalizar o bloco.");
+        throw new Error("Responda a todas as questões do bloco antes de finalizar.");
       const { ensureOfficialKey } = await import("./quest.server");
       let correct = 0;
       for (const item of items ?? []) {
@@ -183,6 +192,7 @@ export const finishBlock = createServerFn({ method: "POST" })
       if (error) throw new Error("Não foi possível registrar o resultado.");
       return { error: null };
     } catch (e) {
+      console.error("finishBlock failed", data.id, e instanceof Error ? e.message : String(e));
       return { error: fail(e, "Não foi possível finalizar o bloco. Tente novamente.") };
     }
   });
@@ -211,12 +221,12 @@ export const getDiagnosisData = createServerFn({ method: "GET" })
           .eq("user_id", uid),
         admin
           .from("question_block_items")
-          .select("question_id,is_correct,question_blocks!inner(finished_at)")
+          .select("id,question_id,is_correct,question_blocks!inner(finished_at)")
           .eq("user_id", uid)
           .not("is_correct", "is", null),
         s
           .from("review_answers")
-          .select("question_id,cycle_question_id,is_correct,answered_at")
+          .select("id,question_id,cycle_question_id,is_correct,answered_at")
           .eq("user_id", uid),
       ]);
     if (
@@ -245,9 +255,12 @@ export const getDiagnosisData = createServerFn({ method: "GET" })
     const gen = new Map((generated.data ?? []).map((q) => [q.id, q]));
     const off = new Map((official.data ?? []).map((q) => [q.id, q]));
     const records: AnswerRecord[] = [];
-    const genRecord = (id: string, ok: boolean, at: string) => {
+    // One record per saved answer row: the same row is never counted twice.
+    const seen = new Set<string>();
+    const once = (key: string) => (seen.has(key) ? false : (seen.add(key), true));
+    const genRecord = (key: string, id: string, ok: boolean, at: string) => {
       const q = gen.get(id);
-      if (!q) return;
+      if (!q || !once(key)) return;
       const day = lessonDay.get(q.lesson_id) ?? 0;
       records.push({
         chapter: day,
@@ -260,14 +273,19 @@ export const getDiagnosisData = createServerFn({ method: "GET" })
       });
     };
     for (const a of genAnswers.data ?? [])
-      genRecord(a.question_id, a.answer === gen.get(a.question_id)?.is_correct, a.answered_at);
+      genRecord(
+        `lesson:${a.question_id}:${a.answered_at}`,
+        a.question_id,
+        a.answer === gen.get(a.question_id)?.is_correct,
+        a.answered_at,
+      );
     for (const a of reviews.data ?? []) {
       if (a.question_id) {
-        genRecord(a.question_id, a.is_correct, a.answered_at);
+        genRecord(`review:${a.id}`, a.question_id, a.is_correct, a.answered_at);
         continue;
       }
       const q = a.cycle_question_id ? cycle.get(a.cycle_question_id) : undefined;
-      if (!q) continue;
+      if (!q || !once(`review:${a.id}`)) continue;
       const track = reviewTrack(q.track);
       records.push({
         chapter: q.day_number,
@@ -282,9 +300,9 @@ export const getDiagnosisData = createServerFn({ method: "GET" })
         at: a.answered_at,
       });
     }
-    const offRecord = (id: string, ok: boolean, at: string) => {
+    const offRecord = (key: string, id: string, ok: boolean, at: string) => {
       const q = off.get(id);
-      if (q)
+      if (q && once(key))
         records.push({
           chapter: dayOf.get(q.chapter_id) ?? 0,
           origin: q.origin === "generated" ? "generated" : "official",
@@ -296,11 +314,16 @@ export const getDiagnosisData = createServerFn({ method: "GET" })
     for (const a of offAnswers.data ?? []) {
       const key = off.get(a.question_id)?.gabarito;
       if (key === "C" || key === "E")
-        offRecord(a.question_id, a.answer === (key === "C"), a.answered_at);
+        offRecord(
+          `official:${a.question_id}:${a.answered_at}`,
+          a.question_id,
+          a.answer === (key === "C"),
+          a.answered_at,
+        );
     }
     for (const i of items.data ?? []) {
       const b = i.question_blocks as unknown as { finished_at: string | null };
-      if (b.finished_at) offRecord(i.question_id, !!i.is_correct, b.finished_at);
+      if (b.finished_at) offRecord(`block:${i.id}`, i.question_id, !!i.is_correct, b.finished_at);
     }
     return records.filter((r) => r.chapter > 0);
   });

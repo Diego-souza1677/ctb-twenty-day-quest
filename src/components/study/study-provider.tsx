@@ -49,10 +49,13 @@ export function StudyProvider({ children }: { children: ReactNode }) {
       if (event === "SIGNED_IN" || event === "SIGNED_OUT" || event === "USER_UPDATED") {
         setSession(next);
         setReady(true);
-        if (event === "SIGNED_OUT") client.removeQueries({ queryKey: ["study"] });
-        else {
+        if (event === "SIGNED_OUT") {
+          client.removeQueries({ queryKey: ["study"] });
+          client.removeQueries({ queryKey: ["diagnosis"] });
+        } else {
           setOpen(false);
           void client.invalidateQueries({ queryKey: ["study"] });
+          void client.invalidateQueries({ queryKey: ["diagnosis"] });
         }
       }
     });
@@ -111,6 +114,8 @@ export function StudyProvider({ children }: { children: ReactNode }) {
         refresh: () => {
           void client.invalidateQueries({ queryKey: ["study"] });
           void client.invalidateQueries({ queryKey: ["lesson"] });
+          // Lesson quiz and official practice answers feed the shared performance numbers.
+          void client.invalidateQueries({ queryKey: ["diagnosis"] });
         },
       }}
     >

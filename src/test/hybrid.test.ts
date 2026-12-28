@@ -2,12 +2,13 @@ import { describe, expect, it } from "vitest";
 import {
   canFinishHybrid,
   checkedChapterSource,
+  verifyChapterSource,
   hideBankKey,
   missingQuestions,
   originLabel,
   validateGenerated,
 } from "@/lib/hybrid";
-import { diagnose } from "@/lib/learning";
+import { answersToUnlockDiagnosis, diagnose } from "@/lib/learning";
 const source =
   "Art. 1º O trânsito em condições seguras é um direito de todos e dever dos órgãos de trânsito.\n§ 2º Cabe aos órgãos assegurar esse direito.\nArt. 2º São vias terrestres as ruas, avenidas e rodovias.";
 const item = {
@@ -39,10 +40,13 @@ describe("hybrid composition", () => {
   });
   it("never requests extras after twenty official items", () =>
     expect(missingQuestions(25)).toBe(0));
-  it("requires all twenty answers before finishing", () => {
+  it("requires every item of the block to be answered before finishing", () => {
     expect(canFinishHybrid(20, 19)).toBe(false);
-    expect(canFinishHybrid(15, 15)).toBe(false);
     expect(canFinishHybrid(20, 20)).toBe(true);
+    // A block opened with fewer items (none left to add) finishes once all of them are answered.
+    expect(canFinishHybrid(15, 14)).toBe(false);
+    expect(canFinishHybrid(15, 15)).toBe(true);
+    expect(canFinishHybrid(0, 0)).toBe(false);
   });
   it("keeps sources unmistakably different", () => {
     expect(originLabel("official")).toBe("Oficial — CEBRASPE");
@@ -108,9 +112,40 @@ it("separates source scores without removing historical attempts", () => {
   expect(data.history).toHaveLength(2);
 });
 
-it("stops rather than mixing different saved and official legal editions", () => {
+it("never mixes different saved and official legal editions", () => {
   expect(checkedChapterSource(source, source)).toContain("Art. 1º");
-  expect(() =>
+  // A divergent article is never used as evidence...
+  expect(
     checkedChapterSource(source, source.replace("direito de todos", "direito de alguns")),
+  ).not.toContain("Art. 1º");
+  // ...and a chapter with no confirmed article is refused.
+  expect(() =>
+    checkedChapterSource(
+      source,
+      source
+        .replace("direito de todos", "direito de alguns")
+        .replace("vias terrestres", "vias aquáticas"),
+    ),
   ).toThrow("diverge");
+});
+
+it("leaves out only the divergent articles and keeps the confirmed ones", () => {
+  const official = source.replace("vias terrestres", "vias aquáticas");
+  const result = verifyChapterSource(source, official);
+  expect(result.skipped).toEqual(["2"]);
+  expect(result.official).toContain("Art. 1º");
+  expect(result.official).not.toContain("Art. 2º");
+  expect(result.saved).not.toContain("vias terrestres");
+});
+
+it("ignores Markdown escapes when comparing with the official text", () => {
+  const saved = "**Art. 61.** A velocidade máxima será:\n\n1\\. 110 km/h para automóveis;";
+  const official = "Art. 61. A velocidade máxima será:\n\n1. 110 km/h para automóveis;";
+  expect(verifyChapterSource(saved, official).skipped).toEqual([]);
+});
+
+it("asks for more answers before classifying the diagnosis", () => {
+  expect(answersToUnlockDiagnosis(1)).toBe(19);
+  expect(answersToUnlockDiagnosis(20)).toBe(0);
+  expect(answersToUnlockDiagnosis(35)).toBe(0);
 });

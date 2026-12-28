@@ -57,6 +57,12 @@ describe("CTB study rules", () => {
       "67-B",
     ]);
   });
+  it("reads the suffix after an ordinal, as in Art. 7º-A", () => {
+    expect(splitArticles("**Art. 7º** Regra\n**Art. 7º-A** Convênio").map((a) => a.id)).toEqual([
+      "7",
+      "7-A",
+    ]);
+  });
   it("counts false answers, compares against the legal key and never counts unanswered questions", () => {
     expect(
       scoreAnswers(

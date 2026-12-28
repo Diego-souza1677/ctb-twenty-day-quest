@@ -7,23 +7,33 @@ import {
   fingerprint,
   normalizeLegal,
   missingQuestions,
-  checkedChapterSource,
+  verifyChapterSource,
 } from "./hybrid";
 import { BLOCK_SIZE, LEVEL_DIFFICULTIES, levelFromDifficulty, type Level } from "./learning";
 import { officialItemSchema, recentExam, RECENT_EXAM_YEARS, QUEST_MATERIA } from "./quest";
 import { questRequest, officialRow } from "./quest.server";
 
+/** Generation calls per assembly before the block opens with the items it already has. */
+const MAX_GENERATION_ATTEMPTS = 6;
 const OFFICIAL_CTB =
   "https://www2.camara.leg.br/legin/fed/lei/1997/lei-9503-23-setembro-1997-372348-normaatualizada-pl.html";
 export async function officialLegalText() {
+  // The Câmara site answers 403 to requests without a User-Agent (Node and Workers send none it accepts).
   const response = await fetch(OFFICIAL_CTB, {
     signal: AbortSignal.timeout(20000),
     cache: "no-store",
+    headers: {
+      "User-Agent": "SEREI-PRF/1.0 (plataforma de estudos)",
+      Accept: "text/html,application/xhtml+xml",
+      "Accept-Language": "pt-BR,pt;q=0.9",
+    },
   });
-  if (!response.ok)
+  if (!response.ok) {
+    console.error("Official CTB fetch failed", response.status);
     throw new Error(
       "Não foi possível conferir o CTB na fonte oficial. Tente novamente; nenhuma questão inédita foi liberada.",
     );
+  }
   const html = await response.text();
   const text = sanitizeHtml(
     html
@@ -46,7 +56,10 @@ async function hash(text: string) {
 }
 async function geminiJson(prompt: string): Promise<unknown> {
   const key = process.env["GEMINI_API_KEY"];
-  if (!key) throw new Error("A geração de questões inéditas ainda não está configurada.");
+  if (!key) {
+    console.error("Hybrid Gemini unavailable: GEMINI_API_KEY is not set in this environment");
+    throw new Error("A geração de questões inéditas ainda não está configurada.");
+  }
   for (const model of ["gemini-2.5-pro", "gemini-2.5-flash"]) {
     try {
       const response = await fetch(
@@ -84,7 +97,10 @@ async function geminiJson(prompt: string): Promise<unknown> {
         }[];
       };
       const c = body.candidates?.[0];
-      if (c?.finishReason !== "STOP") continue;
+      if (c?.finishReason !== "STOP") {
+        console.error("Hybrid Gemini incomplete", model, c?.finishReason ?? "no candidate");
+        continue;
+      }
       return JSON.parse(
         c.content?.parts
           ?.filter((p) => !p.thought)
@@ -92,7 +108,11 @@ async function geminiJson(prompt: string): Promise<unknown> {
           .join("") ?? "",
       );
     } catch (e) {
-      console.error("Hybrid Gemini attempt failed", model, e instanceof Error ? e.name : "unknown");
+      console.error(
+        "Hybrid Gemini attempt failed",
+        model,
+        e instanceof Error ? `${e.name}: ${e.message}` : "unknown",
+      );
     }
   }
   throw new Error(
@@ -208,26 +228,37 @@ export async function assembleHybrid(
     throw new Error(
       "O texto do CTB deste capítulo ainda não está disponível na sua conta. Tente novamente mais tarde.",
     );
-  const subjects = z.object({ data: z.object({ items: z.array(z.string()) }) }).parse(
-    await questRequest("/filtros/assuntos", {
-      materia: QUEST_MATERIA,
-      q: `capítulo ${chapter.roman_numeral}`,
-      per_page: "100",
-    }),
-  );
-  const chapterSubjects = subjects.data.items.filter((s) =>
-    s.toLowerCase().startsWith(`capítulo ${chapter.roman_numeral.toLowerCase()} -`),
-  );
+  const prefix = `capítulo ${chapter.roman_numeral.toLowerCase()} -`;
+  // Without the official catalog the block is still assembled, from saved and new items only.
+  let questAvailable = true;
+  let chapterSubjects: string[] = [];
+  try {
+    const subjects = z.object({ data: z.object({ items: z.array(z.string()) }) }).parse(
+      await questRequest("/filtros/assuntos", {
+        materia: QUEST_MATERIA,
+        q: `capítulo ${chapter.roman_numeral}`,
+        per_page: "100",
+      }),
+    );
+    chapterSubjects = subjects.data.items.filter((s) => s.toLowerCase().startsWith(prefix));
+  } catch (e) {
+    questAvailable = false;
+    console.error(
+      "Hybrid assembly: official subjects unavailable",
+      e instanceof Error ? e.message : "unknown",
+    );
+  }
   const fallbackSubject = `Capítulo ${chapter.roman_numeral} - ${chapter.title}`;
   // A failed block is retried with its saved subject, which may be the fallback.
   if (
     input.subject &&
     !chapterSubjects.includes(input.subject) &&
-    input.subject !== fallbackSubject
+    input.subject !== fallbackSubject &&
+    (questAvailable || !input.subject.toLowerCase().startsWith(prefix))
   )
     throw new Error("Selecione um assunto disponível para este capítulo.");
   const subject = input.subject || chapterSubjects[0] || fallbackSubject;
-  let { data: block, error: openError } = await admin
+  const open = await admin
     .from("question_blocks")
     .select("*")
     .eq("user_id", userId)
@@ -236,10 +267,18 @@ export async function assembleHybrid(
     .eq("subject", subject)
     .eq("hybrid", true)
     .in("status", ["assembling", "in_progress"])
+    // An in-progress block wins over one still assembling; never fail on two open rows.
+    .order("status", { ascending: false })
+    .order("created_at", { ascending: true })
+    .limit(1)
     .maybeSingle();
-  if (openError) throw new Error("Não foi possível recuperar seu bloco.");
+  let block = open.data;
+  if (open.error) {
+    console.error("Hybrid assembly: open block lookup failed", open.error.message);
+    throw new Error("Não foi possível recuperar seu bloco.");
+  }
   if (block?.status === "in_progress")
-    return { id: block.id, pending: false, count: block.total, error: null };
+    return { id: block.id, pending: false, count: block.total, error: null, note: null };
   if (!block) {
     // Resume the latest failed block (its saved items are kept) instead of starting over.
     const { data: failed, error: failedError } = await admin
@@ -258,7 +297,8 @@ export async function assembleHybrid(
     if (failed) {
       const { data: resumed, error: resumeError } = await admin
         .from("question_blocks")
-        .update({ status: "assembling", assembly_locked_at: null })
+        // "Tentar de novo" keeps the same block and its saved items, with fresh generation attempts.
+        .update({ status: "assembling", assembly_locked_at: null, generation_attempts: 0 })
         .eq("id", failed.id)
         .eq("user_id", userId)
         .eq("status", "failed")
@@ -310,7 +350,7 @@ export async function assembleHybrid(
       .eq("block_id", blockId)
       .order("position");
     if (priorError) throw new Error("Não foi possível recuperar a montagem.");
-    let ids = (prior ?? []).map((i) => i.question_id);
+    const ids = (prior ?? []).map((i) => i.question_id);
     const { data: usedItems, error: usedError } = await admin
       .from("question_block_items")
       .select("question_id")
@@ -347,236 +387,291 @@ export async function assembleHybrid(
       .limit(1000);
     if (cached.error) throw new Error("Não foi possível consultar as questões salvas.");
     await append((cached.data ?? []).map((q) => q.id));
-    if (ids.length < BLOCK_SIZE && !block.official_search_done) {
+    // Official search; if the catalog is unreachable it is retried on a later call, and the block
+    // goes on with new items meanwhile instead of failing.
+    if (ids.length < BLOCK_SIZE && !block.official_search_done && questAvailable) {
       let queried = false;
-      if (chapterSubjects.length)
-        outer: for (const year of RECENT_EXAM_YEARS)
-          for (const difficulty of LEVEL_DIFFICULTIES[input.level]) {
-            const filter_hash = JSON.stringify([
-              "hybrid-v1",
-              chapter.id,
-              subject,
-              year,
-              difficulty,
-            ]);
-            const cursor = await admin
-              .from("quest_api_cursors")
-              .select("next_cursor,has_more")
-              .eq("user_id", userId)
-              .eq("filter_hash", filter_hash)
-              .maybeSingle();
-            if (cursor.error) throw new Error("Não foi possível recuperar a consulta oficial.");
-            if (cursor.data && !cursor.data.has_more) continue;
-            const body = z
-              .object({
-                data: z.object({
-                  items: z.array(officialItemSchema.extend({ dificuldade: z.number().nullish() })),
-                  next_cursor: z.string().nullable(),
-                  has_more: z.boolean(),
-                }),
-              })
-              .parse(
-                await questRequest("/questoes", {
-                  banca: "CESPE CEBRASPE",
-                  tipo: "certo e errado",
-                  anulada: "false",
-                  tem_gabarito: "true",
-                  include_gabarito: "false",
-                  include_total: "false",
-                  per_page: "20",
-                  ano: year,
-                  materia: QUEST_MATERIA,
-                  assunto: subject,
-                  dificuldade: String(difficulty),
-                  ...(cursor.data?.next_cursor ? { after_id: cursor.data.next_cursor } : {}),
-                }),
-              );
-            if (
-              body.data.has_more &&
-              (!body.data.next_cursor || body.data.next_cursor === cursor.data?.next_cursor)
-            )
-              throw new Error("A consulta oficial não avançou. Tente novamente.");
-            const rows = body.data.items
-              .filter(
-                (q) =>
-                  recentExam(q, year) &&
-                  q.classificacao.materia === QUEST_MATERIA &&
-                  q.classificacao.assunto === subject &&
-                  q.dificuldade === difficulty,
-              )
-              .map((q) => ({
-                ...officialRow(q, year, userId, chapter.id),
-                origin: "official",
-                dificuldade: difficulty,
-                nivel: levelFromDifficulty(difficulty),
-              }));
-            if (rows.length) {
-              const saved = await admin
-                .from("official_questions")
-                .upsert(rows, { onConflict: "user_id,quest_api_id", ignoreDuplicates: true })
-                .select("id");
-              if (saved.error) throw new Error("Não foi possível salvar as questões oficiais.");
-              // Re-read also retrieves previously cached duplicates.
-              const found = await admin
-                .from("official_questions")
-                .select("id")
+      let officialFailed = false;
+      try {
+        if (chapterSubjects.length)
+          outer: for (const year of RECENT_EXAM_YEARS)
+            for (const difficulty of LEVEL_DIFFICULTIES[input.level]) {
+              const filter_hash = JSON.stringify([
+                "hybrid-v1",
+                chapter.id,
+                subject,
+                year,
+                difficulty,
+              ]);
+              const cursor = await admin
+                .from("quest_api_cursors")
+                .select("next_cursor,has_more")
                 .eq("user_id", userId)
-                .eq("chapter_id", chapter.id)
-                .in(
-                  "quest_api_id",
-                  rows.map((q) => q.quest_api_id),
+                .eq("filter_hash", filter_hash)
+                .maybeSingle();
+              if (cursor.error) throw new Error("Não foi possível recuperar a consulta oficial.");
+              if (cursor.data && !cursor.data.has_more) continue;
+              const body = z
+                .object({
+                  data: z.object({
+                    items: z.array(
+                      officialItemSchema.extend({ dificuldade: z.number().nullish() }),
+                    ),
+                    next_cursor: z.string().nullable(),
+                    has_more: z.boolean(),
+                  }),
+                })
+                .parse(
+                  await questRequest("/questoes", {
+                    banca: "CESPE CEBRASPE",
+                    tipo: "certo e errado",
+                    anulada: "false",
+                    tem_gabarito: "true",
+                    include_gabarito: "false",
+                    include_total: "false",
+                    per_page: "20",
+                    ano: year,
+                    materia: QUEST_MATERIA,
+                    assunto: subject,
+                    dificuldade: String(difficulty),
+                    ...(cursor.data?.next_cursor ? { after_id: cursor.data.next_cursor } : {}),
+                  }),
                 );
-              if (found.error) throw new Error("Não foi possível recuperar as questões oficiais.");
-              await append((found.data ?? []).map((q) => q.id));
+              if (
+                body.data.has_more &&
+                (!body.data.next_cursor || body.data.next_cursor === cursor.data?.next_cursor)
+              )
+                throw new Error("A consulta oficial não avançou. Tente novamente.");
+              const rows = body.data.items
+                .filter(
+                  (q) =>
+                    recentExam(q, year) &&
+                    q.classificacao.materia === QUEST_MATERIA &&
+                    q.classificacao.assunto === subject &&
+                    q.dificuldade === difficulty,
+                )
+                .map((q) => ({
+                  ...officialRow(q, year, userId, chapter.id),
+                  origin: "official",
+                  dificuldade: difficulty,
+                  nivel: levelFromDifficulty(difficulty),
+                }));
+              if (rows.length) {
+                const saved = await admin
+                  .from("official_questions")
+                  .upsert(rows, { onConflict: "user_id,quest_api_id", ignoreDuplicates: true })
+                  .select("id");
+                if (saved.error) throw new Error("Não foi possível salvar as questões oficiais.");
+                // Re-read also retrieves previously cached duplicates.
+                const found = await admin
+                  .from("official_questions")
+                  .select("id")
+                  .eq("user_id", userId)
+                  .eq("chapter_id", chapter.id)
+                  .in(
+                    "quest_api_id",
+                    rows.map((q) => q.quest_api_id),
+                  );
+                if (found.error)
+                  throw new Error("Não foi possível recuperar as questões oficiais.");
+                await append((found.data ?? []).map((q) => q.id));
+              }
+              const savedCursor = await admin.from("quest_api_cursors").upsert(
+                {
+                  user_id: userId,
+                  filter_hash,
+                  next_cursor: body.data.next_cursor,
+                  has_more: body.data.has_more,
+                },
+                { onConflict: "user_id,filter_hash" },
+              );
+              if (savedCursor.error)
+                throw new Error("Não foi possível salvar a posição da consulta oficial.");
+              queried = true;
+              break outer;
             }
-            const savedCursor = await admin.from("quest_api_cursors").upsert(
-              {
-                user_id: userId,
-                filter_hash,
-                next_cursor: body.data.next_cursor,
-                has_more: body.data.has_more,
-              },
-              { onConflict: "user_id,filter_hash" },
-            );
-            if (savedCursor.error)
-              throw new Error("Não foi possível salvar a posição da consulta oficial.");
-            queried = true;
-            break outer;
-          }
-      if (queried && ids.length < BLOCK_SIZE) {
+      } catch (e) {
+        officialFailed = true;
+        console.error(
+          "Hybrid assembly: official search failed",
+          blockId,
+          e instanceof Error ? e.message : "unknown",
+        );
+      }
+      if (queried && !officialFailed && ids.length < BLOCK_SIZE) {
         await admin
           .from("question_blocks")
           .update({ total: ids.length })
           .eq("id", blockId)
           .eq("user_id", userId);
-        return { id: null, pending: true, count: ids.length, error: null };
+        return { id: null, pending: true, count: ids.length, error: null, note: null };
       }
-      const done = await admin
-        .from("question_blocks")
-        .update({ official_search_done: true })
-        .eq("id", blockId)
-        .eq("user_id", userId);
-      if (done.error) throw new Error("Não foi possível registrar a consulta oficial.");
-    }
-    if (ids.length < BLOCK_SIZE) {
-      const officialSource = checkedChapterSource(
-        chapter.raw_markdown_text,
-        await officialLegalText(),
-      );
-      const sourceHash = await hash(chapter.raw_markdown_text);
-      const { data: previous, error: previousError } = await admin
-        .from("official_questions")
-        .select(
-          "id,enunciado_html,origin,source_hash,source_quotes,legal_basis,ai_explanation,gabarito",
-        )
-        .eq("user_id", userId)
-        .eq("chapter_id", chapter.id)
-        .limit(1000);
-      if (previousError) throw new Error("Não foi possível conferir duplicidades.");
-      const generatedCache = await admin
-        .from("official_questions")
-        .select("id,source_quotes")
-        .eq("user_id", userId)
-        .eq("chapter_id", chapter.id)
-        .eq("origin", "generated")
-        .eq("nivel", input.level)
-        .eq("assunto", subject)
-        .eq("source_hash", sourceHash)
-        .limit(1000);
-      if (generatedCache.error)
-        throw new Error("Não foi possível recuperar as questões inéditas salvas.");
-      await append(
-        (generatedCache.data ?? [])
-          .filter((q) => {
-            const quotes = z.array(z.string()).safeParse(q.source_quotes);
-            return (
-              quotes.success &&
-              quotes.data.length > 0 &&
-              quotes.data.every((v) => normalizeLegal(officialSource).includes(normalizeLegal(v)))
-            );
-          })
-          .map((q) => q.id),
-      );
-      if (ids.length < BLOCK_SIZE) {
-        const attempts = block.generation_attempts >= 12 ? 1 : block.generation_attempts + 1;
-        const wrong = await admin
-          .from("question_block_items")
-          .select("question_id")
-          .eq("user_id", userId)
-          .eq("is_correct", false)
-          .order("id")
-          .limit(20);
-        const errors = await admin
-          .from("official_questions")
-          .select("enunciado_html,legal_basis")
-          .eq("user_id", userId)
-          .in(
-            "id",
-            (wrong.data ?? []).map((q) => q.question_id),
-          );
-        const batch = await generateHybridBatch({
-          count: missingQuestions(ids.length),
-          source: chapter.raw_markdown_text,
-          officialSource,
-          subject,
-          level: input.level,
-          title: chapter.title,
-          existing: (previous ?? []).map((q) => q.enunciado_html),
-          errors: (errors.data ?? []).map((q) => `${q.enunciado_html} — ${q.legal_basis ?? ""}`),
-        });
-        const checkedAt = new Date().toISOString();
-        if (batch.length) {
-          const saved = await admin
-            .from("official_questions")
-            .upsert(
-              batch.map((q) => ({
-                user_id: userId,
-                chapter_id: chapter.id,
-                quest_api_id: `generated:${crypto.randomUUID()}`,
-                origin: "generated",
-                enunciado_html: q.statement,
-                gabarito: q.is_correct ? "C" : "E",
-                legal_basis: q.legal_basis,
-                ai_explanation: q.detailed_explanation,
-                materia: QUEST_MATERIA,
-                assunto: subject,
-                nivel: input.level,
-                source_hash: sourceHash,
-                source_quotes: q.source_quotes,
-                source_checked_at: checkedAt,
-                question_fingerprint: fingerprint(q.statement),
-                legislative_audit_status: "current",
-                legislative_status_note:
-                  "Fundamentação comparada ao CTB e à fonte oficial da Câmara dos Deputados. Material de estudo, não certificação jurídica.",
-              })),
-              { onConflict: "user_id,quest_api_id", ignoreDuplicates: true },
-            )
-            .select("id");
-          if (saved.error)
-            throw new Error("Não foi possível salvar as questões inéditas validadas.");
-          await append((saved.data ?? []).map((q) => q.id));
-        }
-        const updated = await admin
+      if (!officialFailed) {
+        const done = await admin
           .from("question_blocks")
-          .update({ generation_attempts: attempts, total: ids.length })
+          .update({ official_search_done: true })
           .eq("id", blockId)
           .eq("user_id", userId);
-        if (updated.error) throw new Error("Não foi possível salvar o progresso da montagem.");
-        if (attempts >= 12 && ids.length < BLOCK_SIZE)
-          throw new Error(
-            "Algumas questões não passaram na validação jurídica. A montagem foi salva; tente novamente para completar as 20.",
-          );
+        if (done.error) throw new Error("Não foi possível registrar a consulta oficial.");
       }
     }
-    const ready = ids.length === BLOCK_SIZE;
+    // New items fill the gap. When none can be added (source unavailable, validation or
+    // generation exhausted), the block opens with what it has and says how many.
+    let exhausted = false;
+    let reason = "";
+    if (ids.length < BLOCK_SIZE)
+      try {
+        const verified = verifyChapterSource(chapter.raw_markdown_text, await officialLegalText());
+        if (verified.skipped.length)
+          console.error(
+            "Hybrid assembly: saved articles diverge from the official CTB and were left out",
+            `day ${input.day}`,
+            verified.skipped.join(","),
+          );
+        const officialSource = verified.official;
+        const sourceHash = await hash(chapter.raw_markdown_text);
+        const { data: previous, error: previousError } = await admin
+          .from("official_questions")
+          .select(
+            "id,enunciado_html,origin,source_hash,source_quotes,legal_basis,ai_explanation,gabarito",
+          )
+          .eq("user_id", userId)
+          .eq("chapter_id", chapter.id)
+          .limit(1000);
+        if (previousError) throw new Error("Não foi possível conferir duplicidades.");
+        const generatedCache = await admin
+          .from("official_questions")
+          .select("id,source_quotes")
+          .eq("user_id", userId)
+          .eq("chapter_id", chapter.id)
+          .eq("origin", "generated")
+          .eq("nivel", input.level)
+          .eq("assunto", subject)
+          .eq("source_hash", sourceHash)
+          .limit(1000);
+        if (generatedCache.error)
+          throw new Error("Não foi possível recuperar as questões inéditas salvas.");
+        await append(
+          (generatedCache.data ?? [])
+            .filter((q) => {
+              const quotes = z.array(z.string()).safeParse(q.source_quotes);
+              return (
+                quotes.success &&
+                quotes.data.length > 0 &&
+                quotes.data.every((v) => normalizeLegal(officialSource).includes(normalizeLegal(v)))
+              );
+            })
+            .map((q) => q.id),
+        );
+        if (ids.length < BLOCK_SIZE) {
+          const attempts = block.generation_attempts + 1;
+          const wrong = await admin
+            .from("question_block_items")
+            .select("question_id")
+            .eq("user_id", userId)
+            .eq("is_correct", false)
+            .order("id")
+            .limit(20);
+          const errors = await admin
+            .from("official_questions")
+            .select("enunciado_html,legal_basis")
+            .eq("user_id", userId)
+            .in(
+              "id",
+              (wrong.data ?? []).map((q) => q.question_id),
+            );
+          const batch = await generateHybridBatch({
+            count: missingQuestions(ids.length),
+            // Only articles confirmed in the official text can ground a new item.
+            source: verified.saved,
+            officialSource,
+            subject,
+            level: input.level,
+            title: chapter.title,
+            existing: (previous ?? []).map((q) => q.enunciado_html),
+            errors: (errors.data ?? []).map((q) => `${q.enunciado_html} — ${q.legal_basis ?? ""}`),
+          });
+          const checkedAt = new Date().toISOString();
+          if (batch.length) {
+            const saved = await admin
+              .from("official_questions")
+              .upsert(
+                batch.map((q) => ({
+                  user_id: userId,
+                  chapter_id: chapter.id,
+                  quest_api_id: `generated:${crypto.randomUUID()}`,
+                  origin: "generated",
+                  enunciado_html: q.statement,
+                  gabarito: q.is_correct ? "C" : "E",
+                  legal_basis: q.legal_basis,
+                  ai_explanation: q.detailed_explanation,
+                  materia: QUEST_MATERIA,
+                  assunto: subject,
+                  nivel: input.level,
+                  source_hash: sourceHash,
+                  source_quotes: q.source_quotes,
+                  source_checked_at: checkedAt,
+                  question_fingerprint: fingerprint(q.statement),
+                  legislative_audit_status: "current",
+                  legislative_status_note:
+                    "Fundamentação comparada ao CTB e à fonte oficial da Câmara dos Deputados. Material de estudo, não certificação jurídica.",
+                })),
+                { onConflict: "user_id,quest_api_id", ignoreDuplicates: true },
+              )
+              .select("id");
+            if (saved.error)
+              throw new Error("Não foi possível salvar as questões inéditas validadas.");
+            await append((saved.data ?? []).map((q) => q.id));
+          }
+          const updated = await admin
+            .from("question_blocks")
+            .update({ generation_attempts: attempts, total: ids.length })
+            .eq("id", blockId)
+            .eq("user_id", userId);
+          if (updated.error) throw new Error("Não foi possível salvar o progresso da montagem.");
+          if (attempts >= MAX_GENERATION_ATTEMPTS && ids.length < BLOCK_SIZE) {
+            exhausted = true;
+            reason = "Não há mais questões validadas para este capítulo, assunto e nível agora.";
+          }
+        }
+      } catch (e) {
+        exhausted = true;
+        reason = e instanceof Error ? e.message : "Não foi possível montar as questões inéditas.";
+        console.error(
+          "Hybrid assembly: new items unavailable",
+          blockId,
+          `day ${input.day} ${input.level}`,
+          e instanceof z.ZodError ? JSON.stringify(e.issues) : reason,
+        );
+      }
+    if (ids.length < BLOCK_SIZE && exhausted && ids.length === 0)
+      throw new Error(
+        `Nenhuma questão disponível para montar este bloco agora. ${reason} Toque em “Tentar de novo” mais tarde; o mesmo bloco será reaproveitado.`,
+      );
+    const ready = ids.length === BLOCK_SIZE || exhausted;
     const updated = await admin
       .from("question_blocks")
       .update({ status: ready ? "in_progress" : "assembling", total: ids.length })
       .eq("id", blockId)
       .eq("user_id", userId);
     if (updated.error) throw new Error("Não foi possível concluir a montagem.");
-    return { id: ready ? blockId : null, pending: !ready, count: ids.length, error: null };
+    return {
+      id: ready ? blockId : null,
+      pending: !ready,
+      count: ids.length,
+      error: null,
+      note:
+        ready && ids.length < BLOCK_SIZE
+          ? `Bloco montado com ${ids.length} de ${BLOCK_SIZE} questões. ${reason}`
+          : null,
+    };
   } catch (e) {
+    console.error(
+      "Hybrid assembly failed",
+      blockId,
+      `day ${input.day} ${input.level}`,
+      e instanceof Error ? e.message : "unknown",
+    );
     // Never leave a block "Em preparação" after a failure: mark it failed so it can be retried.
     await admin
       .from("question_blocks")

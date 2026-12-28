@@ -12,6 +12,7 @@ import { getQuestSubjects } from "@/lib/quest.functions";
 import { QUEST_MATERIA } from "@/lib/quest";
 import { LEVELS, LEVEL_LABEL, type Level } from "@/lib/learning";
 import { subjectLabel } from "@/lib/study";
+import { toast } from "sonner";
 export const Route = createFileRoute("/questoes/")({
   loader: ({ context }) => context.queryClient.ensureQueryData(catalogOptions),
   head: () =>
@@ -54,15 +55,24 @@ function Bank() {
         id: null,
         pending: false,
         count: 0,
+        note: null,
         error: "Sua montagem foi salva. Escolha o mesmo capítulo, assunto e nível para continuar.",
       };
     },
     onSuccess: (r) => {
       void client.invalidateQueries({ queryKey: ["bank"] });
-      if (r.id) void navigate({ to: "/questoes/$bloco", params: { bloco: r.id } });
-      else setMessage(r.error ?? "Não foi possível abrir o bloco.");
+      if (r.id) {
+        if (r.note) toast.info(r.note);
+        void navigate({ to: "/questoes/$bloco", params: { bloco: r.id } });
+      } else setMessage(r.error ?? "Não foi possível abrir o bloco.");
     },
-    onError: () => setMessage("Não foi possível abrir o bloco. Tente novamente."),
+    onError: (e) => {
+      console.error("startBlock request failed", e instanceof Error ? e.message : e);
+      void client.invalidateQueries({ queryKey: ["bank"] });
+      setMessage(
+        "Não foi possível abrir o bloco agora. Toque em “Tentar de novo”: o mesmo bloco será reaproveitado.",
+      );
+    },
   });
   const blocks = bank.data ?? [];
   return (
@@ -162,7 +172,8 @@ function Bank() {
                   {b.status === "failed" ? (
                     <span>
                       Capítulo {chapters.find((c) => c.day_number === b.day_number)?.roman_numeral}{" "}
-                      · {LEVEL_LABEL[b.level as Level]} · Falha na montagem · {b.total}/20{" "}
+                      · {LEVEL_LABEL[b.level as Level]} · Montagem interrompida · {b.total}{" "}
+                      questão(ões) salvas{" "}
                       <button
                         type="button"
                         className="text-link"

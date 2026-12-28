@@ -73,9 +73,12 @@ export function splitChapters(markdown: string) {
   }));
 }
 export function splitArticles(text: string) {
-  const matches = [...text.matchAll(/^\s*(?:\*\*)?Art\.?\s*(\d+(?:-[A-Z]+)?)[º°.]?(?:\*\*)?/gim)];
+  // "Art. 7º-A" (ordinal before the suffix) and "Art. 67-A" both yield the id "7-A" / "67-A".
+  const matches = [
+    ...text.matchAll(/^\s*(?:\*\*)?Art\.?\s*(\d+)[º°]?(-[A-Z]+)?[º°.]?(?:\*\*)?/gim),
+  ];
   return matches.map((m, i) => ({
-    id: m[1] ?? "",
+    id: `${m[1] ?? ""}${(m[2] ?? "").toUpperCase()}`,
     text: text.slice(m.index, matches[i + 1]?.index ?? text.length).trim(),
   }));
 }

@@ -28,6 +28,10 @@ export function classify(accuracy: number) {
   if (accuracy >= 40) return "Em desenvolvimento";
   return "Iniciante";
 }
+/** A classification ("Excelente" etc.) is shown only from this many answers on. */
+export const DIAGNOSIS_MIN_ANSWERS = 20;
+export const answersToUnlockDiagnosis = (total: number) =>
+  Math.max(0, DIAGNOSIS_MIN_ANSWERS - total);
 export const REVIEW_OFFSETS_HOURS = [24, 24 * 7, 24 * 15];
 /** Own question block of each review stage (sizes mirror scripts/validar-revisoes.mjs). */
 export const REVIEW_CYCLES: Record<number, { label: string; level: string; size: number }> = {

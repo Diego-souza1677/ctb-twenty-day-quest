@@ -74,8 +74,8 @@ function Runner() {
       <div className="panel empty-state">
         <h1>A montagem deste bloco falhou.</h1>
         <p>
-          {block.total} de 20 questões foram salvas. Volte ao banco e toque em “Tentar de novo” para
-          retomar a montagem de onde parou.
+          {block.total} questão(ões) já foram salvas. Volte ao banco e toque em “Tentar de novo”
+          para retomar este mesmo bloco de onde parou.
         </p>
         <Link to="/questoes" className="button primary">
           Voltar ao banco
@@ -239,7 +239,9 @@ function Runner() {
         ) : (
           <button
             className="button primary"
-            disabled={finish.isPending || answer.isPending || (block.hybrid && answered !== 20)}
+            disabled={
+              finish.isPending || answer.isPending || (block.hybrid && answered !== items.length)
+            }
             onClick={() => finish.mutate({ data: { id: bloco } })}
           >
             {finish.isPending ? "Conferindo gabaritos…" : "Finalizar bloco"}

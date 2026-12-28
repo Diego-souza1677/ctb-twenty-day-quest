@@ -1,29 +1,25 @@
-import { useQuery } from "@tanstack/react-query";
-import { useServerFn } from "@tanstack/react-start";
 import { Link } from "@tanstack/react-router";
-import { useStudy } from "./study-provider";
-import { getDiagnosisData } from "@/lib/learning.functions";
-import { diagnose, trackTitle } from "@/lib/learning";
+import { trackTitle } from "@/lib/learning";
 import { ROMANS } from "@/lib/study";
+import { usePerformance } from "./use-performance";
 export function Diagnosis() {
-  const { session } = useStudy();
-  const fn = useServerFn(getDiagnosisData);
-  const timeZone = Intl.DateTimeFormat().resolvedOptions().timeZone;
-  const q = useQuery({
-    queryKey: ["diagnosis", session?.user.id],
-    queryFn: () => fn(),
-    enabled: !!session,
-  });
-  if (!session || !q.data) return null;
-  const d = diagnose(q.data, timeZone);
+  const perf = usePerformance();
+  if (!perf.signedIn || perf.loading || perf.error) return null;
+  const d = perf.diagnosis;
   if (!d.total) return null;
   return (
     <>
       <div className="panel progress-panel">
         <div className="section-heading">
           <h2>Diagnóstico de conhecimento</h2>
-          <span className="status available">{d.level.toUpperCase()}</span>
+          {perf.toUnlock === 0 && <span className="status available">{d.level.toUpperCase()}</span>}
         </div>
+        {perf.toUnlock > 0 && (
+          <p className="source-notice" role="status">
+            Responda mais {perf.toUnlock} {perf.toUnlock === 1 ? "questão" : "questões"} para
+            liberar seu diagnóstico.
+          </p>
+        )}
         <div className="results-row">
           <span>
             <strong>{d.total}</strong> respondidas
