@@ -13,7 +13,6 @@ import {
   Check,
   CheckCheck,
   ChevronRight,
-  Download,
   GitBranch,
   LoaderCircle,
   ShieldCheck,
@@ -30,11 +29,9 @@ import {
   useReadingProgress,
 } from "@/components/study/chapter-activity";
 import { scoreAnswers, type Question } from "@/lib/study";
-import {
-  OfficialPractice,
-  OfficialContent,
-  useOfficialPractice,
-} from "@/components/study/official-practice";
+import { OfficialPractice, useOfficialPractice } from "@/components/study/official-practice";
+import { LessonPdfButton } from "@/components/study/lesson-pdf-button";
+import type { PdfQuestion } from "@/lib/lesson-pdf";
 import { answerOfficialQuestion } from "@/lib/quest.functions";
 import { practiceCount } from "@/lib/quest";
 import { useStudy } from "@/components/study/study-provider";
@@ -101,39 +98,37 @@ function LessonPage() {
   const officialQuestions = official.data?.questions ?? [];
   const printAnswer = useServerFn(answerOfficialQuestion);
   const printing = useMutation({ mutationFn: printAnswer });
-  const [printBusy, setPrintBusy] = useState(false);
-  async function exportHandout() {
-    setPrintBusy(true);
-    try {
-      for (const q of officialQuestions) {
-        if (
-          !q.gabarito ||
-          !q.ai_explanation ||
-          !q.legal_basis ||
-          q.legislative_audit_status === "pending"
-        ) {
-          const result = await printing.mutateAsync({ data: { id: q.id, forPrint: true } });
-          if (result.error) {
-            toast.error(result.error);
-            return;
-          }
-        }
+  // The official items' keys and commentary are revealed for print first (as answering would),
+  // then read again so the PDF carries the full gabarito comentado.
+  async function officialPdfQuestions(): Promise<PdfQuestion[]> {
+    for (const q of officialQuestions) {
+      if (
+        !q.gabarito ||
+        !q.ai_explanation ||
+        !q.legal_basis ||
+        q.legislative_audit_status === "pending"
+      ) {
+        const result = await printing.mutateAsync({ data: { id: q.id, forPrint: true } });
+        if (result.error) throw new Error(result.error);
       }
-      await official.refetch();
-      await new Promise<void>((resolve) =>
-        requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
-      );
-      await Promise.all(
-        Array.from(document.querySelectorAll<HTMLImageElement>(".print-handout img")).map((image) =>
-          image.decode(),
-        ),
-      );
-      window.print();
-    } catch {
-      toast.error("Não foi possível preparar o gabarito completo. Tente novamente.");
-    } finally {
-      setPrintBusy(false);
     }
+    const fresh = officialQuestions.length ? (await official.refetch()).data : official.data;
+    return (fresh?.questions ?? [])
+      .filter((q) => q.gabarito === "C" || q.gabarito === "E")
+      .map((q, i) => ({
+        label: `Questão oficial ${i + 1}`,
+        statement: [
+          `Prova Oficial CEBRASPE · ${q.prova_orgao || "Órgão não informado"} · ${q.prova_ano}`,
+          ...q.textos_associados,
+          q.enunciado_html,
+          ...q.alternativas.map((a) => `${a.letra}. ${a.texto}`),
+        ].join("\n\n"),
+        correct: q.gabarito === "C",
+        legalBasis: q.legal_basis,
+        explanation: q.ai_explanation,
+        note: q.legislative_status_note,
+        official: true,
+      }));
   }
   const questions = query.data?.questions ?? [];
   const answers = query.data?.answers ?? [];
@@ -165,28 +160,24 @@ function LessonPage() {
           </div>
           <h1>{chapter.title}</h1>
           <p>{chapter.article_range} · CTB · Lei nº 9.503/1997</p>
+          {lesson?.is_complete && (
+            <LessonPdfButton unit={{ kind: "ctb", day }} extraQuestions={officialPdfQuestions} />
+          )}
         </div>
-        <button
-          className="button secondary"
-          disabled={!lesson?.is_complete || printBusy || official.isLoading || official.isError}
-          onClick={exportHandout}
-        >
-          <Download size={15} />{" "}
-          {printBusy ? "Preparando gabarito completo..." : "Exportar Apostila PDF"}
-        </button>
       </div>
-      {officialQuestions.some(
-        (q) =>
-          !q.gabarito ||
-          !q.ai_explanation ||
-          !q.legal_basis ||
-          q.legislative_audit_status === "pending",
-      ) && (
-        <p className="legal-note">
-          Ao exportar, o gabarito comentado das questões oficiais é montado na apostila. Isso pode
-          levar alguns minutos.
-        </p>
-      )}
+      {lesson?.is_complete &&
+        officialQuestions.some(
+          (q) =>
+            !q.gabarito ||
+            !q.ai_explanation ||
+            !q.legal_basis ||
+            q.legislative_audit_status === "pending",
+        ) && (
+          <p className="legal-note">
+            No PDF, o gabarito comentado das questões oficiais é montado na hora. Isso pode levar
+            alguns minutos.
+          </p>
+        )}
       <div className="lesson-tabs">
         {tabs.map(({ value, label, icon: Icon }) => (
           <button
@@ -329,76 +320,6 @@ function LessonPage() {
           )}
         </>
       )}
-      <div className="print-handout">
-        <div className="print-brand">SEREI-PRF · O caminho da aprovação</div>
-        <h1>
-          Capítulo {chapter.roman_numeral} — {chapter.title}
-        </h1>
-        <p>
-          {chapter.article_range} · Lei nº 9.503/1997
-          <br />
-          Apostila Esquematizada. Confira com a legislação vigente antes da prova.
-        </p>
-        <div className="markdown">
-          <LessonMarkdown
-            text={lesson?.content_markdown ?? ""}
-            {...(lesson ? { lessonId: lesson.id } : {})}
-            printOnly
-          >
-            <Diagrams diagrams={lesson?.diagrams ?? []} />
-          </LessonMarkdown>
-        </div>
-        <section className="print-questions">
-          <h2>Simulado · Certo ou Errado</h2>
-          {officialQuestions.map((q, i) => (
-            <div className="print-question" key={q.id}>
-              <strong>Questão oficial {i + 1}</strong>
-              <OfficialContent question={q} />
-              <p>( ) Certo &nbsp; ( ) Errado</p>
-            </div>
-          ))}
-          {questions.map((q) => (
-            <div className="print-question" key={q.id}>
-              <strong>Questão {q.item_number}</strong>
-              <p>{q.statement}</p>
-              <p>( ) Certo &nbsp;&nbsp; ( ) Errado</p>
-            </div>
-          ))}
-        </section>
-        <section className="print-key">
-          <h2>Gabarito completo e comentado</h2>
-          {officialQuestions.map((q, i) => (
-            <div className="print-question" key={q.id}>
-              <strong>
-                Oficial {i + 1}. {q.gabarito === "C" ? "CERTO" : "ERRADO"}
-              </strong>
-              <p>
-                <b>Base legal:</b> {q.legal_basis}
-              </p>
-              <p>{q.legislative_status_note}</p>
-              {(q.ai_explanation ?? "").split("\n\n").map((line, j) => (
-                <p key={j}>{line}</p>
-              ))}
-              <small>Gabarito oficial Cebraspe. Comentário SEREI-PRF, não oficial.</small>
-            </div>
-          ))}
-          {questions.map((q) => (
-            <div className="print-question" key={q.id}>
-              <strong>
-                {q.item_number}. {q.is_correct ? "CERTO" : "ERRADO"}
-              </strong>
-              <p>
-                <b>Base legal:</b> {q.legal_basis}
-              </p>
-              <p>{q.detailed_explanation}</p>
-            </div>
-          ))}
-        </section>
-        <div className="print-footer">
-          SEREI-PRF · Questões oficiais identificadas por prova; questões inéditas e comentários
-          elaborados para estudo, não oficiais.
-        </div>
-      </div>
     </>
   );
 }

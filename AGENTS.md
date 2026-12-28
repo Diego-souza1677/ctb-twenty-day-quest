@@ -15,7 +15,7 @@ The project is developed directly in VS Code against the Supabase project `zqqez
 - Keep app-internal CTB import and generation in TanStack server functions, not Edge Functions, to match the deployed runtime.
 - Use the user's Gemini credential only in server-side fetch calls; keep generation resumable through one persisted article batch per call.
 - Keep supplementary CTB chapters with their preceding main chapter to preserve exhaustive coverage in the 20-day plan.
-- Render generated lessons with safe Markdown and structured diagram data, without raw HTML, and export via an A4 print stylesheet.
+- Render generated lessons with safe Markdown and structured diagram data, without raw HTML; "Baixar aula em PDF" builds an A4 text PDF in the browser (src/lib/lesson-pdf.ts, pdfmake loaded on click) from the authenticated getLessonPdf read.
 - Share study UI in src/components/study and client-safe parsing and scoring in src/lib/study.ts to keep rules testable.
 - Keep Quest calls in authenticated TanStack server functions through the linked connector; credentials stay server-side.
 - Cache official questions and cursors per student, deduplicate by student/provider ID, and allow only verified server handlers to write provider answers so client edits cannot poison them.
@@ -24,7 +24,7 @@ The project is developed directly in VS Code against the Supabase project `zqqez
 - Limit official practice to the configured recent exam years on both provider retrieval and cached reads; persist a separate cursor per year and filter so older practice cannot reappear.
 - Preserve official keys during legislative review; require four commentary paragraphs and source-grounded quotes for current/outdated findings, and show uncertainty rather than certify legal currency.
 - Consult consolidated chapter text before an uncached official review; keep student lessons intact and present reviews as study material, not guaranteed current law.
-- Keep the light study design in semantic CSS tokens and screen-only layout rules; preserve the independent A4 print layout and all study service behavior.
+- Keep the light study design in semantic CSS tokens and screen-only layout rules; keep all study service behavior.
 - Question bank levels come from Quest's real `dificuldade` (1–5) mapped in src/lib/learning.ts; never invent API parameters.
 - Bank blocks, block answers, review schedules and review answers are written only by verified server handlers (students have SELECT-only RLS) so scores cannot be edited from the browser.
 - Reviews are unique per student/chapter/stage; due times are absolute and "today" is computed in the student's time zone.

@@ -1728,6 +1728,37 @@ svg {
   color: var(--muted-foreground);
   margin-top: 9px;
 }
+/* "Baixar aula em PDF", below the lesson title; full width on phones. */
+.lesson-pdf {
+  margin-top: 14px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+}
+.lesson-pdf-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+}
+.lesson-pdf-error {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  font-size: 11px;
+  color: var(--destructive);
+}
+@media (max-width: 760px) {
+  .lesson-pdf,
+  .lesson-pdf-button {
+    width: 100%;
+  }
+  .lesson-pdf {
+    align-items: stretch;
+  }
+}
 .lesson-tabs {
   display: flex;
   gap: 21px;
@@ -2066,12 +2097,6 @@ svg {
   line-height: 1.95;
   color: var(--muted-foreground);
   white-space: pre-line;
-}
-.print-handout {
-  display: none;
-}
-.print-only-key {
-  display: none;
 }
 .source-notice {
   font-size: 10px;
@@ -2703,7 +2728,8 @@ svg {
   .sidebar,
   .topbar,
   .footer,
-  .main-content > *:not(.print-handout),
+  .lesson-pdf,
+  .lesson-tabs,
   [data-sonner-toaster],
   .modal-overlay,
   .modal-content {
@@ -2716,127 +2742,6 @@ svg {
   .main-content {
     padding: 0;
     max-width: none;
-  }
-  .print-handout {
-    display: block !important;
-    color: var(--paper-ink);
-    background: var(--paper);
-  }
-  .print-brand {
-    font-size: 11pt;
-    font-weight: 700;
-    border-bottom: 2px solid var(--paper-ink);
-    padding-bottom: 10px;
-    margin-bottom: 20px;
-  }
-  .print-handout > h1 {
-    font-size: 23pt;
-    line-height: 1.4;
-    margin-bottom: 10px;
-  }
-  .print-handout > p {
-    font-size: 9pt;
-    color: var(--paper-muted);
-    line-height: 1.7;
-    margin-bottom: 25px;
-  }
-  .print-handout .markdown {
-    color: var(--paper-ink);
-    font-size: 10pt;
-    line-height: 1.65;
-  }
-  .print-handout .markdown h1 {
-    font-size: 20pt;
-    color: var(--paper-ink);
-  }
-  .print-handout .markdown h2 {
-    font-size: 15pt;
-    color: var(--paper-ink);
-    border-color: var(--paper-border);
-    break-after: avoid;
-  }
-  .print-handout .markdown h3,
-  .print-handout .markdown h4 {
-    color: var(--paper-ink);
-    break-after: avoid;
-  }
-  .print-handout .markdown p {
-    orphans: 3;
-    widows: 3;
-  }
-  .print-handout .markdown table {
-    display: table;
-    table-layout: fixed;
-    font-size: 8pt;
-    overflow: visible;
-  }
-  .print-handout .markdown th,
-  .print-handout .markdown td {
-    border-color: var(--paper-border);
-    color: var(--paper-ink);
-    background: var(--paper);
-    word-break: break-word;
-  }
-  .print-handout tr,
-  .print-handout .diagram-node {
-    break-inside: avoid;
-  }
-  .print-handout .markdown blockquote {
-    color: var(--paper-ink);
-    background: var(--paper);
-    border-color: var(--paper-ink);
-  }
-  .print-handout .diagram-panel {
-    background: var(--paper);
-    color: var(--paper-ink);
-    border-color: var(--paper-border);
-    break-inside: avoid;
-    box-shadow: none;
-  }
-  .print-handout .diagram-node {
-    color: var(--paper-ink);
-    background: var(--paper);
-    border-color: var(--paper-border);
-    font-size: 9pt;
-  }
-  .print-handout .diagram-arrow {
-    color: var(--paper-ink);
-  }
-  .print-questions {
-    break-before: page;
-  }
-  .print-questions h2 {
-    font-size: 17pt;
-    margin-bottom: 20px;
-  }
-  .print-question {
-    padding: 15px 0;
-    border-bottom: 1px solid var(--paper-border);
-    break-inside: avoid;
-    font-size: 10pt;
-    line-height: 1.7;
-  }
-  .print-question strong {
-    display: block;
-    margin-bottom: 7px;
-  }
-  .print-question p {
-    margin: 8px 0;
-    white-space: pre-line;
-  }
-  .print-key {
-    break-before: page;
-  }
-  .print-key h2 {
-    font-size: 17pt;
-    margin-bottom: 20px;
-  }
-  .print-footer {
-    font-size: 8pt;
-    color: var(--paper-muted);
-    margin-top: 30px;
-    border-top: 1px solid var(--paper-border);
-    padding-top: 15px;
   }
 }
 
@@ -4517,8 +4422,7 @@ svg {
   .mindmap-header {
     padding: 3mm;
   }
-  .mindmap-header h3,
-  .print-handout .markdown .mindmap-header h3 {
+  .mindmap-header h3 {
     font-size: 12pt;
     margin: 2mm 0 0;
   }
@@ -5020,32 +4924,6 @@ svg {
   }
   .markdown .lesson-bank-focus h2 {
     font-size: 21px;
-  }
-}
-@media print {
-  .print-handout .lesson-bank-focus {
-    margin-top: 8mm;
-    padding: 6mm;
-    break-inside: auto;
-    background: color-mix(in oklch, var(--prf-gold) 6%, var(--paper));
-    box-shadow: none;
-  }
-  .print-handout .lesson-bank-focus-heading {
-    break-inside: avoid;
-    break-after: avoid;
-  }
-  .print-handout .markdown .lesson-bank-focus h2 {
-    color: var(--navy);
-    font-size: 16pt;
-  }
-  .print-handout .markdown .lesson-bank-focus-subtitle {
-    color: var(--paper-muted);
-    font-size: 9pt;
-  }
-  .print-handout .lesson-bank-focus-content {
-    color: var(--paper-ink);
-    font-size: 10pt;
-    line-height: 1.65;
   }
 }
 

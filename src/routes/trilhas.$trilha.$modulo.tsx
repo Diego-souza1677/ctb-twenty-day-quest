@@ -1,3 +1,4 @@
+import { LessonPdfButton } from "@/components/study/lesson-pdf-button";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
@@ -79,6 +80,7 @@ function LawLessonPage() {
           </div>
           <h1>{module.title}</h1>
           <p>{module.status === "pendente" ? "Conteúdo em preparação" : module.laws}</p>
+          {lesson && <LessonPdfButton unit={{ kind: "law", track, module: module.number }} />}
         </div>
       </div>
       {query.isLoading ? (

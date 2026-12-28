@@ -1,3 +1,4 @@
+import { LessonPdfButton } from "@/components/study/lesson-pdf-button";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { useServerFn } from "@tanstack/react-start";
@@ -69,6 +70,7 @@ function ContranLessonPage() {
           </div>
           <h1>{module.title}</h1>
           <p>{module.resolutions}</p>
+          {lesson && <LessonPdfButton unit={{ kind: "contran", module: module.number }} />}
         </div>
       </div>
       {query.isLoading ? (
